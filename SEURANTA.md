@@ -20,3 +20,4 @@ ACI-papereiden versioiden siirtymäloki. Uusin merkintä ylimpänä.
 * **Kolmitasoinen omistajuusjako ja falsifiointiehto (§ 08):**
   * Jäsennetty § 08:n loppuosan omistajuus- ja kytkentäanalyysi kolmeen tasoon (fyysisen verkon omistajuus, operatiivinen omistajuus ja järjestelmätason päätösvalta) sekä kirjattu eksplisiittinen falsifiointiehto (H_0), jonka mukaan sitovaksi ja toimivaksi osoitettu yhteinen päätösvalta kumoaa omistajuusvajeväitteen ilman yhtä keskitettyä omistajaa.
 * **Lähdeluettelon täydennys:** Lisätty viitteet julkaisuihin Järnvägar.nu (7.11.2026), Stortinget (kirjallinen kysymys 18.9.2026), Fingrid (Aurora Linen MW-luvut) sekä Resiina (Vuosaari–Oritkari/Röyttä-konttiliikenne).
+* **Englanninkielinen renderointi ja PDF-tulostus:** Englanninkielinen versio (`sm-024-northern-node/SM-024.md`) synkronoitu v0.3:een ja koottu PDF-muistioksi (`sm-024-northern-node/SM-024.pdf`, A4, 17 sivua, koonti `build_pdf.py`, upotetut DejaVu-fontit).
