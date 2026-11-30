@@ -37,7 +37,7 @@ Tämä paperi vastaa P2:n § D:n tarkistuslistaan kohteille Malmbanan, Boden–V
   * Haparanda–Rovaniemi: 50 000–70 000 t Kevitsan malmia Ruotsiin; Haparanda–Kemijärvi: 50 000 t sahajauhoa/haketta? (Patokangas) [M]
 * **Nykutilan vahvistus (WP4-liite, rivitasolla):** käytävä on Suomen ja Ruotsin ainoa rautatieyhteys; **raideleveyttä vaihtavaa (eurooppalaista) rahti ei tällä hetkellä kulje tai on minimaalista**; kaikki osuudet sähköistettyjä ja yksiraiteisia; Röyttä–Ruotsi-rahti ei käytä rautatietä [M]. Tämä vahvistaa P2:n Haaparanta–Boden-rivin tulkinnan: operatiiviset järjestelyt ovat olemassa, todellinen rahtivirta ei.
 * **Kevitsan malmi kulkee nykyään rekoilla Kemiin ja sieltä junalla** (ei siirtoterminaalia Rovaniemellä) [M] — täydentää P2:n Kemi-rivin.
-* **Liminka–Oulu kaksoisraide:** ratapiirros valmis, rakentamisen rahoitusehdotus 2026:n lisätalousarviossa, arvio 211 M€ [M] (SM-024:n CEF-suunnitteluhakemus 8,5 M€ on tämän ensimmäinen vaihe).
+* **Liminka–Oulu kaksoisraide:** rahoitus on päätetty, ei ehdotusvaiheessa. Valtioneuvosto hyväksyi ratasuunnitelman ja myönsi 199 M€:n investointiluvan 20.11.2025; vuoden 2026 täydentävä talousarvio (HE 171/2025) sisälsi 199 M€:n valtuuden ja 10 M€:n määrärahan [M]. Väyläviraston mukaan ensimmäiset rakennustyöt (Oulunlahden ylikulkusilta) alkavat loppuvuonna 2026 ja varsinaiset maarakennustyöt arviolta loppuvuonna 2027 [M]. New Northin kustannusarvio 211 M€ [A] on eri luku kuin päätetty 199 M€:n valtuus. Syksyn 2026 CEF-haussa (raha-asiainvaliokunta 24.9.2026) Väylävirasto sekä Limingan ja Kempeleen kunnat hakevat 8,5 M€ rakentamissuunnitteluun [M]; se täydentää kansallista rahoitusta eikä ole hankkeen ensimmäinen vaihe. Valmistumisen ja lähijunaliikenteen aikataulu on siirtynyt [—] (ei todennettu tällä kierroksella).
 * Tornio–Laurila 130 M€, Laurila–Kemi 50 M€, Kemi–Oulu 420 M€, Oulu–Raahe 490 M€ (normaaliraiteen kustannusarviot, FTIA 2025, MAKU 145) [M].
 
 ## § 2 Vastaus P2:n § D:n tarkistuslistaan (ensimmäinen kierros)
@@ -68,5 +68,9 @@ Pääjohtopäätös ensimmäisen kierroksen perusteella: **Boden–Vännäs + Ha
 * Trafikverket — tågplan 2027 vahvistettu 22.9.2026 (Järnvägsnyheter 25.9.2026: yli 18 000 hakemusta)
 * Järnvägar.nu — Så ska kapaciteten öka i norr: Luleå–Boden 91 junaa/vrk 2030, kaksoisraide 2025–2030, Sävastklinten–Norra Sunderbyn 2028–2033
 * New North (Interreg Aurora) — pääraportti 27.5.2025 (24 h vs. 2 h -ikkuna, Malmbanan >80 %, non-resilient 61–80 %) ja WP4-liite Railway corridors fact sheets (Haparanda–Oulu–Raahe, Tornio–Kolari, Laurila–Rovaniemi): FTIA 2025:n kysyntäarviot rivitasolla, nykutila (rahti minimaalista), Liminka–Oulu 211 M€, Kevitsan malmin rekkakuljetus Kemiin
+* Valtioneuvosto — Hallitus ehdottaa täydennyksiä vuoden 2026 talousarvioesitykseen (HE 171/2025): Liminka–Oulu 199 M€ valtuus, 10 M€ määräraha
+* Yle 20.11.2025 (yle.fi/a/74-20195153): ratasuunnitelman hyväksyminen ja 199 M€ investointilupa
+* Kaleva / Väyläviraston tiedote (kaleva.fi, 13645657): rakentamisen alku loppuvuonna 2026, maarakennustyöt loppuvuonna 2027
+* LVM 24.9.2026 (Finnish operators apply for more than EUR 80 million of EU funding for transport projects) ja Osto&Logistiikka 29.9.2026: Rail Nordica ~25 M€ (Suomi 22 M€), Liminka–Oulu rakentamissuunnittelu 8,5 M€
 
 *Merkinnät: [M]/[L]/[A]/[—] SM-024-RP:n käytännön mukaisesti. Tämä on ensimmäisen kierroksen tulos; sitä ei kirjata SM-024:n emomuistion todetuiksi johtopäätöksiksi ilman erillistä päätöstä.*
