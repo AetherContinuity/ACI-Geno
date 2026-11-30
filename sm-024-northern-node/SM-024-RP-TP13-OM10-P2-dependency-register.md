@@ -18,7 +18,7 @@ Jatkoa pilotille OM-10-P1. P1 kertoo, mitä kyselyistä ja yritysraporteista hav
 
 Ensimmäinen olennainen tulos: rekisteriin ei merkitä kohteita toisistaan riippumattomiksi vaihtoehdoiksi. Ne muodostavat verkon, jossa on yhteisiä pullonkauloja.
 
-Erityisesti Haaparanta–Boden ja Boden–Vännäs eivät ole kaksi toisistaan riippumatonta reittiä. New Northin rataverkkoselvitys tunnisti Boden–Vännäs-välin kapasiteetin olevan lähes täynnä vilkkaimpien kahden tunnin aikana; sama selvitys nimeää Malmbananin alueen merkittävimmäksi kapasiteettivajeeksi ja korostaa, ettei 24 tunnin vapaa kapasiteetti ole sama asia kuin käyttökelpoinen kapasiteetti junien aikatauluikkunoissa [M] (New North, rataverkkoselvitys 2025; lähteen PDF: lapinliitto.fi). Tämä antaa yhden dokumentoidun yhteisen pullonkaulan, ei pelkkää oletusta.
+Erityisesti Haaparanta–Boden ja Boden–Vännäs eivät ole kaksi toisistaan riippumatonta reittiä. New Northin WP4-raportti nimeää Malmbananin alueen merkittävimmäksi kapasiteettivajeeksi ja arvioi Boden[–-]Vännäsin käyttöasteen laskusuunnaksi 2050-skenaariossa (siirtyminen Norrbotniabananille) [M]. Kaksituntisen kapasiteettimittarin (max 2 timmar) Boden[–-]Vännäs-tulos on Trafikverketin omaa kapasiteettikirjanpitoa, ei New Northin selvityksen sisältö [M] (tarkistus P3-REF 2026-11-30; molempien lähteiden PDF:t avoimessa verkossa). New North ei myöskän lain tasan, että 24 tunnin vapaa kapasiteetti olisi käyttökelpoinen kapasiteetti junien aikatauluikkunoissa; tämä on rekisterin metodologinen tulkinta, ja siihen liittyvä nimeävä viite jää tällä hetkellä avaamatta. Tämä antaa yhden dokumentoidun yhteisen pullonkaulan, ei pelkkää oletusta.
 
 ## § A Riippuvuusrekisteri
 
@@ -26,7 +26,7 @@ Erityisesti Haaparanta–Boden ja Boden–Vännäs eivät ole kaksi toisistaan r
 |---|---|---|---|
 | Malmbanan | LKAB; teräs- ja kuparimalmiliikenne dokumentoitu lisäksi historiallisessa rataliikenteen kuvauksessa | LKAB:n kuljetuksille korvaavaa kapasiteettia maanteillä ei ole käytännössä tarjolla. Ratakapasiteetti on jo kuormittunut. | Nimetty, dokumentoitu riippuvuus (E3, OM-10-P1); yhteinen pullonkaula usealle toimijalle |
 | Haaparanta–Boden | Suomen ja Ruotsin välinen tavaraliikenne; Maerskin ja Nurmisen yhteyksissä VÄTE Rail | Rajanylityksen operatiiviset järjestelyt ovat olemassa, mutta junaliikenteen jatkuva kaupallinen kapasiteetti ei ole osoitettu. | Operatiivinen kehys on, kapasiteettinäyttö puuttuu [—] |
-| Boden–Vännäs | New Northin rataverkkoselvityksen mukaan pohjoisen Ruotsin tavaraliikenne | Vilkkaimpien kahden tunnin kapasiteetti lähes täynnä. Ei näyttöä vapaasta häiriökapasiteetista. | Dokumentoitu kapasiteettirajoite [M]; yhteinen pullonkaula Malmbananin kanssa |
+| Boden–Vännäs | New Northin rataverkkoselvityksen mukaan pohjoisen Ruotsin tavaraliikenne | Kaksituntisen kapasiteetin lähes täynnä -tulos on Trafikverketin max 2 timmar -kirjanpitoa; New North WP4 tukee vain Malmbananin vajekehystä. Ei näyttöä? vapaasta häiriökapasiteetista. | Dokumentoitu kapasiteettirajoite [M]; yhteinen pullonkaula Malmbananin kanssa |
 | Oulun satama | Wallenius-SOL, X-Press Feeders; Herman Andersson, Rauanheimo, BB Logistics; Fennia Rail | Satamalla on sekä meri- että rautatieyhteydet, terminaaleja ja useita operaattoreita. Vapaata kapasiteettia häiriössä ei ole osoitettu. | Useita toimijoita; riippumattomuus vaihtoehtona osoittamatta [—] |
 | Kemin satama | Metsä Group, Neste, BB Logistics, Blomberg Stevedoring, Chemec ja Wibax | Metsä Groupin Kemin tuotannon vienti kulkee Ajoksen kautta. Sataman oma 2023 rataverkkokuvaus ilmoittaa yhden rataverkkoa käyttävän operaattorin eikä aikataulutettua liikennettä. | Merkittävä yhden rahtiomistajan virta; ratapuoli ohut [—] |
 | Merenkurkku | Wasaline; Aurora Botnia; Uumajan sataman kautta rautatiekuljetukset | Alus tarjoaa 1 500 kaistametriä ja liikennöi ympäri vuoden useita kertoja päivässä. Varustamon ilmoittama kapasiteetti ei kerro vapaasta lisäkapasiteetista häiriössä. | Yhden yhteyden keskittymä; varaumäärä tuntematon [—] |
@@ -69,7 +69,7 @@ Yritysotoskaa ei tässä vaiheessa laajenneta. Tarkistettava neljästä kohteest
 | Operatiivinen kapasiteetti | Onko kalusto, henkilöstö ja käsittelykyky käytettävissä? |
 | Yhteisvikautuminen | Altistuuko vaihtoehto samalle sää-, sähkö-, satama- tai verkkohäiriölle? |
 
-New Northin 2024 rataverkkoraportti on tässä erityisen käyttökelpoinen: se erottaa 24 tunnin kapasiteetin vilkkaimpien kahden tunnin aikatauluikkunoiden kapasiteetista — juuri se ero, jonka yleinen infrastruktuurikartta helposti hukkaa [M].
+24 tunnin kapasiteetin ja vilkkaimpien kahden tunnin aikatauluikkunoiden kapasiteetin ero on Trafikverketin kapasiteettikirjanpidon vakiintunut mittayksikkö (max 2 timmar) [M]; New Northin aineistoissa t[äa]t[äa] erottelua ei ole suoraan tehty Boden[–-]V[äa]nn[äa]s-v[äa]lille (tarkistus P3-REF 2026-11-30).
 
 ## § E Johtopäätös (työversio)
 
@@ -84,7 +84,7 @@ Rekisterin aineisto ei kuitenkaan vielä osoita, että koko pohjoinen kuljetusj�
 
 ## § F Lähteet
 
-* New North (Interreg Aurora, Pohjois-Karjalan ja Lapin liitot) — rataverkko- ja kapasiteettianalyysi 2024/2025 (mm. Boden–Vännäsin kaksituntinen kapasiteetti, Malmbananin kapasiteettivaje, 24 h vs. aikatauluikkuna-kapaciteetin ero); lapinliitto.fi
+* New North (Interreg Aurora, Pohjois-Karjalan ja Lapin liitot) — WP4 Rail Freight Report (draft 21.8.2024) ja korridorimateriaali 12.2.2026: Malmbananin kapasiteettivaje; Boden–Vännäsin käyttöasteen laskunäkymä 2050-skenaariossa. Huom. ei sisällö? Boden–Vännäsin kaksituntista lukua (korjaus P3-REF 2026-11-30); lapinliitto.fi
 * Traficom — Traficomin ja Transportstyrelsenin sopimus Tornion ja Haaparannan rautatieliikenteen käytännön järjestelyistä, voimaan 10.4.2026; traficom.fi
 * LKAB — vuosiraportti ja Malmbanan-raportointi (riippuvuus, kapasiteettipaine, muiden toimijoiden kiinnostus)
 * Väylävirasto — raideleveysselvitys 6/2025 (vaihtoehtoreittien kapasiteettivapaus Göteborgin suunnalla)
