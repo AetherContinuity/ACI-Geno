@@ -88,6 +88,31 @@ Helsinki also had Eckerö 1,828, Viking Line 1,232, Unifeeder 115, X-Press 88 an
 
 **Limits.** The company field is the one named in the notification (owner, operator or charterer), not always the line brand; container feeders chartered under another name are therefore undercounted (Oulu's feeder service, CASE-04, does not appear under a feeder brand). Calls last updated after 1.3.2026 are missing. Script `data/od03/hae_pc.py`, aggregation `data/od03/agg.py`, result `data/od03/linjat-2025.json`. Raw port-call records are not stored because they contain personal names (ship masters).
 
+## 2c. Road border crossings in the north (Customs, border traffic statistics)
+
+Finnish Customs' Uljas database (ULJAS_RAJALIIKENNE) counts vehicles by crossing point. Loaded lorries and loaded unaccompanied trailers, both directions, November 2025 – October 2026 [M]:
+
+| Crossing point | Loaded lorries | Loaded trailers |
+|---|---|---|
+| Helsinki (sea) | 417,344 | 172,089 |
+| Hanko (sea) | 5,696 | 178,500 |
+| Naantali (sea) | 107,589 | 11,896 |
+| Turku (sea) | 54,036 | 12,433 |
+| Vaasa (sea) | 16,130 | — |
+| Oulu (sea) | — | 111 |
+| Kemi (sea) | — | 51 |
+| **Tornio, land border** | **171,445** | — |
+| Aavasaksa | 37,866 | — |
+| Kilpisjärvi | 32,243 | — |
+| Karesuvanto | 24,672 | — |
+| Kolari | 21,684 | — |
+| Pello | 13,860 | — |
+| All crossing points | 965,339 | 382,248 |
+
+The six northern land crossings to Sweden and Norway together counted about 302,000 loaded lorries [L], against 417,000 through Helsinki. **Fragmented cargo leaves and enters the north in large numbers, by road over the land border, not by sea** [A]. Northern ports are bypassed in both directions: southward through Helsinki and westward overland.
+
+**Limits.** These are crossings, not trips or tonnes: Tornio–Haparanda local deliveries and transit (for example Norwegian lorries) are included [A]. The dimension labelled "registration country" does not behave as registration: Finnish-registered vehicles show zero at every crossing point and the values follow the country at the other end of the sea route (Estonia for Helsinki lorries, Germany for Hanko trailers, Sweden for Naantali). It cannot be used to measure the share of foreign hauliers (OD-02 deviation 1) [—]. Script `data/uljas/uljas_raja.py` (run in GitHub Actions, workflow `uljas`), result `data/uljas/rajaliikenne-12kk.json`. Uljas offers no table of trade by region × transport mode × port: its regional table has no goods or mode, and its transport-mode table has no region (`data/uljas/dims.json`) [M].
+
 ## 3. Size of the port leg against the road leg
 
 One trailer, gross 32 t (7 t tare plus 25 t cargo) [A], through Helsinki at the general rate: 32 × 3.54 = **113 €** [L].
