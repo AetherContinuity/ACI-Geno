@@ -39,6 +39,11 @@ By port, 2025 [M]:
 
 Northern container volume fell from 69,891 TEU in 2019 to 61,922 in 2025, and Kemi from 19,100 to 5,947 [L].
 
+### Cross-check against two supplied files (1.12.2026)
+
+- **Monthly foreign cargo by port, September 2026 (xlsx, supplied by Marko).** Totals match StatFin 12is for 2026M09 to the tonne (Finland 6,114,540 vs 6,114,539; Helsinki 1,248,180 vs 1,248,181) [M]. It is the same series, not an independent source. In that month the four northern ports' share of general cargo was 1.1 % (15.5 kt of 1,400 kt) [L], in line with the 2025 annual 1.7 %. Their share of all cargo was 17.8 %, but that figure is inflated by Sköldvik, which fell 67 % year on year [M].
+- **Port of Helsinki traffic statistics, August 2025 (pdf).** Foreign cargo in August 2025 was 1,035,420 t, against 1,035,511 t in StatFin 12is [M]. The port's own report adds detail StatFin does not: in January–August 2025, accompanied lorries were 307,551 units and unaccompanied trailers 118,398 [M], so most of Helsinki's trailer-borne flow moves with a driver on board. Loaded containers left (126,559 TEU) in larger numbers than they arrived (108,196 TEU), while empty containers arrived in excess (54,910 TEU in, 31,920 TEU out) [M]. Helsinki is an export-heavy container gateway that imports empties to fill [A].
+
 ## 2. Port charges
 
 **Southern ports publish their tariffs (2026) [M]:**
