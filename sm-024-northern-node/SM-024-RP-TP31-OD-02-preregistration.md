@@ -2,6 +2,8 @@
 
 **Status:** DRAFT. This file locks when merged to `main`; the lock time is the merge commit timestamp. After that it is not edited. Corrections go into `SM-024-RP-TP31-OD-02-deviation-N.md`, recorded before the result they affect.
 **Date:** 2026-12-01
+
+**Data status, 2026-12-01:** no public source holds the outcome table. Public road statistics give region-to-region tonnes without goods groups (archived annex tables, at least 2012–2017) or goods groups by region without the other end (Eurostat NUTS-3 loading and unloading tables). The test runs only if a tabulation or research access to the survey microdata becomes available. The design is recorded now so that it predates any such data.
 **Parent:** SM-024-RP-TP31-OD-01 (phase 1 inventory)
 **Markings:** [M] measured or published, [L] calculated, [A] assessment, [—] unknown.
 
@@ -20,6 +22,7 @@ Option B would have measured whether northern ports handle fragmented cargo at a
 - Port trailer counts 2023 and national unitised totals 2025 (CASE-05 § 8.6–8.7).
 - Foreign sea traffic by northern port 2025, rounded (CASE-03).
 - Traficom 14/2025 qualitative hinterland lists: for example, Oulu exchanges general cargo with Lapland, and Kemi receives concentrates, board and pulp from Lapland (OD-01).
+- Archived Statistics Finland road freight annex tables, seen as search snippets on 2026-12-01: tonnes between regional state administrative agencies (AVI areas) in 2012, and tonnes departed, arrived and internal by region in 2015 and 2017. All goods combined, no port dimension.
 - **Not seen:** any road tonnage by goods group between northern regions and port municipalities. That is the outcome of this test.
 
 ## Data
