@@ -113,6 +113,31 @@ The six northern land crossings to Sweden and Norway together counted about 302,
 
 **Limits.** These are crossings, not trips or tonnes: Tornio–Haparanda local deliveries and transit (for example Norwegian lorries) are included [A]. The dimension labelled "registration country" does not behave as registration: Finnish-registered vehicles show zero at every crossing point and the values follow the country at the other end of the sea route (Estonia for Helsinki lorries, Germany for Hanko trailers, Sweden for Naantali). It cannot be used to measure the share of foreign hauliers (OD-02 deviation 1) [—]. Script `data/uljas/uljas_raja.py` (run in GitHub Actions, workflow `uljas`), result `data/uljas/rajaliikenne-12kk.json`. Uljas offers no table of trade by region × transport mode × port: its regional table has no goods or mode, and its transport-mode table has no region (`data/uljas/dims.json`) [M].
 
+## 2d. Foreign trade by transport mode at the border, 2025 (Customs)
+
+Uljas ULJAS_KTAPA2 gives trade by SITC group, partner country and transport mode at the Finnish border [M]. "Road" is possible only at a land border; a lorry on a ferry counts as sea. Finland's land borders with Sweden and Norway are all in Lapland, and road freight to Russia has been closed since 2023 [A]. **Road at the border is therefore, in practice, the northern land corridor.**
+
+2025, thousand tonnes, road share of the total [M] / [L]:
+
+| Flow | Sea | Rail | Road | Road share |
+|---|---|---|---|---|
+| Exports, all countries | 41,372 | 21 | 1,520 | 3.5 % |
+| Imports, all countries | 43,491 | 661 | 860 | 1.9 % |
+| Exports to Sweden | 5,229 | 0 | 912 | 14.9 % |
+| Imports from Sweden | 7,371 | 0 | 630 | 7.9 % |
+| Exports to Norway | 617 | 0 | 393 | 38.9 % |
+| Imports from Norway | 10,244 | 0 | 149 | 1.4 % |
+
+By goods group [M]:
+- Exports to Norway by road: manufactured goods 168 kt (86 % of the group), machinery and equipment 42 kt (96 %), miscellaneous manufactured articles 10 kt (97 %).
+- Imports from Norway by road: food 50 kt (82 %), largely fish [A].
+- Exports to Sweden by road: raw materials 591 kt (37 %), manufactured goods 203 kt (16 %).
+- About 215 kt of road exports at the border went to countries other than Sweden and Norway [L], meaning lorries crossing at Tornio or other Lapland crossings bound for further destinations through Sweden.
+
+**Reading.** About 2.4 Mt of foreign trade crossed the northern land border by lorry in 2025 [L]. That is nearly ten times the general cargo of the four northern ports (255 kt). Fragmented, finished goods to and from Norway and northern Sweden travel almost entirely by road. This is the same pattern as the border traffic counts in 2c, now in tonnes and goods groups. The country is the destination for exports and the origin for imports; "Finland" is not split by region, so the share originating in the northern hinterland remains unknown [—].
+
+Script `data/uljas/uljas_ktapa.py` (run in GitHub Actions), result `data/uljas/ktapa-12kk.json` (12 months of 2025, net kilograms).
+
 ## 3. Size of the port leg against the road leg
 
 One trailer, gross 32 t (7 t tare plus 25 t cargo) [A], through Helsinki at the general rate: 32 × 3.54 = **113 €** [L].
