@@ -1,0 +1,19 @@
+name: uljas-ktapa
+on:
+  push:
+    branches: [uljas-ktapa]
+    paths: [sm-024-northern-node/data/uljas/uljas_ktapa.py, .github/workflows/uljas-ktapa.yml]
+permissions:
+  contents: write
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u sm-024-northern-node/data/uljas/uljas_ktapa.py
+      - run: |
+          git config user.name "aci-geno-uljas"; git config user.email "actions@users.noreply.github.com"
+          git add sm-024-northern-node/data/uljas/*.json
+          git commit -m "uljas: ktapa $(date -u +%F)" || exit 0
+          git push origin "HEAD:$GITHUB_REF_NAME"
