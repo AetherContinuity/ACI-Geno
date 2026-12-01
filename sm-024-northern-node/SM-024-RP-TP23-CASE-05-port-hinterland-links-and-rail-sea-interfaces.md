@@ -418,3 +418,73 @@ This case must not frame winter access as if Finnish ports generally close durin
 Accordingly, the question is not whether northern Finnish ports are technically usable in winter. It is the marginal requirement for a particular ship, route and port: applicable ice restrictions, vessel ice class, assistance priority and waiting time, schedule reliability, icebreaker deployment and the incremental system-wide cost. Any comparison must also distinguish the established capability from the variable severity and cost of individual ice seasons. Climate-related reduction in ice duration may alter these marginal parameters; it does not create the underlying year-round capability.
 
 Sources: Finnish Meteorological Institute, “History of the Ice Service”, https://en.ilmatieteenlaitos.fi/ice-service-history; Jarkko Toivola, “Sustainable ice navigation in Northern Baltic Sea” (2021), https://sites.utu.fi/bre/wp-content/uploads/sites/227/2021/12/BRE_5-2021_final_2.pdf; Saara Matala & Aaro Sahari (2017), “Small nation, big ships: winter navigation and technological nationalism in a peripheral country, 1878–1978”, https://doi.org/10.1080/07341512.2017.1343909.
+
+
+## 10. Trailer traffic concentration and network effects — first explanatory evidence
+
+### 10.1 Observed concentration
+Traficom Research Reports 14/2025 gives the 2023 count of unaccompanied road-freight trailers carried in Finnish foreign maritime traffic as 374,726:
+- Helsinki: 168,296;
+- Hanko: 153,711;
+- Turku: 20,258;
+- Naantali: 10,465;
+- Hamina-Kotka: 9,297;
+- Rauma: 1,247;
+- Oulu: 74;
+- Kemi: 174;
+- Pietarsaari: 654.
+
+Helsinki and Hanko together handled 322,007 trailers, approximately 86% of the national total. Oulu and Kemi together handled 248, approximately 0.07%. This is a count of unaccompanied trailers, not all lorries, freight units, tonnes or port throughput. It must not be used as a proxy for the scale of northern industrial cargo.
+
+Source: Traficom 14/2025, Table 6 / Figure 63, pp. 22 and 100:
+https://www.traficom.fi/files/media/publication/Traficom_14_2025_Satamien_tavaraliikenneselvitys.pdf
+
+### 10.2 What the report says about the established southern network
+The report identifies two different network mechanisms:
+- Helsinki's growth in general cargo has come particularly from scheduled services to Estonia.
+- Hanko's scheduled connections to Germany and Poland compete with overland routes through the Baltic states into Central and Eastern Europe.
+
+The report also says general-cargo volumes follow economic cycles and the availability of liner connections; growth in e-commerce increased the number of lorries and trailers, while container-traffic difficulties also affected unit counts.
+
+These are documented explanations for the strength of the southern gateways. They do not prove that southern routing is always the cheapest whole-chain choice, nor do they explain the very low trailer counts at Oulu and Kemi by themselves.
+
+Source: Traficom 14/2025, section on general cargo development, pp. 135–136 and summary, p. 165.
+
+### 10.3 The missing rail-flow picture is a structural evidence gap
+Traficom explicitly states that public rail-freight data do not provide origin and destination locations, so the report could not map rail hinterlands. It further notes that detailed route information could reveal commercially sensitive information about individual cargo owners, and therefore interview-derived rail route details were not published.
+
+This matters methodologically: the public evidence base is much richer for port trailer movements and road journeys than for rail–port flows. A low public visibility of rail flows must not be interpreted as low rail use. Equally, it prevents a reliable public comparison of the actual modal balance and route choices.
+
+Source: Traficom 14/2025, methodology, p. 15:
+https://www.traficom.fi/files/media/publication/Traficom_14_2025_Satamien_tavaraliikenneselvitys.pdf
+
+### 10.4 Current northern maritime access is not absent
+Wallenius SOL currently describes Kemi/Ajos as having RoRo and LoLo services, indoor warehousing and door-to-door deliveries. It lists a weekly liner service connecting northern Finland and Sweden with Germany, Benelux and the United Kingdom, with onward partner connections to a wider set of European destinations.
+
+Wallenius Wilhelmsen announced on 21 May 2026 a new cooperation with Wallenius SOL, linking northern Finland and Sweden into its global network via Bremerhaven. The operator describes the service as adding capacity and access for industrial manufacturers and inbound cargo.
+
+These operator statements establish available network offers, not actual volumes, slot utilisation, freight rates, the number of third-party customers or whether all cargo categories can use the service on commercially suitable terms.
+
+Sources:
+- Wallenius SOL, Kemi/Ajos terminal and direct connections: https://wallenius-sol.com/en/ports-agents/kemi-ajos-terminal
+- Wallenius Wilhelmsen, 21 May 2026: https://www.walleniuswilhelmsen.com/news/strengthening-our-network-new-trade-to-and-from-northern-finland-and-sweden
+
+### 10.5 Preliminary interpretation — hypotheses, not findings
+The evidence points to a network asymmetry rather than a simple absence of northern port infrastructure:
+1. Southern gateways have dense, established liner networks and strong trailer volumes. Their service frequency and consolidation capacity may reinforce route choice.
+2. Northern ports have industrial maritime functions and some scheduled international liner services, but very small observed unaccompanied-trailer flows in the 2023 statistics.
+3. A weekly northern service may be adequate for some industrial consignments but not for supply chains requiring several departures per week, short inventory cycles or a broad destination network.
+4. The commercial question is therefore not just whether a northern vessel sails, but whether a cargo owner can obtain a suitable end-to-end offer: pickup, trailer availability, terminal slot, sailing frequency, destination-side subcontractor, onward connection and return load.
+5. The persistence of the southern network may reflect genuine economies of density and geography, contractual lock-in, procurement practice, or a mixture. The current public evidence does not distinguish these explanations.
+
+No conclusion is yet justified that forwarders deliberately preserve inefficient routes, that northern services lack capacity, or that a northern alternative would be cheaper. Those claims require comparable lane-level prices, service conditions, actual consignments and contractual evidence.
+
+### 10.6 Next tests
+- Obtain 2024–2026 port-by-port trailer counts and distinguish trailer, accompanied truck, container and total freight-unit measures.
+- Request from Wallenius SOL and Wallenius Wilhelmsen the current sailing frequency, trailer capacity, booking conditions, service performance and anonymised utilisation for Kemi/Ajos and other northern calls.
+- Identify which northern exporters currently use these services, what share of output they route through them, and which shipments still go south.
+- Compare a set of actual origin–destination lanes using door-to-door quotes, including first/last-mile road legs, terminal handling, sailing frequency, inventory cost, empty repositioning and backhaul.
+- Investigate whether the same forwarder or cargo owner has authority over both the inland leg and the maritime booking, and whether contracts permit port substitution.
+- Seek protected or aggregated rail-flow data through Statistics Finland / rail operators rather than infer rail volumes from public port statistics.
+
+**Status:** the trailer concentration and existence of northern scheduled services are documented. The causes of the asymmetry and the commercial viability of shifting specific flows remain open.
