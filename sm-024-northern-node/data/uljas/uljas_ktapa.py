@@ -31,17 +31,19 @@ paino, arvo = "V3", "V1"
 maa = find("Maa")
 kaikki = next(x["code"] for x in maa["class"] if "kaikki" in x["text"].lower() or x["code"] in ("AA",))
 print("maat yht", kaikki, [(x["code"], x["text"]) for x in maa["class"] if x["code"] in ("SE", "NO", "DE", "EE")])
-suunnat = [x["code"] for x in suunta["class"]] if suunta else [None]
+suunnat = ["1", "2"]
 out = {"lahde": "Tulli, Uljas, ULJAS_KTAPA2, CC BY 4.0", "jakso": "=FIRST*;12", "indikaattori": paino,
        "suunta": suunta and suunta["class"], "data": {}}
 for s_ in [x["code"] for x in sitc["class"]]:
-    for m in [kaikki, "SE", "NO", "DE", "EE"]:
-        for k in [x["code"] for x in moodi["class"]]:
+    for m in [kaikki, "SE", "NO"]:
+        for k in ["1", "2", "3", "4"]:
             for d in suunnat:
                 p = {"lang": "fi", "atype": "data", "konv": "json", "ifile": F, sitc["label"]: s_,
                      "Aika": "=FIRST*;12", maa["label"]: m, moodi["label"]: k, ind["label"]: paino}
                 if d is not None: p[suunta["label"]] = d
                 r = get(p)
                 out["data"][f"{s_}|{m}|{k}|{d}"] = r if isinstance(r, dict) else {x["keys"][1]: x["vals"][0] for x in r}
+    json.dump(out, open(OUT + "ktapa-12kk.json", "w"), ensure_ascii=False)
+    print("SITC", s_, "valmis", flush=True)
 json.dump(out, open(OUT + "ktapa-12kk.json", "w"), ensure_ascii=False)
 print("valmis", len(out["data"]), "virheitä", sum(1 for v in out["data"].values() if isinstance(v, dict)))
