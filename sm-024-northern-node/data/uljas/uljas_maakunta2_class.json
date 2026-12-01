@@ -1,0 +1,154 @@
+{
+ "classification": [
+  {
+   "id": "D1",
+   "label": "Aika",
+   "class": [
+    {
+     "code": "202606",
+     "text": "202606"
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "label": "Maakunta",
+   "class": [
+    {
+     "code": "1",
+     "text": "Uusimaa"
+    },
+    {
+     "code": "2",
+     "text": "Varsinais-Suomi"
+    },
+    {
+     "code": "3",
+     "text": "Satakunta"
+    },
+    {
+     "code": "4",
+     "text": "Kanta-Häme"
+    },
+    {
+     "code": "5",
+     "text": "Pirkanmaa"
+    },
+    {
+     "code": "6",
+     "text": "Päijät-Häme"
+    },
+    {
+     "code": "7",
+     "text": "Kymenlaakso"
+    },
+    {
+     "code": "8",
+     "text": "Etelä-Karjala"
+    },
+    {
+     "code": "9",
+     "text": "Etelä-Savo"
+    },
+    {
+     "code": "10",
+     "text": "Pohjois-Savo"
+    },
+    {
+     "code": "11",
+     "text": "Pohjois-Karjala"
+    },
+    {
+     "code": "12",
+     "text": "Keski-Suomi"
+    },
+    {
+     "code": "13",
+     "text": "Etelä-Pohjanmaa"
+    },
+    {
+     "code": "14",
+     "text": "Pohjanmaa"
+    },
+    {
+     "code": "15",
+     "text": "Keski-Pohjanmaa"
+    },
+    {
+     "code": "16",
+     "text": "Pohjois-Pohjanmaa"
+    },
+    {
+     "code": "17",
+     "text": "Kainuu"
+    },
+    {
+     "code": "18",
+     "text": "Lappi"
+    },
+    {
+     "code": "19",
+     "text": "Ahvenanmaa"
+    },
+    {
+     "code": "20",
+     "text": "Tuntematon"
+    },
+    {
+     "code": "21",
+     "text": "Yhteensä"
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "label": "Indikaattorit",
+   "class": [
+    {
+     "code": "V1",
+     "text": "Kum. tilastoarvo (euro) vuoden alusta;;Valitun ajanjakson kumulatiivinen tilastoarvo vuoden alusta yhteenlaskettuna."
+    },
+    {
+     "code": "V2",
+     "text": "Kum. muutos%;;Kumulatiivisen tilastoarvon muutos verrattuna edellisen vuoden vastaavaan ajanjaksoon."
+    },
+    {
+     "code": "V3",
+     "text": "Osuus totaalista %;;Valitun maakunnan prosenttiosuus viennin tai tuonnin kokonaisarvosta."
+    },
+    {
+     "code": "V4",
+     "text": "Teollisuuden toimialojen yritysten osuus %;;Teollisuuden toimialojen yritysten prosenttiosuus viennin tai tuonnin kokonaisarvosta."
+    },
+    {
+     "code": "V5",
+     "text": "Kaupan toimialojen yritysten osuus %;;Kaupan toimialojen yritysten prosenttiosuus viennin tai tuonnin kokonaisarvosta."
+    },
+    {
+     "code": "V6",
+     "text": "Muiden toimialojen yritysten osuus %;;Muiden toimialojen yritysten prosenttiosuus viennin tai tuonnin kokonaisarvosta."
+    },
+    {
+     "code": "V7",
+     "text": "Yksityisten kotimaisten yritysten osuus %;;Yksityisten suomalaisomisteisten yritysten prosenttiosuus viennin tai tuonnin kokonaisarvosta."
+    },
+    {
+     "code": "V8",
+     "text": "Valtion tai kunnan yritysten osuus %;;Valtion tai kunnan omistamien yritysten tai muiden toimijoiden prosenttiosuus viennin tai tuonnin kokonaisarvosta."
+    },
+    {
+     "code": "V9",
+     "text": "Ulkomaalaisomisteisten yritysten osuus %;;Ulkomaalaisomisteisten yritysten prosenttiosuus viennin tai tuonnin kokonaisarvosta."
+    },
+    {
+     "code": "V10",
+     "text": "Yritysten toimipaikkojen lukumäärä;;Vientiä tai tuontia harjoittaneiden yritysten toimipaikkojen lukumäärä. Mukana yli 5000 euron edestä vuoden aikana vientiä tai tuontia harjoittaneet yritykset."
+    },
+    {
+     "code": "V11",
+     "text": "Ulkokauppaa harjoittavien yritysten toimipaikkojen lukumäärä;;Vientiä tai tuontia EU-alueen ulkopuolisten maiden kanssa harjoittaneiden yritysten toimipaikkojen lukumäärä. Mukana yli 5000 euron edestä vuoden aikana vientiä tai tuontia harjoittaneet yritykset."
+    }
+   ]
+  }
+ ]
+}
