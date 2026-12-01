@@ -64,6 +64,8 @@ Option B can start now and A can follow. Either way, the pre-registration comes 
 | Rail hinterland of any Finnish port | Rail OD not public | VR [M] |
 | Port-specific hinterland results | Restricted report | Traficom / authorities [M] |
 | Northern Finland flows at the resolution Sweden publishes for its north | No commodity flow survey published [A] | — |
+| Road tonnes from the north to port municipalities by goods group (the OD-02 outcome) | Public tables give either region-to-region without goods groups (archived annex tables, AVI areas, at least 2012–2017) or goods groups by region without the other end (Eurostat NUTS-3). The combination exists only in survey microdata | Statistics Finland [M] |
+| Which ports northern firms use, by goods type | 2013 regional company survey reports port hubs as response shares, not tonnes and not by goods type (107 responses) | Pohjois-Pohjanmaan liitto B:69 [M] |
 
 ## Sources
 
