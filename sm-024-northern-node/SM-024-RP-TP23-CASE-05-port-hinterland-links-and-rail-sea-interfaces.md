@@ -216,3 +216,79 @@ Sources:
 - Port of Helsinki, 2025 cargo traffic: https://www.portofhelsinki.fi/en/about-us/port-of-helsinki/whats-new/cargo-and-passenger-traffic-volumes-in-the-port-of-helsinki-remained-stable-in-2025/
 
 **Interpretive conclusion:** the available evidence is enough to reject a simple assumption that southern ports serve only southern Finland. It is not enough to claim that a large, quantified share of southern-port traffic is unnecessarily routed north by road. That question requires a better origin–destination dataset and whole-chain comparison.
+
+
+### 8.7 Trailer volumes: exact 2023 port comparison
+
+Traficom 14/2025 reproduces Statistics Finland figures for trailers transported in foreign maritime traffic. These are counts of **road freight trailers without the tractor unit**, not tonnes and not all trucks carried by RoRo vessels.
+
+| Port | 2023 trailers |
+|---|---:|
+| Helsinki | 168,296 |
+| Hanko | 153,711 |
+| Turku | 20,258 |
+| Naantali | 10,465 |
+| Hamina-Kotka | 9,297 |
+| Rauma | 1,247 |
+| Pietarsaari | 654 |
+| Oulu | 74 |
+| Kemi | 174 |
+| **Total** | **374,726** |
+
+Source: Traficom 14/2025, Figure 63, p. 100; underlying source Statistics Finland. The 2024 association chart gives approximate figures of 175,000 for Helsinki and 154,000 for Hanko, with Rauma still around 1,000. Those 2024 values are chart-read estimates, not exact table values.
+
+This changes the port prioritisation for trailer-based rerouting:
+- Helsinki and Hanko are the dominant existing trailer gateways.
+- Turku and Naantali are secondary.
+- Rauma is important for industrial bulk / forest-industry flows but is not a comparable trailer hub.
+- Oulu and Kemi had almost no trailer traffic in the 2023 series. Their existing industrial port role should not be confused with an established RoRo trailer service base.
+
+### 8.8 2025 context: maritime, rail and road totals
+
+Statistics Finland reports for 2025:
+- foreign maritime traffic: 90.2 million tonnes;
+- container and transport-equipment cargo: 27.2 million tonnes;
+- containerised cargo: 11.2 million tonnes;
+- goods carried in transport equipment: 16.0 million tonnes;
+- 0.4 million road freight trailers carried by sea;
+- railway freight: 26.6 million tonnes, of which 93% was domestic traffic; average rail haul 309 km;
+- road freight carried by Finnish-registered company-owned trucks: 199.8 million tonnes (national total).
+
+These totals demonstrate that road, rail and maritime systems all handle large volumes, but they are not directly additive or directly comparable: definitions, coverage, units and transport legs differ. They do not reveal which road freight units were carried to/from which ports or their inland origin/destination.
+
+Sources:
+- Statistics Finland, Foreign shipping traffic 2025, 27 April 2026: https://stat.fi/en/publication/cmg0w4oyu0m9i07w7njdlw8g3
+- Statistics Finland, Railway statistics 2025, 28 August 2026: https://stat.fi/en/publication/cmfdrq2242oii07w6omp7tz92
+- Statistics Finland, Road freight transport 2025: https://stat.fi/en/publication/cmfdte33t39pn07uopvfawex1
+
+### 8.9 A route to better origin–destination data
+
+Statistics Finland's road freight survey records individual truck journeys and includes origin, destination, commodity, vehicle type, load and distance variables. However, published regional data are not routinely available. Statistics Finland states that regional data can be produced as a **paid commissioned analysis**. The statistical microdata are confidential, but can be disclosed for scientific research and statistical studies under the Statistics Act without direct identifiers.
+
+This is a concrete route forward: request a commissioned tabulation (or assess research-data access) rather than infer northbound road freight from port tonnage. The request should seek, for a multi-year period:
+- origin and destination region / municipality, at an aggregation that passes disclosure control;
+- commodity group;
+- vehicle combination type and load type;
+- loaded versus empty journey, where available;
+- distance and tonne-kilometres;
+- domestic versus international journey classification;
+- port-related origin/destination where identifiable.
+
+The first useful matrix would be northbound/southbound flows between Lapland, North Ostrobothnia, Kainuu, North Savo, Central Finland, Pirkanmaa and the ports of Helsinki, Hanko, Turku, Naantali, HaminaKotka and Rauma. It should not be assumed that the published survey can identify the exact port interface without confirmation from Statistics Finland.
+
+Source: Statistics Finland, Road freight transport statistical documentation:
+https://stat.fi/en/statistics-documentation/kttav
+The documentation states that the survey unit is a truck journey; data are nationally published, regional data can be produced for a fee, and the dataset includes origin and destination information.
+
+### 8.10 Research implication and revised priority
+
+The first quantitative evidence does not yet show how much southern-port cargo is destined for northern Finland. It does show that a large trailer gateway already exists at Hanko and Helsinki, while northern ports have much smaller trailer flows. Therefore the question is not simply whether northern ports can receive trailers; it is whether there are enough northbound inland flows, suitable maritime services and return cargo to justify a northern route or a road–rail–sea chain.
+
+Priority sequence:
+1. Obtain a regional road-freight origin–destination tabulation from Statistics Finland.
+2. Compare the flows with port-specific trailer and container counts, keeping units and definitions separate.
+3. Identify cargo owners / forwarders and the actual route decision-maker.
+4. Test candidate lanes separately: Hanko/Helsinki–northbound distribution; northern industrial exports via southern ports; and possible consolidation through Oulu/Kemi/Tornio.
+5. Only then calculate a viable train, RoRo or container service frequency and whole-chain cost.
+
+Do not use the 2023 trailer figures as a proxy for all freight. They are a narrow but useful measure of existing trailer-based maritime logistics.
