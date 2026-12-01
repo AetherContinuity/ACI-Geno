@@ -54,6 +54,8 @@ The comparison can be done in two ways. Choose one before any values are viewed.
 
 Option B can start now and A can follow. Either way, the pre-registration comes before the first table of values.
 
+**Decision, 2026-12-01:** B dropped. Its answer is already known: CASE-05 § 8.7 shows Oulu and Kemi had almost no trailer traffic in 2023, so B could not be run blind and would not reach the question. Phase 2 proceeds with A; pre-registration in `SM-024-RP-TP31-OD-02-preregistration.md`.
+
 ## Phase 3: early entries
 
 | Question that cannot be answered with public data | Why | Holder |
