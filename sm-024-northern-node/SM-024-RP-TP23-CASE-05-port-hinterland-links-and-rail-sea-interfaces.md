@@ -488,3 +488,32 @@ No conclusion is yet justified that forwarders deliberately preserve inefficient
 - Seek protected or aggregated rail-flow data through Statistics Finland / rail operators rather than infer rail volumes from public port statistics.
 
 **Status:** the trailer concentration and existence of northern scheduled services are documented. The causes of the asymmetry and the commercial viability of shifting specific flows remain open.
+
+
+### 10.7 Concrete operating case: Pölkky Kuusamo – Antwerp – Beauvais – Suolahti
+
+**Firsthand operational route example supplied by the user.** This is a specific observed/experienced logistics chain and should be treated as stronger operational detail than a generic description of unaccompanied trailer circulation. It is not yet a statistically quantified or independently corroborated current route.
+
+1. Pölkky timber is loaded onto a semi-trailer at Kuusamo.
+2. The loaded semi-trailer is delivered to a Finnish port and shipped by Wallenius RoRo to Antwerp.
+3. At Antwerp, a Belgian road tractor collects the trailer and hauls it to Beauvais, France, where the timber is unloaded.
+4. The return movement is a load from Massey Ferguson in France to Suolahti, Finland.
+
+The example demonstrates a multi-customer, multi-country round-trip chain: northern Finnish timber export is paired with an industrial return load from France to Finland. It shows why the relevant unit of analysis is not the export leg alone, nor merely the vessel leg, but the complete trailer cycle and the commercial coordination between otherwise separate cargo owners and haulage operators.
+
+**Analytical implications**
+- The Kuusamo–Antwerp maritime leg substitutes a sea leg for a substantial part of an all-road journey; the comparison must include Kuusamo–Finnish port feeder distance, port handling, sailing, Antwerp–Beauvais road leg and total elapsed time.
+- The French return load changes the economics materially. A comparison that assumes an empty return from France would misstate the chain's utilisation and cost.
+- The chain links at least two industrial supply chains: Pölkky's timber export and Massey Ferguson's outbound industrial freight to Suolahti. The return load is not necessarily the same commodity, customer or forwarder as the export.
+- A Belgian tractor collecting the trailer illustrates the separation of tractor, trailer, maritime carrier and local road-haulage roles. The same tractor need not perform the Finnish feeder leg or the full European road leg.
+- The example is a direct test case for route-choice research: identify who arranged the sea booking, who supplied the destination tractor, who coordinated the French return load, who owned/controlled the trailer, and how the return freight was priced and allocated.
+
+**Evidence limits and verification needs**
+The route details above are recorded as user-supplied firsthand operational evidence. The exact Finnish departure port, dates, frequency, number of trailers, shipping service/sailing, haulage companies, consignee in Beauvais, Massey Ferguson dispatch site in France, return cargo type and the identity of the Suolahti receiver are not specified here. Do not infer these details. Nor does one route establish the current Pölkky export pattern or the proportion of its output using Wallenius.
+
+**External context, not proof of this specific consignment:** Pölkky's 2025 sawn-timber EPD identifies Kuusamo as one of its production sites and describes its main timber product groups. Wallenius Link's current port information lists Antwerp as a RoRo/LoLo port and describes weekly liner connections between northern Finland/Sweden and the Benelux region. The operator's route-network description says its base cargo is forestry products and that it handles trailers and other cargo types. These sources establish that the producer, cargo category and maritime network are structurally compatible with the described chain; they do not independently verify this particular shipment or the French return load.
+
+Sources:
+- Pölkky, EPD Sawn Timber (2025), production sites and products: https://polkky.com/wp-content/uploads/2025/09/Po%CC%88lkky-EPD-Sawn-Timber-18.09.2025.pdf
+- Wallenius Link, Antwerp Euroports: https://walleniuslink.com/en/ports-agents/antwerp-euroports
+- Wallenius Link, Route Networks: https://walleniuslink.com/en/booking/route-networks
