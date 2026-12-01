@@ -79,4 +79,69 @@ Sources:
 - Whether northbound and southbound cargoes create balanced flows or empty repositioning.
 - How the rail corridor connects to the already documented maritime services in CASE-04, including whether the Gothenburg leg is an alternative gateway or an additional leg in existing chains.
 
-**Interpretive limit:** This note documents a set of real interfaces and one newly opened cross-border freight service. It does not yet establish a unified, economically integrated or disruption-resilient logistics system.
+## 6. Market structure, procurement and route incentives — research questions
+
+This section records explanatory hypotheses and questions for verification. It does not presume deliberate inefficiency, anti-competitive conduct or that southern routing is inherently uneconomic.
+
+### 6.1 Who selects the route, and who bears the cost?
+- In large retail and industrial supply chains (e.g. SOK, Kesko and major manufacturers), is the route selected by the cargo owner, a central logistics procurement unit, a freight forwarder, a carrier or a combination of them?
+- Does procurement optimise the full door-to-door chain, or only the contracted transport leg and its quoted price?
+- Which party bears fuel, handling, inventory-in-transit, delay, emissions and disruption costs? Which party can pass those costs on to customers, suppliers or subcontractors?
+- Can a carrier or forwarder retain the commercial benefit of a low bid while costs arising elsewhere in the chain are externalised?
+
+### 6.2 Forwarders, carriers and market power
+- What roles do DHL, DSV (including the former DB Schenker business) and other large forwarders play in choosing routes, consolidating volumes and controlling customer relationships?
+- Do their contracts permit alternative northern port or rail–sea routings, and who would have authority to change the routing?
+- Are there concentration, exclusivity, volume-commitment or information-access effects that make entry by an alternative operator difficult?
+- Distinguish documented market structure and contractual practice from an allegation of inefficient or exclusionary conduct.
+
+### 6.3 Rail freight access and operator neutrality
+- Did VR Transpoint's former position as the dominant, state-owned rail freight operator and its service model constrain the development of competing or open-access intermodal chains?
+- Were competing forwarders and road-haulage companies able to buy rail traction and terminal services on transparent, non-discriminatory terms?
+- What changed after market opening, and what practical barriers remain: rolling stock, locomotive compatibility, path allocation, terminal access, shunting, liability, data exchange or commercial scale?
+- Compare the availability of rail services to VR's own logistics chains with the terms offered to independent third parties. Do not infer discrimination from dominance alone.
+
+### 6.4 Maritime networks and northern port access
+- How do the route networks and commercial roles of Wallenius SOL, Finnlines/Grimaldi and Transfennica differ in RoRo, LoLo/container, trailer and general-cargo services?
+- Which northern services are scheduled and recurring, which are occasional port calls, and which are merely destinations in an agent or partner network?
+- How much capacity is genuinely available to third-party cargo owners, at what frequency and under what booking conditions?
+- For Transfennica, establish separately the ownership/control structure, principal cargo interests and customer commitments. Do not equate a strong historical forest-industry role with ownership by the forest industry.
+- For LKW Walter and comparable operators, determine how much trailer traffic is already moved by short-sea shipping or rail, which ports are used, and whether northern ports can connect to those networks.
+
+### 6.5 Southern ports, Via Baltica and road-haulage competition
+- What share of cargo routed through southern Finnish ports actually has its origin or destination in Northern Finland, Northern Sweden or Norway?
+- Which flows are routed south because of the cargo's real geography, and which because existing contracts, sailing frequency, consolidation hubs or road-haulage prices make southern routing the default?
+- How has Via Baltica changed the relative price, transit time and reliability of road routes between the Baltic states, Finland and Central Europe?
+- What role do lower-cost Central and Eastern European road-haulage operators play in pricing, capacity and empty running? Compare like-for-like services, including driver, vehicle, fuel, ferry, waiting and return-load costs.
+- Which full truckloads or trailers could realistically be shifted to northern RoRo/container services or rail–sea chains without adding excessive feeder mileage or handling?
+
+### 6.6 Whole-chain economic test
+For each candidate flow, compare at least:
+1. direct road transport via the current southern gateway;
+2. road–rail–road combined transport;
+3. road–rail–sea or rail–sea via a northern port;
+4. direct RoRo/LoLo from a northern port, where a scheduled service exists.
+
+Use the same origin and destination and include:
+- door-to-door price and all handling/terminal charges;
+- transit time, frequency, schedule reliability and inventory cost;
+- first/last-mile road distance and total truck-kilometres;
+- train, vessel and terminal capacity actually available;
+- empty repositioning and the probability of a return load;
+- emissions and energy use on a consistent boundary;
+- contractual commitments, minimum volumes and the cost of service interruption.
+
+### 6.7 Competing explanations and falsification
+- **H1 — Procurement externalisation:** route buyers do not bear the full system cost, weakening incentives to optimise the whole chain.
+- **H2 — Network lock-in:** established southern gateways, contracts, consolidation hubs and service frequencies reinforce one another and make alternatives difficult to establish.
+- **H3 — Rail access constraint:** the historical rail freight market structure or present access conditions have limited independent intermodal offers.
+- **H4 — Road-cost advantage:** flexible road capacity, including international subcontracting and Via Baltica options, is genuinely cheaper or more reliable for the relevant flows.
+- **H5 — Geography and cargo fit:** southern routing is the rational choice for many flows because of actual origins, destinations, cargo characteristics and maritime connections.
+
+Each hypothesis must be tested against origin–destination data, contracts or procurement evidence, observed service use and comparable whole-chain costs. A northern alternative is not automatically more efficient; equally, the persistence of a southern route is not proof that it is optimal.
+
+**Central research question:** Who decides the route, who captures the commercial benefit, who bears the full cost, and what evidence shows whether the chosen route is efficient for the entire logistics chain?
+
+## 7. Interpretive limit
+
+This note documents a set of real interfaces and one newly opened cross-border freight service. It does not yet establish a unified, economically integrated or disruption-resilient logistics system. The market-structure questions above are research leads, not findings.
