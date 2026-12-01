@@ -379,3 +379,33 @@ The account explicitly describes the system as multi-commodity: timber, paper an
 4. **Northern integration hypothesis:** whether existing producer flows and return cargo could sustain a commercially viable northern RoRo / rail–RoRo chain.
 
 The account should be treated as operational evidence and a guide to what to investigate, not as a substitute for contemporary port, operator or freight statistics.
+
+
+## 9. Cargo-specific route allocation, climate and winter navigation
+
+### 9.1 Modal neutrality
+The transport modes considered in this case are complementary rather than mutually exclusive: road, rail, RoRo, LoLo, container and bulk shipping should all remain available in the route-design space. No mode is presumed optimal in advance. The unit of comparison is the complete origin-to-consignee chain, including feeder legs, terminal handling, waiting/storage, main haul, final delivery, empty repositioning and backhaul.
+
+A valid comparison should use a common functional unit (for example, one loaded semi-trailer delivered or one tonne delivered) and report at least total cost, energy, greenhouse-gas emissions, elapsed time, reliability, load factor and disruption alternatives. Main-haul efficiency alone is insufficient if access legs, extra handling or empty running offset the gain.
+
+### 9.2 Distinguish cargo markets
+- Import general cargo and smaller consignments may favour southern ports because of consolidation, warehousing and proximity to the Helsinki–Tampere–Turku distribution catchment.
+- Full loads and large components may favour a port or terminal close to the actual industrial receiver, provided suitable handling and inland access exist.
+- Export industrial flows depend on producer location, destination network, service frequency, cargo unit, return cargo and contractual route control.
+- Bulk and project cargo require their own vessel, storage, handling and inland-access assessment.
+
+These are route-selection hypotheses, not universal rules. Port throughput or national freight totals cannot substitute for cargo-specific origin–destination evidence.
+
+### 9.3 Baltic ice conditions and winter navigation
+Long-term changes in Baltic ice conditions may alter the seasonal accessibility and relative cost position of ports. The historical advantage of southern ports under winter ice conditions should be treated as potentially changing, not as a permanent constant. The Northern Sea Route's increased profile is a separate development: a longer seasonal window does not establish a reliable year-round service or prove that it is commercially substitutable for established routes.
+
+Finland's winter navigation system includes icebreaker assistance for commercial shipping. Its system-wide cost and operational requirements belong in route comparisons. Direct ship-operator charges/obligations must be distinguished from public expenditure on icebreaking, and costs must not be double-counted. The marginal effect of redirecting cargo to a northern port depends on the actual ice season, vessel ice class, assistance demand, route, schedule and port conditions; it cannot be inferred from latitude alone.
+
+### 9.4 Open evidence requirements
+1. Obtain consistent long-term Baltic ice-duration/severity series by relevant port area and compare them with historical port accessibility and service disruptions.
+2. Establish current winter-navigation assistance rules, direct charges, public expenditure, icebreaker deployment and port/route-level assistance demand.
+3. Build cargo-specific origin–destination matrices and identify current port, mode, operator, frequency and contractual decision-maker.
+4. Compare complete chains, including empty trailer/container repositioning, return loads, terminal dwell and any additional sea distance.
+5. Calculate both private logistics cost and system-wide cost, energy and emissions; distinguish normal-operation efficiency from the option value of rerouting under disruption.
+
+**Evidence status:** the user's operational account establishes that multi-commodity unaccompanied-trailer RoRo circuits have been used in practice. The current scale, current commercial terms, present port-by-port capacity and the quantitative effect of changing ice conditions remain to be established from dated external sources and operating data. [M: operating principle from firsthand account; —: current quantitative measurements]
