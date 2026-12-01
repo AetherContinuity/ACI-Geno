@@ -345,3 +345,37 @@ The next evidence collection should identify, for each producer:
 6. feasible alternative port and route, including loading gauge, handling equipment, frequency and backhaul.
 
 Do not assume that a geographically nearer northern port is automatically cheaper. For timber, paper and board, trailer payload, moisture / packaging, handling and liner frequency matter. For machinery and log-house packages, dimensions, lifting, securing, damage risk and project schedules may dominate.
+
+
+### 8.12 Operational baseline: unaccompanied RoRo trailer circulation
+
+**Firsthand operational account (user experience; qualitative evidence, not a statistical volume source).**
+
+The research includes direct operational experience of regular export trailer traffic from Finnish ports including Hanko, Helsinki, Kotka, Hamina, Rauma, Turku and Kemi to European ports including Gdańsk, Rostock, Lübeck, Travemünde, Bremerhaven, Rotterdam and Antwerp, among others.
+
+The operating pattern described is unaccompanied semi-trailer / RoRo circulation:
+1. A tractor unit delivers a loaded semi-trailer to the Finnish port and uncouples.
+2. The stevedoring / terminal operator handles the trailer and loads it aboard the RoRo vessel.
+3. At the destination port, a local subcontractor collects the trailer.
+4. The trailer is taken to a consignee warehouse / distribution point for unloading.
+5. The trailer is returned to the port, either empty or after loading a return consignment.
+6. The same circulation repeats across different cargoes and customers.
+
+The account explicitly describes the system as multi-commodity: timber, paper and pulp, machinery and equipment, and other goods that can be carried in semi-trailers. The operational principle is not tied to one producer, one commodity or one port.
+
+**Evidence classification:** firsthand qualitative operational evidence. It establishes that this intermodal operating model has been used in practice and that the chain can be divided among independent haulage contractors, stevedores, shipping operators and destination-side subcontractors. It does not by itself establish current route frequency, current capacity, historical aggregate volumes, current commercial terms, or the share of any named producer's output moved on a particular route.
+
+**System implications for SM-024**
+- The tractor and semi-trailer are separable assets. The long-distance leg need not be performed by the same tractor or road-haulage company that collects the trailer from the factory.
+- The chain is a network of interfaces, not necessarily a vertically integrated operator: producer / warehouse → local tractor → port terminal / stevedore → RoRo vessel → destination terminal → local subcontractor → consignee / warehouse.
+- The return leg and trailer repositioning are part of the economic system. Empty return, backhaul cargo, trailer availability, dwell time and round-trip balance must be measured.
+- Extending or re-routing the model through a northern port is not a new transport technology or operating concept. The actual questions are service frequency, port access, terminal capability, vessel network, cargo consolidation, commercial access, price, schedule reliability and the availability of return cargo.
+- A rail leg could be inserted between the producer's local collection point and the northern port, or between a southern consolidation hub and a northern port, if loading gauge, wagon type, terminal handling, timetable and unit economics support it. This is a candidate chain, not an assumed optimum.
+
+**Research distinction**
+1. **Demonstrated operating principle:** unaccompanied trailer RoRo with independent local collection and delivery contractors.
+2. **Historical network evidence:** named ports and routes used during the user's operating period; dates, service operators and frequencies still need documentary corroboration.
+3. **Current network evidence:** today's scheduled sailings, available trailer slots, third-party access and port handling conditions; to be researched separately.
+4. **Northern integration hypothesis:** whether existing producer flows and return cargo could sustain a commercially viable northern RoRo / rail–RoRo chain.
+
+The account should be treated as operational evidence and a guide to what to investigate, not as a substitute for contemporary port, operator or freight statistics.
