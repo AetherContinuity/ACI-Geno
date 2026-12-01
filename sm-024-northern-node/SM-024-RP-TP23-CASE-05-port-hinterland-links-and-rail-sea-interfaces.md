@@ -517,3 +517,22 @@ Sources:
 - Pölkky, EPD Sawn Timber (2025), production sites and products: https://polkky.com/wp-content/uploads/2025/09/Po%CC%88lkky-EPD-Sawn-Timber-18.09.2025.pdf
 - Wallenius Link, Antwerp Euroports: https://walleniuslink.com/en/ports-agents/antwerp-euroports
 - Wallenius Link, Route Networks: https://walleniuslink.com/en/booking/route-networks
+
+
+### 10.8 Practitioner evidence: repeated international trailer-chain coordination over decades
+
+The Pölkky–Antwerp–Beauvais–Suolahti example is not an isolated anecdote. The user states that comparable transport arrangements in Finland and across Europe were coordinated over decades as part of their professional operating experience. The case should therefore be interpreted as one concrete instance from a broader body of practitioner knowledge about how international freight chains are assembled and operated.
+
+The operational knowledge concerns, among other things:
+- matching export and import cargoes across different customers and countries;
+- coordinating trailer handover between Finnish collection, port/stevedoring, maritime carrier and destination-side road hauliers;
+- separating the semi-trailer from the tractor so that different local operators can perform successive legs;
+- using scheduled RoRo services as a line-haul segment in a wider road–sea chain;
+- arranging return loads and repositioning so that trailer cycles are commercially useful in both directions;
+- handling multiple commodity groups through the same network, rather than designing a dedicated route for one producer or product.
+
+**Evidence classification:** this is practitioner testimony based on repeated operational experience over decades. It is not a single shipment observation and should not be reduced to an illustrative anecdote. At the same time, unless supported by dated records, contracts, consignment data or independent witnesses, it remains qualitative evidence: it establishes that the user has direct experience of coordinating such chains, but does not quantify their historic frequency, volume, profitability or present availability.
+
+**Methodological consequence for SM-024:** use practitioner evidence to identify real operating mechanisms, candidate routes, interfaces, failure points and data fields. Do not ask the user to re-prove the basic feasibility of established trailer/RoRo arrangements. External research should instead establish the historical and current scale, identify which parts of the network remain available, and test whether the same coordination mechanisms could connect today's northern producers, ports and maritime services.
+
+The research question is consequently not “could a chain like this be invented?” It is “which parts of this established operating model still exist, which have changed or disappeared, and what commercial, contractual or infrastructure conditions determine whether it can be used for northern Finnish flows today?”
