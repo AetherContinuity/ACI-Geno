@@ -138,6 +138,23 @@ By goods group [M]:
 
 Script `data/uljas/uljas_ktapa.py` (run in GitHub Actions), result `data/uljas/ktapa-12kk.json` (12 months of 2025, net kilograms).
 
+## 2e. Combining the two Customs tables: how much of the land-border flow can be northern?
+
+Uljas has no region × transport-mode table, but two tables can be set against each other [M]:
+
+| 2025, € million | Exports | Imports |
+|---|---|---|
+| Pohjois-Pohjanmaa, Kainuu and Lappi together, all modes (ULJAS_MAAKUNTA) | 6,698 | 4,279 |
+| All trade by road at the border (ULJAS_KTAPA2) | 3,871 | 2,558 |
+| of which Sweden | 1,157 | 1,037 |
+| of which Norway | 1,504 | 658 |
+
+Road exports at the border equal 58 % of the three regions' total exports [L]. They are high-value goods, about 2,550 € per tonne [L]. If the road flow were mainly of northern origin, more than half of the north's export value would have to move by lorry over the land border. That is implausible, because the north's largest exporters (stainless steel at Tornio, steel at Raahe, pulp and paper at Kemi and Oulu) ship by sea: 8 Mt of metals and forest products through northern ports in 2025 (section 1) [M]. **A large part of the lorry flow across the northern land border is therefore through traffic from southern and central Finland, using the north as a land corridor to Sweden, Norway and beyond** [A].
+
+**Limits.** The regional table assigns trade to the region of the trading company's establishment as recorded by Customs; head-office attribution can move trade between regions [—]. The bound is an inference from two tables, not a measurement of origin. The next step to measure the through flow directly is heavy-vehicle counts on the corridor (Digitraffic TMS stations on E8/VT4 and VT21) compared with the border counts in 2c; the station list was not retrieved in this run [—].
+
+Script `data/uljas/uljas_yhdistely.py`, result `data/uljas/yhdistely-2025.json`.
+
 ## 3. Size of the port leg against the road leg
 
 One trailer, gross 32 t (7 t tare plus 25 t cargo) [A], through Helsinki at the general rate: 32 × 3.54 = **113 €** [L].
