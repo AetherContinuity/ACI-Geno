@@ -145,3 +145,74 @@ Each hypothesis must be tested against origin–destination data, contracts or p
 ## 7. Interpretive limit
 
 This note documents a set of real interfaces and one newly opened cross-border freight service. It does not yet establish a unified, economically integrated or disruption-resilient logistics system. The market-structure questions above are research leads, not findings.
+
+
+## 8. Observed port hinterlands and road-flow evidence — 2023 baseline
+
+### 8.1 Source and method
+The principal source for this first flow mapping is Traficom, *Suomen satamien tavaraliikenneselvitys – Merikuljetukset sekä satamien etu- ja takamaat*, Research Reports 14/2025 (published 12 May 2025; observation year 2023).
+
+The report combines:
+- Statistics Finland road-freight sample data for Finnish-registered lorries over 3.5 tonnes;
+- interviews with representatives of the largest ports to identify cargo types, hinterland regions and transport modes;
+- foreign maritime traffic statistics for port-to-port partner countries.
+
+**Important limitations:** road-freight survey coverage is incomplete, especially for smaller ports. Regional/county-level analysis is normally more reliable with multi-year combined data, but the report uses 2023 alone as a post-pandemic / post-Ukraine-war baseline. The port-hinterland maps are indicative, not measured tonnage matrices; arrows do not represent flow volumes. Publicly available rail-freight information was not sufficiently detailed for equivalent mapping. Therefore these data identify candidate flows and directions, not the volume available for rerouting.
+
+Source: Traficom 14/2025, especially sections 2.3–2.4 and 6:
+https://www.traficom.fi/files/media/publication/Traficom_14_2025_Satamien_tavaraliikenneselvitys.pdf
+
+### 8.2 Northbound and northern-origin flows into southern ports
+The interviews identify several northern or central-northern hinterland connections to southern and western ports:
+
+- **Helsinki:** general cargo arrived by road from Etelä-Savo, Kanta-Häme, Keski-Suomi, Pirkanmaa, Päijät-Häme, Uusimaa and Varsinais-Suomi; forest-industry products arrived from eastern and central Finland.
+- **Hanko:** steel-industry products arrived from Kanta-Häme; sawn timber and board from eastern and central Finland; general cargo from a wide area.
+- **Rauma:** paper and board arrived from Pohjanmaa, Pohjois-Savo and Varsinais-Suomi; sawn timber from Keski-Pohjanmaa and Pirkanmaa; pulp from Pohjanmaa.
+- **Kaskinen:** sawn timber arrived from Kainuu, Lapland, North Karelia and western/central Finland.
+- **Pietarsaari:** sawn timber arrived from central and northern Finland.
+- **Kalajoki:** sawn timber arrived from Kainuu, Central Ostrobothnia, North Ostrobothnia and North Savo.
+- **Oulu:** general cargo arrived from Lapland; chemicals, sawn timber and pulp from North Ostrobothnia.
+- **Kemi:** concentrates, board and pulp arrived from Lapland.
+
+These observations show that some long-distance hinterland flows to southern/western ports do exist, but they are cargo-specific and port-specific. The report does not quantify the tonnes attributable to each region or establish that these flows could be shifted to a northern port without changing the commercial chain.
+
+### 8.3 Distribution from ports into northern hinterlands
+The report also identifies northbound distribution from ports:
+
+- **Hanko:** imported cars were distributed throughout Finland; general cargo moved to Kanta-Häme, Central Finland, the Helsinki region and Southwest Finland.
+- **Oulu:** general cargo moved to Lapland; cement was distributed within roughly 200–250 km.
+- **Kemi:** metal products moved to Lapland and oil products to northern Finland.
+- **Tornio:** raw minerals moved to Lapland and LNG to nearby distribution destinations.
+- **Pietarsaari:** chemicals moved to Kainuu and North Savo.
+- **Rauma:** chemicals were distributed throughout Finland; mineral concentrates and metals moved within Satakunta.
+- **Vaasa:** general cargo moved to western and central Finland; paper to western Finland.
+
+The Hanko imported-car flow is a particularly clear example of a port serving a national hinterland. It should not be assumed that the same units could be landed in a northern port: vessel service, import processing, dealer/distribution networks and vehicle storage capacity would need to be checked.
+
+### 8.4 What the 2023 data establish — and what they do not
+1. The southern ports are not merely serving their immediate local regions. Hanko, Helsinki and Rauma have hinterland links reaching well beyond their own regions, including central and northern parts of Finland.
+2. Northern ports already serve substantial industrial and regional hinterlands. Oulu, Kemi, Tornio, Kaskinen, Pietarsaari and Kalajoki are not hypothetical gateways.
+3. Some long-haul road movements are visible in both directions: northern-origin forest products and other goods move to western/southern ports, while imported goods and vehicles are distributed inland and north.
+4. The report does **not** publish a complete origin–destination matrix, tonnes by hinterland region and port, or the share of each flow transported by road versus rail.
+5. The evidence therefore does not yet support a numerical estimate of “how much southern-port cargo is actually northbound”. It does establish concrete flow candidates for a targeted follow-up.
+
+### 8.5 Priority flow candidates for quantification
+The next pass should seek shipment-level or multi-year regional data for:
+- Kainuu / Lapland / North Ostrobothnia → Hanko, Helsinki, Rauma and Kaskinen: sawn timber, board, pulp, general cargo and other industrial goods;
+- Eastern and Central Finland → Helsinki / Hanko / HaminaKotka: forest-industry products and general cargo;
+- Hanko → nationwide distribution: imported vehicles;
+- Helsinki and other southern ports → northern Finland: unitised general cargo and consumer/investment goods;
+- Northern ports → Lapland and inland regions: metal products, chemicals, fuels, minerals, cement and general cargo.
+
+For each flow, establish actual annual tonnes or units, road distance, current port and shipping line, rail alternative, cargo owner / route decision-maker, and whether a return load exists.
+
+### 8.6 2025 national context — not a hinterland measure
+Statistics Finland reports 90.2 million tonnes of foreign sea transport in 2025. Of this, 27.2 million tonnes moved in containers and transport equipment; containerised goods alone accounted for 11.2 million tonnes. There were 0.4 million lorry trailers transported by sea. These national totals indicate the scale of unitised and trailer traffic, but they do not identify the Finnish inland origin or destination of those units.
+
+The Port of Helsinki reported 13.4 million tonnes of total goods traffic in 2025, including 1.1 million unitised freight units, 486,000 TEU, 462,000 trucks and 178,000 trailers. These figures describe port throughput, not the inland destination of the cargo.
+
+Sources:
+- Statistics Finland, Foreign shipping traffic 2025, 27 April 2026: https://stat.fi/en/publication/cmg0w4oyu0m9i07w7njdlw8g3
+- Port of Helsinki, 2025 cargo traffic: https://www.portofhelsinki.fi/en/about-us/port-of-helsinki/whats-new/cargo-and-passenger-traffic-volumes-in-the-port-of-helsinki-remained-stable-in-2025/
+
+**Interpretive conclusion:** the available evidence is enough to reject a simple assumption that southern ports serve only southern Finland. It is not enough to claim that a large, quantified share of southern-port traffic is unnecessarily routed north by road. That question requires a better origin–destination dataset and whole-chain comparison.
