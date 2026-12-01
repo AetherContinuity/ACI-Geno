@@ -68,6 +68,26 @@ Two features favour the existing southern pattern [A]:
 
 **State fairway dues are national [M].** The fairway due is charged per arrival from abroad, by net tonnage times an ice-class unit price, with a cap per call (94,408 € under the 2024 amendment). It does not depend on the port. Icebreaker assistance is free of charge. The longer winter in the Bothnian Bay is therefore not priced to the northern route; it is spread over all traffic.
 
+## 2b. Which lines call where (Digitraffic port calls, 2025)
+
+Coordinators of fragmented cargo are forwarders (for example DSV, DHL) and shipping lines (for example Finnlines, Transfennica, Tallink, Wallenius). Forwarders do not appear in port-call data, but lines do. Port calls with an actual arrival in 2025, arriving from abroad, counted by the shipping company named in the Portnet notification [M]:
+
+| Port | Arrivals from abroad | Finnlines | Transfennica | Tallink | Wallenius SOL | Wagenborg |
+|---|---|---|---|---|---|---|
+| Oulu | 318 | 0 | 0 | 0 | 107 | 19 |
+| Kemi | 268 | 0 | 0 | 0 | 38 | 79 |
+| Tornio | 362 | 0 | 0 | 0 | 17 | 76 |
+| Raahe | 694 | 0 | 0 | 0 | 0 | 68 |
+| Kokkola | 518 | 0 | 0 | 0 | 43 | 163 |
+| Hanko | 1,156 | 408 | 595 | 0 | 0 | 0 |
+| Helsinki | 7,289 | 503 | 0 | 2,830 | 0 | 14 |
+
+Helsinki also had Eckerö 1,828, Viking Line 1,232, Unifeeder 115, X-Press 88 and CMA CGM 57 arrivals [M].
+
+**Reading.** The RoRo and ro-pax lines that carry trailers did not call at a single northern port in 2025. The only liner RoRo presence in the north is Wallenius SOL, about two calls a week at Oulu, against roughly nineteen a week by Finnlines and Transfennica at Hanko [L]. A forwarder deciding where to send a trailer chooses between those frequencies. This is the density difference in section 2, now measured on the sea side [A].
+
+**Limits.** The company field is the one named in the notification (owner, operator or charterer), not always the line brand; container feeders chartered under another name are therefore undercounted (Oulu's feeder service, CASE-04, does not appear under a feeder brand). Calls last updated after 1.3.2026 are missing. Script `data/od03/hae_pc.py`, aggregation `data/od03/agg.py`, result `data/od03/linjat-2025.json`. Raw port-call records are not stored because they contain personal names (ship masters).
+
 ## 3. Size of the port leg against the road leg
 
 One trailer, gross 32 t (7 t tare plus 25 t cargo) [A], through Helsinki at the general rate: 32 × 3.54 = **113 €** [L].
