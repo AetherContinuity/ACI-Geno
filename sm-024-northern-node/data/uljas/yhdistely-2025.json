@@ -1,0 +1,38 @@
+{
+ "maakunta": {
+  "16|1": 2218000000,
+  "16|2": 2179000000,
+  "17|1": 107000000,
+  "17|2": 674000000,
+  "18|1": 1954000000,
+  "18|2": 3845000000,
+  "21|1": 75806000000,
+  "21|2": 74279000000
+ },
+ "ktapa_arvo": {
+  "AA|3|1": 2558132016,
+  "AA|3|2": 3870980935,
+  "AA|*0-9|1": {
+   "virhe": "Expecting value: line 2 column 1 (char 2)"
+  },
+  "AA|*0-9|2": {
+   "virhe": "Expecting value: line 2 column 1 (char 2)"
+  },
+  "SE|3|1": 1036822218,
+  "SE|3|2": 1157425226,
+  "SE|*0-9|1": {
+   "virhe": "Expecting value: line 2 column 1 (char 2)"
+  },
+  "SE|*0-9|2": {
+   "virhe": "Expecting value: line 2 column 1 (char 2)"
+  },
+  "NO|3|1": 658065725,
+  "NO|3|2": 1504294603,
+  "NO|*0-9|1": {
+   "virhe": "Expecting value: line 2 column 1 (char 2)"
+  },
+  "NO|*0-9|2": {
+   "virhe": "Expecting value: line 2 column 1 (char 2)"
+  }
+ }
+}
