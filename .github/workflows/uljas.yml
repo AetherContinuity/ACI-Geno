@@ -1,0 +1,19 @@
+name: uljas
+# Tullin Uljas-tietokanta (rajaliikennetilasto), SM-024 TP31-OD-03. Työtilasta ei pääse Uljakseen.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sm-024-northern-node/data/uljas/uljas_raja.py
+      - run: |
+          git config user.name "aci-geno-uljas"; git config user.email "actions@users.noreply.github.com"
+          git add sm-024-northern-node/data/uljas/*.json
+          git commit -m "uljas: rajaliikenne $(date -u +%F)" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

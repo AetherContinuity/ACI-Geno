@@ -1,0 +1,313 @@
+{
+ "FIOUL": {
+  "calls": 374,
+  "foreign": 318,
+  "top": [
+   [
+    "Wallenius SOL Ab",
+    107
+   ],
+   [
+    "Navalis Shipping gmbh & co. kg",
+    47
+   ],
+   [
+    "Dalaro Shipping Ab",
+    26
+   ],
+   [
+    "North European Oil Trade Oy",
+    20
+   ],
+   [
+    "Wagenborg Shipping B/V",
+    19
+   ],
+   [
+    "Essberger&Stolt Tankers GmbH",
+    18
+   ],
+   [
+    "John T. Essberger GmbH & co KG",
+    6
+   ],
+   [
+    "Furetank Chartering Denmark A/",
+    6
+   ]
+  ],
+  "lines": {
+   "Wallenius": 107,
+   "MSC": 1,
+   "Spliethoff": 4,
+   "Wagenborg": 19,
+   "Hapag": 1
+  }
+ },
+ "FIKEM": {
+  "calls": 326,
+  "foreign": 268,
+  "top": [
+   [
+    "Wagenborg Shipping B/V",
+    79
+   ],
+   [
+    "Wallenius SOL Ab",
+    38
+   ],
+   [
+    "ForestWave Chartering BV",
+    31
+   ],
+   [
+    "Navalis Shipping gmbh & co. kg",
+    22
+   ],
+   [
+    "Utkilen AS",
+    18
+   ],
+   [
+    "Meriaura Oy",
+    15
+   ],
+   [
+    "SOL Continent Baltic Line Ab",
+    10
+   ],
+   [
+    "Neste Shipping Oy",
+    8
+   ]
+  ],
+  "lines": {
+   "Wallenius": 38,
+   "Spliethoff": 5,
+   "Wagenborg": 79,
+   "Hapag": 3
+  }
+ },
+ "FITOR": {
+  "calls": 370,
+  "foreign": 362,
+  "top": [
+   [
+    "Langh Ship Oy",
+    132
+   ],
+   [
+    "Wagenborg Shipping B/V",
+    76
+   ],
+   [
+    "AtoB@C Shipping Ab",
+    74
+   ],
+   [
+    "Wallenius SOL Ab",
+    17
+   ],
+   [
+    "Anthony Veder Chartering B.V.",
+    16
+   ],
+   [
+    "Meriaura Oy",
+    10
+   ],
+   [
+    "Onego Shipping&Chartering B.V",
+    8
+   ],
+   [
+    "Ahlmark Lines Ab",
+    5
+   ]
+  ],
+  "lines": {
+   "Wallenius": 17,
+   "MSC": 1,
+   "Spliethoff": 2,
+   "Wagenborg": 76
+  }
+ },
+ "FIRAA": {
+  "calls": 748,
+  "foreign": 694,
+  "top": [
+   [
+    "ESL Shipping Oy",
+    510
+   ],
+   [
+    "Wagenborg Shipping B/V",
+    68
+   ],
+   [
+    "AtoB@C Shipping Ab",
+    63
+   ],
+   [
+    "Stoc Tankers AB c/o Swede Chem Tankers Ab",
+    11
+   ],
+   [
+    "Navalis Shipping gmbh & co. kg",
+    8
+   ],
+   [
+    "Baltrader Shipping Company",
+    6
+   ],
+   [
+    "Briese Chartering Gmbh&Co. Kg",
+    4
+   ],
+   [
+    "Scomber Chartering GMBH",
+    3
+   ]
+  ],
+  "lines": {
+   "Wagenborg": 68
+  }
+ },
+ "FIKOK": {
+  "calls": 582,
+  "foreign": 518,
+  "top": [
+   [
+    "Wagenborg Shipping B/V",
+    163
+   ],
+   [
+    "Meriaura Oy",
+    62
+   ],
+   [
+    "AtoB@C Shipping Ab",
+    54
+   ],
+   [
+    "Wallenius SOL Ab",
+    43
+   ],
+   [
+    "Erik Thun Ab",
+    34
+   ],
+   [
+    "ESL Shipping Oy",
+    27
+   ],
+   [
+    "Utkilen AS",
+    23
+   ],
+   [
+    "Essberger&Stolt Tankers GmbH",
+    11
+   ]
+  ],
+  "lines": {
+   "Wallenius": 43,
+   "MSC": 1,
+   "Spliethoff": 1,
+   "Wagenborg": 163
+  }
+ },
+ "FIHKO": {
+  "calls": 1308,
+  "foreign": 1156,
+  "top": [
+   [
+    "Oy Transfennica Ab",
+    595
+   ],
+   [
+    "Finnlines Oyj.",
+    408
+   ],
+   [
+    "AtoB@C Shipping Ab",
+    53
+   ],
+   [
+    "K-Line European Sea Highway Services Gmbh (KES",
+    52
+   ],
+   [
+    "MOL Mitsui O.S.K Lines",
+    13
+   ],
+   [
+    "Trend Projekt Sp. zo.o. sp. k.",
+    6
+   ],
+   [
+    "NICO Shipping Corp.",
+    4
+   ],
+   [
+    "Alfons Håkans  Oy Ab",
+    3
+   ]
+  ],
+  "lines": {
+   "Finnlines": 408,
+   "Transfennica": 595
+  }
+ },
+ "FIHEL": {
+  "calls": 7367,
+  "foreign": 7289,
+  "top": [
+   [
+    "Tallink Silja Oy",
+    2830
+   ],
+   [
+    "Rederiaktiebolaget Eckerö.",
+    1828
+   ],
+   [
+    "Viking Line  Abp",
+    1232
+   ],
+   [
+    "Finnlines Oyj.",
+    503
+   ],
+   [
+    "Unifeeder A/S",
+    115
+   ],
+   [
+    "X-Press Container Lines (UK) Ltd",
+    88
+   ],
+   [
+    "MSC Finland Oy",
+    58
+   ],
+   [
+    "CMA CGM SA.",
+    57
+   ]
+  ],
+  "lines": {
+   "Finnlines": 503,
+   "Tallink": 2830,
+   "CMA CGM/Containerships": 100,
+   "X-Press Feeders": 88,
+   "Unifeeder": 115,
+   "Eckerö": 1828,
+   "Viking": 1232,
+   "MSC": 61,
+   "Spliethoff": 1,
+   "Wagenborg": 14,
+   "Hapag": 53
+  }
+ }
+}
