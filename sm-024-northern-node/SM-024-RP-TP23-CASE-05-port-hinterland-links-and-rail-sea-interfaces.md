@@ -409,3 +409,12 @@ Finland's winter navigation system includes icebreaker assistance for commercial
 5. Calculate both private logistics cost and system-wide cost, energy and emissions; distinguish normal-operation efficiency from the option value of rerouting under disruption.
 
 **Evidence status:** the user's operational account establishes that multi-commodity unaccompanied-trailer RoRo circuits have been used in practice. The current scale, current commercial terms, present port-by-port capacity and the quantitative effect of changing ice conditions remain to be established from dated external sources and operating data. [M: operating principle from firsthand account; —: current quantitative measurements]
+
+
+### 9.5 Correction: Finnish ports are served by an established year-round winter-navigation system
+
+This case must not frame winter access as if Finnish ports generally close during winter. Finland has organised icebreaker assistance dating from 1890. The system developed over decades, and in winter 1971–72 all Finnish official winter ports were kept open throughout the winter. Year-round access is supported by icebreaker assistance, vessel ice classes, ice information, traffic restrictions and port/fairway arrangements. Winter navigation is a mature part of Finland's normal maritime logistics system.
+
+Accordingly, the question is not whether northern Finnish ports are technically usable in winter. It is the marginal requirement for a particular ship, route and port: applicable ice restrictions, vessel ice class, assistance priority and waiting time, schedule reliability, icebreaker deployment and the incremental system-wide cost. Any comparison must also distinguish the established capability from the variable severity and cost of individual ice seasons. Climate-related reduction in ice duration may alter these marginal parameters; it does not create the underlying year-round capability.
+
+Sources: Finnish Meteorological Institute, “History of the Ice Service”, https://en.ilmatieteenlaitos.fi/ice-service-history; Jarkko Toivola, “Sustainable ice navigation in Northern Baltic Sea” (2021), https://sites.utu.fi/bre/wp-content/uploads/sites/227/2021/12/BRE_5-2021_final_2.pdf; Saara Matala & Aaro Sahari (2017), “Small nation, big ships: winter navigation and technological nationalism in a peripheral country, 1878–1978”, https://doi.org/10.1080/07341512.2017.1343909.
