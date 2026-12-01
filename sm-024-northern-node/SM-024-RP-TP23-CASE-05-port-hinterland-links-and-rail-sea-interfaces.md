@@ -292,3 +292,56 @@ Priority sequence:
 5. Only then calculate a viable train, RoRo or container service frequency and whole-chain cost.
 
 Do not use the 2023 trailer figures as a proxy for all freight. They are a narrow but useful measure of existing trailer-based maritime logistics.
+
+
+### 8.11 Producer-side candidate nodes: named northern and central Finnish exporters
+
+The following companies and production sites are concrete candidate nodes for mapping export transport chains. Their inclusion establishes production location and, where publicly stated, export orientation; it does **not** establish their current port of exit, mode split or annual export tonnage.
+
+**Sawn timber and wood products**
+- Iisalmen Sahat, Iisalmi: about 200,000 m³ annual sawn-timber production; raw material mainly from North Savo and Kainuu; deliveries to 20 countries in 2023.
+- Pölkky / Pfeifer Nordics: sawmills at Kuusamo, Kitka, Taivalkoski and Kajaani; products include sawn timber, planed and impregnated products, glulam and components.
+- ER-Saha, Viitasaari: approximately 95% of production exported; main stated markets include the UK, Germany, Denmark, Japan and other European / Mediterranean markets.
+- Versowood, Hankasalmi: about 350,000 m³ annual production; 80% exported to 30 countries.
+- Isojoen Saha, Isojoki: about 150,000 m³ annual capacity; 70% export share and 30 export destinations.
+- Honkarakenne, Karstula: manufactures log houses and other timber buildings; 2025 export share 25%. This is a different logistics profile from bulk sawn timber: project-specific, dimensionally varied and often multi-unit deliveries.
+
+**Pulp, paperboard and integrated forest industry**
+- Stora Enso Varkaus: integrated containerboard, pulp, sawmill and LVL production; published capacities include 410,000 t/y containerboard, 335,000 t/y pulp, 260,000 m³/y sawn timber, 85,000 m³/y LVL and 30,000 t/y pellets.
+- Stora Enso Imatra (Kaukopää and Tainionkoski): consumer packaging board and pulp; published annual capacities 1.23 million tonnes of board and 1.3 million tonnes of pulp; over 90% of output exported.
+- UPM Kaukas, Lappeenranta: integrated paper, pulp, sawmill and biorefinery complex; product mix includes magazine paper, pulp, sawn timber and renewable fuels. Do not treat all products as one freight type.
+
+**Machinery and equipment**
+- Ponsse, Vieremä: forest-machine manufacturing; exports account for 77% of revenue (Iisalmi regional export-company profile).
+- Normet, Iisalmi: its largest equipment manufacturing facility and product-development centre; underground mining and tunnelling equipment. 2025 annual report describes the company as headquartered in Iisalmi and manufacturing equipment there.
+- Wärtsilä, Vaasa: Sustainable Technology Hub manufactures Wärtsilä portfolio engines and coordinates logistics deliveries; this is a high-value, component-intensive and often project-related flow, not directly comparable with timber trailers.
+- Genelec, Iisalmi: all products manufactured in Iisalmi, exports to almost 100 countries; smaller-volume, high-value freight profile.
+
+**Source references**
+- Luke / Finnish Sawmill Industry Association, sawmill map and list (11/2025): https://www.luke.fi/en/media/423698
+- Iisalmen Sahat: https://ipowood.fi/yritys/
+- Pölkky / Pfeifer Nordics production and EPD: https://polkky.com/company/production/ and https://polkky.com/wp-content/uploads/2025/09/Po%CC%88lkky-EPD-Sawn-Timber-18.09.2025.pdf
+- ER-Saha: https://www.ersaha.fi/
+- Versowood Hankasalmi: https://www.versowood.fi/fi/konserni/toimipaikat/hankasalmi
+- Isojoen Saha: https://www.isojoensaha.fi/en/isojoen-saha-ltd/
+- Honkarakenne 2025 business model: https://sijoittajat.honka.fi/fi/sijoittajat/sijoituskohteena/liiketoimintamalli
+- Stora Enso Varkaus: https://www.storaenso.com/fi-FI/about-stora-enso/stora-enso-locations/varkaus-mill
+- Stora Enso Imatra: https://www.storaenso.com/en/about-stora-enso/stora-enso-locations/imatra-mill
+- UPM Kaukas EMAS report: https://www.upm.com/siteassets/reporting-hub/emas-reports/emas-report-2024---upm-kaukas-paper-and-pulp-mill-english.pdf
+- Ponsse factory: https://www.ponsse.com/fi/yhtio/yleista-ponssesta/tehdas
+- Normet 2025 annual report: https://downloads.ctfassets.net/idihyv8a6g5y/6XFCoQEqBZ2CmAoIIkJwpV/f866eae11dff0d489ce05040fdce994c/Normet_Annual_Report_2025.pdf
+- Wärtsilä Sustainable Technology Hub: https://www.wartsila.com/sth
+- Genelec / Iisalmi regional export-company profile: https://iisalmi.fi/wp-content/uploads/2026/01/IisalmiOfferings_eng.pdf
+
+**Transport-research interpretation**
+These nodes demonstrate that export production is geographically distributed across North Savo, Kainuu, North Ostrobothnia, Central Finland, South Ostrobothnia, Päijät-Häme, South Karelia and Ostrobothnia. The producer list is therefore a practical sampling frame for the next origin–destination study.
+
+The next evidence collection should identify, for each producer:
+1. annual export volume by product group and unit (tonnes, m³, machines, project consignments);
+2. dispatch point and current inland mode;
+3. current export port(s), shipping line(s), and destination region;
+4. share moved as full trailer, container, RoRo, LoLo, breakbulk or rail;
+5. whether the exporter controls routing or a forwarder / customer selects it;
+6. feasible alternative port and route, including loading gauge, handling equipment, frequency and backhaul.
+
+Do not assume that a geographically nearer northern port is automatically cheaper. For timber, paper and board, trailer payload, moisture / packaging, handling and liner frequency matter. For machinery and log-house packages, dimensions, lifting, securing, damage risk and project schedules may dominate.
