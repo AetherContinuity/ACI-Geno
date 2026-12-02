@@ -26,3 +26,23 @@ EI HYVÄKSYTTÄVISSÄ. Käsinlaskut R-01, R-02, R-03 ja R-05 täsmäävät sopim
 Arkkitehdin luokitus: löydös 1 ja 4 ovat sopimusrikkoja ja estävät. 2, 3, 5, 6 ja 7 ovat testiaukkoja,
 jotka korjataan samalla, koska ne ovat halpoja ja juuri niissä rikkinäinen koodi menisi läpi.
 Korjaus rakentajalta (ChatGPT) uutena committina; tämän jälkeen testiajo ja tarkastajan uusinta löydösten 1–7 osalta.
+
+## Uusintatarkastus (Kimi, ogas3 ajo 46968447831, commit bc65c9a)
+
+Lausunto muuttumattomana: `raaka/kimi-uusinta-2026-12-02.md` (sha256 `4ce5211a…bde05510`). Testit 61/61 (Actions 46968242450).
+
+| Löydös | Kimi | Tarkistus (Claude) |
+|---|---|---|
+| 1 | KORJATTU | Vahvistettu: `hour.py:86` vertaa vain käytössä olevaa lähdettä; testi kaatuisi vanhalla koodilla. |
+| 2 | KORJATTU | R-03 ajaa `run_series`in, assertoi tyhjenemisaikaleiman. |
+| 3 | OSITTAIN | Vahvistettu: sopimuksen R-05 (R-01 kestolla 0,25 h) on korvattu VE2-tapauksella eikä täydennetty. |
+| 4 | KORJATTU | R-06 ja R-07 käyttävät S1a:ta. |
+| 5 | OSITTAIN | Vahvistettu: R-01:ssä ei eräkohtaisia assertteja (`dc_hp_sahko` 10, `sahkokattila_sahko` 60). |
+| 6 | KORJATTU | Oletuspolku ajetaan R-06/R-07:ssä, mutta vain nollakulutuksella. |
+| 7 | KORJATTU | NaN, inf ja −inf. |
+| U-01 | EI-ESTÄVÄ | = löydös 3: sopimuksen R-05 palautettava, uusi tapaus säilytetään. |
+| U-02 | HUOMIO | linked_load-testi ei kata nollatoimitusta; tuotantokoodi oikein. |
+
+Kimin arvio: **HYVÄKSYTTÄVISSÄ KORJAUKSIN.** Estäviä ei ole. Rakentajalle: palauta sopimuksen R-05,
+lisää R-01:een eräkohtaiset sähköassertit ja linked_load-tapaus nollatoimituksella. Ei uutta uusintatarkastusta,
+jos muutokset rajautuvat testeihin; arkkitehti tarkistaa ne.
