@@ -31,7 +31,8 @@
 | 1 | ChatGPT | DeepSeek | Claude | kysyntämoduuli: lämmön ja Kuopion peruskuorman kalibrointi (v0.2:n menetelmä) |
 | 2 | Claude | ChatGPT | Kimi | tuntitaseen koordinaattori ja S1-skenaariokonfiguraatio (`runner/CONTRACT.md`) |
 | 2 | Claude | Kimi | ChatGPT | polttoainevarasto (`fuel/CONTRACT.md`) |
-| 3 | Kimi | Claude | ChatGPT | sovitaan kierroksen 2 jälkeen |
+| 3 | Kimi | ChatGPT | Claude | `heat_balance`: lämpövarasto, verkon vastaanottoraja, hylätty lämpö ja vaje tunneittain |
+| 3 | Kimi | Claude | ChatGPT | tietomoduuli `tieto/`: proxyopas, säästeliään käytön säännöt, hakuloki |
 
 Kierroksen jälkeen järjestys alkaa alusta.
 
@@ -49,3 +50,14 @@ Hyväksytty ja yhdistetty 2.12.2026 (PR:t #15–#18). Avoin: `TimeStep` hyväksy
 - Testit ajetaan Actions-työnkulussa `tn025-testit`; tarkastaja saa ajon tulosteen. Kimi ei aja koodia itse.
 - S1 v0.2 -vertailutestin kirjoittaa arkkitehti, kun molemmat moduulit on yhdistetty.
 - DeepSeek ei rakenna tällä kierroksella.
+
+## Kierros 3, sovittu 2.12.2026 (valvoja, ChatGPT, Claude)
+
+- Alkaa vasta, kun PR #21 on korjattu (löydökset 1–7), testattu, Kimin uusintatarkastama ja yhdistetty, ja S1 v0.2 -vertailutesti on kirjoitettu.
+- Kimi kirjoittaa sopimukset ja hyväksymistestit ogas3:n katselmointi-workflown kautta. Valvoja välittää ja hyväksyy fyysiset oletukset. Kimi ratkaisee hylkäyksen jälkeiset arkkitehtuurikysymykset.
+- Rakentaja ei muuta sopimusta. Ristiriita, puute tai mahdottomuus kirjataan erikseen; toteutus sopimuksen mukaan.
+- `heat_balance` laajentaa `heat.dispatch_heat`ia ja `demand`ia eikä kopioi niiden vastuita. Varaston, verkon rajan ja Haapaniemen yksiköiden luvuille lähde ja paikannin, muuten [A]. Kasvihuone [H], oletuksena pois.
+- Rakentajien ehdotukset arkkitehdille (Kimi päättää): lämpövarasto on tilallinen, lataus ja purku eivät samanaikaisesti, häviöt, tehorajat ja kapasiteetti erillisinä; tunnit käsitellään aikajärjestyksessä, varaston tila siirtyy tunnilta seuraavalle (kirjataan INTERFACE-CONTRACTiin).
+- Tietomoduuli laajentaa `S0-S1-aineistorekisteri.md`:tä eikä kopioi sitä. Rajatuista lähteistä (UMM) lokiin vain haun tekeminen, ei sisältöä. Ensimmäinen käyttötapaus: Kuopion todellinen lämpötilasarja Actions-haulla.
+- Lähdedata ei muuta mallin sopimusta eikä sopimus lähdedataa; ne kohtaavat vain eksplisiittisessä syötekerroksessa.
+- Sähkö, CO₂/metaaniketju ja skenaariovertailu: kierros 4.
