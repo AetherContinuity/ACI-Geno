@@ -207,3 +207,7 @@ Laskelmien oletukset ja kaavat on säilytettävä. Aiemmin julkaistua arvoa ei m
 ## 11. Yhteinen S0–S1-vertailu
 
 Ensimmäinen yhteinen käyttötilanteiden vertailuasetelma on kirjattu tiedostoon [S0–S1: Yhteiset käyttötilanteet ja vertailumatriisi](S0-S1-vertailumatriisi.md). Se määrittelee E0–E3-olosuhteet, S0/S1-kokoonpanot, yhteiset laskentasäännöt, tulostaulukon ja puuttuvat syötteet. Dokumentti on vertailurakenne, ei vielä tuntisimulaation tulos.
+
+## 12. S0–S1 lähtöaineistorekisteri
+
+Julkiset sähkö-, sää- ja hintasarjat sekä Kuopion paikallisten lämpö- ja sähköaineistojen puutteet on koottu tiedostoon [S0–S1 lähtöaineistorekisteri](S0-S1-aineistorekisteri.md). Rekisteri erottaa julkiset aikasarjat, vuositasoiset tilastot ja toimijoilta pyydettävät tuntitiedot.
