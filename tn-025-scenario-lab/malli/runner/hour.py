@@ -83,7 +83,7 @@ def run_hour(
         if spec.coupled_electricity_mw_per_mwth < 0 or spec.linked_load_mw < 0:
             raise ValueError(f"Negative coupled or linked load parameter: {spec.name}")
         available = spec.capacity_mwth if spec.enabled else 0.0
-        if spec.price_max_eur_mwh is not None:
+        if spec.enabled and spec.price_max_eur_mwh is not None:
             available = available if inp.electricity_price_eur_mwh <= spec.price_max_eur_mwh else 0.0
         from core.types import HeatOffer
         offer = HeatOffer(

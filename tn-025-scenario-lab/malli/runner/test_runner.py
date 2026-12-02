@@ -2,13 +2,14 @@
 import math
 import unittest
 from datetime import datetime, timedelta, timezone
+from dataclasses import replace
 from types import SimpleNamespace
 
 from core.types import FuelState, HourlyInput, Provenance, TimeStep
 from demand.temperature_demand import DemandPoint, calibrate_demand
 from fuel.storage import StorageConfig
 from runner.config import (
-    GasEngineSpec, HeatSourceSpec, LoadSpec, ScenarioConfig,
+    GasEngineSpec, HeatSourceSpec, LoadSpec, ScenarioConfig, s1_v02_scenario,
 )
 from runner.hour import run_hour, run_series
 
@@ -104,30 +105,87 @@ class RunnerTests(unittest.TestCase):
         self.assertAlmostEqual(heat.heat_pump_electricity_mw, 5.5)
 
     def test_R03_blockade_and_partial_engine_hour(self):
-        scenario = _scenario(load=False, rate=0.0)
-        openings = [600.0, 110.0, 0.0]
+        scenario = replace(
+            _scenario(load=False, rate=0.0),
+            initial_storage_mwh_lhv={"LNG": 600.0},
+        )
+        inputs = [_input(hour=i, price=150.0) for i in range(3)]
+        calibration = calibrate_demand(
+            inputs,
+            heat_annual_mwh=0.0,
+            heat_base_mw=0.0,
+            electricity_annual_mwh=300.0,
+            electricity_temperature_share=0.0,
+            allow_partial_period=True,
+        )
+        result = run_series(inputs, calibration, scenario, _fuel_step)
         expected_electric = [200.0, 200.0 * 110.0 / 490.0, 0.0]
         expected_closing = [110.0, 0.0, 0.0]
-        for i in range(3):
-            inp = _input(hour=i, price=150.0)
-            out = run_hour(inp, _demand(inp, heat=0.0, electricity=100.0),
-                           scenario, {"LNG": openings[i]}, _fuel_step)
-            self.assertAlmostEqual(out.result.power.generation_mw["VE2"], expected_electric[i])
-            self.assertAlmostEqual(out.storage_closing_mwh_lhv["LNG"], expected_closing[i])
-        self.assertAlmostEqual(out.result.power.generation_mw["VE2"], 0.0)
+        expected_consumption = [490.0, 110.0, 0.0]
+        for i, hour in enumerate(result.hours):
+            self.assertAlmostEqual(
+                hour.power.generation_mw["VE2"], expected_electric[i]
+            )
+            self.assertAlmostEqual(
+                hour.fuel[0].closing_mwh_lhv, expected_closing[i]
+            )
+            self.assertAlmostEqual(
+                hour.fuel[0].consumption_mwh_lhv, expected_consumption[i]
+            )
+        expected_depletion = inputs[1].step.start_utc + timedelta(hours=110.0 / 490.0)
+        self.assertEqual(result.first_depletion_utc["LNG"], expected_depletion)
+        self.assertAlmostEqual(result.closing_storage_mwh_lhv["LNG"], 0.0)
 
-    def test_R04_missing_price_is_error(self):
+    def test_R04_missing_or_nonfinite_price_is_error(self):
+        for price in (None, float("nan"), float("inf"), float("-inf")):
+            with self.subTest(price=price):
+                inp = _input(price=price)
+                with self.assertRaises(ValueError):
+                    run_hour(
+                        inp, _demand(inp), _scenario(),
+                        {"LNG": 25020.0}, _fuel_step,
+                    )
+
+    def test_disabled_price_bound_source_does_not_require_price(self):
+        scenario = ScenarioConfig(
+            name="disabled-price-source",
+            heat_sources=(
+                HeatSourceSpec(
+                    "disabled", 5.0, _p(), enabled=False,
+                    price_max_eur_mwh=20.0,
+                ),
+            ),
+            gas_engines=(),
+            loads=(),
+            storages=(),
+            initial_storage_mwh_lhv={},
+        )
         inp = _input(price=None)
-        with self.assertRaises(ValueError):
-            run_hour(inp, _demand(inp), _scenario(), {"LNG": 25020.0}, _fuel_step)
+        out = run_hour(inp, _demand(inp, heat=0.0, electricity=0.0), scenario, {})
+        self.assertEqual(out.result.heat.delivered_by_source_mwth["disabled"], 0.0)
+        self.assertEqual(out.result.heat.unmet_heat_mwth, 0.0)
 
-    def test_R05_quarter_hour_keeps_power_and_scales_energy(self):
-        inp = _input(price=10.0, duration=0.25)
-        out = run_hour(inp, _demand(inp), _scenario(), {"LNG": 25020.0}, _fuel_step)
-        self.assertAlmostEqual(out.result.power.demand_total_mw, 620.0)
-        self.assertAlmostEqual(out.result.power.imports_mw, 618.7065)
+    def test_R05_quarter_hour_scales_nonzero_fuel_energy(self):
+        scenario = ScenarioConfig(
+            name="R05-fuel-duration",
+            heat_sources=(),
+            gas_engines=(
+                GasEngineSpec("VE2", 200.0, 490.0, 100.0, "LNG", _p()),
+            ),
+            loads=(),
+            storages=(_storage(rate=0.0),),
+            initial_storage_mwh_lhv={"LNG": 25020.0},
+        )
+        inp = _input(price=150.0, duration=0.25)
+        out = run_hour(
+            inp, _demand(inp, heat=0.0, electricity=0.0),
+            scenario, {"LNG": 25020.0}, _fuel_step,
+        )
+        fuel = out.result.fuel[0]
+        self.assertAlmostEqual(out.result.power.generation_mw["VE2"], 200.0)
+        self.assertAlmostEqual(fuel.consumption_mwh_lhv, 122.5)
+        self.assertAlmostEqual(fuel.closing_mwh_lhv, 24897.5)
         self.assertAlmostEqual(out.result.step.duration_h, 0.25)
-        self.assertAlmostEqual(out.result.fuel[0].consumption_mwh_lhv, 0.0)
 
     def _year(self):
         start = datetime(2026, 1, 1, tzinfo=timezone.utc)
@@ -143,7 +201,7 @@ class RunnerTests(unittest.TestCase):
     def test_R06_full_year_balances(self):
         inputs = self._year()
         calibration = calibrate_demand(inputs)
-        result = run_series(inputs, calibration, _scenario(), _fuel_step)
+        result = run_series(inputs, calibration, s1_v02_scenario("S1a"))
         self.assertEqual(len(result.hours), 8760)
         for hour in result.hours:
             self.assertLess(abs(hour.power.residual_mw), 1e-6)
@@ -159,9 +217,35 @@ class RunnerTests(unittest.TestCase):
     def test_R07_determinism(self):
         inputs = self._year()
         calibration = calibrate_demand(inputs)
-        first = run_series(inputs, calibration, _scenario(), _fuel_step)
-        second = run_series(inputs, calibration, _scenario(), _fuel_step)
+        scenario = s1_v02_scenario("S1a")
+        first = run_series(inputs, calibration, scenario)
+        second = run_series(inputs, calibration, scenario)
         self.assertEqual(first, second)
+
+    def test_linked_load_and_source_electricity_are_separate_ledger_items(self):
+        scenario = ScenarioConfig(
+            name="linked-load",
+            heat_sources=(
+                HeatSourceSpec(
+                    "linked", 5.0, _p(),
+                    electricity_mw_per_mwth=0.5,
+                    linked_load_mw=12.5,
+                ),
+            ),
+            gas_engines=(),
+            loads=(),
+            storages=(),
+            initial_storage_mwh_lhv={},
+        )
+        inp = _input(price=10.0)
+        out = run_hour(
+            inp, _demand(inp, heat=4.0, electricity=50.0),
+            scenario, {},
+        )
+        ledger = out.result.power.demand_mw
+        self.assertAlmostEqual(ledger["linked_linked_load"], 12.5)
+        self.assertAlmostEqual(ledger["linked_sahko"], 2.0)
+        self.assertAlmostEqual(out.result.power.demand_total_mw, 64.5)
 
     def test_R08_demand_step_mismatch_is_error(self):
         inp = _input()
