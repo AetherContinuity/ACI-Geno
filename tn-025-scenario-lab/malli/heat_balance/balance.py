@@ -61,6 +61,8 @@ def _validate_offer(offer: object) -> HeatOffer:
 
 
 def _assert_close(name: str, actual: float, expected: float) -> None:
+    if not math.isfinite(actual) or not math.isfinite(expected):
+        raise ValueError(f"{name} must remain finite")
     if not math.isclose(actual, expected, rel_tol=0.0, abs_tol=_TOL):
         raise ValueError(f"{name} residual exceeds tolerance")
 
@@ -149,8 +151,8 @@ def step_heat_balance(
     available = {offer.source: float(offer.available_mwth) for offer in offer_list}
     ratio = {offer.source: float(offer.electricity_mw_per_mwth) for offer in offer_list}
     offer_by_name = {offer.source: offer for offer in offer_list}
-    direct_total = sum(direct.values())
-    unmet_before_storage = demand - direct_total
+    direct_total = _finite_number("direct_total", sum(direct.values()))
+    unmet_before_storage = _finite_number("unmet_before_storage", demand - direct_total)
 
     base_rejected = {
         name: available[name] - direct[name]
@@ -173,8 +175,11 @@ def step_heat_balance(
     storage_ledger = None
 
     if config.storage is not None:
-        standing_loss = opening * loss_rate * duration
-        pre_charge_state = opening - standing_loss
+        loss_fraction = _finite_number("standing_loss_fraction", loss_rate * duration)
+        if loss_fraction > 1.0:
+            raise ValueError("standing loss rate × duration must not exceed one")
+        standing_loss = _finite_number("standing_loss_mwhth", opening * loss_fraction)
+        pre_charge_state = _finite_number("pre_charge_state", opening - standing_loss)
         if pre_charge_state < 0.0:
             raise ValueError("standing loss would make storage state negative")
 
@@ -206,16 +211,20 @@ def step_heat_balance(
             )
             charge_by_source.update(charge_dispatch.delivered_by_source_mwth)
 
-        charge_energy = sum(charge_by_source.values()) * duration
+        charge_energy = _finite_number(
+            "charge_energy_mwhth", sum(charge_by_source.values()) * duration
+        )
         discharge_mwth = min(
             unmet_before_storage,
             discharge_power,
             pre_charge_state / duration,
         )
-        discharge_energy = discharge_mwth * duration
+        discharge_energy = _finite_number("discharge_energy_mwhth", discharge_mwth * duration)
         if charge_energy > 0.0 and discharge_energy > 0.0:
             raise ValueError("storage cannot charge and discharge in the same interval")
-        closing = pre_charge_state + charge_energy - discharge_energy
+        closing = _finite_number(
+            "closing_storage_mwhth", pre_charge_state + charge_energy - discharge_energy
+        )
         storage_ledger = HeatStorageLedger(
             opening_mwhth=opening,
             standing_loss_mwhth=standing_loss,
@@ -233,12 +242,21 @@ def step_heat_balance(
         for name in names
     }
     source_electricity = {
-        name: (direct[name] + charge_by_source[name]) * ratio[name]
+        name: _finite_number(
+            f"{name}.source_electricity_mw",
+            (direct[name] + charge_by_source[name]) * ratio[name],
+        )
         for name in names
     }
-    heat_pump_electricity = sum(source_electricity.values())
-    network_accepted = direct_total + sum(charge_by_source.values())
-    unmet = demand - direct_total - discharge_mwth
+    heat_pump_electricity = _finite_number(
+        "heat_pump_electricity_mw", sum(source_electricity.values())
+    )
+    network_accepted = _finite_number(
+        "network_accepted_mwth", direct_total + sum(charge_by_source.values())
+    )
+    unmet = _finite_number(
+        "unmet_heat_mwth", demand - direct_total - discharge_mwth
+    )
 
     result = HeatBalanceResult(
         duration_h=duration,
@@ -289,8 +307,12 @@ def step_heat_balance(
         if charge_energy > 0.0 and discharge_energy > 0.0:
             raise ValueError("storage cannot charge and discharge in the same interval")
 
-    total_offer_energy = sum(available.values()) * duration
-    total_rejected_energy = sum(rejected.values()) * duration
+    total_offer_energy = _finite_number(
+        "total_offer_energy_mwhth", sum(available.values()) * duration
+    )
+    total_rejected_energy = _finite_number(
+        "total_rejected_energy_mwhth", sum(rejected.values()) * duration
+    )
     closing_state = storage_ledger.closing_mwhth if storage_ledger else 0.0
     opening_state = opening if storage_ledger else 0.0
     _assert_close(
