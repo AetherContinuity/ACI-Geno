@@ -1,0 +1,646 @@
+Raw response (unmodified before test execution)
+
+Alla toteutus ja testit. En ole ajanut niitä — en voi suorittaa koodia tässä istunnossa. Testiajo-ohje ja ympäristö eritelty lopussa.
+
+1. malli/demand/__init__.py
+
+```python
+"""TN-025 demand module package."""
+```
+
+2. malli/demand/temperature_demand.py
+
+```python
+"""TN-025 demand module — temperature-driven heat and electricity demand.
+
+Implements the demand module per:
+- tn-025-scenario-lab/malli/demand/CONTRACT.md v0.1
+- tn-025-scenario-lab/INTERFACE-CONTRACT.md v0.1
+
+Architect decisions from PR #18 review (commit 8c09c1a7...):
+- B1: Functions accept any complete, gap-free period. Full-year length is
+  a production-data condition, not a function-level validation.
+- A1: Input is Sequence[HourlyInput]; no separate steps/temperatures lists.
+- C1: Negative temperature coefficient is an error, not a fixable edge case.
+- A5/F2: Default provenance: 1 015 600 MWh [O], 606 700 MWh [O],
+  35 MW [A], 30 % [A], 17 °C [A]; all referencing S1-syotteet.md.
+- D3/A4: Tests in malli/demand/test_demand.py. The module returns hourly
+  powers (MW, MWth) only; energies are Σ(P × duration_h), computed by
+  the caller (tests, later shared aggregation).
+
+The module does not read electricity_price_eur_mwh, does not aggregate
+15-minute data to hourly, and does not compute heat-pump electricity.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from datetime import timedelta
+from types import MappingProxyType
+from typing import Mapping, Sequence
+
+from core.types import HourlyInput, Provenance, TimeStep
+
+
+# ---------------------------------------------------------------------------
+# Default provenance (architect decision A5/F2, PR #18)
+# ---------------------------------------------------------------------------
+
+_DEFAULT_PROVENANCE: dict[str, Provenance] = {
+    "heat_annual_mwh": Provenance(
+        state="O",
+        description=(
+            "Toteutunut Kuopion kaukolämmön vuosienergia 1 015,6 GWh. "
+            "Lähde: S1-syotteet.md."
+        ),
+    ),
+    "heat_base_mw": Provenance(
+        state="A",
+        description=(
+            "Kaukolämmön pohjakuorman mallinnusoletus 35 MWth. "
+            "Lähde: S1-syotteet.md."
+        ),
+    ),
+    "electricity_annual_mwh": Provenance(
+        state="O",
+        description=(
+            "Toteutunut Kuopion nykyinen sähkön vuosienergia 606,7 GWh. "
+            "Lähde: S1-syotteet.md."
+        ),
+    ),
+    "electricity_temperature_share": Provenance(
+        state="A",
+        description=(
+            "Sähkön lämpötilariippuvan osuuden mallinnusoletus 30 %. "
+            "Lähde: S1-syotteet.md."
+        ),
+    ),
+    "balance_temperature_c": Provenance(
+        state="A",
+        description=(
+            "Tasapainolämpötilan mallinnusoletus 17 °C. "
+            "Lähde: S1-syotteet.md."
+        ),
+    ),
+}
+
+
+# ---------------------------------------------------------------------------
+# Datatypes
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class DemandPoint:
+    """One hourly demand point. Powers in MW / MWth.
+
+    Energies are not stored; the caller computes them as
+    ``power * step.duration_h`` per the architect decision D3/A4.
+    """
+
+    step: TimeStep
+    heat_demand_mwth: float
+    electricity_demand_mw: float
+
+    def __post_init__(self) -> None:
+        if self.heat_demand_mwth < 0 or self.electricity_demand_mw < 0:
+            raise ValueError("Demand cannot be negative")
+
+
+@dataclass(frozen=True)
+class DemandCalibration:
+    """Result of :func:`calibrate_demand`."""
+
+    balance_temperature_c: float
+    heat_base_mwth: float
+    heat_coefficient_mwth_per_c: float
+    electricity_base_mw: float
+    electricity_coefficient_mw_per_c: float
+    calibration_hours: float
+    heat_annual_mwh_target: float
+    electricity_annual_mwh_target: float
+    degree_hours_sum_c_h: float
+    provenance: Mapping[str, Provenance]
+
+
+# ---------------------------------------------------------------------------
+# Internal helpers
+# ---------------------------------------------------------------------------
+
+def _validate_inputs(inputs: Sequence[HourlyInput]) -> None:
+    if not inputs:
+        raise ValueError("Input sequence is empty")
+    prev_end = None
+    for i, h in enumerate(inputs):
+        t = h.temperature_c
+        if t is None:
+            raise ValueError(f"Missing temperature at index {i}")
+        if not math.isfinite(t):
+            raise ValueError(f"Non-finite temperature at index {i}: {t!r}")
+        step = h.step
+        if prev_end is not None:
+            delta_seconds = (step.start_utc - prev_end).total_seconds()
+            if delta_seconds > 1e-6:
+                raise ValueError(
+                    f"Timestamp gap at index {i}: {delta_seconds / 3600.0} h"
+                )
+            if delta_seconds < -1e-6:
+                raise ValueError(
+                    f"Duplicate or overlapping timestamp at index {i}"
+                )
+        prev_end = step.start_utc + timedelta(hours=step.duration_h)
+
+
+def _check_nonneg_finite(name: str, value: float) -> None:
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be finite, got {value!r}")
+    if value < 0:
+        raise ValueError(f"{name} must be non-negative, got {value!r}")
+
+
+def _check_finite(name: str, value: float) -> None:
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be finite, got {value!r}")
+
+
+def _provenance_for(name: str, value: float, default: float) -> Provenance:
+    if value == default:
+        return _DEFAULT_PROVENANCE[name]
+    return Provenance(
+        state="A",
+        description=(
+            f"Rakentajan yliajo: {name}={value!r} (oletus {default!r}). "
+            f"Lähde tarkistettava ennen tuotantokäyttöä; oletus: S1-syotteet.md."
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Public functions
+# ---------------------------------------------------------------------------
+
+def calibrate_demand(
+    inputs: Sequence[HourlyInput],
+    heat_annual_mwh: float = 1_015_600.0,
+    heat_base_mw: float = 35.0,
+    electricity_annual_mwh: float = 606_700.0,
+    electricity_temperature_share: float = 0.30,
+    balance_temperature_c: float = 17.0,
+) -> DemandCalibration:
+    """Calibrate heat and electricity profiles to the given annual energies."""
+    inputs = list(inputs)
+    _validate_inputs(inputs)
+    _check_nonneg_finite("heat_annual_mwh", heat_annual_mwh)
+    _check_nonneg_finite("heat_base_mw", heat_base_mw)
+    _check_nonneg_finite("electricity_annual_mwh", electricity_annual_mwh)
+    _check_nonneg_finite(
+        "electricity_temperature_share", electricity_temperature_share
+    )
+    _check_finite("balance_temperature_c", balance_temperature_c)
+    if electricity_temperature_share > 1.0:
+        raise ValueError(
+            "electricity_temperature_share must be in [0, 1], got "
+            f"{electricity_temperature_share!r}"
+        )
+
+    total_hours = sum(h.step.duration_h for h in inputs)
+    degree_hours = sum(
+        max(0.0, balance_temperature_c - h.temperature_c) * h.step.duration_h
+        for h in inputs
+    )
+
+    # Heat calibration
+    base_heat_energy = heat_base_mw * total_hours
+    if base_heat_energy > heat_annual_mwh:
+        raise ValueError(
+            f"Heat base-load energy ({base_heat_energy} MWhth) exceeds "
+            f"heat annual energy target ({heat_annual_mwh} MWhth); "
+            f"negative temperature coefficient not permitted."
+        )
+    if degree_hours <= 0:
+        if heat_annual_mwh > base_heat_energy:
+            raise ValueError(
+                "Degree-hour sum is zero but heat annual energy exceeds "
+                "base-load energy; cannot solve for heat coefficient."
+            )
+        heat_coeff = 0.0
+    else:
+        heat_coeff = (heat_annual_mwh - base_heat_energy) / degree_hours
+
+    # Electricity calibration
+    base_elec = (
+        (1.0 - electricity_temperature_share)
+        * electricity_annual_mwh
+        / total_hours
+    )
+    temp_dep_energy = electricity_temperature_share * electricity_annual_mwh
+    if degree_hours <= 0:
+        if temp_dep_energy > 0:
+            raise ValueError(
+                "Degree-hour sum is zero but electricity temperature-"
+                "dependent energy is positive; cannot solve for "
+                "electricity coefficient."
+            )
+        elec_coeff = 0.0
+    else:
+        elec_coeff = temp_dep_energy / degree_hours
+
+    provenance = MappingProxyType(
+        {
+            "heat_annual_mwh": _provenance_for(
+                "heat_annual_mwh", heat_annual_mwh, 1_015_600.0
+            ),
+            "heat_base_mw": _provenance_for(
+                "heat_base_mw", heat_base_mw, 35.0
+            ),
+            "electricity_annual_mwh": _provenance_for(
+                "electricity_annual_mwh", electricity_annual_mwh, 606_700.0
+            ),
+            "electricity_temperature_share": _provenance_for(
+                "electricity_temperature_share",
+                electricity_temperature_share,
+                0.30,
+            ),
+            "balance_temperature_c": _provenance_for(
+                "balance_temperature_c", balance_temperature_c, 17.0
+            ),
+        }
+    )
+
+    return DemandCalibration(
+        balance_temperature_c=balance_temperature_c,
+        heat_base_mwth=heat_base_mw,
+        heat_coefficient_mwth_per_c=heat_coeff,
+        electricity_base_mw=base_elec,
+        electricity_coefficient_mw_per_c=elec_coeff,
+        calibration_hours=total_hours,
+        heat_annual_mwh_target=heat_annual_mwh,
+        electricity_annual_mwh_target=electricity_annual_mwh,
+        degree_hours_sum_c_h=degree_hours,
+        provenance=provenance,
+    )
+
+
+def calculate_demand(
+    inputs: Sequence[HourlyInput],
+    calibration: DemandCalibration,
+) -> list[DemandPoint]:
+    """Produce hourly heat and electricity demand from a calibration."""
+    inputs = list(inputs)
+    _validate_inputs(inputs)
+    points: list[DemandPoint] = []
+    balance = calibration.balance_temperature_c
+    for h in inputs:
+        x = max(0.0, balance - h.temperature_c)
+        heat = (
+            calibration.heat_base_mwth
+            + calibration.heat_coefficient_mwth_per_c * x
+        )
+        elec = (
+            calibration.electricity_base_mw
+            + calibration.electricity_coefficient_mw_per_c * x
+        )
+        points.append(
+            DemandPoint(
+                step=h.step,
+                heat_demand_mwth=heat,
+                electricity_demand_mw=elec,
+            )
+        )
+    return points
+
+
+def calibrate_and_calculate(
+    inputs: Sequence[HourlyInput],
+    heat_annual_mwh: float = 1_015_600.0,
+    heat_base_mw: float = 35.0,
+    electricity_annual_mwh: float = 606_700.0,
+    electricity_temperature_share: float = 0.30,
+    balance_temperature_c: float = 17.0,
+) -> tuple[DemandCalibration, list[DemandPoint]]:
+    """Convenience wrapper: calibrate then calculate on the same inputs."""
+    calibration = calibrate_demand(
+        inputs,
+        heat_annual_mwh=heat_annual_mwh,
+        heat_base_mw=heat_base_mw,
+        electricity_annual_mwh=electricity_annual_mwh,
+        electricity_temperature_share=electricity_temperature_share,
+        balance_temperature_c=balance_temperature_c,
+    )
+    points = calculate_demand(inputs, calibration)
+    return calibration, points
+```
+
+3. malli/demand/test_demand.py
+
+```python
+"""Tests D-01..D-08 for the TN-025 demand module.
+
+All fixtures are synthetic. D-03 and D-04 use a synthetic sinusoidal
+year (8 760 h); it is not real weather data and is not claimed to be.
+"""
+from __future__ import annotations
+
+import math
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from core.types import HourlyInput, TimeStep
+from demand.temperature_demand import (
+    DemandCalibration,
+    DemandPoint,
+    calibrate_and_calculate,
+    calibrate_demand,
+    calculate_demand,
+)
+
+
+def _make_inputs(temps, start_utc=None, duration=1.0):
+    """Consecutive steps, same duration, given temperatures."""
+    if start_utc is None:
+        start_utc = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    inputs = []
+    t = start_utc
+    for temp in temps:
+        step = TimeStep(start_utc=t, duration_h=duration)
+        inputs.append(
+            HourlyInput(
+                step=step,
+                temperature_c=temp,
+                electricity_price_eur_mwh=None,
+            )
+        )
+        t = t + timedelta(hours=duration)
+    return inputs
+
+
+def _synthetic_year_inputs(n=8760):
+    """Synthetic yearly fixture, NOT real weather data.
+
+    Temperature follows 5 + 20·sin(2π·i/n) °C, i.e. roughly −15..+25 °C.
+    Used only for D-03 and D-04 to test energy conservation on a
+    full-year-length input.
+    """
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    inputs = []
+    for i in range(n):
+        temp = 5.0 + 20.0 * math.sin(2.0 * math.pi * i / n)
+        step = TimeStep(start_utc=start + timedelta(hours=i), duration_h=1.0)
+        inputs.append(
+            HourlyInput(
+                step=step,
+                temperature_c=temp,
+                electricity_price_eur_mwh=None,
+            )
+        )
+    return inputs
+
+
+def _energy_heat(points):
+    return math.fsum(p.heat_demand_mwth * p.step.duration_h for p in points)
+
+
+def _energy_elec(points):
+    return math.fsum(p.electricity_demand_mw * p.step.duration_h for p in points)
+
+
+class DemandModuleTests(unittest.TestCase):
+    # ---- D-01 -------------------------------------------------------------
+    def test_D01_hand_calculated(self):
+        inputs = _make_inputs([17, 7, -3, 27])
+        cal, points = calibrate_and_calculate(
+            inputs,
+            heat_annual_mwh=1000.0,
+            heat_base_mw=35.0,
+            electricity_annual_mwh=600.0,
+            electricity_temperature_share=0.30,
+            balance_temperature_c=17.0,
+        )
+        # Heat coefficient
+        self.assertAlmostEqual(
+            cal.heat_coefficient_mwth_per_c, 860.0 / 30.0, places=6
+        )
+        # Heat powers
+        expected_heat = [35.0, 321.6666666667, 608.3333333333, 35.0]
+        for p, e in zip(points, expected_heat):
+            self.assertAlmostEqual(p.heat_demand_mwth, e, places=6)
+        self.assertAlmostEqual(_energy_heat(points), 1000.0, delta=1e-6)
+        # Electricity
+        self.assertAlmostEqual(cal.electricity_base_mw, 105.0, places=10)
+        self.assertAlmostEqual(
+            cal.electricity_coefficient_mw_per_c, 6.0, places=10
+        )
+        expected_elec = [105.0, 165.0, 225.0, 105.0]
+        for p, e in zip(points, expected_elec):
+            self.assertAlmostEqual(p.electricity_demand_mw, e, places=6)
+        self.assertAlmostEqual(_energy_elec(points), 600.0, delta=1e-6)
+
+    # ---- D-02 -------------------------------------------------------------
+    def test_D02_no_heating_demand(self):
+        inputs = _make_inputs([17, 18, 20, 25])
+        with self.assertRaises(ValueError):
+            calibrate_demand(inputs)
+
+    # ---- D-03 -------------------------------------------------------------
+    def test_D03_energy_conservation(self):
+        inputs = _synthetic_year_inputs()
+        cal, points = calibrate_and_calculate(inputs)
+        self.assertAlmostEqual(_energy_heat(points), 1_015_600.0, delta=1e-6)
+        self.assertAlmostEqual(_energy_elec(points), 606_700.0, delta=1e-6)
+        self.assertAlmostEqual(cal.calibration_hours, 8760.0, places=10)
+
+    # ---- D-04 -------------------------------------------------------------
+    def test_D04_30_percent_is_annual_share(self):
+        inputs = _synthetic_year_inputs()
+        cal, points = calibrate_and_calculate(inputs)
+        temp_dep_energy = 0.0
+        base_energy = 0.0
+        for inp, p in zip(inputs, points):
+            x = max(0.0, cal.balance_temperature_c - inp.temperature_c)
+            temp_dep_energy += (
+                cal.electricity_coefficient_mw_per_c * x * p.step.duration_h
+            )
+            base_energy += cal.electricity_base_mw * p.step.duration_h
+        self.assertAlmostEqual(
+            temp_dep_energy, 0.30 * 606_700.0, delta=1e-6
+        )
+        self.assertAlmostEqual(
+            base_energy, 0.70 * 606_700.0, delta=1e-6
+        )
+
+    # ---- D-05 -------------------------------------------------------------
+    def test_D05_base_load(self):
+        # One cold hour to make degree_hours > 0; three hours ≥ 17 °C.
+        inputs = _make_inputs([10, 17, 20, 25])
+        _, points = calibrate_and_calculate(
+            inputs, heat_annual_mwh=500.0, heat_base_mw=35.0
+        )
+        for i in (1, 2, 3):
+            self.assertAlmostEqual(
+                points[i].heat_demand_mwth, 35.0, places=10
+            )
+
+    # ---- D-06 -------------------------------------------------------------
+    def test_D06_duration_scaling(self):
+        # 1 h case
+        inputs_1h = _make_inputs([7.0], duration=1.0)
+        _, points_1h = calibrate_and_calculate(
+            inputs_1h, heat_annual_mwh=135.0, heat_base_mw=35.0
+        )
+        # 0.25 h case, same power by construction
+        inputs_025h = _make_inputs([7.0], duration=0.25)
+        _, points_025h = calibrate_and_calculate(
+            inputs_025h, heat_annual_mwh=33.75, heat_base_mw=35.0
+        )
+        self.assertAlmostEqual(
+            points_1h[0].heat_demand_mwth, 135.0, places=10
+        )
+        self.assertAlmostEqual(
+            points_025h[0].heat_demand_mwth, 135.0, places=10
+        )
+        e1 = points_1h[0].heat_demand_mwth * points_1h[0].step.duration_h
+        e025 = (
+            points_025h[0].heat_demand_mwth
+            * points_025h[0].step.duration_h
+        )
+        self.assertAlmostEqual(e1, 135.0, places=10)
+        self.assertAlmostEqual(e025, 33.75, places=10)
+        self.assertAlmostEqual(e025 * 4.0, e1, places=10)
+
+    # ---- D-07 -------------------------------------------------------------
+    def test_D07_missing_temperature(self):
+        step = TimeStep(
+            start_utc=datetime(2026, 1, 1, tzinfo=timezone.utc),
+            duration_h=1.0,
+        )
+        inputs = [
+            HourlyInput(
+                step=step,
+                temperature_c=None,
+                electricity_price_eur_mwh=None,
+            )
+        ]
+        with self.assertRaises(ValueError):
+            calibrate_demand(inputs)
+
+    def test_D07_nan_temperature(self):
+        with self.assertRaises(ValueError):
+            calibrate_demand(_make_inputs([float("nan")]))
+
+    def test_D07_inf_temperature(self):
+        with self.assertRaises(ValueError):
+            calibrate_demand(_make_inputs([float("inf")]))
+
+    def test_D07_negative_duration(self):
+        with self.assertRaises(ValueError):
+            TimeStep(
+                start_utc=datetime(2026, 1, 1, tzinfo=timezone.utc),
+                duration_h=-1.0,
+            )
+
+    def test_D07_duplicate_timestamp(self):
+        t0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        step = TimeStep(start_utc=t0, duration_h=1.0)
+        inputs = [
+            HourlyInput(
+                step=step, temperature_c=5.0,
+                electricity_price_eur_mwh=None,
+            ),
+            HourlyInput(
+                step=step, temperature_c=5.0,
+                electricity_price_eur_mwh=None,
+            ),
+        ]
+        with self.assertRaises(ValueError):
+            calibrate_demand(inputs)
+
+    def test_D07_timestamp_gap(self):
+        t0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        inputs = [
+            HourlyInput(
+                step=TimeStep(start_utc=t0, duration_h=1.0),
+                temperature_c=5.0, electricity_price_eur_mwh=None,
+            ),
+            HourlyInput(
+                step=TimeStep(
+                    start_utc=t0 + timedelta(hours=2), duration_h=1.0
+                ),
+                temperature_c=5.0, electricity_price_eur_mwh=None,
+            ),
+        ]
+        with self.assertRaises(ValueError):
+            calibrate_demand(inputs)
+
+    # ---- D-08 -------------------------------------------------------------
+    def test_D08_determinism(self):
+        inputs = _make_inputs([17, 7, -3, 27])
+        cal1, points1 = calibrate_and_calculate(inputs)
+        cal2, points2 = calibrate_and_calculate(inputs)
+        self.assertEqual(
+            cal1.heat_coefficient_mwth_per_c,
+            cal2.heat_coefficient_mwth_per_c,
+        )
+        self.assertEqual(
+            cal1.electricity_coefficient_mw_per_c,
+            cal2.electricity_coefficient_mw_per_c,
+        )
+        for p1, p2 in zip(points1, points2):
+            self.assertEqual(p1.heat_demand_mwth, p2.heat_demand_mwth)
+            self.assertEqual(
+                p1.electricity_demand_mw, p2.electricity_demand_mw
+            )
+
+    # ---- Contract: calculate_demand reproducibility ----------------------
+    def test_calculate_demand_reproducible(self):
+        inputs = _make_inputs([17, 7, -3, 27])
+        cal, points1 = calibrate_and_calculate(inputs)
+        points2 = calculate_demand(inputs, cal)
+        self.assertEqual(len(points1), len(points2))
+        for p1, p2 in zip(points1, points2):
+            self.assertEqual(p1.heat_demand_mwth, p2.heat_demand_mwth)
+            self.assertEqual(
+                p1.electricity_demand_mw, p2.electricity_demand_mw
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+---
+
+[A]-assumptions (rakentajan päätökset, arkkitehti hyväksyy/korjaa jälkikäteen)
+
+1. Poikkeustyyppi on ValueError kaikissa validointi- ja kalibrointivirheissä, ydintyyppien käytännön mukaisesti. Vaikutus: kutsuja nappaa ValueError; jos myöhemmin tarvitaan erillinen DemandInputError/CalibrationError, tämä on vaihtokohta.
+2. Virheviestit ovat kuvailevia, ei pakollisia merkkijonoja. Vaikutus: testit eivät vertaa viestien sisältöä, vain tyyppiä.
+3. Energiasummat testeissä lasketaan math.fsum:lla kaavan Σ(P × duration_h) mukaisesti. Sopimus käyttää Σ-notaatiota; fsum on testin numeerinen yksityiskohta, ei moduulin rajapinta. Vaikutus: D-03/D-04 kestävät 8 760 termin summan 1e-6 MWh -toleranssilla.
+4. Toleranssi: delta=1e-6 MWh vuosienergioille (sopimus §5 askel 8) ja places=6 tehoille D-01:ssä. Yleistä abs/rel-toleranssia ei ole määritelty — tämä on raja, ei muoto.
+5. calibration_hours = Σ duration_h (ei askelten lukumäärä), koska P_base-kaava edellyttää tätä. Vaikutus: D-06:n 1,25 h:n tapauksessa calibration_hours = 1.25, ei 2.
+6. Tyhjä syöte hylätään ennen jakolaskua. Vaikutus: ValueError("Input sequence is empty").
+7. Järjestys ja jatkuvuus: alut tiukasti kasvavia; toleranssi 1e-6 s datetime-aritmetiikassa. Duplikaatti ja aukko erotetaan virheviesteissä. Vaikutus: D-07:n duplikaatti- ja aukkotestit erottuvat toisistaan viestitasolla, mutta molemmat nostavat ValueError.
+8. calculate_demand validoi syötteen uudelleen eikä luota kalibrointiin. Vaikutus: calibrate_and_calculate validoi kahdesti; pieni suorituskyynnikustannus, mutta tulevat eri vuoden syötteet kalibrointia vasten ovat turvallisia.
+9. calibrate_and_calculate toistaa calibrate_demand-parametrit ja palauttaa (DemandCalibration, list[DemandPoint]). Vaikutus: ei uutta nimeämiskäytäntöä; kutsuja voi valita kumman tahansa.
+10. DemandPoint käyttää litistettyjä kenttiä (heat_demand_mwth, electricity_demand_mw) sopimuksen §4 mukaisesti, ei sisäistä Demand-kenttää. Vaikutus: Demand-ydintyyppiä ei käytetä tässä moduulissa.
+11. DemandCalibration.provenance on MappingProxyType, avaimet vastaavat parametrien nimiä. Vaikutus: jäädytetty rakenne, ei mutatoitavissa.
+12. Oletusarvojen provenienssi: [O] 1 015 600 MWh:lle ja 606 700 MWh:lle, [A] 35 MW:lle, 30 %:lle ja 17 °C:lle; kuvaukset viittaavat S1-syotteet.md:hen. Vaikutus: en ole tarkistanut S1-syotteet.md:n sisältöä — jos tiedosto ei ole PR #18:ssa, provenienssiviittaus on korjattava ennen tuotantokäyttöä.
+13. Yliajot saavat geneerisen [A]-provenienssin ("Rakentajan yliajo…"), joka pyytää tarkistamaan lähteen. Vaikutus: D-01:n kaltaiset pienennetyt testiarvot eivät peri [O]-luokkaa virheellisesti.
+14. electricity_temperature_share validoidaan [0, 1]. Vaikutus: estää negatiivisen P_base:n ennen kuin DemandPoint hylkäisi sen epäselvällä virheellä.
+15. malli/demand/__init__.py luodaan tyhjänä. Vaikutus: from demand.temperature_demand import … toimii, vaikka malli/core/ nojaisi PEP 420 -nimiavaruuspaketteihin (kuten test_core_types.py jo tekee).
+16. Testit käyttävät unittest-kehystä kuten test_core_types.py. Vaikutus: ei uutta riippuvuutta (ei pytest).
+17. D-03/D-04 käyttävät synteettistä sinivuosifikuuria (8 760 × 1 h, 5 + 20·sin(2π i/n) °C). Vaikutus: fiksuuri on eksplisiittisesti merkitty synteettiseksi, ei sääaineistoksi. Oikea kalibrointivuosi ja lähdesarja jäävät sopimuksen ulkopuolelle.
+18. DemandPoint.__post_init__ hylkää negatiiviset tehot. Vaikutus: puolustuksellinen; kaavojen mukaan negatiivisia ei pitäisi syntyä.
+19. Syötteet pakotetaan listaksi funktioiden alussa (inputs = list(inputs)). Vaikutus: generaattorit toimivat, vaikka tyyppivihje on Sequence.
+20. Ei uusia provenienssi- tai poikkeusluokkia. Käytetään core.types.Provenance ja ValueError.
+
+---
+
+Testiajo ja ympäristö
+
+En voi suorittaa koodia tässä istunnossa. Testit on ajettava erikseen.
+
+· Komento: cd malli && python -m unittest demand.test_demand -v
+· Vaihtoehtoinen: cd malli && python -m unittest discover -s demand -p 'test_*.py' -v
+· Ympäristö: Python 3.3+ (namespace packages tai malli/core/__init__.py), pelkkä standardikirjasto. malli/ on sys.path:n juuri, kuten test_core_types.py jo edellyttää.
+· Odotettu tulos: 15 testimetodia (D-01, D-02, D-03, D-04, D-05, D-06, D-07 × 6, D-08, test_calculate_demand_reproducible) — kaikki läpi.
+· Jos jokin kaatuu: kirjaa testin nimi, poikkeus ja se [A]-oletus, johon kaatuminen osuu. Korjaan seuraavassa iteraatiossa. Todennäköisimmät riskikohdat: D-03/D-04:n 1e-6-toleranssi (oletus 3) ja D-06:n konstruktio (oletus 9).
+
+En palauta uutta kysymyslistaa. Kaikki ratkaisemattomat tekniset yksityiskohdat on kirjattu yllä [A]-oletuksina.
