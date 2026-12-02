@@ -13,6 +13,7 @@ Vain Pythonin vakiokirjasto.
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import hashlib
 import io
@@ -76,7 +77,7 @@ HEX64 = re.compile(r"^[0-9a-f]{64}$")
 OPAS_VIITE = re.compile(r"^PROXYOPAS\.md#([A-Za-z0-9_-]+)@(\S+)$")
 KENTTANIMI = re.compile(r"^[a-z_]{1,40}$")
 LUKU = re.compile(r"^-?\d+(\.\d+)?$")
-AINEISTO_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")  # [A] rakentaja, ks. era5_tuntisarja.py
+AINEISTO_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")  # käytetään fullmatchilla (sopimus §3.3)
 
 FINGRID = "aci-fingrid-proxy"
 NVE = "aci-nve-proxy"
@@ -141,6 +142,17 @@ def on_int(x) -> bool:
 
 def kanoninen(obj) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def ehdokas_tiiviste(rivi: dict) -> str:
+    """Sopimus §4.3: rivin kanoninen tiiviste ilman ihmisen täydennettäviä kenttiä."""
+    c = copy.deepcopy(rivi)
+    c.pop("ihmistarkastus", None)
+    a = c.get("ajotodiste")
+    if isinstance(a, dict):
+        a.pop("pr", None)
+        a.pop("ehdokas_sha256", None)
+    return hashlib.sha256(kanoninen(c).encode("utf-8")).hexdigest()
 
 
 def sha256_tiedosto(polku: str) -> str:
@@ -296,18 +308,31 @@ def tarkista_objekti(obj, sallitut, nimi, n, v, polku) -> bool:
     return ok
 
 
-def tarkista_tarkastus(it, laji, loppu, tila, nimi, n, v):
+def tarkista_tarkastus(it, laji, ymp, loppu, tila, vaihe, nimi, n, v):
     if not tarkista_objekti(it, TARKASTUS_KENTAT, nimi, n, v, "ihmistarkastus"):
         return
+    tyhjat = [k for k in TARKASTUS_KENTAT if it[k] is None]
+    if laji == "umm-tapahtuma":
+        tyhjat = [k for k in tyhjat if k != "runko_ja_ansat"]
+        if len(tyhjat) == 3:
+            v.lisaa("E-IHMISTARKASTUS-ODOTTAA", nimi, n, "UMM-rivillä ei ole odottavaa tilaa")
+            return
+    elif len(tyhjat) == len(TARKASTUS_KENTAT):
+        if not (vaihe == "actions-ehdokas" and ymp == "actions"):
+            v.lisaa("E-IHMISTARKASTUS-ODOTTAA", nimi, n, "ihmistarkastus odottaa")
+        return
+    if tyhjat:
+        v.lisaa("E-IHMISTARKASTUS", nimi, n, "ihmistarkastus osittain täytetty")
+        return
     if not isinstance(it["tarkistaja"], str) or not it["tarkistaja"].strip():
-        v.lisaa("E-TARKASTUS", nimi, n, "ihmistarkastus.tarkistaja")
+        v.lisaa("E-IHMISTARKASTUS", nimi, n, "ihmistarkastus.tarkistaja")
     t = aika(it["aika_utc"])
     if t is None:
         v.lisaa("E-AIKA", nimi, n, "ihmistarkastus.aika_utc")
     elif loppu is not None and t < loppu:
-        v.lisaa("E-TARKASTUS", nimi, n, "ihmistarkastus ennen haun loppua")
+        v.lisaa("E-IHMISTARKASTUS-AIKA", nimi, n, "ihmistarkastus ennen haun loppua")
     if it["julkaisu_ja_salaisuus"] is not True:
-        v.lisaa("E-TARKASTUS", nimi, n, "julkaisu_ja_salaisuus ei true")
+        v.lisaa("E-IHMISTARKASTUS", nimi, n, "julkaisu_ja_salaisuus ei true")
     rja = it["runko_ja_ansat"]
     if laji == "umm-tapahtuma":
         if rja is not None:
@@ -316,7 +341,7 @@ def tarkista_tarkastus(it, laji, loppu, tila, nimi, n, v):
         if not isinstance(rja, bool):
             v.lisaa("E-TYYPPI", nimi, n, "runko_ja_ansat ei totuusarvo")
         elif tila == "ok" and rja is not True:
-            v.lisaa("E-TARKASTUS", nimi, n, "onnistunut haku: runko_ja_ansat ei true")
+            v.lisaa("E-IHMISTARKASTUS", nimi, n, "onnistunut haku: runko_ja_ansat ei true")
 
 
 def era5_paivat(par) -> float | None:
@@ -347,7 +372,7 @@ def yritys_onnistui(y) -> bool:
     return on_int(y.get("http_tila")) and 200 <= y["http_tila"] < 300 and y.get("runko") == "ok"
 
 
-def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, v) -> dict | None:
+def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, vaihe, v) -> dict | None:
     """Rivikohtaiset tarkistukset. Palauttaa ristiintarkistusten tiedot tai None."""
     for k in ("tarkoitus",):
         if not isinstance(r[k], str) or not r[k].strip():
@@ -453,8 +478,11 @@ def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, v) -> dict | None:
             v.lisaa("E-UUDELLEENHAKU", nimi, n, "uudelleenhaku")
 
     tulos = r["tulos"]
-    if tarkista_objekti(tulos, ("tyyppi", "paikannin", "sha256"), nimi, n, v, "tulos"):
+    if tarkista_objekti(tulos, ("tyyppi", "paikannin", "sha256", "manifesti_sha256"), nimi, n, v, "tulos"):
         t = tulos["tyyppi"]
+        ms = tulos["manifesti_sha256"]
+        if ms is not None and not (isinstance(ms, str) and HEX64.match(ms)):
+            v.lisaa("E-TULOS", nimi, n, "manifesti_sha256 muoto")
         if t == "repo-polku":
             if not isinstance(tulos["sha256"], str) or not HEX64.match(tulos["sha256"]):
                 v.lisaa("E-TULOS", nimi, n, "repo-polku vaatii sha256:n")
@@ -481,8 +509,16 @@ def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, v) -> dict | None:
         v.lisaa("E-OPAS-VIITE", nimi, n, "opas_viite")
 
     at = r["ajotodiste"]
-    if tarkista_objekti(at, ("actions_run_id", "actions_run_attempt", "pr"), nimi, n, v, "ajotodiste"):
-        rid, att, pr = at["actions_run_id"], at["actions_run_attempt"], at["pr"]
+    if tarkista_objekti(at, ("actions_run_id", "actions_run_attempt", "pr", "ehdokas_sha256"),
+                        nimi, n, v, "ajotodiste"):
+        rid, att, pr, eh = at["actions_run_id"], at["actions_run_attempt"], at["pr"], at["ehdokas_sha256"]
+        if ymp == "actions":
+            if not (isinstance(eh, str) and HEX64.match(eh)) or eh != ehdokas_tiiviste(r):
+                v.lisaa("E-EHDOKAS-TIIVISTE", nimi, n, "ehdokasrivin tiiviste puuttuu tai ei täsmää")
+            if vaihe == "lopullinen" and not (isinstance(pr, str) and pr.strip()):
+                v.lisaa("E-TODISTE", nimi, n, "lopullinen Actions-rivi vaatii PR-viitteen")
+        elif eh is not None:
+            v.lisaa("E-TODISTE", nimi, n, "työtila: ehdokas_sha256 null")
         if ymp == "actions":
             if not (isinstance(rid, str) and rid.isdigit()) or not (on_int(att) and att >= 1):
                 v.lisaa("E-TODISTE", nimi, n, "Actions: run id ja attempt pakollisia")
@@ -515,7 +551,7 @@ def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, v) -> dict | None:
     if proxy == NVE and isinstance(pyynto, dict) and isinstance(pyynto.get("reitti"), str) \
             and pyynto["reitti"].startswith("/era5"):
         paivat = era5_paivat(par)
-        if paivat is None or paivat > 400:
+        if paivat is None or paivat < 1 or paivat > 400:
             v.lisaa("E-ERA5-IKKUNA", nimi, n, "ERA5-ikkuna puuttuu tai yli 400 vrk")
     if proxy == VTV:
         if r["raskas"] is True:
@@ -531,11 +567,14 @@ def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, v) -> dict | None:
     return {
         "n": n, "proxy": proxy, "alku": alku, "loppu": loppu, "tila": tila,
         "avain": kanoninen({"kohde": kohde, "pyynto": pyynto}),
+        "tulos": tulos if isinstance(tulos, dict) else {},
+        "era5": proxy == NVE and isinstance(pyynto, dict) and isinstance(pyynto.get("reitti"), str)
+                and pyynto["reitti"].startswith("/era5"),
         "uudelleenhaku": uh if isinstance(uh, dict) else None,
     }
 
 
-def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, v) -> set[str]:
+def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, vaihe, v) -> dict[str, dict]:
     rivit = lue_loki(lokipolku, lokinimi, v)
     idt: dict[str, int] = {}
     julkiset = []
@@ -575,10 +614,11 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, v) -> set[str]:
             v.lisaa("E-ENUM", lokinimi, n, "ymparisto")
         if not isinstance(r["tekija"], str) or not r["tekija"].strip():
             v.lisaa("E-TYYPPI", lokinimi, n, "tekija")
-        tarkista_tarkastus(r["ihmistarkastus"], laji, loppu, r.get("tila"), lokinimi, n, v)
+        tarkista_tarkastus(r["ihmistarkastus"], laji, r["ymparisto"], loppu, r.get("tila"), vaihe,
+                           lokinimi, n, v)
         if laji == "julkinen-haku":
             try:
-                tieto = tarkista_julkinen(r, n, lokinimi, juuri, katalogi, osiot, v)
+                tieto = tarkista_julkinen(r, n, lokinimi, juuri, katalogi, osiot, vaihe, v)
             except (TypeError, AttributeError, KeyError, ValueError):
                 v.lisaa("E-TYYPPI", lokinimi, n, "odottamaton arvon tyyppi")
                 tieto = None
@@ -614,7 +654,11 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, v) -> set[str]:
                 v.lisaa("E-PARALLELLI", lokinimi, s["n"], "saman proxyn haut päällekkäin")
             if proxy == FINGRID and (s["alku"] - e["loppu"]).total_seconds() < 1.8:
                 v.lisaa("E-FINGRID-VALI", lokinimi, s["n"], "alle 1,8 s edellisestä Fingrid-hausta")
-    return set(idt)
+    tiedot = {hid: {} for hid in idt}
+    for t in julkiset:
+        if isinstance(t.get("haku_id"), str):
+            tiedot[t["haku_id"]] = t
+    return tiedot
 
 
 # ---------------------------------------------------------------- syötemanifestit
@@ -691,8 +735,11 @@ def tarkista_manifesti(juuri, syotedir, tiedosto, idt, v):
             ok = False
     if not ok:
         return
-    if m["skeema"] != SYOTE_SKEEMA or not isinstance(m["aineisto_id"], str) \
-            or not AINEISTO_ID.match(m["aineisto_id"]) or m["aineisto_id"] != tiedosto[:-5] or m["aikaleima"] != "UTC" \
+    if not isinstance(m["aineisto_id"], str) or not AINEISTO_ID.fullmatch(m["aineisto_id"]) \
+            or m["aineisto_id"] != tiedosto[:-5]:
+        v.lisaa("E-SYOTE-ID", nimi, 0, "aineisto_id muoto tai tiedostonimi")
+        return
+    if m["skeema"] != SYOTE_SKEEMA or m["aikaleima"] != "UTC" \
             or not on_int(m["vali_sekuntia"]) or m["vali_sekuntia"] <= 0 \
             or not on_int(m["rivit"]) or m["rivit"] < 0 \
             or m["kattavuus"] not in ("jatkuva-vali", "kalibrointivuosi") \
@@ -703,8 +750,12 @@ def tarkista_manifesti(juuri, syotedir, tiedosto, idt, v):
     if a is None or l is None or l < a:
         v.lisaa("E-AIKA", nimi, 0, "alku_utc/loppu_utc")
         return
-    if m["haku_id"] not in idt:
+    rivi = idt.get(m["haku_id"]) if isinstance(m["haku_id"], str) else None
+    if rivi is None:
         v.lisaa("E-SYOTE-HAKULINKKI", nimi, 0, "haku_id ei löydy hakulokista")
+        rivi = {}
+    if rivi.get("era5") and (l - a) > timedelta(days=400):
+        v.lisaa("E-ERA5-IKKUNA", nimi, 0, "ERA5-manifestin väli yli 400 vrk")
 
     pr = m["provenienssi"]
     if not isinstance(pr, dict) or set(pr) != set(PROVENIENSSI_KENTAT):
@@ -745,6 +796,16 @@ def tarkista_manifesti(juuri, syotedir, tiedosto, idt, v):
         return
     if not isinstance(m["sha256"], str) or not HEX64.match(m["sha256"]) or sha256_tiedosto(polku) != m["sha256"]:
         v.lisaa("E-SYOTE-SHA256", nimi, 0, "tiiviste puuttuu tai ei täsmää")
+    if rivi:
+        tulos = rivi.get("tulos", {})
+        odotettu = os.path.relpath(polku, juuri).replace(os.sep, "/")
+        if tulos.get("tyyppi") == "actions-ajo":
+            v.lisaa("E-TULOS-TYYPPI", nimi, 0, "manifestin repo-data ja actions-ajo-tyyppi")
+        elif tulos.get("tyyppi") != "repo-polku" or tulos.get("paikannin") != odotettu \
+                or tulos.get("sha256") != m["sha256"] or not tulos.get("manifesti_sha256"):
+            v.lisaa("E-SYOTE-HAKULINKKI", nimi, 0, "lokirivin tulos ei vastaa manifestia")
+        elif tulos["manifesti_sha256"] != sha256_tiedosto(os.path.join(syotedir, tiedosto)):
+            v.lisaa("E-TULOS-SHA256", nimi, 0, "manifestin tiiviste ei vastaa lokiriviä")
     tarkista_csv(polku, os.path.relpath(polku, juuri).replace(os.sep, "/"), m, v)
 
 
@@ -765,6 +826,7 @@ def aja(argv=None, ulos=None) -> int:
     ap.add_argument("--repo-juuri", required=True)
     ap.add_argument("--loki")
     ap.add_argument("--syotteet")
+    ap.add_argument("--vaihe", choices=("lopullinen", "actions-ehdokas"), default="lopullinen")
     try:
         a = ap.parse_args(argv)
     except SystemExit:
@@ -785,7 +847,7 @@ def aja(argv=None, ulos=None) -> int:
             return 2
         katalogi = lue_katalogi(juuri, v)
         osiot = lue_opas(juuri, katalogi, v)
-        idt = tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, v)
+        idt = tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, a.vaihe, v)
         tarkista_syotteet(juuri, syotedir, idt, v)
     except OSError:
         print("KÄYTTÖVIRHE tiedoston luku epäonnistui", file=sys.stderr)

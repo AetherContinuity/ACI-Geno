@@ -6,6 +6,7 @@ Ajo: python3 -m unittest discover -s tieto/tests -v
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
 import io
@@ -61,10 +62,11 @@ B = {
     "valmis_haku": {"tarkistettu": True, "viitteet": [],
                     "perustelu": "Synteettinen testi, ei todellista aineistotarvetta"},
     "uudelleenhaku": None,
-    "tulos": {"tyyppi": "actions-ajo", "paikannin": "100/1", "sha256": None},
+    "tulos": {"tyyppi": "actions-ajo", "paikannin": "100/1", "sha256": None, "manifesti_sha256": None},
     "opas_viite": "PROXYOPAS.md#aci-nve-proxy@SYNTEETTINEN",
     "kuivaharjoitus": False,
-    "ajotodiste": {"actions_run_id": "100", "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN"},
+    "ajotodiste": {"actions_run_id": "100", "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN",
+                   "ehdokas_sha256": "AUTO"},
     "ihmistarkastus": {"tarkistaja": "synteettinen-tarkastaja", "aika_utc": "2026-12-03T10:00:02Z",
                        "runko_ja_ansat": True, "julkaisu_ja_salaisuus": True},
 }
@@ -82,6 +84,15 @@ U = {
 }
 
 KANARIA = "UMM-SALAINEN-SISALTO"
+
+
+def sinetoi(r):
+    """Testiapuri: korvaa ehdokas_sha256-arvon "AUTO" rivin oikealla tiivisteellä (sopimus §4.3)."""
+    if isinstance(r, dict) and isinstance(r.get("ajotodiste"), dict) \
+            and r["ajotodiste"].get("ehdokas_sha256") == "AUTO":
+        r = copy.deepcopy(r)
+        r["ajotodiste"]["ehdokas_sha256"] = vt.ehdokas_tiiviste(r)
+    return r
 
 
 def b(**muutokset):
@@ -129,6 +140,7 @@ class Pohja(unittest.TestCase):
             f.write(teksti)
 
     def loki(self, rivit):
+        rivit = [sinetoi(r) for r in rivit]
         self.kirjoita("tieto/loki/haut.jsonl", "".join(
             (r if isinstance(r, str) else rivi(r)) + "\n" for r in rivit))
 
@@ -157,8 +169,9 @@ def fingrid(haku_id="actions:200:1", alku="2026-12-03T12:00:00.0Z", loppu="2026-
           kohde={"lahde": "Fingrid", "proxy": "aci-fingrid-proxy"},
           pyynto={"menetelma": "GET", "reitti": "/", "parametrit": par, "post_runko": None},
           opas_viite="PROXYOPAS.md#aci-fingrid-proxy@SYNTEETTINEN",
-          ajotodiste={"actions_run_id": run, "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN"},
-          tulos={"tyyppi": "actions-ajo", "paikannin": f"{run}/1", "sha256": None})
+          ajotodiste={"actions_run_id": run, "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN",
+                      "ehdokas_sha256": "AUTO"},
+          tulos={"tyyppi": "actions-ajo", "paikannin": f"{run}/1", "sha256": None, "manifesti_sha256": None})
     r["yritykset"] = yritykset or [{"jarjestys": 1, "alku_utc": alku, "loppu_utc": loppu,
                                     "http_tila": 200, "runko": "ok", "virhe_luokka": None}]
     r["ihmistarkastus"]["aika_utc"] = "2026-12-03T13:00:00Z"
@@ -171,8 +184,9 @@ def vtv(haku_id, run, alku, loppu, yritykset=None, raskas=False, uudelleenhaku=N
           kohde={"lahde": "VTV", "proxy": "aci-avoimuus-proxy"},
           pyynto={"menetelma": "GET", "reitti": "/", "parametrit": {"r": "terms_all"}, "post_runko": None},
           opas_viite="PROXYOPAS.md#aci-avoimuus-proxy@SYNTEETTINEN",
-          ajotodiste={"actions_run_id": run, "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN"},
-          tulos={"tyyppi": "actions-ajo", "paikannin": f"{run}/1", "sha256": None})
+          ajotodiste={"actions_run_id": run, "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN",
+                      "ehdokas_sha256": "AUTO"},
+          tulos={"tyyppi": "actions-ajo", "paikannin": f"{run}/1", "sha256": None, "manifesti_sha256": None})
     r["yritykset"] = yritykset or [{"jarjestys": 1, "alku_utc": alku, "loppu_utc": loppu,
                                     "http_tila": 200, "runko": "ok", "virhe_luokka": None}]
     r["ihmistarkastus"]["aika_utc"] = "2027-02-01T00:00:00Z"
@@ -222,7 +236,7 @@ class LokiTestit(Pohja):
 
     def test_T09_umm_tulos(self):
         r = copy.deepcopy(U)
-        r["tulos"] = {"tyyppi": "repo-polku", "paikannin": "tieto/umm.csv", "sha256": None}
+        r["tulos"] = {"tyyppi": "repo-polku", "paikannin": "tieto/umm.csv", "sha256": None, "manifesti_sha256": None}
         self.loki([r])
         alkuperainen_open = open
         avatut = []
@@ -253,15 +267,17 @@ class LokiTestit(Pohja):
 
     def test_T12_tyotila_nve(self):
         r = b(haku_id="tyotila:claude:1", ymparisto="tyotila",
-              ajotodiste={"actions_run_id": None, "actions_run_attempt": None, "pr": "PR-SYNTEETTINEN"},
-              tulos={"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None})
+              ajotodiste={"actions_run_id": None, "actions_run_attempt": None, "pr": "PR-SYNTEETTINEN",
+                          "ehdokas_sha256": None},
+              tulos={"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None, "manifesti_sha256": None})
         self.loki([r])
         self.hyvaksytty()
 
     def test_T13_tyotila_suora(self):
         r = b(haku_id="tyotila:claude:1", ymparisto="tyotila", kohde={"lahde": "FMI", "proxy": None},
-              ajotodiste={"actions_run_id": None, "actions_run_attempt": None, "pr": "PR-SYNTEETTINEN"},
-              tulos={"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None},
+              ajotodiste={"actions_run_id": None, "actions_run_attempt": None, "pr": "PR-SYNTEETTINEN",
+                          "ehdokas_sha256": None},
+              tulos={"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None, "manifesti_sha256": None},
               opas_viite="PROXYOPAS.md#aci-nve-proxy@SYNTEETTINEN")
         self.loki([r])
         self.hylatty("E-YMPARISTO")
@@ -330,8 +346,9 @@ class LokiTestit(Pohja):
 
     def test_T21_rinnakkaiset(self):
         toinen = b(haku_id="actions:101:1",
-                   ajotodiste={"actions_run_id": "101", "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN"},
-                   tulos={"tyyppi": "actions-ajo", "paikannin": "101/1", "sha256": None},
+                   ajotodiste={"actions_run_id": "101", "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN",
+                               "ehdokas_sha256": "AUTO"},
+                   tulos={"tyyppi": "actions-ajo", "paikannin": "101/1", "sha256": None, "manifesti_sha256": None},
                    alku_utc="2026-12-03T10:00:00.5Z", loppu_utc="2026-12-03T10:00:01.5Z")
         toinen["pyynto"]["parametrit"]["lat"] = 60.17
         toinen["yritykset"][0].update(alku_utc="2026-12-03T10:00:00.5Z", loppu_utc="2026-12-03T10:00:01.5Z")
@@ -346,8 +363,9 @@ class LokiTestit(Pohja):
 
     def test_T23_uudelleenhaku(self):
         toinen = b(haku_id="actions:101:1", alku_utc="2026-12-03T10:05:00Z", loppu_utc="2026-12-03T10:05:01Z",
-                   ajotodiste={"actions_run_id": "101", "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN"},
-                   tulos={"tyyppi": "actions-ajo", "paikannin": "101/1", "sha256": None})
+                   ajotodiste={"actions_run_id": "101", "actions_run_attempt": 1, "pr": "PR-SYNTEETTINEN",
+                               "ehdokas_sha256": "AUTO"},
+                   tulos={"tyyppi": "actions-ajo", "paikannin": "101/1", "sha256": None, "manifesti_sha256": None})
         toinen["yritykset"][0].update(alku_utc="2026-12-03T10:05:00Z", loppu_utc="2026-12-03T10:05:01Z")
         toinen["ihmistarkastus"]["aika_utc"] = "2026-12-03T10:06:00Z"
         self.loki([B, toinen])
@@ -380,7 +398,8 @@ class LokiTestit(Pohja):
 
     def test_T27_kuivaharjoitus_ilman_pr(self):
         self.loki([b(kuivaharjoitus=True,
-                     ajotodiste={"actions_run_id": "100", "actions_run_attempt": 1, "pr": None})])
+                     ajotodiste={"actions_run_id": "100", "actions_run_attempt": 1, "pr": None,
+                                 "ehdokas_sha256": "AUTO"})])
         self.hylatty("E-TODISTE")
 
     def test_T28_tuntematon_proxy(self):
@@ -435,8 +454,10 @@ class SyoteTestit(Pohja):
         rivit = csv.count("\n") - 1
         m = manifesti(sha, rivit=rivit)
         m.update(muutokset)
-        self.kirjoita("tieto/syotteet/synteettinen.json", json.dumps(m, ensure_ascii=False))
-        r = b(tulos={"tyyppi": "repo-polku", "paikannin": "tieto/syotteet/synteettinen.csv", "sha256": sha})
+        mt = json.dumps(m, ensure_ascii=False).encode("utf-8")
+        self.kirjoita("tieto/syotteet/synteettinen.json", mt, binaari=True)
+        r = b(tulos={"tyyppi": "repo-polku", "paikannin": "tieto/syotteet/synteettinen.csv", "sha256": sha,
+                     "manifesti_sha256": hashlib.sha256(mt).hexdigest()})
         self.loki([r])
         return m
 
@@ -487,7 +508,8 @@ class SyoteTestit(Pohja):
     def test_T38_tulospolku(self):
         for paikannin in ("tieto/syotteet/puuttuu.csv", "../ulkopuolella.csv"):
             with self.subTest(paikannin):
-                r = b(tulos={"tyyppi": "repo-polku", "paikannin": paikannin, "sha256": "0" * 64})
+                r = b(tulos={"tyyppi": "repo-polku", "paikannin": paikannin, "sha256": "0" * 64,
+                             "manifesti_sha256": None})
                 self.loki([r])
                 self.hylatty("E-TULOS-POLKU")
 
@@ -522,7 +544,7 @@ if __name__ == "__main__":
 
 
 import era5_tuntisarja as et  # noqa: E402
-from datetime import date  # noqa: E402
+from datetime import date, datetime, timedelta, timezone  # noqa: E402
 
 FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "era5_synteettinen.json")
 
@@ -592,26 +614,258 @@ class TyyppiKestavyysTestit(Pohja):
                     self.assertIn(self.aja(), (0, 1), (polku, arvo))
 
 
-class Era5PolkuTestit(Pohja):
-    """ChatGPT:n tarkastuslöydös T-01: aineisto_id ei saa johtaa syötehakemiston ulkopuolelle."""
+def era5_vastaus(url):
+    """Synteettinen proxyvastaus pyynnön päivämääristä (end sisältyy)."""
+    from urllib.parse import parse_qs, urlparse
+    from datetime import datetime as _dt, timedelta as _td
+    q = parse_qs(urlparse(url).query)
+    a = _dt.strptime(q["start"][0], "%Y-%m-%d")
+    tunnit = ((_dt.strptime(q["end"][0], "%Y-%m-%d") - a).days + 1) * 24
+    ajat = [(a + _td(hours=h)).strftime("%Y-%m-%dT%H:%M") for h in range(tunnit)]
+    return json.dumps({"source": "synteettinen", "n": tunnit, "time": ajat,
+                       "temperature_2m": [round(-5 + 0.1 * (h % 24), 1) for h in range(tunnit)]}).encode()
 
-    def aja_keraaja(self, aid):
-        vanha = dict(os.environ)
-        os.environ.update(GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")
+
+class KeraajaPohja(Pohja):
+    def keraa(self, aid="kuopio", alku="2024-12-31", loppu="2025-01-02"):
+        self.kutsut = []
+
+        def tupla(url):
+            self.kutsut.append(url)
+            return 200, era5_vastaus(url)
+        vanha_hae, vanha_env = et.hae, dict(os.environ)
+        et.hae = tupla
+        os.environ.update(GITHUB_RUN_ID="700", GITHUB_RUN_ATTEMPT="1", GITHUB_SHA="0" * 40)
         try:
-            return et.main(["--alku", "2024-01-01", "--loppu", "2024-01-02", "--aineisto-id", aid,
-                            "--kattavuus", "jatkuva-vali", "--tarkistaja", "t", "--repo-juuri", self.juuri])
+            with contextlib.redirect_stdout(io.StringIO()):
+                return et.main(["--alku", alku, "--loppu", loppu, f"--aineisto-id={aid}",
+                                "--kattavuus", "jatkuva-vali", "--repo-juuri", self.juuri])
         finally:
+            et.hae = vanha_hae
             os.environ.clear()
-            os.environ.update(vanha)
+            os.environ.update(vanha_env)
 
-    def test_polkuhyokkays_hylataan_ennen_hakua(self):
-        for aid in ("../x", "/tmp/x", "a/b", "", "A", "x" * 65):
-            with self.subTest(aid=aid):
-                self.assertEqual(self.aja_keraaja(aid), 2)
+    def aja_vaihe(self, vaihe):
+        ulos = io.StringIO()
+        koodi = vt.aja(["--repo-juuri", self.juuri, "--vaihe", vaihe], ulos=ulos)
+        self.tuloste = ulos.getvalue()
+        return koodi
 
-    def test_olemassa_olevaa_ei_ylikirjoiteta(self):
-        self.kirjoita("tieto/syotteet/olemassa.csv", "x")
-        self.assertEqual(self.aja_keraaja("olemassa"), 2)
-        with open(os.path.join(self.juuri, "tieto", "syotteet", "olemassa.csv")) as f:
-            self.assertEqual(f.read(), "x")
+    def lue_rivi(self):
+        with open(os.path.join(self.juuri, "tieto/loki/haut.jsonl"), encoding="utf-8") as f:
+            return json.loads(f.read().splitlines()[-1])
+
+    def viimeistele(self, rivi, **muutokset):
+        r = copy.deepcopy(rivi)
+        r["ihmistarkastus"] = {"tarkistaja": "synteettinen-tarkastaja", "aika_utc": "2099-01-01T00:00:00Z",
+                               "runko_ja_ansat": True, "julkaisu_ja_salaisuus": True}
+        r["ajotodiste"]["pr"] = "PR-SYNTEETTINEN"
+        for k, val in muutokset.items():
+            r[k] = val
+        return r
+
+
+class V011Testit(KeraajaPohja):
+    """Sopimus v0.1.1: T-41…T-52."""
+
+    def test_T41_repojuuri(self):
+        self.kirjoita("tn-025-scenario-lab/tieto/proxyt.json", "{rikki")
+        self.kirjoita("tn-025-scenario-lab/tieto/loki/haut.jsonl", "{rikki\n")
+        self.loki([B])
+        self.hyvaksytty()
+
+    def test_T42_julkaisu(self):
+        sy = SyoteTestit("test_T30_kelvollinen_syote")
+        sy.juuri, sy.kirjoita, sy.loki = self.juuri, self.kirjoita, self.loki
+        perus = manifesti(None)["julkaisu"]
+        virheelliset = [
+            {k: v for k, v in perus.items() if k != "luokka"},
+            {k: v for k, v in perus.items() if k != "lahdeviite"},
+            {k: v for k, v in perus.items() if k != "lisenssi"},
+            dict(perus, lahdeviite="   "), dict(perus, lisenssi=""), dict(perus, luokka="salainen"),
+            dict(perus, luokka="ei-julkaistu"),
+        ]
+        for ju in virheelliset:
+            with self.subTest(ju=ju):
+                SyoteTestit.syote(sy, julkaisu=ju)
+                self.hylatty("E-SYOTE-JULKAISU")
+        for luokka in ("julkinen", "kooste"):
+            SyoteTestit.syote(sy, julkaisu=dict(perus, luokka=luokka))
+            self.hyvaksytty()
+
+    def test_T43_keraajan_paivat(self):
+        self.assertEqual(self.keraa(), 0)
+        self.assertEqual(len(self.kutsut), 1)
+        self.assertIn("start=2024-12-31", self.kutsut[0])
+        self.assertIn("end=2025-01-01", self.kutsut[0])
+        with open(os.path.join(self.juuri, "tieto/syotteet/kuopio.csv")) as f:
+            self.assertEqual(len(f.read().splitlines()) - 1, 48)
+        with open(os.path.join(self.juuri, "tieto/syotteet/kuopio.json")) as f:
+            m = json.load(f)
+        self.assertEqual((m["alku_utc"], m["loppu_utc"]), ("2024-12-31T00:00:00Z", "2025-01-02T00:00:00Z"))
+
+    def test_T44_era5_rajat(self):
+        for start, end, ok in (("2025-01-01", "2026-02-04", True), ("2025-01-01", "2026-02-05", False),
+                               ("2025-01-02", "2025-01-01", False)):
+            with self.subTest(start=start, end=end):
+                r = b()
+                r["pyynto"]["parametrit"].update(start=start, end=end)
+                self.loki([r])
+                if ok:
+                    self.hyvaksytty()
+                else:
+                    self.hylatty("E-ERA5-IKKUNA")
+        for paivat, ok in ((400, True), (401, False)):
+            with self.subTest(manifestipaivat=paivat):
+                ajat = [datetime(2024, 1, 1, tzinfo=timezone.utc) + timedelta(hours=h) for h in range(paivat * 24)]
+                csv = "aika_utc,lampotila_c\n" + "".join(t.strftime("%Y-%m-%dT%H:%M:%SZ") + ",1.0\n" for t in ajat)
+                loppu = (ajat[-1] + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                sy = SyoteTestit("test_T30_kelvollinen_syote")
+                sy.juuri, sy.kirjoita, sy.loki = self.juuri, self.kirjoita, self.loki
+                SyoteTestit.syote(sy, csv=csv, loppu_utc=loppu)
+                if ok:
+                    self.hyvaksytty()
+                else:
+                    self.hylatty("E-ERA5-IKKUNA")
+
+    def test_T45_ds105(self):
+        par = {"ds": 105, "start": "2026-01-01T00:00:00Z", "end": "2026-01-01T01:00:00Z", "size": 2}
+        for tarkoitus in ("Spot-hinta", "Kulutuksen vertailu"):
+            with self.subTest(tarkoitus=tarkoitus):
+                r = fingrid(parametrit=par)
+                r["tarkoitus"] = tarkoitus
+                self.loki([r])
+                self.hylatty("E-FINGRID-DS105")
+
+    def test_T46_tunnisteet(self):
+        for aid in ("", "A", "-a", "_a", "a/b", "a.b", "x" * 65, "abc\n", "../x"):
+            with self.subTest(keraaja=aid):
+                self.assertEqual(self.keraa(aid=aid), 2)
+                self.assertEqual(self.kutsut, [])
+        for aid in ("A", "-a", "a.b", "x" * 65, "abc\n"):
+            with self.subTest(validaattori=aid):
+                m = manifesti(None, aineisto_id=aid, data=None, sha256=None, rivit=0,
+                              loppu_utc="2024-01-01T00:00:00Z",
+                              julkaisu={"luokka": "ei-julkaistu", "lahdeviite": "S", "lisenssi": "S"})
+                self.kirjoita("tieto/syotteet/x.json", json.dumps(m))
+                self.loki([B])
+                self.hylatty("E-SYOTE-ID")
+                os.remove(os.path.join(self.juuri, "tieto/syotteet/x.json"))
+        for aid in ("a", "a" * 64):
+            with self.subTest(kelvollinen=aid):
+                self.assertEqual(self.keraa(aid=aid), 0)
+
+    def test_T47_ei_ylikirjoitusta(self):
+        for paate in (".csv", ".json"):
+            with self.subTest(paate=paate):
+                self.loki([])
+                self.kirjoita("tieto/syotteet/olemassa" + paate, "x")
+                self.assertEqual(self.keraa(aid="olemassa"), 2)
+                self.assertEqual(self.kutsut, [])
+                with open(os.path.join(self.juuri, "tieto/syotteet/olemassa" + paate)) as f:
+                    self.assertEqual(f.read(), "x")
+                with open(os.path.join(self.juuri, "tieto/loki/haut.jsonl")) as f:
+                    self.assertEqual(f.read(), "")
+                os.remove(os.path.join(self.juuri, "tieto/syotteet/olemassa" + paate))
+
+    def test_T48_odottava_ihmistarkastus(self):
+        self.assertEqual(self.keraa(), 0)
+        self.assertEqual(self.aja_vaihe("actions-ehdokas"), 0, self.tuloste)
+        self.assertEqual(self.aja_vaihe("lopullinen"), 1)
+        self.assertIn("E-IHMISTARKASTUS-ODOTTAA", self.koodit())
+        ehdokas = self.lue_rivi()
+        osittain = copy.deepcopy(ehdokas)
+        osittain["ihmistarkastus"]["tarkistaja"] = "joku"
+        umm = copy.deepcopy(U)
+        umm["ihmistarkastus"] = {k: None for k in vt.TARKASTUS_KENTAT}
+        tyotila = b(haku_id="tyotila:claude:1", ymparisto="tyotila",
+                    ajotodiste={"actions_run_id": None, "actions_run_attempt": None, "pr": "P",
+                                "ehdokas_sha256": None},
+                    tulos={"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None, "manifesti_sha256": None},
+                    ihmistarkastus={k: None for k in vt.TARKASTUS_KENTAT})
+        for nimi, rivit, koodi in (("osittain", [osittain], "E-IHMISTARKASTUS"),
+                                   ("umm", [ehdokas, umm], "E-IHMISTARKASTUS-ODOTTAA"),
+                                   ("tyotila", [ehdokas, tyotila], "E-IHMISTARKASTUS-ODOTTAA")):
+            for vaihe in ("actions-ehdokas", "lopullinen"):
+                with self.subTest(nimi=nimi, vaihe=vaihe):
+                    self.loki(rivit)
+                    self.assertEqual(self.aja_vaihe(vaihe), 1)
+                    self.assertIn(koodi, self.koodit(), self.tuloste)
+
+    def test_T49_viimeistely(self):
+        self.assertEqual(self.keraa(), 0)
+        ehdokas = self.lue_rivi()
+        self.loki([self.viimeistele(ehdokas)])
+        self.assertEqual(self.aja_vaihe("lopullinen"), 0, self.tuloste)
+        tapaukset = (("tarkistaja", "", "E-IHMISTARKASTUS"),
+                     ("aika_utc", "2000-01-01T00:00:00Z", "E-IHMISTARKASTUS-AIKA"),
+                     ("runko_ja_ansat", False, "E-IHMISTARKASTUS"),
+                     ("julkaisu_ja_salaisuus", False, "E-IHMISTARKASTUS"))
+        for kentta, arvo, koodi in tapaukset:
+            with self.subTest(kentta=kentta):
+                r = self.viimeistele(ehdokas)
+                r["ihmistarkastus"][kentta] = arvo
+                self.loki([r])
+                self.assertEqual(self.aja_vaihe("lopullinen"), 1)
+                self.assertIn(koodi, self.koodit())
+        r = self.viimeistele(ehdokas)
+        r["ajotodiste"]["pr"] = None
+        self.loki([r])
+        self.assertEqual(self.aja_vaihe("lopullinen"), 1)
+        self.assertIn("E-TODISTE", self.koodit())
+
+    def test_T50_ehdokkaan_tiedostot(self):
+        self.assertEqual(self.keraa(), 0)
+        ehdokas = self.lue_rivi()
+        csv_polku = os.path.join(self.juuri, "tieto/syotteet/kuopio.csv")
+        with open(csv_polku, "rb") as f:
+            alkuperainen = f.read()
+        os.remove(csv_polku)
+        self.assertEqual(self.aja_vaihe("actions-ehdokas"), 1)
+        self.assertTrue(self.koodit() & {"E-TULOS-POLKU", "E-SYOTE-POLKU"})
+        self.kirjoita("tieto/syotteet/kuopio.csv", alkuperainen.replace(b"-5.0", b"-5.1", 1), binaari=True)
+        self.assertEqual(self.aja_vaihe("actions-ehdokas"), 1)
+        self.assertTrue(self.koodit() & {"E-TULOS-SHA256", "E-SYOTE-SHA256"})
+        self.kirjoita("tieto/syotteet/kuopio.csv", alkuperainen, binaari=True)
+        self.assertEqual(self.aja_vaihe("actions-ehdokas"), 0, self.tuloste)
+        self.loki([self.viimeistele(ehdokas)])
+        self.assertEqual(self.aja_vaihe("lopullinen"), 0, self.tuloste)
+        r = self.viimeistele(ehdokas)
+        r["tulos"] = dict(r["tulos"], tyyppi="actions-ajo", paikannin="700/1")
+        self.loki([r])
+        self.assertEqual(self.aja_vaihe("lopullinen"), 1)
+        self.assertIn("E-TULOS-TYYPPI", self.koodit())
+
+    def test_T51_muut_muutokset_hylataan(self):
+        self.assertEqual(self.keraa(), 0)
+        ehdokas = self.lue_rivi()
+        muutokset = {
+            "parametri": lambda r: r["pyynto"]["parametrit"].update(lat=60.0),
+            "tila": lambda r: r.update(tila="tyhja"),
+            "tulos.sha256": lambda r: r["tulos"].update(sha256="0" * 64),
+            "alku_utc": lambda r: r.update(alku_utc="2026-01-01T00:00:00Z"),
+        }
+        for nimi, muuta in muutokset.items():
+            with self.subTest(nimi):
+                r = self.viimeistele(ehdokas)
+                muuta(r)
+                self.loki([r])
+                self.assertEqual(self.aja_vaihe("lopullinen"), 1)
+                self.assertIn("E-EHDOKAS-TIIVISTE", self.koodit(), self.tuloste)
+
+    def test_T52_manifestin_tiiviste(self):
+        self.assertEqual(self.keraa(), 0)
+        ehdokas = self.lue_rivi()
+        self.loki([self.viimeistele(ehdokas)])
+        mpolku = os.path.join(self.juuri, "tieto/syotteet/kuopio.json")
+        with open(mpolku, "rb") as f:
+            alkuperainen = f.read()
+        self.kirjoita("tieto/syotteet/kuopio.json", alkuperainen.replace(b"\n}", b" \n}"), binaari=True)
+        self.assertEqual(self.aja_vaihe("lopullinen"), 1)
+        self.assertIn("E-TULOS-SHA256", self.koodit())
+        self.kirjoita("tieto/syotteet/kuopio.json", alkuperainen, binaari=True)
+        r = self.viimeistele(ehdokas)
+        r["tulos"]["manifesti_sha256"] = None
+        self.loki([r])
+        self.assertEqual(self.aja_vaihe("lopullinen"), 1)
+        self.assertIn("E-SYOTE-HAKULINKKI", self.koodit())

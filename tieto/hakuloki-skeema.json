@@ -1,6 +1,6 @@
 {
  "skeema": "tn025-haku/1",
- "kuvaus": "Hakulokin kenttäkuvaus (tieto/CONTRACT.md §4). Ei täysi JSON Schema; validoi_tieto.py toteuttaa ristiinsäännöt.",
+ "kuvaus": "Hakulokin kenttäkuvaus (tieto/CONTRACT.md §4, v0.1.1). Ei täysi JSON Schema; validoi_tieto.py toteuttaa ristiinsäännöt.",
  "tiedosto": "tieto/loki/haut.jsonl",
  "muoto": "JSONL, UTF-8, yksi objekti riviä kohden, lopussa rivinvaihto",
  "yhteiset": {
@@ -21,7 +21,8 @@
    "tarkistaja": "julkinen alias",
    "aika_utc": ">= loppu_utc",
    "runko_ja_ansat": "julkinen: bool (ok-haussa true); UMM: null",
-   "julkaisu_ja_salaisuus": "true"
+   "julkaisu_ja_salaisuus": "true",
+   "odottava": "Actions-ehdokas: kaikki neljä kenttää null; hyväksytään vain --vaihe actions-ehdokas"
   }
  },
  "julkinen-haku": {
@@ -76,14 +77,16 @@
     "ei-julkaistu"
    ],
    "paikannin": "merkkijono tai null",
-   "sha256": "64 heksaa tai null"
+   "sha256": "64 heksaa tai null",
+   "manifesti_sha256": "64 heksaa tai null; manifestin tiiviste, kun tulos on manifestin osoittama syöte"
   },
   "opas_viite": "PROXYOPAS.md#<ankkuri>@<tarkistusviite>",
   "kuivaharjoitus": "bool",
   "ajotodiste": {
    "actions_run_id": "merkkijono tai null",
    "actions_run_attempt": "kokonaisluku tai null",
-   "pr": "merkkijono tai null"
+   "pr": "merkkijono tai null",
+   "ehdokas_sha256": "Actions: SHA-256 rivin kanonisesta JSONista ilman ihmistarkastusta, ajotodiste.pr:ää ja tätä kenttää; työtila: null"
   }
  },
  "umm-tapahtuma": {

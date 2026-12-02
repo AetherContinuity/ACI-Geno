@@ -28,11 +28,20 @@ PROXY = "aci-nve-proxy"
 OSOITE = "https://aci-nve-proxy.ruotsalainen-marko.workers.dev/era5/hourly"
 REITTI = "/era5/hourly"
 UA = "curl/8.5.0 (ACI tieto/era5_tuntisarja)"
-AINEISTO_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
+AINEISTO_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")  # fullmatch (sopimus §3.3)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from validoi_tieto import ehdokas_tiiviste  # noqa: E402
 
 
 def nyt() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+
+
+def hae(url: str) -> tuple[int, bytes]:
+    """Verkkokutsu; testit korvaavat tämän testikaksoisella."""
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120) as r:
+        return r.status, r.read()
 
 
 def jasenna(runko: bytes, alku: date, loppu: date) -> list[tuple[str, float]]:
@@ -72,12 +81,11 @@ def main(argv=None) -> int:
     ap.add_argument("--lng", type=float, default=27.68)
     ap.add_argument("--aineisto-id", required=True)
     ap.add_argument("--kattavuus", choices=("jatkuva-vali", "kalibrointivuosi"), required=True)
-    ap.add_argument("--tarkistaja", required=True)
     ap.add_argument("--pr", default=None)
     ap.add_argument("--repo-juuri", default=".")
     a = ap.parse_args(argv)
 
-    if not AINEISTO_ID.match(a.aineisto_id):
+    if not AINEISTO_ID.fullmatch(a.aineisto_id):
         print("VIRHE: aineisto_id sallii vain a–z, 0–9, _ ja - (1–64 merkkiä), hakua ei tehty", file=sys.stderr)
         return 2
     juuri = os.path.abspath(a.repo_juuri)
@@ -107,9 +115,7 @@ def main(argv=None) -> int:
     y_alku = nyt()
     http, runko_luokka, sarja = None, "epailyttava", None
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120) as r:
-            http = r.status
-            runko = r.read()
+        http, runko = hae(url)
         sarja = jasenna(runko, alku, loppu)
         runko_luokka = "ok"
     except urllib.error.HTTPError as e:
@@ -123,7 +129,7 @@ def main(argv=None) -> int:
     haku_loppu = nyt()
     ok = sarja is not None and http is not None and 200 <= http < 300
 
-    tulos = {"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None}
+    tulos = {"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None, "manifesti_sha256": None}
     if ok:
         csv_teksti = "aika_utc,lampotila_c\n" + "".join(f"{t},{v}\n" for t, v in sarja)
         csv_tavut = csv_teksti.encode("utf-8")
@@ -156,9 +162,11 @@ def main(argv=None) -> int:
                 "lisenssi": "CC BY 4.0 (open-meteo.com/en/licence; Copernicus C3S)",
             },
         }
-        with open(os.path.join(syotteet, f"{a.aineisto_id}.json"), "w", encoding="utf-8") as f:
-            f.write(json.dumps(manifesti, ensure_ascii=False, indent=1) + "\n")
-        tulos = {"tyyppi": "repo-polku", "paikannin": f"tieto/syotteet/{a.aineisto_id}.csv", "sha256": sha}
+        manifesti_tavut = (json.dumps(manifesti, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+        with open(os.path.join(syotteet, f"{a.aineisto_id}.json"), "wb") as f:
+            f.write(manifesti_tavut)
+        tulos = {"tyyppi": "repo-polku", "paikannin": f"tieto/syotteet/{a.aineisto_id}.csv", "sha256": sha,
+                 "manifesti_sha256": hashlib.sha256(manifesti_tavut).hexdigest()}
 
     rivi = {
         "skeema": "tn025-haku/1", "haku_id": f"actions:{run_id}:{attempt}",
@@ -178,13 +186,20 @@ def main(argv=None) -> int:
         "tulos": tulos,
         "opas_viite": f"PROXYOPAS.md#{PROXY}@{os.environ.get('GITHUB_SHA', 'tuntematon')[:12]}",
         "kuivaharjoitus": False,
-        "ajotodiste": {"actions_run_id": run_id, "actions_run_attempt": int(attempt), "pr": a.pr},
-        "ihmistarkastus": {"tarkistaja": a.tarkistaja, "aika_utc": nyt(),
-                           "runko_ja_ansat": ok, "julkaisu_ja_salaisuus": True},
+        "ajotodiste": {"actions_run_id": run_id, "actions_run_attempt": int(attempt), "pr": a.pr,
+                       "ehdokas_sha256": None},
+        # Ehdokas (sopimus §4.2): ihminen täyttää PR:ssä. Tyhjä ei tarkoita hyväksyntää.
+        "ihmistarkastus": {"tarkistaja": None, "aika_utc": None,
+                           "runko_ja_ansat": None, "julkaisu_ja_salaisuus": None},
     }
+    rivi["ajotodiste"]["ehdokas_sha256"] = ehdokas_tiiviste(rivi)
     with open(os.path.join(juuri, "tieto", "loki", "haut.jsonl"), "a", encoding="utf-8") as f:
         f.write(json.dumps(rivi, ensure_ascii=False) + "\n")
     print(f"haku {'ok' if ok else 'virhe'}: http={http}, rivit={len(sarja) if sarja else 0}")
+    print(f"haku_id {rivi['haku_id']}")
+    print(f"ehdokas_sha256 {rivi['ajotodiste']['ehdokas_sha256']}")
+    print(f"csv_sha256 {tulos['sha256']}")
+    print(f"manifesti_sha256 {tulos['manifesti_sha256']}")
     return 0 if ok else 1
 
 

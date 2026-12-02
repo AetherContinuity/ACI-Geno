@@ -9,7 +9,6 @@ on:
       loppu: {description: "YYYY-MM-DD, ei sisälly", required: true}
       aineisto_id: {description: "syötteen tunniste", required: true}
       kattavuus: {description: "jatkuva-vali tai kalibrointivuosi", required: true, default: kalibrointivuosi}
-      tarkistaja: {description: "julkinen alias, joka tarkistaa tuotoksen ennen PR:ää", required: true}
       pr: {description: "PR-viite, jos tiedossa", required: false, default: ""}
 permissions:
   contents: read
@@ -32,14 +31,15 @@ jobs:
           LOPPU: ${{ inputs.loppu }}
           AID: ${{ inputs.aineisto_id }}
           KATT: ${{ inputs.kattavuus }}
-          TARK: ${{ inputs.tarkistaja }}
           PRV: ${{ inputs.pr }}
         run: |
-          set -- --alku "$ALKU" --loppu "$LOPPU" --aineisto-id "$AID" --kattavuus "$KATT" --tarkistaja "$TARK"
+          set -o pipefail
+          set -- --alku "$ALKU" --loppu "$LOPPU" --aineisto-id "$AID" --kattavuus "$KATT"
           if [ -n "$PRV" ]; then set -- "$@" --pr "$PRV"; fi
-          python3 tieto/tools/era5_tuntisarja.py "$@"
+          python3 tieto/tools/era5_tuntisarja.py "$@" | tee /tmp/tiivisteet.txt
+          { echo '### Ehdokkaan tiivisteet (valvojan ehdot 1–3)'; echo '```'; cat /tmp/tiivisteet.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Validointi
-        run: python3 tieto/tools/validoi_tieto.py --repo-juuri .
+        run: python3 tieto/tools/validoi_tieto.py --repo-juuri . --vaihe actions-ehdokas
       - name: Kokoa tuotokset
         env:
           AID: ${{ inputs.aineisto_id }}
