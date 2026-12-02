@@ -13,7 +13,7 @@
 | VE2:n LNG-varasto | noin 1 800 t | S | [L44] |
 | VE2:n varaston kesto täydellä teholla | noin 2 vrk (1 800 t × 13,9 MWh/t ≈ 25 GWh / 490 MW) | A | johdettu |
 | Mustakorven rakentamisen alku | syksy 2027 (suunniteltu) | S | [L44] |
-| Mustakorven hukkalämmön hyödyntämissuunnitelma | Suunnitelman olemassaolo käyttäjän vahvistama; tekniset parametrit, lämpömäärä, lämpötilataso, kasvihuoneen vastaanottokyky ja lähdeviite avoimia | H (olemassaolo); ? (parametrit) | käyttäjän vahvistus; tekninen lähde lisättävä |
+| Kasvihuone Mustakorven hukkalämmön mahdollisena käyttökohteena | Käyttäjän esittämä hypoteettinen lämpönielu; ei vahvistettu hanke tai suunnitelma | H (valinnainen skenaariohypoteesi) | käyttäjän ideana; ei hankelähdettä |
 | Pienydinvoimala (Hepomäki tai Sorsasalo) | enintään noin 150 MW lämpöä, enintään 4 reaktoria, ei sähköä | S | [L43] TEM 17.7.2026 |
 | Yksi LDR-50-moduuli | 50 MW lämpöä, noin 400 GWh/v | A | TN-025 [A] |
 | VolagHy, sähköteho | noin 250 MW | S | [L23] |
