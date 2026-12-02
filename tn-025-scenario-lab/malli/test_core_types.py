@@ -40,6 +40,26 @@ class CoreTypeTests(unittest.TestCase):
         step = TimeStep(datetime(2026, 12, 2, tzinfo=timezone.utc), 0.25)
         self.assertEqual(step.duration_h, 0.25)
 
+    def test_timestep_rejects_non_finite_and_non_positive_duration(self):
+        invalid_durations = (
+            float("nan"),
+            float("inf"),
+            float("-inf"),
+            0.0,
+            -0.25,
+        )
+
+        for duration in invalid_durations:
+            with self.subTest(duration=duration):
+                with self.assertRaisesRegex(
+                    ValueError,
+                    "duration_h must be finite and positive",
+                ):
+                    TimeStep(
+                        datetime(2026, 12, 2, tzinfo=timezone.utc),
+                        duration,
+                    )
+
     def test_demand_rejects_negative_values(self):
         with self.assertRaises(ValueError):
             Demand(electricity_mw=-1.0, heat_mwth=10.0)

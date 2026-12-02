@@ -5,6 +5,7 @@ Timestamps are UTC interval starts.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Mapping, Optional, Tuple
@@ -49,8 +50,10 @@ class TimeStep:
             raise ValueError("start_utc must be timezone-aware")
         if self.start_utc.utcoffset().total_seconds() != 0:
             raise ValueError("start_utc must be expressed in UTC")
+        if not math.isfinite(self.duration_h):
+            raise ValueError("duration_h must be finite and positive")
         if self.duration_h <= 0:
-            raise ValueError("duration_h must be positive")
+            raise ValueError("duration_h must be finite and positive")
 
 
 @dataclass(frozen=True)
