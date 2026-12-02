@@ -88,6 +88,8 @@ class RunnerTests(unittest.TestCase):
         self.assertAlmostEqual(r.heat.delivered_by_source_mwth["sahkokattila"], 60.0)
         self.assertAlmostEqual(r.heat.delivered_by_source_mwth["chp"], 6.5)
         self.assertAlmostEqual(r.power.demand_total_mw, 620.0)
+        self.assertAlmostEqual(r.power.demand_mw["dc_hp_sahko"], 10.0)
+        self.assertAlmostEqual(r.power.demand_mw["sahkokattila_sahko"], 60.0)
         self.assertAlmostEqual(r.power.generation_mw["chp"], 1.2935)
         self.assertAlmostEqual(r.power.imports_mw, 618.7065)
         self.assertEqual(r.power.exports_mw, 0.0)
@@ -165,7 +167,7 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(out.result.heat.delivered_by_source_mwth["disabled"], 0.0)
         self.assertEqual(out.result.heat.unmet_heat_mwth, 0.0)
 
-    def test_R05_quarter_hour_scales_nonzero_fuel_energy(self):
+    def test_ve2_quarter_hour_scales_nonzero_fuel_energy(self):
         scenario = ScenarioConfig(
             name="R05-fuel-duration",
             heat_sources=(),
@@ -246,6 +248,39 @@ class RunnerTests(unittest.TestCase):
         self.assertAlmostEqual(ledger["linked_linked_load"], 12.5)
         self.assertAlmostEqual(ledger["linked_sahko"], 2.0)
         self.assertAlmostEqual(out.result.power.demand_total_mw, 64.5)
+
+        # The source remains available even when zero heat is dispatched.
+        zero = run_hour(
+            inp, _demand(inp, heat=0.0, electricity=50.0),
+            scenario, {},
+        )
+        self.assertEqual(zero.result.heat.delivered_by_source_mwth["linked"], 0.0)
+        self.assertAlmostEqual(zero.result.power.demand_mw["linked_linked_load"], 12.5)
+        self.assertNotIn("linked_sahko", zero.result.power.demand_mw)
+        self.assertAlmostEqual(zero.result.power.demand_total_mw, 62.5)
+
+    def test_R05_R01_dispatch_at_quarter_hour(self):
+        inp = _input(price=10.0, duration=0.25)
+        out = run_hour(
+            inp, _demand(inp, heat=100.0, electricity=50.0),
+            _scenario(), {"LNG": 25020.0}, _fuel_step,
+        )
+        r = out.result
+        # Power rates and dispatch remain equal to R-01; interval energy scales with 0.25 h.
+        self.assertAlmostEqual(r.step.duration_h, 0.25)
+        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["pitkalahti"], 3.5)
+        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["dc_hp"], 30.0)
+        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["sahkokattila"], 60.0)
+        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["chp"], 6.5)
+        self.assertAlmostEqual(r.power.demand_total_mw, 620.0)
+        self.assertAlmostEqual(r.power.demand_mw["dc_hp_sahko"], 10.0)
+        self.assertAlmostEqual(r.power.demand_mw["sahkokattila_sahko"], 60.0)
+        self.assertAlmostEqual(r.power.generation_mw["chp"], 1.2935)
+        self.assertAlmostEqual(r.power.imports_mw, 618.7065)
+        self.assertEqual(r.power.exports_mw, 0.0)
+        self.assertEqual(r.power.unserved_mw, 0.0)
+        self.assertEqual(out.storage_closing_mwh_lhv["LNG"], 25020.0)
+        self.assertAlmostEqual(r.fuel[0].consumption_mwh_lhv, 0.0)
 
     def test_R08_demand_step_mismatch_is_error(self):
         inp = _input()
