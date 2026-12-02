@@ -1,0 +1,204 @@
+# TN-025 — Skenaariolaboratorio
+## Rekisteri ja mallin kehityspohja
+
+**Tila:** kehitysluonnos 0.1  
+**Päiväys:** 2026-12-02  
+**Emodokumentti:** [TN-025 — Satama](https://aethercontinuity.org/supplements/tn-025-hiilenkierron-oppimisalusta.html)  
+**Tarkoitus:** koota TN-025:n nykyiset skenaariomaiset laskelmat ja vertailut yhteen auditoitavaan rakenteeseen. Tämä tiedosto ei ole ennuste eikä investointien kannattavuusarvio.
+
+---
+
+## 1. Periaate
+
+Skenaariomalli vastaa kysymykseen:
+
+> Mitä annetuista hankkeista, kapasiteeteista, käyttöehdoista ja ulkoisista olosuhteista seuraa sähkö-, lämpö-, polttoaine-, CO₂- ja kustannustaseisiin?
+
+Malli ei ennusta hankkeiden toteutumista. Se ei anna hankkeille hyötypisteitä niiden olemassaolon perusteella. Hankkeen vaikutus riippuu sen käyttöehdoista, sijainnista, ajoituksesta, sopimuksista ja muiden järjestelmän osien tilasta.
+
+Jokaisessa ajossa erotetaan:
+- **teho** (MW): hetkellinen tuotanto, kulutus, lataus- tai purkukyky;
+- **energia** (MWh/GWh): määrä valitulla aikavälillä;
+- **kesto** (h/vrk): kuinka kauan tehoa voidaan ylläpitää;
+- **käytettävyys ja toimitusvarmuus**: onko kapasiteetti todella käytettävissä tarkasteluhetkellä;
+- **vuosienergia**: ei yksin osoita kykyä vastata talven kriittiseen tuntiin.
+
+Kaikki tulokset ovat ehdollisia syötteille. Puuttuvaa tietoa ei korvata hiljaisella oletuksella.
+
+## 2. Skenaarioiden tila- ja alkuperäluokat
+
+Jokainen syöte merkitään yhdellä seuraavista luokista:
+
+| Tunnus | Luokka | Merkitys |
+|---|---|---|
+| O | Toteutunut | Mitattu tai toiminnassa oleva arvo, aikaleima ja lähde kirjattu |
+| P | Päätetty / sitova | Päätös tai sopimus on olemassa; toteutuminen voi silti olla kesken |
+| S | Suunniteltu | Hankesuunnitelma, YVA tai julkistettu kapasiteetti |
+| A | Arvio | Lähteistetty arvio tai laskennallinen johdannainen |
+| H | Hypoteesi | Testattava oletus, ei näyttö |
+| ? | Avoin | Tieto puuttuu tai lähteet ovat ristiriidassa |
+
+Luokka kuvaa tiedon asemaa, ei sen todennäköisyyttä. Jokaisella numeerisella syötteellä on oltava yksikkö, aikaleima, lähde, luokka ja mahdollinen muunnoskaava.
+
+## 3. Alustava skenaariorekisteri
+
+Tunnukset ovat työskentelytunnuksia. Skenaariot eivät vielä ole laskennallisesti valmiita.
+
+| ID | Kokoonpano / kysymys | Keskeinen testattava vaikutus | Tila |
+|---|---|---|---|
+| S0 | Nykyjärjestelmän vertailutaso | Lähtötilan sähkö- ja lämpötase sekä käytössä oleva kapasiteetti | Määriteltävä aikaleimattu baseline |
+| S1 | Mustakorpi 500 MW; kaasumoottorivaihtoehto 200 MW | Datakeskuksen lisäkuorma suhteessa erikseen markkinaehtoiseen kaasutuotantoon | Hankesuunnitelman mukainen, ei toteutunut |
+| S2 | Mustakorpi ja hukkalämmön hyödyntäminen | Talteenoton, lämpöpumppujen sähkönkulutuksen ja lämpönielujen yhteensopivuus | Lämmön hyödyntämissuunnitelma on olemassa; tekniset syötteet ja lähdeviite täydennettävä |
+| S3 | Mustakorpi + VolagHy | Sähkön lisäkuorma, kuormajouston ehdot ja lämmön yhteisvaikutus | Molemmat suunniteltuja hankkeita |
+| S4 | Mustakorpi + pienydinvoima | Tasaisen lämmöntuotannon vaikutus kaukolämpöön ja datakeskuksen hukkalämmön vastaanottoon | YVA-/hankeskenaario; lämpötehot erotettava sähkötehoista |
+| S5 | Satama: biokaasu/CO₂, elektrolyysi, metanointi, varasto ja moottorit | Polttoaineketjun energia-, teho-, kesto- ja vaihtoehtoiskustannus | Osittain laskettu; lähteiden saatavuus ja sopimukset avoinna |
+| S6 | Haapaniemi 2:n käyttöiän jatko | Voiko olemassa oleva CHP täyttää saman toimitusvelvoitteen halvemmalla kuin uusi ratkaisu? | TN-025 § 05:n vertailuvaihtoehto; kustannus- ja käytettävyystiedot puuttuvat |
+
+Skenaarioita voi yhdistellä. Esimerkiksi S1+S4 ei ole uusi pysyvä skenaario-ID, vaan S1:n ja S4:n hankekytkimien yhdistelmä. Rekisteriin tallennetaan aina täsmällinen kokoonpano, ei vain otsikko.
+
+### 3.1 Haapaniemi 2:n tila käsitellään erillisenä muuttujana
+
+Vähintään seuraavat vaihtoehdot:
+- HPN2-A: poistuu ilmoitetun aikataulun mukaisesti;
+- HPN2-B: käyttöikää jatketaan määritellyllä ajalla ja kustannuksella;
+- HPN2-C: käytettävissä vain rajatulla teholla tai rajatuilla käyttöjaksoilla.
+
+Jatkamista ei oleteta mahdolliseksi ilman teknistä käyttöikäarviota, investointitarvetta, päästö- ja polttoaine-ehtoja sekä käytettävyyttä koskevaa lähdettä.
+
+## 4. Ulkoiset olosuhteet
+
+Sama hankekokoonpano ajetaan samoilla ulkoisilla olosuhteilla, jotta tulokset ovat vertailukelpoisia.
+
+| ID | Olosuhde | Mallinnettava rasite |
+|---|---|---|
+| E0 | Tavanomainen vuosi | Tuntikohtainen kysyntä, tuotanto, hinnat ja lämpökuorma |
+| E1 | Kylmä ja vähätuulinen talvijakso | Korkea sähkökuorma, vähäinen tuulituotanto, korkea lämmöntarve ja mahdollisesti rajoittunut tuonti |
+| E2 | Pitkittynyt sähkön tuontihäiriö | Siirtoyhteyksien rajoitus sekä tuontipolttoaineiden saatavuus erikseen |
+| E3 | Kesän sähköylijäämä | Halvan sähkön jaksot, pieni kaukolämmön tarve ja mahdollinen lämmön ylitarjonta |
+
+E2:ssa sähköntuonnin häiriötä ja kaasun/LNG:n tuontihäiriötä ei niputeta automaattisesti yhdeksi tapahtumaksi. Niitä voidaan testata erikseen ja yhdessä.
+
+## 5. Hankekytkimet ja muuttujat
+
+Käyttöliittymän hankekytkimet eivät yksin riitä. Jokaisella hankkeella on oltava kapasiteetin lisäksi käyttöehtoja kuvaavat parametrit.
+
+### 5.1 Sähkö
+
+- Mustakorven verkosta ottama sähköteho (MW), IT-teho (MW) ja kuormaprofiili.
+- VolagHyn sähköteho (MW), vähimmäiskuorma, ylös-/alasajo, sallittu keskeytys ja vuosittainen käyttöaika.
+- Kaasumoottoreiden nettosähköteho (MW), käynnistysaika, käytettävyys, polttoaineen kulutus ja käyttörajoitteet.
+- Elektrolyysin sähköteho (MW), hyötysuhde, kuormarajat ja käyttöikkuna.
+- Sähkökattiloiden ja lämpöpumppujen sähköteho sekä lämpökerroin (COP) olosuhteittain.
+- Liittymän tehoraja, mahdollinen joustosopimus ja aktivoinnin ehdot.
+
+### 5.2 Lämpö
+
+Lämpöä ei mallinneta yhtenä jakamattomana lukuna. Vähintään erotetaan:
+1. datakeskuksen teknisesti talteen otettavissa oleva lämpö;
+2. lämpöpumpun jälkeen kaukolämpöverkkoon toimitettavissa oleva lämpö;
+3. erilliseen lämpönieluun, esimerkiksi kasvihuonekokonaisuuteen, toimitettava lämpö;
+4. verkon tai paikallisen nielun vastaanottokyky ja tuntikohtainen kysyntä.
+
+Tarvittavat syötteet: lämpötilatasot, virtaamat, lämpöpumppujen COP ja sähköteho, siirtohäviöt, liityntäkapasiteetti, käyttöajat, varastot ja sopimukselliset vastaanottoehdot.
+
+Mustakorven hukkalämmön hyödyntämissuunnitelmaa ei saa merkitä puuttuvaksi vain siksi, ettei sen parametreja ole vielä siirretty tähän rekisteriin. Suunnitelman olemassaolo ja laskennallisesti todennettavat tekniset arvot ovat eri asioita.
+
+### 5.3 Polttoaineet ja hiili
+
+- Biometaanin toteutunut tuotanto, sopimuksilla sidottu määrä ja vapaa määrä erotetaan.
+- Samaa biometaanierää ei saa laskea samanaikaisesti liikenteen polttoaineeksi ja sähköntuotannon syötteeksi.
+- CO₂-lähteet erotetaan laitoksittain, talteenottokapasiteetin, toteutuneen talteenoton ja sidottujen toimitusten mukaan.
+- Mondin CO₂ on VolagHyn suunniteltu raaka-ainevirta; sitä ei lasketa vapaaksi Sataman syötteeksi ilman uutta näyttöä ja sopimusketjua.
+- Kiuruveden 17 500 t/v CO₂-talteenotto merkitään rahoitetuksi suunnitelluksi kapasiteetiksi, ei nykyiseksi toteutuneeksi virraksi.
+- Metanoinnin sähköntarve, vedyn määrä, metaanisaanto, häviöt ja moottorin hyötysuhde kirjataan erillisinä muuttujina.
+
+### 5.4 Varastot
+
+Jokaisesta varastosta kirjataan:
+- energiasisältö (MWh);
+- latausteho ja purkuteho (MW);
+- hyötysuhde ja häviöt;
+- käyttökelpoinen minimi- ja maksimivaranto;
+- polttoaineen tai sähkön saatavuus latausjakson aikana;
+- varaston sijainti ja verkko-/kuljetusrajoitteet.
+
+## 6. Jokaisen ajon tulosrakenne
+
+Jokainen skenaariokierros tuottaa saman raportin:
+
+1. **Sähkötase:** tuotanto, kulutus, tuonti/vienti, jousto ja kattamatta jäävä energia.
+2. **Tehon riittävyys:** kriittisen tunnin teho, luotettava nettoteho, reservi ja mahdollinen tehovaje.
+3. **Lämpötase:** lähteet, lämpönielut, lämpöpumppujen sähkö, verkon rajoitteet ja hukkalämpö.
+4. **CO₂-tase:** lähteet, talteenotto, sidotut toimitukset, käyttö, vapautuminen ja varastointi.
+5. **Polttoainetase:** alkuvarasto, tuotanto, tuonti, kulutus, loppuvarasto ja kesto.
+6. **Kustannukset:** investoinnit, käyttö, polttoaine, sähkö, verkko, lämpötulot ja sopimukset; puuttuvat hinnat näytetään avoimina.
+7. **Vastuut ja sopimukset:** kuka omistaa, käyttää, toimittaa, vastaanottaa, joustaa ja vastaa häiriötilanteessa.
+8. **Herkkyydet ja puuttuva tieto:** mitkä syötteet muuttavat tulosta eniten ja mitkä ratkaisevat vielä tuloksen.
+
+Tulosta ei tiivistetä yhdeksi kokonaispistemääräksi. Mahdolliset tavoitteet (toimitusvarmuus, kustannus, jousto, kotimaisuus ja hiilen kierto) esitetään rinnakkaisina mittareina, ellei painotuksille ole erikseen perusteltua päätössääntöä.
+
+## 7. Nykyisten laskelmien siirto rekisteriin
+
+Ensimmäinen aineistoinventaario TN-025:n v0.3-luonnoksesta:
+
+| Laskelma / väite | Nykyinen tulos | Siirtotapa | Rajoite |
+|---|---|---|---|
+| 21 kt CO₂ → e-metaani | noin 105 GWh e-metaani | S5:n ylärajan herkkyystapaus | Teoreettinen hiilen hyödyntämisen yläraja |
+| 17,5 kt CO₂ → e-metaani | noin 87,5 GWh e-metaani | S5:n rahoitetun suunnittelukapasiteetin tapaus | Ei nykyinen CO₂-virta; käyttötarkoitus ja ostaja avoinna |
+| Biometaani ilman uutta CO₂-ketjua | noin 160 GWh polttoainetta; noin 72 GWh sähköä 45 % hyötysuhteella | S5:n perusvertailun syöte, jos tuotanto ja vapaa osuus vahvistetaan | Kapasiteetti ei ole sama kuin toteutunut tai vapaa tuotanto |
+| 65 MW sähköä 45 % hyötysuhteella | noin 144 MW polttoainetehoa | S5:n moottorin polttoainetehon vaatimus | Ei sisällä apukulutuksia eikä käytettävyysalennusta |
+| 30 MW elektrolyysi, 73 % käyttöaste | noin 192 GWh/v sähkönkulutus | S5:n jatkuvamman käytön tapaus | Käyttöaste oletus |
+| 30 MW vain 36 % halvoista varttitunneista | noin 95 GWh/v | S5:n halpojen tuntien tapaus | Hintaraja ja yhden vuoden aineisto |
+| 750 MW Mustakorpi + VolagHy | nimellistehojen summa | S1/S3:n nimelliskuorman tarkistus | Ei yhtä kuin toteutuva tai jatkuva kulutus |
+| 6,57 TWh/v | 750 MW × 8 760 h | S1/S3:n teoreettinen täyden kuorman yläraja | Ei ennuste eikä kuormaprofiili |
+
+Laskelmien oletukset ja kaavat on säilytettävä. Aiemmin julkaistua arvoa ei muuteta ilman muutosmerkintää ja syyn kirjaamista.
+
+## 8. Kehitysjärjestys
+
+**Vaihe 1 — inventaario**
+- Kerätään TN-025:n ja siihen viitattujen ACI-dokumenttien aiemmat skenaariot ja laskelmat.
+- Jokaiselle syötteelle lisätään lähde, luokka, aikaleima ja yksikkö.
+- Ristiriitaisia arvoja ei yhdistetä keskiarvoksi ilman perustetta.
+
+**Vaihe 2 — deterministinen laskenta**
+- Rakennetaan ensin tunti-/jakso- ja vuositasot erikseen.
+- Lasketaan sähkö-, lämpö-, polttoaine- ja CO₂-taseet.
+- Laskentaketju on luettavissa ja toistettavissa; ei mustan laatikon ennustetta.
+
+**Vaihe 3 — vertailu ja herkkyys**
+- Ajetaan sama hankekokoonpano samoilla ulkoisilla olosuhteilla.
+- Muutetaan yksi keskeinen oletus kerrallaan ja näytetään tuloksen herkkyys.
+- Erotetaan tekninen rajoite, sopimusrajoite, taloudellinen rajoite ja tiedon puute.
+
+**Vaihe 4 — käyttöliittymä ja agenttituki**
+- Käyttöliittymässä valitaan hankkeet, niiden toteuma-/suunnittelutila, käyttöehdot ja ulkoiset olosuhteet.
+- Jokainen ajo tallennetaan parametreineen ja lähdeversioineen.
+- Agentti voi ehdottaa skenaarioita, etsiä ristiriitoja ja tunnistaa puuttuvia syötteitä, mutta ei saa muuttaa lähdearvoja tai oletuksia huomaamatta.
+
+## 9. Ensimmäiset hyväksymistestit
+
+1. **Yksikkötesti:** 750 MW jatkuva kuorma tuottaa 8 760 tunnissa 6 570 GWh energiaa.
+2. **Teho/energia-erottelu:** 1 800 tuntia 65 MW:n teholla on 117 GWh, ei 65 MW:n jatkuva toimitus.
+3. **Hyötysuhde:** 144 MW polttoainetehoa 45 %:n sähköhyötysuhteella tuottaa 64,8 MW sähköä ennen apukulutuksia.
+4. **CO₂:n yksikäsitteisyys:** sama CO₂- tai biometaanivirta ei voi olla kahdessa käyttökohteessa samanaikaisesti.
+5. **Varaston kesto:** varaston energiasisältö ei yksin riitä; purkutehon on oltava vähintään toimitusvelvoitteen suuruinen.
+6. **Lämpönielu:** lämpöä ei kirjata hyödynnetyksi, jos vastaanottajan tuntikohtainen tarve, lämpötilataso tai liityntäkapasiteetti ei riitä.
+7. **Puuttuva tieto:** tuntematon arvo pysyy tuntemattomana; laskenta näyttää vaikutuksen tai vaihteluvälin eikä täytä sitä hiljaisella oletuksella.
+8. **Vertailukelpoisuus:** kahden skenaarion erot johtuvat vain niistä parametreista, joita niiden välillä muutettiin.
+
+---
+
+## 10. Avoimet täydennykset ennen ensimmäistä varsinaista ajoa
+
+- Mustakorven hukkalämmön hyödyntämissuunnitelman tekniset arvot ja lähdeviite: talteen otettava lämpö, lämpötilat, lämpöpumput, kasvihuone-/muu lämpönielu, kaukolämpöliityntä ja käyttöajat.
+- Mustakorven kaasumoottoreiden käyttörooli ja polttoaineen toimitus-/varastoehdot; nimellistehoa ei tulkita automaattisesti taatuksi nettotehoksi.
+- VolagHyn tuntikohtainen tai vähintään kausittainen kuormajousto ja prosessin alasajo-/käynnistysrajat.
+- Pienydinvoiman todellinen lämpöteho, lämpötilataso, vaiheistus ja kytkentä kaukolämpöverkkoon.
+- Haapaniemi 2:n käyttöiän jatkon tekninen arvio, kustannukset, polttoaine ja käytettävyys.
+- Biometaanin toteutunut tuotanto, liikenteeseen sidottu osuus ja Satamalle mahdollisesti vapaa osuus.
+- Kiuruveden CO₂-talteenoton toteutusaikataulu, toimitusketju ja sitovat käyttökohteet.
+- Tuntitason sähkö- ja lämpökuormat sekä käytettävissä olevat säävuodet.
+- Varastojen sijainti, määrä, lataus- ja purkuteho sekä toimitusvarmuus.
+
+**Seuraava konkreettinen työ:** täydennetään ensin nykyisten lähteiden mukainen S0-baseline ja S1 Mustakorpi-tapaus. Muita hankkeita ei lisätä laskentaan ennen kuin niiden syötteet ja käyttöehdot ovat riittävän hyvin määriteltyjä.
