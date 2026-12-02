@@ -50,7 +50,7 @@ Mustakorven 500 MW:n ja VolagHyn 250 MW:n nimellisarvot eivät vielä kerro sama
 | A3: VolagHy keskeytetty | 500 | 0 | 200 | 0 | Nettovaikutus 300 MW |
 | A4: VE2 pois käytöstä | 500 | 250 | 0 | 0 | Nettovaikutus 750 MW |
 
-Kaikki taulukon arvot ovat MW nimellisarvoilla. A3:n keskeytettävyys ei ole vahvistettu; se on testattava vaihtoehto, ei oletus. Taulukko ei huomioi muuta Kuopion tai Suomen sähköjärjestelmää, tuontia, vientiä, verkon pullonkauloja eikä olemassa olevan tuotannon muutoksia.
+Kaikki taulukon arvot ovat MW nimellisarvoilla ja kuvaavat hetkellistä samanaikaisuustestiä, eivät vuosikeskiarvoa tai normaalia käyttötilaa. YVA-ohjelman alle 500 h/v (kolmen vuoden liukuva keskiarvo) käyttöoletus rajoittaa VE2:n vuotuista käyttöä: jos 200 MW olisi nettosähköteho ja laitos kävisi täydellä teholla 500 tuntia, tuotanto olisi alle 100 GWh/v. Todellinen nettotuotanto olisi tätä pienempi, jos 200 MW on bruttoteho tai käyttö jää alle 500 tunnin. A3:n VolagHy-keskeytettävyys ei ole vahvistettu; se on testattava vaihtoehto, ei oletus. Taulukko ei huomioi muuta Kuopion tai Suomen sähköjärjestelmää, tuontia, vientiä, verkon pullonkauloja eikä olemassa olevan tuotannon muutoksia.
 
 ### 2.4 Sähkötestin puuttuvat syötteet
 
@@ -146,7 +146,16 @@ Siis laskennallinen täyden tehon kesto on noin **2,0–2,2 vuorokautta**, jos k
 
 Käyttöasteen pienentäminen pidentää kestoa, mutta myös sähköntuotanto pienenee. Taulukko ei kuvaa reservikäyttöä, jossa käynnistykset ja osakuorma voivat vaikuttaa hyötysuhteeseen.
 
-### 4.4 Polttoainetestin puuttuvat syötteet
+### 4.4 VE2:n vuotuinen käyttöraja ja polttoainekesto ovat eri asioita
+
+YVA-ohjelman alustava oletus on alle 500 käyttötuntia vuodessa kolmen vuoden liukuvana keskiarvona. Se ei ole sitova lupaehto, mutta se muuttaa VE2:n roolia S1:n sähköjärjestelmässä:
+
+- 200 MW × 500 h = 100 GWh. Jos 200 MW olisi nettosähköteho, alle 500 tunnin käyttö tarkoittaisi alle 100 GWh:n vuotuista sähköntuotantoa.
+- Tämä on alle 1,6 % S1:n 6 372 GWh:n ehdollisesta vuosikulutuslaskelmasta (Mustakorpi 500 MW jatkuvasti + VolagHy 1 992 GWh/v). Vertailu on mittakaavavertailu, ei tuotanto- tai kulutusennuste.
+- VE2 voi silti olla merkityksellinen yksittäisinä tunteina tai rajattuina jaksoina. Vuosienergian pieni osuus ei poista hetkellisen tehon arvoa, mutta sitä ei pidä tulkita jatkuvaksi 200 MW:n nettokompensaatioksi.
+- LNG-varaston 49–54 tunnin täyden tehon laskelma kuvaa yhtäjaksoista polttoainekestoa, ei YVA:n mukaista vuotuista käyttötuntimäärää.
+
+### 4.5 Polttoainetestin puuttuvat syötteet
 
 1. LNG-varaston käyttökelpoinen määrä ja lämpöarvon määritelmä.
 2. Moottorien polttoainekäyrä eri sähkötehoilla ja nettosähköhyötysuhde.
@@ -174,6 +183,6 @@ Käyttöasteen pienentäminen pidentää kestoa, mutta myös sähköntuotanto pi
 
 ## 7. Rajaus ja tulkinta
 
-YVA-ohjelma ilmoittaa lisäksi VE2-kaasumoottorivoimalan alustavaksi käyttöoletukseksi alle 500 tuntia vuodessa kolmen vuoden liukuvana keskiarvona. Tämä ei ole sitova käyttöraja, mutta se on syytä ottaa mukaan normaalin markkinakäytön skenaarioihin. LNG:n 49–54 tunnin laskelma kuvaa edelleen yhtäjaksoista täyden polttoainetehon jaksoa, ei vuosittaista käyttöaikaa.\n\nS1 ei vielä vastaa kysymykseen, onko Mustakorpi hyvä tai huono hanke. Se vastaa rajatumpaan kysymykseen: mitä järjestelmän osia on mitattava, jotta Mustakorven, VolagHyn, kaasumoottorien ja lämpövirtojen yhteisvaikutus voidaan laskea.
+YVA-ohjelman alle 500 h/v käyttöoletus ja LNG:n 49–54 tunnin varastokesto kuvaavat eri rajoitteita: ensimmäinen rajaa alustavasti vuotuista käyttöä, jälkimmäinen yhtäjaksoisen täyden tehon jakson pituutta.\n\nS1 ei vielä vastaa kysymykseen, onko Mustakorpi hyvä tai huono hanke. Se vastaa rajatumpaan kysymykseen: mitä järjestelmän osia on mitattava, jotta Mustakorven, VolagHyn, kaasumoottorien ja lämpövirtojen yhteisvaikutus voidaan laskea.
 
 Kaikki laskelmat ovat nimellisarvoihin tai ilmoitettuihin vuosienergioihin perustuvia ehdollisia johdannaisia. Skenaariomallin seuraava tekninen vaihe on tuntitason aikasarjojen lisääminen ja samojen sää-/kuormajaksojen ajaminen S0- ja S1-kokoonpanoilla.
