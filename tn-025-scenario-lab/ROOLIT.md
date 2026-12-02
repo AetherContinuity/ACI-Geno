@@ -29,7 +29,8 @@
 |---|---|---|---|---|
 | 1 | ChatGPT | Kimi | Claude | yhteiset tietotyypit, tuntitaseen koordinaattori, lämpöpumppu (ei sähköä hylättyyn lämpöön) |
 | 1 | ChatGPT | DeepSeek | Claude | kysyntämoduuli: lämmön ja Kuopion peruskuorman kalibrointi (v0.2:n menetelmä) |
-| 2 | Claude | ChatGPT | Kimi | sovitaan kierroksen 1 jälkeen |
+| 2 | Claude | ChatGPT | Kimi | tuntitaseen koordinaattori ja S1-skenaariokonfiguraatio (`runner/CONTRACT.md`) |
+| 2 | Claude | Kimi | ChatGPT | polttoainevarasto (`fuel/CONTRACT.md`) |
 | 3 | Kimi | Claude | ChatGPT | sovitaan kierroksen 2 jälkeen |
 
 Kierroksen jälkeen järjestys alkaa alusta.
@@ -37,3 +38,14 @@ Kierroksen jälkeen järjestys alkaa alusta.
 ## Lähtötila
 
 S1-tuntitasemalli v0.2 (`malli/`, PR #16) säilyy muuttumattomana vertailukohtana. Kierros 1 tehdään omalla haarallaan sen pohjalta.
+
+## Kierros 1, tila
+
+Hyväksytty ja yhdistetty 2.12.2026 (PR:t #15–#18). Avoin: `TimeStep` hyväksyy keston `nan` (core, ChatGPT).
+
+## Kierros 2, sovitut käytännöt
+
+- Kaksi rakentajaa, eri moduulit, ei päällekkäistä työtä. Tarkastus ristiin: kukaan ei tarkasta omaa työtään.
+- Testit ajetaan Actions-työnkulussa `tn025-testit`; tarkastaja saa ajon tulosteen. Kimi ei aja koodia itse.
+- S1 v0.2 -vertailutestin kirjoittaa arkkitehti, kun molemmat moduulit on yhdistetty.
+- DeepSeek ei rakenna tällä kierroksella.
