@@ -13,7 +13,7 @@
 | VE2:n LNG-varasto | noin 1 800 t | S | [L44] |
 | VE2:n varaston kesto täydellä teholla | noin 2 vrk (1 800 t × 13,9 MWh/t ≈ 25 GWh / 490 MW) | A | johdettu |
 | Mustakorven rakentamisen alku | syksy 2027 (suunniteltu) | S | [L44] |
-| Mustakorven hukkalämpö | määrä, lämpötila ja liityntä avoimia; lautakunnan mukaan ei todennäköisesti hyödynnettävissä kaukolämpönä, jos pienydinvoimala toteutuu | ? | [L44] |
+| Mustakorven hukkalämmön hyödyntämissuunnitelma | Suunnitelman olemassaolo käyttäjän vahvistama; tekniset parametrit, lämpömäärä, lämpötilataso, kasvihuoneen vastaanottokyky ja lähdeviite avoimia | H (olemassaolo); ? (parametrit) | käyttäjän vahvistus; tekninen lähde lisättävä |
 | Pienydinvoimala (Hepomäki tai Sorsasalo) | enintään noin 150 MW lämpöä, enintään 4 reaktoria, ei sähköä | S | [L43] TEM 17.7.2026 |
 | Yksi LDR-50-moduuli | 50 MW lämpöä, noin 400 GWh/v | A | TN-025 [A] |
 | VolagHy, sähköteho | noin 250 MW | S | [L23] |
@@ -28,6 +28,6 @@
 
 ## Ristikkäisvaikutukset, jotka S1:n on näytettävä
 
-1. Pienydinvoimala 150 MW, VolagHyn 640 GWh/v ja Mustakorven hukkalämpö kilpailevat samasta kesäkuormasta. Summaus ilman tuntitasetta antaa väärän kuvan.
-2. Mustakorpi 500 MW, VolagHy 250 MW ja sähkökattila 60 MW ovat kuormaa; Haapaniemi 2:n sähkö poistuu noin 2035. Ainoa uusi ohjattava sähköntuotanto on VE2:n kaasumoottorivoimala, jonka polttoaine tuodaan ja varasto riittää noin kaksi vuorokautta.
+1. Pienydinvoimala 150 MW, VolagHyn 640 GWh/v ja Mustakorven hukkalämpö voivat kilpailla samasta kaukolämmön kesäkuormasta. Mustakorven kasvihuonesuunnitelma muodostaa mahdollisen erillisen lämpönielun; sen kokoa ja käyttöprofiilia ei vielä tunneta. Summaus ilman tuntitasetta ja lämpöverkkojen erottelua antaa väärän kuvan.
+2. Mustakorpi 500 MW ja VolagHy 250 MW muodostavat noin 750 MW:n suunnitellun uuden hankekuorman nimellistehoilla. Sähkökattilan 60 MW on erillinen, jo käytössä oleva ehdollinen kuorma; jos kaikki kolme käyvät täydellä teholla samanaikaisesti, niiden yhteiskuorma on noin 810 MW. Haapaniemi 2:n sähköntuotanto poistuu noin 2035, ellei käyttöikää jatketa. Tässä S1-kokoonpanossa ainoa tunnistettu uusi normaalikäytön ohjattava sähköntuotanto on VE2:n kaasumoottorivoimala. Datakeskuksen noin 1 700 MW:n varavoimageneraattorit ovat häiriö-/varavoimaa, eivät normaalisti markkinoille tarjolla olevaa tuotantoa. LNG-varaston arvioitu noin kahden vuorokauden kesto koskee oletettua täyden tehon käyttöä ja on laskennallinen, ei ilmoitettu käyttöaika.
 3. Kiuruveden CO₂ ei ole Sataman syöte ennen kuin ostaja ja sopimus tiedetään.
