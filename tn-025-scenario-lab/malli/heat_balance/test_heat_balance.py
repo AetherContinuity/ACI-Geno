@@ -165,8 +165,16 @@ class HeatBalanceTests(unittest.TestCase):
                                                       opening_storage_mwhth=0.0)),
             ("infinite duration", lambda: step_heat_balance(1.0, good, ["src"], float("inf"),
                                                              config=_config(), opening_storage_mwhth=0.0)),
+            ("nan duration", lambda: step_heat_balance(1.0, good, ["src"], float("nan"),
+                                                        config=_config(), opening_storage_mwhth=0.0)),
+            ("negative duration", lambda: step_heat_balance(1.0, good, ["src"], -1.0,
+                                                             config=_config(), opening_storage_mwhth=0.0)),
             ("zero duration", lambda: step_heat_balance(1.0, good, ["src"], 0.0,
                                                          config=_config(), opening_storage_mwhth=0.0)),
+            ("nan opening state", lambda: step_heat_balance(1.0, good, ["src"],
+                                                             config=_config(), opening_storage_mwhth=float("nan"))),
+            ("infinite opening state", lambda: step_heat_balance(1.0, good, ["src"],
+                                                                  config=_config(), opening_storage_mwhth=float("inf"))),
             ("nan offer", lambda: step_heat_balance(1.0, [_offer("src", float("nan"))], ["src"],
                                                      config=_config(), opening_storage_mwhth=0.0)),
             ("negative offer", lambda: step_heat_balance(1.0, [_offer("src", -1.0)], ["src"],
@@ -181,9 +189,30 @@ class HeatBalanceTests(unittest.TestCase):
             ("negative network", lambda: step_heat_balance(1.0, good, ["src"],
                                                             config=_config(network=_pv(-1.0, "MWth")),
                                                             opening_storage_mwhth=0.0)),
+            ("nan network", lambda: step_heat_balance(1.0, good, ["src"],
+                                                       config=_config(network=_pv(float("nan"), "MWth")),
+                                                       opening_storage_mwhth=0.0)),
             ("wrong storage unit", lambda: step_heat_balance(1.0, good, ["src"],
-                                                              config=_config(_storage()),
-                                                              opening_storage_mwhth=0.0)),
+                config=_config(HeatStorageConfig(
+                    energy_capacity=_pv(100.0, "MWh"),
+                    max_charge_power=_pv(40.0, "MWth"),
+                    max_discharge_power=_pv(40.0, "MWth"),
+                    standing_loss_rate=_pv(0.0, "1/h"),
+                )), opening_storage_mwhth=0.0)),
+            ("negative storage capacity", lambda: step_heat_balance(1.0, good, ["src"],
+                config=_config(HeatStorageConfig(
+                    energy_capacity=_pv(-1.0, "MWhth"),
+                    max_charge_power=_pv(40.0, "MWth"),
+                    max_discharge_power=_pv(40.0, "MWth"),
+                    standing_loss_rate=_pv(0.0, "1/h"),
+                )), opening_storage_mwhth=0.0)),
+            ("negative standing loss", lambda: step_heat_balance(1.0, good, ["src"],
+                config=_config(HeatStorageConfig(
+                    energy_capacity=_pv(100.0, "MWhth"),
+                    max_charge_power=_pv(40.0, "MWth"),
+                    max_discharge_power=_pv(40.0, "MWth"),
+                    standing_loss_rate=_pv(-0.1, "1/h"),
+                )), opening_storage_mwhth=0.0)),
             ("opening above capacity", lambda: step_heat_balance(1.0, good, ["src"],
                                                                   config=_config(_storage(10.0)),
                                                                   opening_storage_mwhth=11.0)),
@@ -198,6 +227,12 @@ class HeatBalanceTests(unittest.TestCase):
                 config=_config(), opening_storage_mwhth=0.0)),
             ("storage disabled with nonzero opening", lambda: step_heat_balance(
                 1.0, good, ["src"], config=_config(), opening_storage_mwhth=1.0)),
+            ("storage disabled with charge priority", lambda: step_heat_balance(
+                1.0, good, ["src"], config=_config(charge_priority=("src",)),
+                opening_storage_mwhth=0.0)),
+            ("duplicate charge priority", lambda: step_heat_balance(
+                1.0, good, ["src"], config=_config(_storage(), charge_priority=("src", "src")),
+                opening_storage_mwhth=0.0)),
         ]
         for name, run in cases:
             with self.subTest(name=name):
