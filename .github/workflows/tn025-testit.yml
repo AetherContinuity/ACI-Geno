@@ -22,4 +22,5 @@ jobs:
           set -o pipefail
           python3 -m unittest discover -v 2>&1 | tee /tmp/testit.txt
       - if: always()
-        run: { echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          { echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
