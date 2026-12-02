@@ -15,17 +15,19 @@
 
 1. Sama malli ei ole samassa moduulissa kahdessa roolissa.
 2. Roolit kiertävät kierroksittain alla olevan taulukon mukaan.
-3. Kimillä ei ole repoa eikä ajoympäristöä: sen rakentamat moduulit tarkastaa Claude tai ChatGPT, joka ajaa testit. Kimin työ kulkee ogas3:n katselmointi-workflown kautta; pyyntö, raakavastaus ja käsittely tallennetaan erikseen ja muuttumattomina.
-4. Raakatulos säilytetään sellaisenaan. Korjaukset tehdään omana committinaan perusteluineen.
-5. Jokainen testitapaus kertoo käyttöjärjestyksen ja oletukset. Testi, joka ei kerro niitä, testaa arvausta.
-6. Moduulin on ilmoitettava, mitä se ei laske.
-7. Rakennetta laajennetaan vasta tarpeen mukaan: osa erotetaan omaksi moduulikseen, kun sille tulee toinen käyttäjä.
+3. DeepSeek lukee reposta mutta ei kirjoita: valvoja välittää sen vastauksen, ja tarkastaja tallentaa sen muuttumattomana ennen testejä. Jokainen rakentaja saa oman moduulinsa; samaa moduulia ei rakenneta kahdesti.
+4. Kimillä ei ole repoa eikä ajoympäristöä: sen rakentamat moduulit tarkastaa Claude tai ChatGPT, joka ajaa testit. Kimin työ kulkee ogas3:n katselmointi-workflown kautta; pyyntö, raakavastaus ja käsittely tallennetaan erikseen ja muuttumattomina.
+5. Raakatulos säilytetään sellaisenaan. Korjaukset tehdään omana committinaan perusteluineen.
+6. Jokainen testitapaus kertoo käyttöjärjestyksen ja oletukset. Testi, joka ei kerro niitä, testaa arvausta.
+7. Moduulin on ilmoitettava, mitä se ei laske.
+8. Rakennetta laajennetaan vasta tarpeen mukaan: osa erotetaan omaksi moduulikseen, kun sille tulee toinen käyttäjä.
 
 ## Kierto
 
 | Kierros | Arkkitehti | Rakentaja | Tarkastaja | Moduuli |
 |---|---|---|---|---|
 | 1 | ChatGPT | Kimi | Claude | yhteiset tietotyypit, tuntitaseen koordinaattori, lämpöpumppu (ei sähköä hylättyyn lämpöön) |
+| 1 | ChatGPT | DeepSeek | Claude | kysyntämoduuli: lämmön ja Kuopion peruskuorman kalibrointi (v0.2:n menetelmä) |
 | 2 | Claude | ChatGPT | Kimi | sovitaan kierroksen 1 jälkeen |
 | 3 | Kimi | Claude | ChatGPT | sovitaan kierroksen 2 jälkeen |
 
