@@ -186,7 +186,7 @@ S1 Mustakorpi voidaan lisätä vasta, kun seuraavat erot säilytetään laskenna
 - datakeskuksen sähkönkulutus on oma kuormansa;
 - kaasumoottorit ovat erillinen tuotantovaihtoehto, jonka polttoaine, käyttöehdot ja käytettävyys mallinnetaan;
 - datakeskuksen hukkalämpö on lämpövirta, jonka talteenotto vaatii lämpötilan, lämpöpumppujen sähkön ja verkkoon kytkennän;
-- kasvihuoneen lämpönielu on erotettava kaukolämpöverkosta (luokka ?: lähdettä ei ole kirjattu; Kuopion ympäristö- ja rakennuslautakunnan lausunto 26.11.2026 ei mainitse kasvihuonetta);
+- kasvihuoneen lämpönielu on erotettava kaukolämpöverkosta. Erillisen Mustakorven hukkalämmön hyödyntämissuunnitelman olemassaolo on käyttäjän vahvistama (luokka H); suunnitelman tekniset parametrit ja lähdeviite ovat vielä avoinna. Lautakunnan lausunnon vaikeneminen kasvihuoneesta ei kumoa erillisen suunnitelman olemassaoloa;
 - sähkökattila on sähkön kuluttaja ja lämmön tuottaja;
 - samaa biokaasu-, biometaani- tai CO₂-virtaa ei saa käyttää kahdessa vaihtoehdossa yhtä aikaa.
 
