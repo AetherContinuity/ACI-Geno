@@ -115,7 +115,10 @@ class HeatBalanceTests(unittest.TestCase):
         cfg = _config(_storage(100.0, 40.0, 40.0, 0.1), charge_priority=("src",))
         first = step_heat_balance(20.0, [_offer("src", 100.0)], ["src"],
                                   config=cfg, opening_storage_mwhth=0.0)
-        second = step_heat_balance(50.0, [], [], config=cfg,
+        # The second interval has no offered sources, so its per-interval
+        # charge priority is empty; the same store remains available to discharge.
+        cfg_second = _config(_storage(100.0, 40.0, 40.0, 0.1))
+        second = step_heat_balance(50.0, [], [], config=cfg_second,
                                    opening_storage_mwhth=first.storage.closing_mwhth)
         self.assertClose(first.base.delivered_by_source_mwth["src"], 20.0)
         self.assertClose(first.charge_by_source_mwth["src"], 40.0)
