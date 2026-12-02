@@ -28,6 +28,6 @@
 
 ## Ristikkäisvaikutukset, jotka S1:n on näytettävä
 
-1. Pienydinvoimala 150 MW, VolagHyn 640 GWh/v ja Mustakorven hukkalämpö voivat kilpailla samasta kaukolämmön kesäkuormasta. Mustakorven kasvihuonesuunnitelma muodostaa mahdollisen erillisen lämpönielun; sen kokoa ja käyttöprofiilia ei vielä tunneta. Summaus ilman tuntitasetta ja lämpöverkkojen erottelua antaa väärän kuvan.
+1. Pienydinvoimala 150 MW, VolagHyn 640 GWh/v ja Mustakorven hukkalämpö voivat kilpailla samasta kaukolämmön kesäkuormasta. Kasvihuone voidaan ottaa mukaan erillisenä, valinnaisena hypoteettisena lämpönieluna; sen koko ja käyttöprofiili ovat skenaarion oletuksia, eivät hanketietoja. Summaus ilman tuntitasetta ja lämpöverkkojen erottelua antaa väärän kuvan.
 2. Mustakorpi 500 MW ja VolagHy 250 MW muodostavat noin 750 MW:n suunnitellun uuden hankekuorman nimellistehoilla. Sähkökattilan 60 MW on erillinen, jo käytössä oleva ehdollinen kuorma; jos kaikki kolme käyvät täydellä teholla samanaikaisesti, niiden yhteiskuorma on noin 810 MW. Haapaniemi 2:n sähköntuotanto poistuu noin 2035, ellei käyttöikää jatketa. Tässä S1-kokoonpanossa ainoa tunnistettu uusi normaalikäytön ohjattava sähköntuotanto on VE2:n kaasumoottorivoimala. Datakeskuksen noin 1 700 MW:n varavoimageneraattorit ovat häiriö-/varavoimaa, eivät normaalisti markkinoille tarjolla olevaa tuotantoa. LNG-varaston arvioitu noin kahden vuorokauden kesto koskee oletettua täyden tehon käyttöä ja on laskennallinen, ei ilmoitettu käyttöaika.
 3. Kiuruveden CO₂ ei ole Sataman syöte ennen kuin ostaja ja sopimus tiedetään.
