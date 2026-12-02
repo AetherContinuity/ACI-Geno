@@ -32,7 +32,9 @@ Tästä seuraa tärkeä rajaus: E0–E3:n sää- ja sähkömarkkinatilanteet voi
 - Dataset 74 kuvaa Suomen sähköntuotantoa. Mittaamattoman tuotannon pieni osuus arvioidaan.
 - Dataset 31:n FI–SE1- ja dataset 140:n FI–EE-arvot ovat kaupallisia siirtoja. Niitä ei pidä nimetä fyysisiksi mittausvirroiksi.
 - Dataset 30 kuvaa P1-leikkauksen pohjois–etelä-virtaa. Se on hyödyllinen valtakunnallisen siirtotilanteen taustamuuttuja, ei Kuopion alueen vapaa siirtokapasiteetti.
-- Fingridin avoimen datan API edellyttää API-avainta HTTP-otsakkeessa `x-api-key`. Aineistoissa on CC BY -lisenssi; lähde ja lisenssi säilytetään jatkojalostetussa aineistossa.
+- Fingridin data haetaan ACI:n välityspalvelimen kautta (`aci-fingrid-proxy`), jossa avain on palvelimen salaisuutena; avainta ei tarvita eikä tallenneta tähän repoon. Välityspalvelin palauttaa enintään 400 riviä kutsua kohden, joten pitkät jaksot haetaan aikaviipaleina; monivuotiset historiat ladataan CSV:nä data.fingrid.fi:stä. DS 105 (spot-hinta) palauttaa nollia: hinnat haetaan `aci-entsoe-proxy`:n kautta (`/day-ahead-price?bzn=FI`). Aineistoissa on CC BY -lisenssi; lähde ja lisenssi säilytetään jatkojalostetussa aineistossa.
+- DS 201 (kaukolämmön yhteistuotanto, koko Suomi, 3 min) antaa kansallisen CHP-ajoprofiilin, jota voi käyttää Kuopion profiilin muodon [A]-arvioon, kun paikallista sarjaa ei ole.
+- Valmiit ACI-analyysit: SM-020 kattaa 14 400 h (1.1.2025–23.8.2026, Fingrid DS 124/74/75/60/89/180/187/194/30/142 ja ENTSO-E-hinnat FI/SE1/SE3/EE) ja tunnistaa pisimmän tuontijakson 17.1.–17.2.2026; SP-001 mittaa tuulettomien pakkasjaksojen kestot. E1-jakso valitaan näistä, ei hakemalla samaa dataa uudelleen.
 - Sisäinen laskenta tehdään UTC-aikaleimoilla. Käyttötilanteet esitetään lisäksi Suomen paikallisajassa (Europe/Helsinki), jotta talvi-/kesäajan siirtymät eivät aiheuta kaksoistunteja tai aukkoja.
 
 ## 3. Sääaineisto ja käyttötilanteiden valinta
@@ -70,11 +72,11 @@ Seuraavia tietoja ei löytynyt tämän aineistohaun perusteella julkisesta konel
 6. Iloharjun, Niiralan ja muiden varalämpökeskusten käyttöjaksot;
 7. Kuopion alueen sähköverkon tuntikohtainen kokonaiskuorma sekä suurten liittymien vapaa kapasiteetti.
 
-“Ei löytynyt julkisena” ei tarkoita, ettei aineistoa olisi olemassa. Se tarkoittaa, että aineisto on pyydettävä omistavalta toimijalta tai mallinnettava erikseen.
+“Ei löytynyt julkisena” ei tarkoita, ettei aineistoa olisi olemassa. Se tarkoittaa, että aineisto on mallinnettava erikseen.
 
-## 5. Tietopyynnön vähimmäissisältö
+## 5. Puuttuvat paikalliset aikasarjat
 
-Kuopion Energialta pyydettävä aineisto rajataan ensin yhteen täyteen kalenterivuoteen sekä kahteen valittuun stressijaksoon. Ensisijainen pyyntö on tuntiresoluutio; 15 minuutin aineisto käy, jos se on olemassa.
+**Tietopyyntöjä ei lähetetä** (ACI:n linja). Alla olevat sarjat puuttuvat julkisesta aineistosta. Ne korvataan mallilla ja julkisista lähteistä johdetulla arviolla, ja korvaus merkitään luokalla A tai ?. Jos yhtiö julkaisee aineistoa itse, se otetaan käyttöön.
 
 | Aikasarja | Aikaväli / resoluutio | Yksikkö | Miksi tarvitaan |
 |---|---|---|---|
@@ -87,11 +89,11 @@ Kuopion Energialta pyydettävä aineisto rajataan ensin yhteen täyteen kalenter
 | Polttoaineiden kulutus ja varastot | päivä tai tunti, saatavuuden mukaan | MWh, t, m³ | Polttoaineen kesto ja toimitusriippuvuus |
 | Kaukolämmön meno- ja paluulämpötila | sama | °C | Hukkalämmön liitettävyyden tekninen raja |
 
-Pyyntöön lisätään metatiedot: mittauspisteen määritelmä, brutto/netto, aikaleiman aikavyöhyke, arvioidut/korjatut arvot, puuttuvat jaksot ja mittausmuutokset. Asiakaskohtaisia henkilötietoja tai käyttöpaikkatietoja ei tarvita.
+Jos aineistoa julkaistaan, siitä tarvitaan metatiedot: mittauspisteen määritelmä, brutto/netto, aikaleiman aikavyöhyke, arvioidut/korjatut arvot, puuttuvat jaksot ja mittausmuutokset. Asiakaskohtaisia henkilötietoja tai käyttöpaikkatietoja ei tarvita.
 
-## 6. Paikallisen sähköverkon tietopyyntö
+## 6. Paikallisen sähköverkon puuttuvat tiedot
 
-Kuopion Sähköverkolta tarvitaan S1:n 750 MW:n nimelliskuorman vaikutuksen arviointiin:
+S1:n 750 MW:n nimelliskuorman vaikutuksen arviointiin puuttuu julkisesta aineistosta (ei pyydetä; arvioidaan Kuopion Sähköverkon julkaisemista vuosiluvuista ja Fingridin liittymäaineistosta):
 - Kuopion alueen kokonaiskuorman tuntisarja tai riittävän karkea alueellinen aggregaatti;
 - suurjänniteverkon ja sähköasemien kuormitus-/kapasiteettirajat;
 - suunnitellun Mustakorven liittymän tekninen tarkastelupiste ja liittymäkapasiteetti;
@@ -108,7 +110,7 @@ Tarkkoja verkon turvallisuuteen liittyviä yksityiskohtia ei tarvita julkiseen r
 | B | Hanki Ilmatieteen laitoksen Kuopion sääsarja samalta ajalta | Lämpötila- ja tuuliprofiili |
 | C | Hanki FI-vuorokausimarkkinan hintasarja | Hintaprofiili ja E3:n valintaperuste |
 | D | Valitse E1, E2 ja E3 ennalta määritellyillä kriteereillä | Dokumentoidut 168 h jaksot |
-| E | Pyydä Kuopion Energian ja Kuopion Sähköverkon aggregoidut tuntisarjat ja rajat | Paikallisen S0-taseen laskentapohja |
+| E | Mallinna Kuopion kaukolämpökuorma ulkolämpötilasta, vuosienergiasta ja 300 MW:n huipusta [A] | Paikallisen S0-taseen arviopohja |
 | F | Yhdistä sarjat samaan aikaleimaan ja tarkista puuttuvat jaksot | Aineistoversio 0.1 |
 
 ## 8. Aineiston hyväksymiskriteerit
@@ -141,6 +143,6 @@ Tarkkoja verkon turvallisuuteen liittyviä yksityiskohtia ei tarvita julkiseen r
 
 ## 10. Seuraava konkreettinen toimi
 
-Ensimmäiseksi rakennetaan Fingridin ja sääaineiston yhteinen historiallinen runko. Samalla valmistellaan kaksi erillistä, rajattua tietopyyntöä: Kuopion Energialle lämpöjärjestelmän aikasarjat ja Kuopion Sähköverkolle paikallisen sähköverkon aggregoidut kuorma- ja kapasiteettitiedot.
+Ensimmäiseksi valitaan E1–E3-jaksot SM-020:n ja SP-001:n valmiista tuloksista ja täydennetään ne säädatalla. Paikallinen lämpökuorma mallinnetaan ulkolämpötilasta, vuoden 2024 vuosienergiasta (1 015,6 GWh) ja 300 MW:n huipusta; muoto voidaan tarkistaa DS 201:n kansallisesta CHP-profiilista. Tulos on [A]-tasoinen, ja se merkitään sellaiseksi.
 
-Tietopyyntö ei ole edellytys sähköjärjestelmän ulkoisten käyttötilanteiden valinnalle. Se on edellytys sille, että paikallinen lämpö- ja liittymävaikutus voidaan laskea eikä vain arvioida.
+Paikallinen lämpö- ja liittymävaikutus jää tällöin arvioksi eikä laskelmaksi. Ero kirjataan tuloksiin.
