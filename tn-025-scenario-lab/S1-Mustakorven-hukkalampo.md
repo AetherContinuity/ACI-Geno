@@ -32,7 +32,7 @@ YVA-ohjelma ei tässä vaiheessa yksilöi:
 - lämpöpumppujen COP-arvoa ja sähkötehon tarvetta;
 - toimitusreittiä, etäisyyttä, siirtokapasiteettia tai varalämmön järjestelyä.
 
-YVA-ohjelman maininta ulkopuolisesta vastaanottajasta ei yksin osoita, että vastaanottaja olisi kasvihuone. Käyttäjä on erikseen vahvistanut, että Mustakorven hukkalämmölle on olemassa kasvihuoneeseen liittyvä suunnitelma. Tämä olemassaolotieto säilytetään luokassa H (käyttäjän vahvistama), mutta suunnitelman oma asiakirja ja tekniset arvot ovat edelleen haettavia.
+YVA-ohjelman maininta ulkopuolisesta vastaanottajasta ei yksin osoita, että vastaanottaja olisi kasvihuone. Kasvihuone on käyttäjän esittämä hypoteettinen hukkalämmön käyttökohde, ei vahvistettu Mustakorven hanke tai erillinen suunnitelma. Se voidaan sisällyttää valinnaiseksi skenaarioksi, jonka lämpökuorma ja tekniset parametrit määritellään mallissa oletuksina.
 
 ## 3. Ehdollinen teholaskelma — ei hankkeen mitoitusarvo
 
@@ -63,7 +63,7 @@ YVA:n tekninen kuvaus (s. 30) toteaa, että lämpö siirtyy konesaleilta jäähd
 ## 5. S1-malliin tehtävät muutokset
 
 1. Mustakorven hukkalämmön olemassaolo ei ole enää pelkästään abstrakti mahdollisuus: YVA-ohjelma sisältää mahdollisuuden johtaa lämpöä ulkopuoliselle vastaanottajalle. Merkitään tämä hankkeen suunnitteluratkaisuksi (S).
-2. Kasvihuonesuunnitelman olemassaolo säilyy käyttäjän vahvistamana tietona (H), kunnes sen oma asiakirja tai hankkeen virallinen lähde saadaan.
+2. Kasvihuone käsitellään vain valinnaisena käyttäjän esittämänä skenaariohypoteesina (H), ei hanketietona.
 3. YVA:n 10–20 % merkitään ehdolliseksi lämmityskauden hyödyntämisoletukseksi (A/S-asiakirjassa esitetty oletus), ei toteutuvaksi kapasiteetiksi.
 4. S1:n lämpöherkkyystesteihin lisätään alustavat 50 MWth ja 100 MWth tapaukset, mutta ne nimetään herkkyysarvoiksi, ei perusskenaarion tuotannoksi.
 5. Kasvihuone ja kaukolämpöverkko pidetään erillisinä lämpönieluina. YVA:n mainitsema ulkopuolinen vastaanottaja ei yksin yksilöi kumpaakaan.
