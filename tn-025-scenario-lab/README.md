@@ -48,7 +48,7 @@ Tunnukset ovat työskentelytunnuksia. Skenaariot eivät vielä ole laskennallise
 |---|---|---|---|
 | S0 | Nykyjärjestelmän vertailutaso | Lähtötilan sähkö- ja lämpötase sekä käytössä oleva kapasiteetti | Määriteltävä aikaleimattu baseline |
 | S1 | Mustakorpi 500 MW; kaasumoottorivaihtoehto 200 MW | Datakeskuksen lisäkuorma suhteessa erikseen markkinaehtoiseen kaasutuotantoon | Hankesuunnitelman mukainen, ei toteutunut |
-| S2 | Mustakorpi ja hukkalämmön hyödyntäminen | Talteenoton, lämpöpumppujen sähkönkulutuksen ja lämpönielujen yhteensopivuus | Lämmön hyödyntämissuunnitelma on olemassa; tekniset syötteet ja lähdeviite täydennettävä |
+| S2 | Mustakorven hukkalämmön hyödyntämisvaihtoehdot | YVA:ssa kuvattu ulkopuolisen vastaanottajan mahdollisuus; talteenoton, lämpöpumppujen ja lämpönielujen yhteensopivuus | YVA:n yleinen mahdollisuus on lähteistetty; vastaanottajaa tai toimitusratkaisua ei ole tässä vahvistettu |
 | S3 | Mustakorpi + VolagHy | Sähkön lisäkuorma, kuormajouston ehdot ja lämmön yhteisvaikutus | Molemmat suunniteltuja hankkeita |
 | S4 | Mustakorpi + pienydinvoima | Tasaisen lämmöntuotannon vaikutus kaukolämpöön ja datakeskuksen hukkalämmön vastaanottoon | YVA-/hankeskenaario; lämpötehot erotettava sähkötehoista |
 | S5 | Satama: biokaasu/CO₂, elektrolyysi, metanointi, varasto ja moottorit | Polttoaineketjun energia-, teho-, kesto- ja vaihtoehtoiskustannus | Osittain laskettu; lähteiden saatavuus ja sopimukset avoinna |
@@ -96,12 +96,12 @@ Käyttöliittymän hankekytkimet eivät yksin riitä. Jokaisella hankkeella on o
 Lämpöä ei mallinneta yhtenä jakamattomana lukuna. Vähintään erotetaan:
 1. datakeskuksen teknisesti talteen otettavissa oleva lämpö;
 2. lämpöpumpun jälkeen kaukolämpöverkkoon toimitettavissa oleva lämpö;
-3. erilliseen lämpönieluun, esimerkiksi kasvihuonekokonaisuuteen, toimitettava lämpö;
+3. erilliseen lämpönieluun toimitettava lämpö; mahdollinen kasvihuone on vain valinnainen hypoteettinen skenaariovaihtoehto;
 4. verkon tai paikallisen nielun vastaanottokyky ja tuntikohtainen kysyntä.
 
 Tarvittavat syötteet: lämpötilatasot, virtaamat, lämpöpumppujen COP ja sähköteho, siirtohäviöt, liityntäkapasiteetti, käyttöajat, varastot ja sopimukselliset vastaanottoehdot.
 
-Mustakorven hukkalämmön hyödyntämissuunnitelmaa ei saa merkitä puuttuvaksi vain siksi, ettei sen parametreja ole vielä siirretty tähän rekisteriin. Suunnitelman olemassaolo ja laskennallisesti todennettavat tekniset arvot ovat eri asioita.
+Mustakorven YVA kuvaa mahdollisuuden johtaa hukkalämpöä ulkopuoliselle vastaanottajalle. Se ei yksilöi vastaanottajaa eikä tässä osoita erillisen toimitussuunnitelman olemassaoloa. Kasvihuone on käyttäjän esittämä valinnainen hypoteesi, ei hanketieto. Yleinen tekninen mahdollisuus, erillisen suunnitelman olemassaolo ja laskennallisesti todennettavat arvot pidetään erillään.
 
 ### 5.3 Polttoaineet ja hiili
 
@@ -191,7 +191,7 @@ Laskelmien oletukset ja kaavat on säilytettävä. Aiemmin julkaistua arvoa ei m
 
 ## 10. Avoimet täydennykset ennen ensimmäistä varsinaista ajoa
 
-- Mustakorven hukkalämmön hyödyntämissuunnitelman tekniset arvot ja lähdeviite: talteen otettava lämpö, lämpötilat, lämpöpumput, kasvihuone-/muu lämpönielu, kaukolämpöliityntä ja käyttöajat.
+- Mustakorven hukkalämmön talteenoton ja siirron tekniset arvot: talteen otettava lämpö, lämpötilat, lämpöpumput, sähköteho, liityntä ja käyttöajat; vastaanottaja ei ole YVA:ssa yksilöity. Kasvihuone voidaan testata vain erillisenä hypoteettisena lämpönieluna.
 - Mustakorven kaasumoottoreiden käyttörooli ja polttoaineen toimitus-/varastoehdot; nimellistehoa ei tulkita automaattisesti taatuksi nettotehoksi.
 - VolagHyn tuntikohtainen tai vähintään kausittainen kuormajousto ja prosessin alasajo-/käynnistysrajat.
 - Pienydinvoiman todellinen lämpöteho, lämpötilataso, vaiheistus ja kytkentä kaukolämpöverkkoon.
@@ -202,3 +202,16 @@ Laskelmien oletukset ja kaavat on säilytettävä. Aiemmin julkaistua arvoa ei m
 - Varastojen sijainti, määrä, lataus- ja purkuteho sekä toimitusvarmuus.
 
 **Seuraava konkreettinen työ:** täydennetään ensin nykyisten lähteiden mukainen S0-baseline ja S1 Mustakorpi-tapaus. Muita hankkeita ei lisätä laskentaan ennen kuin niiden syötteet ja käyttöehdot ovat riittävän hyvin määriteltyjä.
+
+
+## 11. Yhteinen S0–S1-vertailu
+
+Ensimmäinen yhteinen käyttötilanteiden vertailuasetelma on kirjattu tiedostoon [S0–S1: Yhteiset käyttötilanteet ja vertailumatriisi](S0-S1-vertailumatriisi.md). Se määrittelee E0–E3-olosuhteet, S0/S1-kokoonpanot, yhteiset laskentasäännöt, tulostaulukon ja puuttuvat syötteet. Dokumentti on vertailurakenne, ei vielä tuntisimulaation tulos.
+
+## 12. S0–S1 lähtöaineistorekisteri
+
+Julkiset sähkö-, sää- ja hintasarjat sekä Kuopion paikallisten lämpö- ja sähköaineistojen puutteet on koottu tiedostoon [S0–S1 lähtöaineistorekisteri](S0-S1-aineistorekisteri.md). Rekisteri erottaa julkiset aikasarjat, vuositasoiset tilastot ja julkisesta aineistosta puuttuvat paikalliset tuntitiedot.
+
+## 13. Paikalliset aineistot
+
+Tietopyyntöjä ei lähetetä. Puuttuvat paikalliset sarjat mallinnetaan julkisista lähteistä ja merkitään luokalla A tai ? (ks. aineistorekisterin § 5).
