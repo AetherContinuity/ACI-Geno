@@ -268,7 +268,7 @@ def step_heat_balance(
     network_accepted = _finite_number(
         "network_accepted_mwth", direct_total + sum(charge_by_source.values())
     )
-    unmet = _finite_number(
+    unmet = _zero_within_tolerance(
         "unmet_heat_mwth", demand - direct_total - discharge_mwth
     )
 

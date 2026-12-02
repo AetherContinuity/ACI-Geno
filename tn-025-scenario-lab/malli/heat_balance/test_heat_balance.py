@@ -129,7 +129,9 @@ class HeatBalanceTests(unittest.TestCase):
         self.assertClose(second.unmet_heat_mwth, 14.0)
         self.assertClose(second.storage.closing_mwhth, 0.0)
         self._assert_source_and_system_balances(first, 20.0, [_offer("src", 100.0)])
-        self._assert_source_and_system_balances(second, 50.0, [], opening=40.0)
+        self._assert_source_and_system_balances(
+            second, 50.0, [_offer("src", 0.0)], opening=40.0
+        )
 
     def test_B04_network_limit_is_aggregate_and_rejected_hp_uses_no_electricity(self):
         offers = [_offer("A", 40.0), _offer("HP4", 40.0, ratio=0.25)]
