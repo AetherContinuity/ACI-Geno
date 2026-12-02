@@ -5,8 +5,10 @@ Implements the demand module per:
 - tn-025-scenario-lab/INTERFACE-CONTRACT.md v0.1
 
 Architect decisions from PR #18 review (commit 8c09c1a7...):
-- B1: Functions accept any complete, gap-free period. Full-year length is
-  a production-data condition, not a function-level validation.
+- B1: Functions accept any complete, gap-free period in principle; the
+  production-calibration default requires a full year (8760 or 8784 h).
+  Shorter periods are rejected unless allow_partial_period=True is passed
+  explicitly (test fixtures only).
 - A1: Input is Sequence[HourlyInput]; no separate steps/temperatures lists.
 - C1: Negative temperature coefficient is an error, not a fixable edge case.
 - A5/F2: Default provenance: 1 015 600 MWh [O], 606 700 MWh [O],
@@ -27,6 +29,14 @@ from types import MappingProxyType
 from typing import Mapping, Sequence
 
 from core.types import HourlyInput, Provenance, TimeStep
+
+
+# ---------------------------------------------------------------------------
+# Full-year validation (architect decision, PR #18 review fix)
+# ---------------------------------------------------------------------------
+
+#: Permitted full-year hour counts for production calibration.
+_FULL_YEAR_HOURS: tuple[float, ...] = (8760.0, 8784.0)
 
 
 # ---------------------------------------------------------------------------
@@ -137,6 +147,18 @@ def _validate_inputs(inputs: Sequence[HourlyInput]) -> None:
         prev_end = step.start_utc + timedelta(hours=step.duration_h)
 
 
+def _validate_full_year(total_hours: float) -> None:
+    """Reject periods whose total duration is not a full year."""
+    for h in _FULL_YEAR_HOURS:
+        if abs(total_hours - h) < 1e-6:
+            return
+    raise ValueError(
+        f"Production calibration requires a full year "
+        f"(8760 or 8784 h); got {total_hours} h. "
+        f"Pass allow_partial_period=True for short test fixtures."
+    )
+
+
 def _check_nonneg_finite(name: str, value: float) -> None:
     if not math.isfinite(value):
         raise ValueError(f"{name} must be finite, got {value!r}")
@@ -172,8 +194,14 @@ def calibrate_demand(
     electricity_annual_mwh: float = 606_700.0,
     electricity_temperature_share: float = 0.30,
     balance_temperature_c: float = 17.0,
+    allow_partial_period: bool = False,
 ) -> DemandCalibration:
-    """Calibrate heat and electricity profiles to the given annual energies."""
+    """Calibrate heat and electricity profiles to the given annual energies.
+
+    By default, the input must cover a full year (8760 or 8784 h). Pass
+    ``allow_partial_period=True`` only for unit-test fixtures or explicit
+    sub-period analyses; the default reflects production intent.
+    """
     inputs = list(inputs)
     _validate_inputs(inputs)
     _check_nonneg_finite("heat_annual_mwh", heat_annual_mwh)
@@ -190,6 +218,9 @@ def calibrate_demand(
         )
 
     total_hours = sum(h.step.duration_h for h in inputs)
+    if not allow_partial_period:
+        _validate_full_year(total_hours)
+
     degree_hours = sum(
         max(0.0, balance_temperature_c - h.temperature_c) * h.step.duration_h
         for h in inputs
@@ -271,7 +302,12 @@ def calculate_demand(
     inputs: Sequence[HourlyInput],
     calibration: DemandCalibration,
 ) -> list[DemandPoint]:
-    """Produce hourly heat and electricity demand from a calibration."""
+    """Produce hourly heat and electricity demand from a calibration.
+
+    No period-length check is performed here: ``calculate_demand`` applies
+    an existing calibration to whatever inputs it is given. Full-year
+    validation belongs to the calibration step only.
+    """
     inputs = list(inputs)
     _validate_inputs(inputs)
     points: list[DemandPoint] = []
@@ -303,6 +339,7 @@ def calibrate_and_calculate(
     electricity_annual_mwh: float = 606_700.0,
     electricity_temperature_share: float = 0.30,
     balance_temperature_c: float = 17.0,
+    allow_partial_period: bool = False,
 ) -> tuple[DemandCalibration, list[DemandPoint]]:
     """Convenience wrapper: calibrate then calculate on the same inputs."""
     calibration = calibrate_demand(
@@ -312,6 +349,7 @@ def calibrate_and_calculate(
         electricity_annual_mwh=electricity_annual_mwh,
         electricity_temperature_share=electricity_temperature_share,
         balance_temperature_c=balance_temperature_c,
+        allow_partial_period=allow_partial_period,
     )
     points = calculate_demand(inputs, calibration)
     return calibration, points

@@ -2,6 +2,12 @@
 
 All fixtures are synthetic. D-03 and D-04 use a synthetic sinusoidal
 year (8 760 h); it is not real weather data and is not claimed to be.
+
+Per PR #18 review fix:
+- The default calibration rejects non-full-year periods. Short unit-test
+  fixtures (D-01, D-02, D-05, D-06, D-08 and the calculate_demand
+  reproducibility test) pass allow_partial_period=True explicitly.
+- A new test verifies that a 48 h gap-free input is rejected by default.
 """
 from __future__ import annotations
 
@@ -11,8 +17,6 @@ from datetime import datetime, timedelta, timezone
 
 from core.types import HourlyInput, TimeStep
 from demand.temperature_demand import (
-    DemandCalibration,
-    DemandPoint,
     calibrate_and_calculate,
     calibrate_demand,
     calculate_demand,
@@ -79,6 +83,7 @@ class DemandModuleTests(unittest.TestCase):
             electricity_annual_mwh=600.0,
             electricity_temperature_share=0.30,
             balance_temperature_c=17.0,
+            allow_partial_period=True,
         )
         # Heat coefficient
         self.assertAlmostEqual(
@@ -103,7 +108,7 @@ class DemandModuleTests(unittest.TestCase):
     def test_D02_no_heating_demand(self):
         inputs = _make_inputs([17, 18, 20, 25])
         with self.assertRaises(ValueError):
-            calibrate_demand(inputs)
+            calibrate_demand(inputs, allow_partial_period=True)
 
     # ---- D-03 -------------------------------------------------------------
     def test_D03_energy_conservation(self):
@@ -137,7 +142,10 @@ class DemandModuleTests(unittest.TestCase):
         # One cold hour to make degree_hours > 0; three hours ≥ 17 °C.
         inputs = _make_inputs([10, 17, 20, 25])
         _, points = calibrate_and_calculate(
-            inputs, heat_annual_mwh=500.0, heat_base_mw=35.0
+            inputs,
+            heat_annual_mwh=500.0,
+            heat_base_mw=35.0,
+            allow_partial_period=True,
         )
         for i in (1, 2, 3):
             self.assertAlmostEqual(
@@ -149,12 +157,18 @@ class DemandModuleTests(unittest.TestCase):
         # 1 h case
         inputs_1h = _make_inputs([7.0], duration=1.0)
         _, points_1h = calibrate_and_calculate(
-            inputs_1h, heat_annual_mwh=135.0, heat_base_mw=35.0
+            inputs_1h,
+            heat_annual_mwh=135.0,
+            heat_base_mw=35.0,
+            allow_partial_period=True,
         )
         # 0.25 h case, same power by construction
         inputs_025h = _make_inputs([7.0], duration=0.25)
         _, points_025h = calibrate_and_calculate(
-            inputs_025h, heat_annual_mwh=33.75, heat_base_mw=35.0
+            inputs_025h,
+            heat_annual_mwh=33.75,
+            heat_base_mw=35.0,
+            allow_partial_period=True,
         )
         self.assertAlmostEqual(
             points_1h[0].heat_demand_mwth, 135.0, places=10
@@ -238,8 +252,12 @@ class DemandModuleTests(unittest.TestCase):
     # ---- D-08 -------------------------------------------------------------
     def test_D08_determinism(self):
         inputs = _make_inputs([17, 7, -3, 27])
-        cal1, points1 = calibrate_and_calculate(inputs)
-        cal2, points2 = calibrate_and_calculate(inputs)
+        cal1, points1 = calibrate_and_calculate(
+            inputs, allow_partial_period=True
+        )
+        cal2, points2 = calibrate_and_calculate(
+            inputs, allow_partial_period=True
+        )
         self.assertEqual(
             cal1.heat_coefficient_mwth_per_c,
             cal2.heat_coefficient_mwth_per_c,
@@ -257,7 +275,9 @@ class DemandModuleTests(unittest.TestCase):
     # ---- Contract: calculate_demand reproducibility ----------------------
     def test_calculate_demand_reproducible(self):
         inputs = _make_inputs([17, 7, -3, 27])
-        cal, points1 = calibrate_and_calculate(inputs)
+        cal, points1 = calibrate_and_calculate(
+            inputs, allow_partial_period=True
+        )
         points2 = calculate_demand(inputs, cal)
         self.assertEqual(len(points1), len(points2))
         for p1, p2 in zip(points1, points2):
@@ -265,6 +285,18 @@ class DemandModuleTests(unittest.TestCase):
             self.assertEqual(
                 p1.electricity_demand_mw, p2.electricity_demand_mw
             )
+
+    # ---- New: full-year requirement by default ---------------------------
+    def test_full_year_required_by_default(self):
+        # 48 h gap-free input with mixed temperatures. degree_hours > 0
+        # and base-load energy is far below the annual target, so without
+        # the length check this would calibrate successfully. The only
+        # reason for ValueError is the new full-year validation.
+        inputs = _make_inputs([5.0, -5.0] * 24)
+        self.assertEqual(len(inputs), 48)
+        self.assertEqual(sum(h.step.duration_h for h in inputs), 48.0)
+        with self.assertRaises(ValueError):
+            calibrate_demand(inputs)
 
 
 if __name__ == "__main__":
