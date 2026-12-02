@@ -58,6 +58,7 @@ MW on tehoa, MWh/GWh energiaa. Vuosienergia ei osoita käytettävissä olevaa te
 
 | Erä | Määrä | Luonne |
 |---|---:|---|
+| Haapaniemen kaukolämmön huipputeho | 300 MW | Raportoitu (Kuopion Energia 12.3.2025 ja 10.6.2026; TN-025 [L38][L39]) |
 | Kaukolämmön tuotanto yhteensä | 1 015,6 GWh | Raportoitu |
 | Haapaniemen tuotanto | 984,9 GWh | Raportoitu |
 | Erillistuotanto + Pitkälahden CHP | 30,7 GWh | Raportoitu |
@@ -70,7 +71,7 @@ Raportin Sankey-kuvassa kaukolämpöverkkoon syötetty energia on 1 016,1 GWh ja
 
 ### 3.2 Vuoden 2026 tunnetut muutokset
 
-- **Sähkökattila:** 60 MW sähkötehoa ja 60 MW lämpötehoa; koekäyttö hyväksyttiin kesäkuussa 2026. Käyttötunnit, vuosienergia ja varaajan energiasisältö eivät ole vielä tiedossa.
+- **Sähkökattila:** 60 MW sähkötehoa ja 60 MW lämpötehoa; koekäyttö hyväksyttiin kesäkuussa 2026. Käyttötunnit, vuosienergia ja varaajan energiasisältö eivät ole vielä tiedossa. Yhtiö kuvaa kattilaa myös varalämmönlähteeksi (TN-025 [L40]); se on varalähde polttoainekatkossa, ei sähköpulassa. Luokka: ehdollinen.
 - **Pitkälahti:** biokaasumoottorin sähköntuotanto päättyi 31.5.2026. Uusi konttikattila tuottaa noin 3–4 MW lämpöä. Gasumin toimitussopimuksen ilmoitettu kesto on 31.5.2029 asti.
 - **Haapaniemi 2:** käytön päättymisen suunnitteluvuosi noin 2035. Eliniän jatkaminen käsitellään erillisenä skenaariomuuttujana, ei S0:n toteutuneena kapasiteettina.
 - **Lämpöakku:** käytössä, mutta tässä käytetyistä lähteistä ei saada luotettavaa MWh-kapasiteettia, lataus-/purkutehoa eikä lämpötilarajoja.
@@ -92,6 +93,8 @@ Kuopion Energian laitossivun luettelossa mainitaan seuraavat öljykattilat ja bi
 | Kelloniemi, siirrettävät | 2 × 3,7 MW |
 | Neulamäki, siirrettävä | 3,7 MW |
 | **Luettelon summa** | **362,1 MW** |
+
+**Suhde huippuun:** luettelon nimellisteho 362,1 MW ylittää Haapaniemen 300 MW:n huipputehon. Tämä ei osoita varmuutta: valtaosa on öljykattiloita, joiden polttoainevarastoja ei tunneta.
 
 **Tärkeä rajaus:** 362,1 MW on verkkosivun laiteluettelosta laskettu nimellistehojen summa. Se ei ole vahvistettu toimitusvarma lämpöteho. Käytettävyys, polttoainevarastot, kattiloiden kunto, yhteiset verkko- ja pumppausrajoitteet, käynnistysajat sekä samanaikainen käytettävyys on tarkistettava. Pitkälahden uusi 3–4 MW biokaasukonttikattila on erillinen yksikkö eikä sama asia kuin luettelon 3 MW kaatopaikkakaasukattila.
 
@@ -131,6 +134,8 @@ Rivit summautuvat täsmälleen raportin taulukon kokonaismäärään. Sankey-kuv
 - Kivihiili oli 0,1 GWh.
 
 Osuudet ovat johdettuja vuoden 2024 raportoiduista energiamääristä. Ne eivät kerro polttoaineiden varastomäärää, kotimaisuutta, toimitusketjun haavoittuvuutta tai sitä, kuinka monta vuorokautta laitokset voivat toimia ilman uusia toimituksia.
+
+**Vuoden 2026 muutos:** yhtiön mukaan turvetta käytetään kevään 2026 jälkeen vain varapolttoaineena huoltovarmuuden ylläpitämiseksi (TN-025 [L40]). Vuoden 2024 turve 210,2 GWh ei siis toistu käyttöpolttoaineena; turpeesta tulee varasto. S0:n vuoden 2024 polttoainejakaumaa ei pidä käyttää vuoden 2026 perustasona.
 
 Turvetta ei luokitella lyhyen aikavälin uusiutuvaksi polttoaineeksi. Sen varastoitavuus voi kuitenkin antaa sille eri huoltovarmuusominaisuuden kuin jatkuvasti toimitettavalle polttoaineelle. Puupolttoaineiden kotimaisuus ei puolestaan yksin osoita toimitusvarmuutta: korjuu, kuljetus, varastointi, laatu ja talviolosuhteet vaikuttavat.
 
@@ -181,7 +186,7 @@ S1 Mustakorpi voidaan lisätä vasta, kun seuraavat erot säilytetään laskenna
 - datakeskuksen sähkönkulutus on oma kuormansa;
 - kaasumoottorit ovat erillinen tuotantovaihtoehto, jonka polttoaine, käyttöehdot ja käytettävyys mallinnetaan;
 - datakeskuksen hukkalämpö on lämpövirta, jonka talteenotto vaatii lämpötilan, lämpöpumppujen sähkön ja verkkoon kytkennän;
-- kasvihuoneen lämpönielu on erotettava kaukolämpöverkosta;
+- kasvihuoneen lämpönielu on erotettava kaukolämpöverkosta (luokka ?: lähdettä ei ole kirjattu; Kuopion ympäristö- ja rakennuslautakunnan lausunto 26.11.2026 ei mainitse kasvihuonetta);
 - sähkökattila on sähkön kuluttaja ja lämmön tuottaja;
 - samaa biokaasu-, biometaani- tai CO₂-virtaa ei saa käyttää kahdessa vaihtoehdossa yhtä aikaa.
 
