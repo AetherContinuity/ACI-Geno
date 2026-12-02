@@ -255,16 +255,41 @@ class HeatBalanceTests(unittest.TestCase):
                                                 opening=30.0)
 
     def test_B08_deterministic_and_does_not_mutate_inputs(self):
-        cfg = _config(_storage(100.0, 40.0, 40.0, 0.1), charge_priority=("src",))
+        cfg_first = _config(_storage(100.0, 40.0, 40.0, 0.1), charge_priority=("src",))
+        cfg_second = _config(_storage(100.0, 40.0, 40.0, 0.1))
         offers = [_offer("src", 100.0)]
         original_offers = copy.deepcopy(offers)
-        first = step_heat_balance(20.0, offers, ["src"], config=cfg,
-                                  opening_storage_mwhth=0.0)
-        second = step_heat_balance(20.0, offers, ["src"], config=cfg,
-                                   opening_storage_mwhth=0.0)
-        self.assertEqual(first, second)
+
+        def run_two_intervals():
+            first = step_heat_balance(20.0, offers, ["src"], config=cfg_first,
+                                      opening_storage_mwhth=0.0)
+            second = step_heat_balance(50.0, [], [], config=cfg_second,
+                                       opening_storage_mwhth=first.storage.closing_mwhth)
+            return first, second
+
+        series_one = run_two_intervals()
+        series_two = run_two_intervals()
+        self.assertEqual(series_one, series_two)
         self.assertEqual(offers, original_offers)
-        self.assertClose(first.storage.closing_mwhth, 40.0)
+        self.assertClose(series_one[0].storage.closing_mwhth, 40.0)
+        self.assertClose(series_one[1].storage.closing_mwhth, 0.0)
+
+        # Independent B-03 t1 calls start from the same explicit E0, not hidden state.
+        self.assertEqual(series_one[0], run_two_intervals()[0])
+
+        # B-07 is deterministic as well, including its non-hourly duration.
+        half_hour_config = _config(_storage(100.0, 0.0, 20.0, 0.2))
+        half_hour_offers = [_offer("src", 10.0)]
+        half_one = step_heat_balance(
+            50.0, half_hour_offers, ["src"], 0.5,
+            config=half_hour_config, opening_storage_mwhth=30.0,
+        )
+        half_two = step_heat_balance(
+            50.0, half_hour_offers, ["src"], 0.5,
+            config=half_hour_config, opening_storage_mwhth=30.0,
+        )
+        self.assertEqual(half_one, half_two)
+        self.assertClose(half_one.storage.closing_mwhth, 17.0)
 
     def test_B09_storage_off_matches_existing_heat_dispatch(self):
         fixtures = [
