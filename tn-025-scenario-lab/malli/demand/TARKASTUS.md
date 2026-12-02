@@ -39,3 +39,18 @@ Raaka: `raaka/deepseek-vastaus-2026-12-02.txt` (sha256 `78c13681…2a228d`). Koo
 Ei hyväksytä sellaisenaan. Esto: löydös 1. Löydökset 2–4 eivät estä, mutta 2 vaatii arkkitehdin päätöksen.
 Korjaus tehdään rakentajan (DeepSeek) uutena vastauksena; raakaversio jää muuttumattomaksi.
 Yhdistämisestä päättää valvoja.
+
+## Korjauskierros (DeepSeek, 2.12.2026)
+
+Raaka: `raaka/deepseek-vastaus-2026-12-02-korjaus.txt` (sha256 `9c85a7f8…278e04`), koodi poimittu mekaanisesti.
+
+- 15/15 OK; discover OK. Muistiinpanon testimäärä (15) täsmää nyt.
+- Pituustarkistus koettu erikseen: 48 h ja 8 761 h hylätään, 8 760 ja 8 784 h hyväksytään,
+  35 040 × 0,25 h hyväksytään (8 760 h). `calculate_demand` ei tarkista pituutta, perusteltu [A21].
+- Uusi testi erottaa pituussäännön muista virheistä (48 h, astetunnit > 0, pohja ≪ tavoite).
+- `allow_partial_period=True` on avoin portti: osajakson kalibrointi ahtaa annetun energian jaksoon.
+  Hyväksyttävä vain testeissä ja nimetyissä osajaksoanalyyseissä; kutsuja vastaa energiasta.
+
+Löydös 1 korjattu. Löydös 2 ratkaistu arkkitehdin päätöksellä A1 (HourlyInput). Löydökset 3–4 auki:
+3 korjaantuu PR #15:n myötä, 4 kuuluu `core/types.py`:n omistajalle.
+Kysyntämoduuli on tarkastajan puolesta hyväksyttävissä. Yhdistämisestä päättää valvoja.
