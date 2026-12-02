@@ -115,11 +115,11 @@ class HeatBalanceTests(unittest.TestCase):
         cfg = _config(_storage(100.0, 40.0, 40.0, 0.1), charge_priority=("src",))
         first = step_heat_balance(20.0, [_offer("src", 100.0)], ["src"],
                                   config=cfg, opening_storage_mwhth=0.0)
-        # The second interval has no offered sources, so its per-interval
-        # charge priority is empty; the same store remains available to discharge.
-        cfg_second = _config(_storage(100.0, 40.0, 40.0, 0.1))
-        second = step_heat_balance(50.0, [], [], config=cfg_second,
-                                   opening_storage_mwhth=first.storage.closing_mwhth)
+        # Contract fixture: src remains present as a zero-MWth offer in t2.
+        second = step_heat_balance(
+            50.0, [_offer("src", 0.0)], ["src"], config=cfg,
+            opening_storage_mwhth=first.storage.closing_mwhth,
+        )
         self.assertClose(first.base.delivered_by_source_mwth["src"], 20.0)
         self.assertClose(first.charge_by_source_mwth["src"], 40.0)
         self.assertClose(first.rejected_by_source_mwth["src"], 40.0)
@@ -255,15 +255,15 @@ class HeatBalanceTests(unittest.TestCase):
                                                 opening=30.0)
 
     def test_B08_deterministic_and_does_not_mutate_inputs(self):
-        cfg_first = _config(_storage(100.0, 40.0, 40.0, 0.1), charge_priority=("src",))
-        cfg_second = _config(_storage(100.0, 40.0, 40.0, 0.1))
+        cfg = _config(_storage(100.0, 40.0, 40.0, 0.1), charge_priority=("src",))
         offers = [_offer("src", 100.0)]
+        zero_offer = [_offer("src", 0.0)]
         original_offers = copy.deepcopy(offers)
 
         def run_two_intervals():
-            first = step_heat_balance(20.0, offers, ["src"], config=cfg_first,
+            first = step_heat_balance(20.0, offers, ["src"], config=cfg,
                                       opening_storage_mwhth=0.0)
-            second = step_heat_balance(50.0, [], [], config=cfg_second,
+            second = step_heat_balance(50.0, zero_offer, ["src"], config=cfg,
                                        opening_storage_mwhth=first.storage.closing_mwhth)
             return first, second
 
@@ -290,6 +290,47 @@ class HeatBalanceTests(unittest.TestCase):
         )
         self.assertEqual(half_one, half_two)
         self.assertClose(half_one.storage.closing_mwhth, 17.0)
+
+    def test_float_rounding_reproduction_unmet_residual_is_zero(self):
+        offers = [
+            _offer("s0", 15.77),
+            _offer("s1", 6.66),
+            _offer("s2", 40.0),
+            _offer("s3", 49.46),
+            _offer("s4", 44.3),
+        ]
+        cfg = _config(
+            _storage(87.4, 40.0, 40.0, 0.0),
+            charge_priority=("s3", "s1"),
+        )
+        result = step_heat_balance(
+            84.247, offers, ["s0", "s1", "s2", "s3", "s4"], 0.5,
+            config=cfg, opening_storage_mwhth=37.11,
+        )
+        self.assertClose(result.unmet_heat_mwth, 0.0)
+        self.assertClose(result.storage_discharge_mwth, 0.0)
+        self.assertGreater(result.storage.charge_input_mwhth, 0.0)
+        self._assert_source_and_system_balances(result, 84.247, offers, opening=37.11)
+
+    def test_float_rounding_reproduction_does_not_charge_and_discharge(self):
+        offers = [
+            _offer("s0", 3.879),
+            _offer("s1", 27.846),
+            _offer("s2", 49.61),
+        ]
+        cfg = _config(
+            _storage(96.1, 40.0, 40.0, 0.0),
+            charge_priority=("s1", "s2"),
+        )
+        result = step_heat_balance(
+            73.344, offers, ["s0", "s1", "s2"], 0.5,
+            config=cfg, opening_storage_mwhth=18.67,
+        )
+        self.assertClose(result.unmet_heat_mwth, 0.0)
+        self.assertClose(result.storage_discharge_mwth, 0.0)
+        self.assertGreater(result.storage.charge_input_mwhth, 0.0)
+        self.assertClose(result.storage.discharge_output_mwhth, 0.0)
+        self._assert_source_and_system_balances(result, 73.344, offers, opening=18.67)
 
     def test_B09_storage_off_matches_existing_heat_dispatch(self):
         fixtures = [

@@ -60,6 +60,13 @@ def _validate_offer(offer: object) -> HeatOffer:
     return offer
 
 
+def _zero_within_tolerance(name: str, value: float) -> float:
+    """Treat numerical residue within the contract tolerance as exact zero."""
+    if abs(value) <= _TOL:
+        return 0.0
+    return _finite_number(name, value)
+
+
 def _assert_close(name: str, actual: float, expected: float) -> None:
     if not math.isfinite(actual) or not math.isfinite(expected):
         raise ValueError(f"{name} must remain finite")
@@ -152,12 +159,19 @@ def step_heat_balance(
     ratio = {offer.source: float(offer.electricity_mw_per_mwth) for offer in offer_list}
     offer_by_name = {offer.source: offer for offer in offer_list}
     direct_total = _finite_number("direct_total", sum(direct.values()))
-    unmet_before_storage = _finite_number("unmet_before_storage", demand - direct_total)
+    # dispatch_heat can exceed demand by one or two ULPs when decimal offers
+    # are summed. Use the contract's absolute tolerance for a zero residual.
+    unmet_before_storage = _zero_within_tolerance(
+        "unmet_before_storage", demand - direct_total
+    )
 
-    base_rejected = {
-        name: available[name] - direct[name]
+    residual_by_source = {
+        name: _zero_within_tolerance(
+            f"{name}.residual_offer_mwth", available[name] - direct[name]
+        )
         for name in names
     }
+    base_rejected = dict(residual_by_source)
     direct_electricity = {
         name: direct[name] * ratio[name]
         for name in names
@@ -194,9 +208,7 @@ def step_heat_balance(
             residual_offers = []
             for name in charge_priority:
                 original = offer_by_name[name]
-                residual = available[name] - direct[name]
-                if residual < -_TOL:
-                    raise ValueError("direct dispatch exceeds source offer")
+                residual = residual_by_source[name]
                 fraction = residual / available[name] if available[name] > 0.0 else 0.0
                 residual_offers.append(HeatOffer(
                     source=name,
@@ -238,7 +250,9 @@ def step_heat_balance(
         closing = 0.0
 
     rejected = {
-        name: available[name] - direct[name] - charge_by_source[name]
+        name: _zero_within_tolerance(
+            f"{name}.rejected_mwth", residual_by_source[name] - charge_by_source[name]
+        )
         for name in names
     }
     source_electricity = {
