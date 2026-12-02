@@ -211,3 +211,7 @@ Ensimmäinen yhteinen käyttötilanteiden vertailuasetelma on kirjattu tiedostoo
 ## 12. S0–S1 lähtöaineistorekisteri
 
 Julkiset sähkö-, sää- ja hintasarjat sekä Kuopion paikallisten lämpö- ja sähköaineistojen puutteet on koottu tiedostoon [S0–S1 lähtöaineistorekisteri](S0-S1-aineistorekisteri.md). Rekisteri erottaa julkiset aikasarjat, vuositasoiset tilastot ja toimijoilta pyydettävät tuntitiedot.
+
+## 13. Paikallisten aineistojen tietopyynnöt
+
+Lähettämättömät luonnokset Kuopion Energialle ja Kuopion Sähköverkolle ovat tiedostossa [Tietopyyntöluonnokset](Tietopyynto-luonnokset.md). Ne koskevat vain aggregoituja aikasarjoja ja julkaistavissa olevia verkkorajoja; lähettämisestä ei ole tehty toimea.
