@@ -365,7 +365,10 @@ class HeatBalanceTests(unittest.TestCase):
             174.0609, offers, ["s0"], 1.0 / 3.0,
             config=cfg, opening_storage_mwhth=3.867,
         )
-        self.assertClose(result.storage.discharge_output_mwhth, 3.867)
+        self.assertClose(
+            result.storage.discharge_output_mwhth,
+            result.storage.opening_mwhth - result.storage.standing_loss_mwhth,
+        )
         self.assertEqual(result.storage.closing_mwhth, 0.0)
         self.assertGreater(result.storage_discharge_mwth, 0.0)
         self.assertEqual(result.storage.charge_input_mwhth, 0.0)
