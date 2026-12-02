@@ -202,3 +202,8 @@ Laskelmien oletukset ja kaavat on säilytettävä. Aiemmin julkaistua arvoa ei m
 - Varastojen sijainti, määrä, lataus- ja purkuteho sekä toimitusvarmuus.
 
 **Seuraava konkreettinen työ:** täydennetään ensin nykyisten lähteiden mukainen S0-baseline ja S1 Mustakorpi-tapaus. Muita hankkeita ei lisätä laskentaan ennen kuin niiden syötteet ja käyttöehdot ovat riittävän hyvin määriteltyjä.
+
+
+## 11. Yhteinen S0–S1-vertailu
+
+Ensimmäinen yhteinen käyttötilanteiden vertailuasetelma on kirjattu tiedostoon [S0–S1: Yhteiset käyttötilanteet ja vertailumatriisi](S0-S1-vertailumatriisi.md). Se määrittelee E0–E3-olosuhteet, S0/S1-kokoonpanot, yhteiset laskentasäännöt, tulostaulukon ja puuttuvat syötteet. Dokumentti on vertailurakenne, ei vielä tuntisimulaation tulos.
