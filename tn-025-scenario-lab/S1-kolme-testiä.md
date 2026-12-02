@@ -14,7 +14,7 @@ S1:n peruskokoonpano:
 - LNG-varasto: noin 1 800 t.
 - Haapaniemen sähkökattila: 60 MW sähkökuorma / 60 MW lämpöteho; olemassa oleva laite, ei S1:n uusi hanke.
 - Pienydinvoimala: enintään 150 MW lämpöä; erillinen yhdisteltävä herkkyysmuuttuja, ei S1:n peruskokoonpanon automaattinen osa.
-- Mustakorven hukkalämpö: YVA-ohjelma kuvaa mahdollisuuden johtaa lämpöä ulkopuoliselle vastaanottajalle (S); kasvihuonesuunnitelman olemassaolo on käyttäjän vahvistama (H); mitoitusarvot avoinna. YVA mainitsee lisäksi 10–20 %:n ehdollisen lämmityskauden hyödyntämisosuuden.
+- Mustakorven hukkalämpö: YVA-ohjelma kuvaa mahdollisuuden johtaa lämpöä ulkopuoliselle vastaanottajalle (S); kasvihuone on käyttäjän esittämä valinnainen skenaariohypoteesi (H), ei vahvistettu hanke; malliparametrit määritellään erikseen. YVA mainitsee lisäksi 10–20 %:n ehdollisen lämmityskauden hyödyntämisosuuden.
 - VolagHyn 640 GWh/v hukkalämpö on suunniteltu vuosienergia, ei jatkuva 73 MW:n toimituslupaus.
 
 S1:n uudet nimelliset sähkönkulutuskuormat ovat 500 + 250 = **750 MW**. Sähkökattilan kanssa samanaikainen nimelliskuorma olisi **810 MW**, mutta 60 MW on nykyjärjestelmän erillinen kuorma. Kaasumoottorien 200 MW on tuotantoa, ei kuormaa. Jos kaikki kuormat ja tuotanto olisivat samanaikaisesti täydellä teholla samalla sähköjärjestelmän tarkastelurajalla, niiden aritmeettinen nettovaikutus olisi 750 − 200 = **550 MW lisäkuormaa** (tai 610 MW, jos 60 MW sähkökattila lisätään). Tämä on nimellistehojen erotus, ei todellinen liittymäteho, tehovaje tai toimitusvarma nettokuorma.
@@ -71,7 +71,7 @@ Kaikki taulukon arvot ovat MW nimellisarvoilla. A3:n keskeytettävyys ei ole vah
 |---|---:|---|---|
 | VolagHy | 640 GWh/v | Suunniteltu hukkalämmön vuosienergia kaukolämpöön | Kuukausi-/tuntiprofiili, lämpötilataso, toimituksen käytettävyys ja verkon vastaanottoraja |
 | Pienydinvoimala | enintään 150 MW lämpöä | Suunniteltu lämpöteho, erillinen hankevaihtoehto | Käyttöprofiili, säätökyky, sijainti, liityntä ja kesäajan minimikuorma |
-| Mustakorpi | YVA:ssa 10–20 % ehdollinen lämmityskauden hyödyntämisosuus; nimelliskuormalla 500 MW → laskennallisesti 50–100 MWth | Ulkopuoliselle vastaanottajalle johtamisen mahdollisuus sisältyy YVA-kuvaukseen; kasvihuonesuunnitelman olemassaolo käyttäjän vahvistama | Ei vahvistettua vastaanottajaa, toimitussopimusta, talteenottotehoa, lämpötilaa, COP:ia tai kasvihuoneen kuormaa |
+| Mustakorpi | YVA:ssa 10–20 % ehdollinen lämmityskauden hyödyntämisosuus; nimelliskuormalla 500 MW → laskennallisesti 50–100 MWth | Ulkopuoliselle vastaanottajalle johtamisen mahdollisuus sisältyy YVA-kuvaukseen; kasvihuone käyttäjän esittämä hypoteettinen vaihtoehto | Ei vahvistettua vastaanottajaa, toimitussopimusta, talteenottotehoa, lämpötilaa, COP:ia tai kasvihuoneen kuormaa |
 | Haapaniemen järjestelmä | 300 MW huipputeho | Nykyisen kaukolämmön ilmoitettu huipputeho | Tuntikuorma, kesäminimi ja laitosten todellinen käyttöjärjestys |
 
 VolagHyn 640 GWh/v vastaa laskennallisesti noin 73,1 MW:n vuosikeskitehoa (640 GWh / 8 760 h). Tämä ei tarkoita 73,1 MW:n tasaista toimitusta eikä sitä, että koko määrä mahtuisi verkkoon kaikkina tunteina. Mustakorven YVA-ohjelman 10–20 %:n hyödyntämisosuus on ehdollinen lämmityskauden oletus. Jos sitä sovelletaan 500 MW:n nimelliseen hukkalämpövirtaan, herkkyystapaukset ovat 50 ja 100 MWth. Ne eivät ole hankkeen ilmoitettuja toimitustehoja eivätkä vuosikeskitehoja.
