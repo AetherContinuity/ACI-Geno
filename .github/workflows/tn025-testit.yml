@@ -1,0 +1,26 @@
+name: tn025-testit
+# TN-025-laboratorion yksikkötestit. Tuloste ajon yhteenvetoon ja lokiin; tarkastaja liittää sen pyyntöönsä.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["tn-025-scenario-lab/malli/**"]
+  push:
+    branches: [main]
+    paths: ["tn-025-scenario-lab/malli/**"]
+permissions:
+  contents: read
+jobs:
+  testit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: unittest
+        working-directory: tn-025-scenario-lab/malli
+        run: |
+          python3 --version
+          set -o pipefail
+          python3 -m unittest discover -v 2>&1 | tee /tmp/testit.txt
+      - if: always()
+        run: |
+          { echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
