@@ -53,3 +53,8 @@ jobs:
           name: tieto-lampotila-${{ github.run_id }}-${{ github.run_attempt }}
           path: tuotos/
           retention-days: 30
+      - name: Hakuportti
+        if: steps.haku.outcome != 'success'
+        run: |
+          echo "Haku epäonnistui; lokirivi säilytetty artefaktissa." >&2
+          exit 1

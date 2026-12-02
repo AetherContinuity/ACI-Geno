@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import os
 import sys
 import time
@@ -27,6 +28,7 @@ PROXY = "aci-nve-proxy"
 OSOITE = "https://aci-nve-proxy.ruotsalainen-marko.workers.dev/era5/hourly"
 REITTI = "/era5/hourly"
 UA = "curl/8.5.0 (ACI tieto/era5_tuntisarja)"
+AINEISTO_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 
 def nyt() -> str:
@@ -75,7 +77,20 @@ def main(argv=None) -> int:
     ap.add_argument("--repo-juuri", default=".")
     a = ap.parse_args(argv)
 
-    alku, loppu = date.fromisoformat(a.alku), date.fromisoformat(a.loppu)
+    if not AINEISTO_ID.match(a.aineisto_id):
+        print("VIRHE: aineisto_id sallii vain a–z, 0–9, _ ja - (1–64 merkkiä), hakua ei tehty", file=sys.stderr)
+        return 2
+    juuri = os.path.abspath(a.repo_juuri)
+    syotteet = os.path.join(juuri, "tieto", "syotteet")
+    for paate in (".csv", ".json"):
+        if os.path.exists(os.path.join(syotteet, a.aineisto_id + paate)):
+            print("VIRHE: aineisto on jo olemassa, ei ylikirjoiteta; hakua ei tehty", file=sys.stderr)
+            return 2
+    try:
+        alku, loppu = date.fromisoformat(a.alku), date.fromisoformat(a.loppu)
+    except ValueError:
+        print("VIRHE: alku/loppu muodossa YYYY-MM-DD", file=sys.stderr)
+        return 2
     paivat = (loppu - alku).days
     if paivat < 1 or paivat > 400:
         print("VIRHE: jakso 1–400 vrk (S-11), hakua ei tehty", file=sys.stderr)
@@ -108,13 +123,11 @@ def main(argv=None) -> int:
     haku_loppu = nyt()
     ok = sarja is not None and http is not None and 200 <= http < 300
 
-    juuri = os.path.abspath(a.repo_juuri)
     tulos = {"tyyppi": "ei-julkaistu", "paikannin": None, "sha256": None}
     if ok:
         csv_teksti = "aika_utc,lampotila_c\n" + "".join(f"{t},{v}\n" for t, v in sarja)
         csv_tavut = csv_teksti.encode("utf-8")
         sha = hashlib.sha256(csv_tavut).hexdigest()
-        syotteet = os.path.join(juuri, "tieto", "syotteet")
         with open(os.path.join(syotteet, f"{a.aineisto_id}.csv"), "wb") as f:
             f.write(csv_tavut)
         manifesti = {

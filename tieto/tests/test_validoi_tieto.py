@@ -555,3 +555,63 @@ class Era5JasenninTestit(unittest.TestCase):
     def test_vaara_tuntimaara(self):
         with self.assertRaises(ValueError):
             et.jasenna(self.lue(), date(2024, 1, 1), date(2024, 1, 3))
+
+
+class TyyppiKestavyysTestit(Pohja):
+    """ChatGPT:n tarkastuslöydös T-05: väärä tyyppi on validointivirhe (1), ei kaatuminen."""
+
+    def test_katalogin_ymparisto_objekti(self):
+        k = katalogi()
+        k["proxyt"][0]["ymparisto"] = [{}]
+        self.kirjoita("tieto/proxyt.json", json.dumps(k))
+        self.hylatty("E-KATALOGI")
+
+    def test_proxy_lista(self):
+        self.loki([b(kohde={"lahde": "ERA5", "proxy": []})])
+        self.hylatty("E-TYYPPI")
+
+    def test_jokainen_kentta_vaaralla_tyypilla(self):
+        def polut(o, p=()):
+            if isinstance(o, dict):
+                for k, val in o.items():
+                    yield p + (k,)
+                    yield from polut(val, p + (k,))
+            elif isinstance(o, list):
+                for i, val in enumerate(o):
+                    yield p + (i,)
+                    yield from polut(val, p + (i,))
+        for perus in (B, U):
+            for polku in polut(perus):
+                for arvo in ([], {}, 1, None, "x", True, [{}], -1.5, "../x"):
+                    r = copy.deepcopy(perus)
+                    o = r
+                    for k in polku[:-1]:
+                        o = o[k]
+                    o[polku[-1]] = arvo
+                    self.loki([r])
+                    self.assertIn(self.aja(), (0, 1), (polku, arvo))
+
+
+class Era5PolkuTestit(Pohja):
+    """ChatGPT:n tarkastuslöydös T-01: aineisto_id ei saa johtaa syötehakemiston ulkopuolelle."""
+
+    def aja_keraaja(self, aid):
+        vanha = dict(os.environ)
+        os.environ.update(GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")
+        try:
+            return et.main(["--alku", "2024-01-01", "--loppu", "2024-01-02", "--aineisto-id", aid,
+                            "--kattavuus", "jatkuva-vali", "--tarkistaja", "t", "--repo-juuri", self.juuri])
+        finally:
+            os.environ.clear()
+            os.environ.update(vanha)
+
+    def test_polkuhyokkays_hylataan_ennen_hakua(self):
+        for aid in ("../x", "/tmp/x", "a/b", "", "A", "x" * 65):
+            with self.subTest(aid=aid):
+                self.assertEqual(self.aja_keraaja(aid), 2)
+
+    def test_olemassa_olevaa_ei_ylikirjoiteta(self):
+        self.kirjoita("tieto/syotteet/olemassa.csv", "x")
+        self.assertEqual(self.aja_keraaja("olemassa"), 2)
+        with open(os.path.join(self.juuri, "tieto", "syotteet", "olemassa.csv")) as f:
+            self.assertEqual(f.read(), "x")

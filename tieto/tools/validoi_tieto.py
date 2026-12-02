@@ -76,6 +76,7 @@ HEX64 = re.compile(r"^[0-9a-f]{64}$")
 OPAS_VIITE = re.compile(r"^PROXYOPAS\.md#([A-Za-z0-9_-]+)@(\S+)$")
 KENTTANIMI = re.compile(r"^[a-z_]{1,40}$")
 LUKU = re.compile(r"^-?\d+(\.\d+)?$")
+AINEISTO_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")  # [A] rakentaja, ks. era5_tuntisarja.py
 
 FINGRID = "aci-fingrid-proxy"
 NVE = "aci-nve-proxy"
@@ -196,7 +197,7 @@ def lue_katalogi(juuri: str, v: Virheet) -> dict[str, dict]:
             v.lisaa("E-KATALOGI", tiedosto, 0, f"alkio {i}: kentät")
             continue
         nimi = p["nimi"]
-        if nimi not in PROXYT:
+        if not isinstance(nimi, str) or nimi not in PROXYT:
             v.lisaa("E-KATALOGI", tiedosto, 0, f"alkio {i}: tuntematon proxy")
             continue
         if nimi in katalogi:
@@ -204,7 +205,7 @@ def lue_katalogi(juuri: str, v: Virheet) -> dict[str, dict]:
             continue
         ymp = p["ymparisto"]
         if p["dokumentaatio"] not in ("kuvattu", "puutteellinen") or not isinstance(ymp, list) \
-                or len(set(ymp)) != len(ymp) or not set(ymp) <= {"tyotila", "actions"} \
+                or not all(isinstance(x, str) for x in ymp) or len(set(ymp)) != len(ymp) or not set(ymp) <= {"tyotila", "actions"} \
                 or p["repo"] != f"AetherContinuity/{nimi}":
             v.lisaa("E-KATALOGI", tiedosto, 0, f"alkio {i}: arvot")
             continue
@@ -360,7 +361,10 @@ def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, v) -> dict | None:
         if not isinstance(kohde["lahde"], str) or not kohde["lahde"].strip():
             v.lisaa("E-TYYPPI", nimi, n, "kohde.lahde")
         proxy = kohde["proxy"]
-        if proxy is None:
+        if proxy is not None and not isinstance(proxy, str):
+            v.lisaa("E-TYYPPI", nimi, n, "kohde.proxy")
+            proxy = None
+        elif proxy is None:
             if ymp == "tyotila":
                 v.lisaa("E-YMPARISTO", nimi, n, "työtilasta suora haku ilman proxya")
         elif proxy not in katalogi:
@@ -573,7 +577,11 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, v) -> set[str]:
             v.lisaa("E-TYYPPI", lokinimi, n, "tekija")
         tarkista_tarkastus(r["ihmistarkastus"], laji, loppu, r.get("tila"), lokinimi, n, v)
         if laji == "julkinen-haku":
-            tieto = tarkista_julkinen(r, n, lokinimi, juuri, katalogi, osiot, v)
+            try:
+                tieto = tarkista_julkinen(r, n, lokinimi, juuri, katalogi, osiot, v)
+            except (TypeError, AttributeError, KeyError, ValueError):
+                v.lisaa("E-TYYPPI", lokinimi, n, "odottamaton arvon tyyppi")
+                tieto = None
             if tieto:
                 tieto["haku_id"] = hid
                 julkiset.append(tieto)
@@ -683,7 +691,8 @@ def tarkista_manifesti(juuri, syotedir, tiedosto, idt, v):
             ok = False
     if not ok:
         return
-    if m["skeema"] != SYOTE_SKEEMA or m["aineisto_id"] != tiedosto[:-5] or m["aikaleima"] != "UTC" \
+    if m["skeema"] != SYOTE_SKEEMA or not isinstance(m["aineisto_id"], str) \
+            or not AINEISTO_ID.match(m["aineisto_id"]) or m["aineisto_id"] != tiedosto[:-5] or m["aikaleima"] != "UTC" \
             or not on_int(m["vali_sekuntia"]) or m["vali_sekuntia"] <= 0 \
             or not on_int(m["rivit"]) or m["rivit"] < 0 \
             or m["kattavuus"] not in ("jatkuva-vali", "kalibrointivuosi") \
@@ -742,7 +751,10 @@ def tarkista_manifesti(juuri, syotedir, tiedosto, idt, v):
 def tarkista_syotteet(juuri, syotedir, idt, v):
     for tiedosto in sorted(os.listdir(syotedir)):
         if tiedosto.endswith(".json"):
-            tarkista_manifesti(juuri, syotedir, tiedosto, idt, v)
+            try:
+                tarkista_manifesti(juuri, syotedir, tiedosto, idt, v)
+            except (TypeError, AttributeError, KeyError, ValueError):
+                v.lisaa("E-TYYPPI", f"tieto/syotteet/{tiedosto}", 0, "odottamaton arvon tyyppi")
 
 
 # ---------------------------------------------------------------- pääohjelma
