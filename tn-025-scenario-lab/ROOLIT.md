@@ -20,7 +20,8 @@
 5. Raakatulos säilytetään sellaisenaan. Korjaukset tehdään omana committinaan perusteluineen.
 6. Jokainen testitapaus kertoo käyttöjärjestyksen ja oletukset. Testi, joka ei kerro niitä, testaa arvausta.
 7. Moduulin on ilmoitettava, mitä se ei laske.
-8. Rakennetta laajennetaan vasta tarpeen mukaan: osa erotetaan omaksi moduulikseen, kun sille tulee toinen käyttäjä.
+8. Rakentaja kysyy vain sen, mikä estää työn. Muut aukot se ratkaisee itse [A]-oletuksina ja listaa ne vastauksessaan; arkkitehti hyväksyy tai korjaa ne jälkikäteen.
+9. Rakennetta laajennetaan vasta tarpeen mukaan: osa erotetaan omaksi moduulikseen, kun sille tulee toinen käyttäjä.
 
 ## Kierto
 
