@@ -83,9 +83,9 @@ Pienydinvoimalan 150 MW on enimmäislämpöteho. Jos se kävisi täydellä tehol
 S1:n lämpötesti on ajettava vähintään kahdella eri verkko-/nielurajauksella:
 
 - **B1: kaukolämpöverkko.** VolagHy, mahdollinen pienydinvoimala, Haapaniemen tuotanto ja Mustakorven kaukolämpöön tarjottava hukkalämpö kilpailevat samasta tuntikohtaisesta kysynnästä ja siirtokapasiteetista. Yhden lähteen lisäys voi vähentää toisen tuotantoa, ei lisätä myytyä lämpöä.
-- **B2: Mustakorven kasvihuone.** Kasvihuone on erillinen mahdollinen lämpönielu. Sitä ei saa laskea kaukolämmön kysynnäksi eikä sen vastaanottokykyä voi olettaa ilman suunnitelman teknisiä arvoja.
+- **B2: hypoteettinen kasvihuone.** Kasvihuone voidaan ottaa erilliseksi, valinnaiseksi lämpönieluksi käyttäjän skenaarioideana. Sitä ei saa laskea kaukolämmön kysynnäksi. Vastaanottokyky asetetaan vain näkyvänä mallioletuksena, ei hanketietona.
 
-Jos Mustakorven lämpö toimitetaan kasvihuoneeseen, sen vaikutus voi olla erilainen kuin kaukolämpöön toimitettavan lämmön. Kasvihuoneen ympärivuotinen lämpökuorma, tavoitelämpötila, lämpöverhon/eristyksen ratkaisu, huippu- ja varalämpö sekä mahdollinen hukkalämmön lämpötilan nosto on selvitettävä.
+Jos skenaariossa oletetaan Mustakorven lämmön toimitus kasvihuoneeseen, vaikutus voi olla erilainen kuin kaukolämpöön toimitettavan lämmön. Mallioletuksina on tällöin määriteltävä ympärivuotinen lämpökuorma, tavoitelämpötila, lämpöverhon/eristyksen ratkaisu, huippu- ja varalämpö sekä mahdollinen hukkalämmön lämpötilan nosto. Nämä eivät ole todetun hankkeen ominaisuuksia.
 
 ### 3.3 Lämmön laskentasääntö
 
@@ -103,10 +103,10 @@ Hyväksytty lämpövirta ei voi ylittää pienintä näistä rajoista: lähteen 
 2. Haapaniemen tuntikohtainen tuotanto, minimikuorma ja käyttöjärjestys.
 3. VolagHyn 640 GWh/v profiili, toimituslämpötila ja talteenoton käytettävyys.
 4. Pienydinvoimalan todellinen suunnitteluteho, säätöalue ja suunniteltu sijainti.
-5. Mustakorven hukkalämmön tekninen suunnitelma: lämpömäärä, lämpötilatasot, jäähdytysratkaisu, lämpöpumput, sähköteho, siirtomatka, kasvihuoneen kysyntäprofiili ja kaukolämpöliityntä.
+5. Mustakorven hukkalämmön talteenotto- ja siirtoratkaisun tiedot: lämpömäärä, lämpötilatasot, jäähdytysratkaisu, lämpöpumput, sähköteho, siirtomatka, mahdollisen vastaanottajan kysyntäprofiili ja kaukolämpöliityntä. YVA ei yksilöi vastaanottajaa.
 6. Lämpöakun teho ja energiasisältö sekä verkon siirto-/pumppausrajoitteet.
 
-**Tulos tällä tietopohjalla:** VolagHyn vuosilämpö ja pienydinvoimalan lämpöteho ovat eriluonteisia suureita. Niitä ei voi summata eikä verrata suoraan Haapaniemen 300 MW huipputehoon. Mustakorven kasvihuone voi olla erillinen nielu, mutta sitä ei vielä voi kvantifioida.
+**Tulos tällä tietopohjalla:** VolagHyn vuosilämpö ja pienydinvoimalan lämpöteho ovat eriluonteisia suureita. Niitä ei voi summata eikä verrata suoraan Haapaniemen 300 MW huipputehoon. Kasvihuone on vain valinnainen hypoteettinen nielu, jonka vaikutusta ei voi kvantifioida ennen kuin mallioletukset määritellään.
 
 ## 4. Testi C — VE2:n LNG-kesto
 
@@ -162,12 +162,12 @@ Käyttöasteen pienentäminen pidentää kestoa, mutta myös sähköntuotanto pi
 | Testi | Tällä hetkellä laskettavissa | Ei vielä laskettavissa |
 |---|---|---|
 | Sähkö | 750 MW suunniteltu uusi nimelliskuorma; 550 MW aritmeettinen nettovaikutus, jos VE2 käy 200 MW | Todellinen tuntikohtainen tehovaje, liittymien riittävyys ja toimitusvarma teho |
-| Lämpö | VolagHy 640 GWh/v ≈ 73,1 MW vuosikeskitehona; pienydinvoima enintään 150 MWth | Kesäajan hyväksytty lämpö, syrjäytyvä tuotanto ja Mustakorven kasvihuoneen vastaanottokyky |
+| Lämpö | VolagHy 640 GWh/v ≈ 73,1 MW vuosikeskitehona; pienydinvoima enintään 150 MWth | Kesäajan hyväksytty lämpö, syrjäytyvä tuotanto ja valinnaisen kasvihuoneskenaarion oletettu vastaanottokyky |
 | Polttoaine | LNG 25,0 GWh; noin 49–54 h täydellä polttoaineteholla | Todellinen käyttöpäivien määrä, toimitusvarmuus ja täydennyslogistiikka |
 
 ## 6. Seuraava tiedonhankinnan järjestys
 
-1. **Mustakorven lämpösuunnitelma.** Tämä on kriittinen, koska se ratkaisee, onko kasvihuone todellinen erillinen lämpönielu, mikä lämpötila tarvitaan ja miten talteenotto kytkeytyy datakeskuksen jäähdytykseen.
+1. **Mustakorven hukkalämmön talteenotto- ja siirtoratkaisun tekniset tiedot.** Ne ratkaisevat, kuinka paljon lämpöä voidaan siirtää ulkopuoliselle vastaanottajalle, millä lämpötilatasolla ja millä sähkö- ja verkkorajoitteilla. YVA:n yleinen mahdollisuus ei vielä osoita toteutunutta toimitusketjua.
 2. **VolagHyn jousto- ja lämpöprofiili.** 1 992 GWh/v sähköä ja 640 GWh/v lämpöä eivät yksin kerro samanaikaisesta tehosta tai kesäkuorman kilpailusta.
 3. **VE2:n LNG- ja moottoriparametrit.** Varaston käyttökelpoinen energiasisältö, polttoainekäyrä ja toimitusketju määrittävät, mitä 200 MW tarkoittaa käytännössä.
 4. **Sähköliittymien ja alueverkon rajat.** Vasta niiden jälkeen voidaan arvioida, missä 750 MW:n uusi kuorma fyysisesti näkyy ja milloin se rajoittaa muuta käyttöä.
