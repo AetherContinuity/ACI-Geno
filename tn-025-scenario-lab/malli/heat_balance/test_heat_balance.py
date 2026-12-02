@@ -334,6 +334,45 @@ class HeatBalanceTests(unittest.TestCase):
         self.assertClose(result.storage.discharge_output_mwhth, 0.0)
         self._assert_source_and_system_balances(result, 73.344, offers, opening=18.67)
 
+    def test_float_rounding_network_limit_residual_does_not_charge_while_discharging(self):
+        offers = [
+            _offer("s0", 18.327),
+            _offer("s1", 63.8),
+            _offer("s2", 50.027),
+            _offer("s3", 4.8),
+        ]
+        cfg = _config(
+            _storage(216.3, 26.63, 41.86, 0.01),
+            network=_pv(62.27, "MWth"),
+            charge_priority=("s2", "s3", "s1", "s0"),
+        )
+        result = step_heat_balance(
+            82.4742, offers, ["s2", "s3", "s1", "s0"], 0.5,
+            config=cfg, opening_storage_mwhth=12.726,
+        )
+        self.assertClose(result.network_accepted_mwth, 62.27)
+        self.assertClose(result.storage.charge_input_mwhth, 0.0)
+        self.assertGreater(result.storage.discharge_output_mwhth, 0.0)
+        self.assertEqual(result.storage.charge_input_mwhth, 0.0)
+        self._assert_source_and_system_balances(
+            result, 82.4742, offers, opening=12.726
+        )
+
+    def test_float_rounding_discharge_is_bounded_in_energy_units(self):
+        offers = [_offer("s0", 10.4)]
+        cfg = _config(_storage(5.05, 24.0, 54.93, 0.01))
+        result = step_heat_balance(
+            174.0609, offers, ["s0"], 1.0 / 3.0,
+            config=cfg, opening_storage_mwhth=3.867,
+        )
+        self.assertClose(result.storage.discharge_output_mwhth, 3.867)
+        self.assertEqual(result.storage.closing_mwhth, 0.0)
+        self.assertGreater(result.storage_discharge_mwth, 0.0)
+        self.assertEqual(result.storage.charge_input_mwhth, 0.0)
+        self._assert_source_and_system_balances(
+            result, 174.0609, offers, opening=3.867
+        )
+
     def test_B09_storage_off_matches_existing_heat_dispatch(self):
         fixtures = [
             (40.0, [_offer("dc_hp", 60.0, ratio=1.0 / 3.0)], ["dc_hp"]),

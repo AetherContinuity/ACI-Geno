@@ -199,7 +199,10 @@ def step_heat_balance(
 
         remaining_network_power = (
             math.inf if math.isinf(network_limit)
-            else max(0.0, network_limit - direct_total)
+            else _zero_within_tolerance(
+                "remaining_network_power",
+                max(0.0, network_limit - direct_total),
+            )
         )
         headroom_power = (capacity - pre_charge_state) / duration
         charge_request = min(charge_power, headroom_power, remaining_network_power)
@@ -226,12 +229,18 @@ def step_heat_balance(
         charge_energy = _finite_number(
             "charge_energy_mwhth", sum(charge_by_source.values()) * duration
         )
-        discharge_mwth = min(
-            unmet_before_storage,
-            discharge_power,
-            pre_charge_state / duration,
+        # Bound discharge in energy units first. Computing E_pre / h and
+        # multiplying the resulting power by h can overshoot E_pre by an ULP
+        # for durations such as 1/3 h, producing a negative closing state.
+        discharge_energy = _finite_number(
+            "discharge_energy_mwhth",
+            min(
+                unmet_before_storage * duration,
+                discharge_power * duration,
+                pre_charge_state,
+            ),
         )
-        discharge_energy = _finite_number("discharge_energy_mwhth", discharge_mwth * duration)
+        discharge_mwth = discharge_energy / duration
         if charge_energy > 0.0 and discharge_energy > 0.0:
             raise ValueError("storage cannot charge and discharge in the same interval")
         closing = _finite_number(
