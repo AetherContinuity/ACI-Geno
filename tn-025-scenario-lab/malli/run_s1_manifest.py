@@ -5,7 +5,7 @@ import argparse
 import csv
 import json
 import math
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +36,7 @@ def _read_hourly_inputs(path: Path) -> list[HourlyInput]:
     for index, row in enumerate(rows):
         if row.step.start_utc != expected:
             raise ValueError(f"Non-contiguous or unexpected timestamp at row {index}: {row.step.start_utc}")
-        expected = expected.replace() + __import__("datetime").timedelta(hours=1)
+        expected = expected + timedelta(hours=1)
     if expected != datetime(2025, 1, 1, tzinfo=timezone.utc):
         raise ValueError("FMI data does not cover the full 2024 UTC calendar year")
     return rows
