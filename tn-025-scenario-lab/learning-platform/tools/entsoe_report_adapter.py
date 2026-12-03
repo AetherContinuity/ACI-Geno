@@ -37,6 +37,8 @@ def adapt_entsoe_report(
     to_zone: str = "SE1",
     bzn: str = "FI",
     workflow_run_url: str | None = None,
+    environment: str = "local",
+    git_commit: str | None = None,
 ) -> dict[str, Any]:
     """Convert legacy smoke-test checks to contract v0.1 without re-fetching data."""
     checks: list[dict[str, Any]] = []
@@ -87,7 +89,7 @@ def adapt_entsoe_report(
             "method": "GET",
             "route": route_map.get(name, "unknown"),
             "request_parameters_redacted": params_map.get(name, {}),
-            "requested_at": meta.get("retrieved_at"),
+            "requested_at": meta.get("requested_at"),
             "retrieved_at": meta.get("retrieved_at"),
             "http_status": meta.get("http_status"),
             "transport_error": meta.get("transport_error"),
@@ -196,5 +198,6 @@ def adapt_entsoe_report(
         requested_period=requested_period,
         adapter_version="0.2",
         worker_version=status.get("version"),
-        environment="local",
+        environment=environment,
+        git_commit=git_commit,
     )
