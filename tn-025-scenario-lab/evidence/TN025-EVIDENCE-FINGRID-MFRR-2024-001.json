@@ -14,9 +14,11 @@
     {
       "source_id": "FINGRID-MFRR-ACTIVATED-ENERGY-2024",
       "title": "Säätösähkön määrä ja hinta (mFRR)",
-      "source_url": "https://www.fingrid.fi/sahkomarkkinainformaatio/reservimarkkinat/",
+      "source_url": "https://www.fingrid.fi/sahkomarkkinainformaatio/reservimarkkinainformaatio/",
       "uploaded_source_file": "Säätösähkön määrä ja hinta (mFRR) - Fingrid.pdf",
-      "source_pages": [3],
+      "source_pages": [
+        3
+      ],
       "chart_period": {
         "start": "2024-01-01",
         "end": "2024-12-31"
@@ -45,9 +47,12 @@
     {
       "source_id": "FINGRID-MFRR-CAPACITY-PROCUREMENT-2024",
       "title": "Säätökapasiteettimarkkinat, toteutunut tuntihankinta (mFRR)",
-      "source_url": "https://www.fingrid.fi/sahkomarkkinainformaatio/reservimarkkinat/",
+      "source_url": "https://www.fingrid.fi/sahkomarkkinainformaatio/reservimarkkinainformaatio/",
       "uploaded_source_file": "Säätökapasiteettimarkkinat, toteutunut tuntihankinta (mFRR) - Fingrid.pdf",
-      "source_pages": [2, 3],
+      "source_pages": [
+        2,
+        3
+      ],
       "chart_period": {
         "start": "2024-01-01",
         "end": "2024-12-31"
@@ -109,7 +114,7 @@
     "The source PDFs contain chart summaries, not the underlying hourly time series."
   ],
   "next_evidence_step": {
-    "question": "Can the underlying hourly Fingrid open-data series for activated mFRR energy, procured mFRR capacity and offers be retrieved for a defined period and preserved as separate versioned datasets?",
+    "question": "Can the underlying Fingrid open-data series be retrieved for defined periods on both sides of the 2025 market and resolution changes, with each dataset's own definition, unit, interval, timestamp convention and retrieval time preserved?",
     "required_separation": [
       "activated_balancing_energy",
       "procured_capacity",
@@ -120,7 +125,20 @@
       "The selected time interval is explicit.",
       "Raw downloaded data and its checksum are preserved.",
       "Missing intervals and data revisions are reported rather than silently filled.",
-      "A later retrieval is stored as a new vintage and does not overwrite this 2024 snapshot."
+      "A later retrieval is stored as a new vintage and does not overwrite this 2024 snapshot.",
+      "Known market-definition and time-resolution transitions are represented as explicit series-version boundaries; unlike series are not concatenated without a documented transformation."
     ]
-  }
+  },
+  "methodology_and_resolution_changes": [
+    {
+      "effective_date": "2025-03-04",
+      "change": "Fingrid's mFRR energy market transition is reflected in the source material: the 2024 activated-energy chart states that its displayed information was valid until 2025-03-04 14:00 EET.",
+      "scope": "Do not assume the 2024 chart definition continues unchanged after this point."
+    },
+    {
+      "effective_date": "2025-03-19",
+      "change": "Fingrid's current open-data catalogue states that some mFRR series changed from hourly to 15-minute resolution from this date; other series retain different resolutions or publication intervals.",
+      "scope": "Record resolution and definition separately for each dataset; do not apply this transition indiscriminately to all mFRR series."
+    }
+  ]
 }
