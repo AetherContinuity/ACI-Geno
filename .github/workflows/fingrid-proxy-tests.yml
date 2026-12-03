@@ -21,4 +21,4 @@ jobs:
           node-version: "22"
       - name: Run mocked Worker contract tests
         working-directory: tn-025-scenario-lab/infra/fingrid-proxy
-        run: node --test worker.test.mjs
+        run: node --test *.test.mjs
