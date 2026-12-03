@@ -77,8 +77,7 @@ def adapt_entsoe_report(
             message=message,
         ))
 
-        headers = meta.get("headers", {})
-        content_type = next((v for k, v in headers.items() if k.lower() == "content-type"), None)
+        content_type = meta.get("response_content_type")
         requests.append({
             "request_id": name,
             "method": "GET",
