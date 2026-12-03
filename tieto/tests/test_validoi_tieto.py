@@ -1,4 +1,4 @@
-"""Hyväksymistestit T-01…T-40 (tieto/CONTRACT.md §9).
+"""Hyväksymistestit tietomoduulille, mukaan lukien johdannaisketju.
 
 Vain synteettistä aineistoa. Jokainen testi rakentaa oman repojuuren väliaikaishakemistoon.
 Verkkokutsut estetään koko moduulin ajaksi (T-40).
@@ -905,7 +905,7 @@ class JohdannainenTestit(Pohja):
             "lahde_haku_id": "actions:123:1",
             "lahde_ajo": {"actions_run_id": "123", "actions_run_attempt": 1, "artifact_id": "456",
                 "artifact_sha256": "a"*64, "ehdokas_sha256": "b"*64},
-            "muunnos": {"menetelma": "lineaarinen interpolointi", "raportti_polku": "fmi-diagnostiikka/report.json",
+            "muunnos": {"menetelma": "lineaarinen interpolointi", "raportti_polku": "fmi-diagnostiikka/report.json", "raportti_sha256": sha(report_data),
                 "raaka_polku": "fmi-diagnostiikka/raw.csv", "raaka_sha256": sha(raw_data),
                 "havaintoja": 1, "interpoloituja": 1},
             "tuonti": {"actions_run_id": "789", "actions_run_attempt": 1},
