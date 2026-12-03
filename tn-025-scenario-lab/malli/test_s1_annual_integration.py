@@ -85,6 +85,20 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             storage_charge_allowed_hours_local=tuple(range(10, 16)),
         )
 
+        # Orthogonal [A] sensitivities: source-side surplus offer and
+        # storage-side acceptance power are varied independently.
+        source_storage_matrix = {
+            (source_cap, storage_cap): run_annual_s1(
+                points,
+                charge_surplus_from_haapaniemi=True,
+                heat_centres_offer_mwth=50.0,
+                haapaniemi_surplus_available_mwth=source_cap,
+                storage_charge_power_mwth=storage_cap,
+            )
+            for source_cap in (0.0, 25.0, 50.0, 85.0)
+            for storage_cap in (25.0, 50.0, 85.0)
+        }
+
         self.assertEqual(baseline.interval_count, 8784)
         self.assertAlmostEqual(baseline.annual_heat_demand_mwhth, 1_015_600.0, places=6)
         self.assertAlmostEqual(surplus.annual_heat_demand_mwhth, 1_015_600.0, places=6)
@@ -173,6 +187,22 @@ class S1AnnualIntegrationTests(unittest.TestCase):
         print("S1_2024_CHARGE_WINDOW_DAY_10_16_LOCAL=" + json.dumps(
             charge_day_window.to_dict(), ensure_ascii=False, sort_keys=True
         ))
+
+        for (source_cap, storage_cap), summary in source_storage_matrix.items():
+            self.assertEqual(summary.interval_count, 8784)
+            self.assertLessEqual(
+                summary.storage_charge_peak_mwth,
+                min(source_cap, storage_cap) + 1e-8,
+            )
+            self.assertLessEqual(summary.storage_max_soc_mwhth, 800.0 + 1e-8)
+            if source_cap == 0.0:
+                self.assertAlmostEqual(summary.storage_charge_mwhth, 0.0, places=8)
+            if storage_cap == 25.0:
+                self.assertLessEqual(summary.storage_charge_peak_mwth, 25.0 + 1e-8)
+            print(
+                f"S1_2024_SOURCE_SURPLUS_{source_cap:g}MW_STORAGE_ACCEPT_{storage_cap:g}MW="
+                + json.dumps(summary.to_dict(), ensure_ascii=False, sort_keys=True)
+            )
 
         for cap, summary in heat_centre_sensitivities.items():
             self.assertEqual(summary.interval_count, 8784)
