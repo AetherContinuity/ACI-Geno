@@ -156,6 +156,7 @@ def balance_s1_hour(
     *,
     opening_storage_mwhth: float = 0.0,
     storage: HeatStorageConfig | None = None,
+    storage_charge_priority: Sequence[str] = (),
 ) -> HeatBalanceResult:
     """Connect one demand-module point to the heat-balance module.
 
@@ -167,7 +168,7 @@ def balance_s1_hour(
     config = HeatBalanceConfig(
         storage=storage,
         network_acceptance_limit=None,
-        storage_charge_priority=(),
+        storage_charge_priority=tuple(storage_charge_priority),
     )
     return step_heat_balance(
         heat_demand_mwth=demand_point.heat_demand_mwth,
