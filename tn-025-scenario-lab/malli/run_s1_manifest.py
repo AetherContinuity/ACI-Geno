@@ -92,12 +92,13 @@ def execute_manifest(repo_root: Path, manifest_path: Path) -> dict[str, Any]:
         "opening_storage_mwhth": 0.0,
         "final_storage_mwhth": summary["storage_final_soc_mwhth"],
     }
+    integer_metrics = {"interval_count", "heat_centres_active_hours"}
     mismatches = {}
     for key, expected_value in expected.items():
         if key not in actual_map:
             raise ValueError(f"No calculated metric mapped for reference field {key!r}")
         actual_value = actual_map[key]
-        if isinstance(expected_value, int) and not isinstance(expected_value, bool):
+        if key in integer_metrics:
             matches = actual_value == expected_value
         else:
             matches = math.isclose(float(actual_value), float(expected_value), rel_tol=0.0, abs_tol=1e-5)
