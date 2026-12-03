@@ -1,7 +1,13 @@
 name: tn025-testit
-# TN-025-laboratorion yksikkötestit ja toistettavat raporttitarkistukset.
+# TN-025-laboratorion yksikkötestit, raporttivalidointi ja valinnainen live-smoke.
 on:
   workflow_dispatch:
+    inputs:
+      run_entsoe_live:
+        description: "Suorita rajattu live-smoke olemassa olevalle ENTSO-E Workerille (3 GET-kutsua)"
+        required: false
+        default: false
+        type: boolean
   pull_request:
     paths:
       - ".github/workflows/tn025-testit.yml"
@@ -24,7 +30,7 @@ permissions:
 jobs:
   testit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Proxy report synthetic tests
@@ -37,6 +43,16 @@ jobs:
         run: python3 -m pip install 'jsonschema>=4.22,<5'
       - name: Generate and validate synthetic proxy report
         run: python3 tn-025-scenario-lab/learning-platform/tools/validate_proxy_report_schema.py
+      - name: ENTSO-E proxy live smoke test (manual opt-in only)
+        id: entsoe_live
+        if: github.event_name == 'workflow_dispatch' && inputs.run_entsoe_live
+        continue-on-error: true
+        run: |
+          python3 tn-025-scenario-lab/learning-platform/tools/entsoe_proxy_smoke_test.py --out artifacts/entsoe-live
+      - name: Validate ENTSO-E live report against shared schema
+        if: github.event_name == 'workflow_dispatch' && inputs.run_entsoe_live
+        run: |
+          python3 tn-025-scenario-lab/learning-platform/tools/validate_proxy_report_schema.py --input artifacts/entsoe-live/report.json
       - name: Existing TN-025 unit tests
         working-directory: tn-025-scenario-lab/malli
         run: |
@@ -57,6 +73,13 @@ jobs:
             artifacts/TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE.json
             artifacts/TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE.json
             artifacts/proxy-test-report.synthetic.json
+          if-no-files-found: error
+      - name: Upload ENTSO-E live evidence
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.run_entsoe_live
+        uses: actions/upload-artifact@v4
+        with:
+          name: tn025-entsoe-live-${{ github.run_id }}
+          path: artifacts/entsoe-live/
           if-no-files-found: error
       - if: always()
         run: |
