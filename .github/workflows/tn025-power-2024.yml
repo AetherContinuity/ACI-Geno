@@ -29,4 +29,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: kuopio-power-2024
-          path: control-result.json
+          if-no-files-found: error
+          path: |
+            power-result.json
+            power-hourly.csv
