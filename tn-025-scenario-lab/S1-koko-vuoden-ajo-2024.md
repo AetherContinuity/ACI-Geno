@@ -80,3 +80,27 @@ Ajo: https://github.com/AetherContinuity/ACI-Geno/actions/runs/47100111156
 Tämä ajo osoittaa, että nimellistehojen ylärajaskenaario on kysyntään nähden väljä. Seuraava hyödyllinen koe ei ole lisätä monimutkaisuutta sokkona, vaan tehdä selkeä herkkyystarkastelu Haapaniemen käytettävissä olevan tehon rajoitukselle ja nähdä, missä vaiheessa lämpökeskukset ja varasto alkavat olla välttämättömiä.
 
 Tällaisen rajoituksen arvot on merkittävä skenaario-oletuksiksi, ei Kuopion todellisiksi laitosarvoiksi.
+
+
+## 7. Haapaniemen tehon herkkyyskoe
+
+**Ajo:** https://github.com/AetherContinuity/ACI-Geno/actions/runs/47100792729  
+**Koodi:** `malli/s1_hourly.py`, `malli/s1_annual.py` ja `malli/test_s1_annual_integration.py`  
+**Menettely:** sama 8 784 tunnin FMI 2024 -kysyntäsarja ja samat lämpökeskusten 362,1 MW:n nimellistehot. Haapaniemen tarjontaraja asetettiin vuorotellen 250, 200 ja 150 MWth. Varaston lataus oli näissä herkkyysajoissa pois päältä, jotta vaikutus voidaan erottaa varaston ohjausoletuksesta. Varaston alkutila oli 0 MWh.
+
+Kaikki arvot ovat skenaario-oletuksia, eivät Haapaniemen mitattuja tai vahvistettuja käytettävyysrajoja.
+
+| Haapaniemen skenaarioraja | Haapaniemen lämpöenergia | Lämpökeskusten lämpöenergia | Lämpökeskusten käyttötunnit | Lämpökeskusten huipputeho | Lämpövaje |
+|---:|---:|---:|---:|---:|---:|
+| 300 MWth (perusajo) | 1 008 421 MWh | 7 179 MWh | 244 h | 74,735 MW | 0 MWh |
+| 250 MWth | 989 453 MWh | 26 147 MWh | 497 h | 124,735 MW | 0 MWh |
+| 200 MWth | 957 480 MWh | 58 120 MWh | 861 h | 174,735 MW | 0 MWh |
+| 150 MWth | 883 810 MWh | 131 790 MWh | 2 499 h | 224,735 MW | 0 MWh |
+
+Kaikissa neljässä skenaariossa mallinnettu vuotuinen lämpökysyntä oli 1 015 600 MWh ja huippu 374,735 MW. Lämpökeskusten nimellistehojen ylärajaskenaario kattoi jäljelle jäävän kysynnän myös 150 MWth Haapaniemi-oletuksella. Yhdessäkään skenaariossa ei syntynyt toimittamatonta lämpöä.
+
+Varaston lataus ja purku olivat herkkyysajoissa 0 MWh, koska lataus oli rajattu pois eikä lämpövajausta syntynyt. Tämä ei osoita varaston tarpeettomuutta todellisessa käyttötilanteessa: lämpökeskusten samanaikainen käytettävyys, polttoaineet, käynnistysajat, minimikuormat ja verkon siirtorajat puuttuvat edelleen.
+
+### Tulkinnan raja
+
+Tulos kertoo, kuinka paljon mallin lämpökeskuskuorma kasvaa, kun Haapaniemen oletettua tarjontarajaa alennetaan. Se ei vielä kerro, riittävätkö lämpökeskukset todellisessa häiriö- tai pakkastilanteessa. Seuraava erottelukykyä parantava koe edellyttää erillistä, eksplisiittisesti hypoteettista lämpökeskusten käytettävissä olevan tehon rajoitusta tai yksikkökohtaista saatavuustietoa. Niitä ei ole tässä kokeessa oletettu.
