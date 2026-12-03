@@ -444,3 +444,34 @@ ei dokumentoitu lähtöaineistossa.
 
 ### 10. Tuntemattomat ja muutoshistoria
 Kortti täydennetään proxyn README:stä erillisessä PR:ssä.
+## fmi-wfs
+
+### 1. Tila ja todennettu ajankohta
+Suora FMI:n avoimen datan WFS 2.0.0 -haku. Tässä toteutuksessa asema on Kuopio Savilahti, fmisid 101586. Koodin synteettiset testit eivät vielä todista oikean lähdevastauksen rakennetta tai haun onnistumista.
+
+### 2. Lähteet ja käyttöympäristö
+Ilmatieteen laitoksen avoin data, https://opendata.fmi.fi/wfs. Haku tehdään GitHub Actionsista; työtilan suoraa verkkoyhteyttä ei oleteta.
+
+### 3. Omat lähdemateriaalit
+OGAS3:n tools/itameri_lampotila.py on olemassa oleva vertailutoteutus. TN-025:n erillinen toteutus: tieto/tools/fmi_savilahti.py.
+
+### 4. Reitit, parametrit ja metodit
+GET, WFS 2.0.0, request=getFeature, storedquery_id=fmi::observations::weather::hourly::simple, fmisid=101586, parameters=TA_PT1H_AVG. Aseman tunniste tarkistetaan erillisellä fmi::ef::stations-stored queryllä. Havaintojakso haetaan peräkkäisinä enintään seitsemän vuorokauden paloina.
+
+### 5. Vastauksen tarkistus ja hiljaiset ansat
+Asemarekisterin vastauksen on yksikäsitteisesti yhdistettävä tunniste 101586 nimeen, jossa esiintyy Savilahti. Havaintorivien on sisällettävä BsWfsElement, tasatunnin UTC Time ja ParameterValue; ParameterName, jos mukana, on oltava TA_PT1H_AVG. FMI:n tunnin keskiarvon aikaleima on tunnin loppu ja siirretään tunnin alkuun. Duplikaatit, väärä suure, virheellinen aikaleima ja jakson ulkopuoliset arvot hylätään. Tyhjät ja NaN-arvot jäävät aukoiksi.
+
+### 6. Säästeliäs käyttö
+Yksi pyyntö kerrallaan, seitsemän vuorokauden jaksot, 0,5 sekunnin tauko jaksojen välissä. Ei rinnakkaisia pyyntöjä. Workflow'n concurrency-ryhmä estää saman workflow'n rinnakkaisajot.
+
+### 7. Käyttöehdot ja julkaisu
+Lähtöaineiston mukaan FMI:n avoimen datan lisenssi on CC BY 4.0. Julkaistavaan manifestiin tallennetaan lähde, asema, suure ja lisenssiattribuutio. Lisenssimerkintä ei yksin todista aineiston eheyttä tai paikallista edustavuutta.
+
+### 8. Olemassa olevat työkalut ja valmiit tulokset
+OGAS3:n tools/itameri_lampotila.py kerää useita FMI-asemia, mukaan lukien Savilahden. Sen tallennettu sarja alkaa lokakuusta 2025 eikä kata vuoden 2024 kalibrointivuotta.
+
+### 9. Provenienssi ja syötekerros
+FMI-aseman tuntihavainto merkitään aineistolaji=havainto, luokka=O. Aseman mittaus ei yksin osoita koko kaukolämpöalueen lämpötilan edustavuutta. Havaintovastauksen rivit eivät välttämättä toista fmisid-tunnistetta; asema tarkistetaan erillisestä asemarekisteristä ja fmisid lähetetään jokaisessa havaintopyynnössä. Sarjaa ei yhdistetä ERA5-reanalyysiin.
+
+### 10. Tuntemattomat ja muutoshistoria
+Oikean WFS-vastauksen rakennetta ja vuoden 2024 saatavuutta ei ole vielä varmennettu Actions-ajolla. Jos lähdevastaus poikkeaa synteettisesti testatusta muodosta, haku pysähtyy eikä dataa hyväksytä. Päivitä tämä kortti, jos lähteen käyttäytyminen osoittautuu erilaiseksi.
