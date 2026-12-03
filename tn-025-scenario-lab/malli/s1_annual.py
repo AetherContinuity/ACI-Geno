@@ -79,6 +79,9 @@ def run_annual_s1(
     storage_charge_energy_limit_mwhth: float | None = None,
     storage_charge_allowed_hours_local: Sequence[int] | None = None,
     haapaniemi_surplus_available_mwth: float | None = None,
+    storage_energy_capacity_mwhth: float | None = None,
+    storage_discharge_power_mwth: float | None = None,
+    storage_standing_loss_per_h: float | None = None,
 ) -> AnnualHeatBalanceSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -104,11 +107,59 @@ def run_annual_s1(
     haapaniemi_surplus_available_mwth = _nonnegative_finite(
         "haapaniemi_surplus_available_mwth", haapaniemi_surplus_available_mwth
     )
+    storage_energy_capacity_mwhth = _nonnegative_finite(
+        "storage_energy_capacity_mwhth", storage_energy_capacity_mwhth
+    )
+    storage_discharge_power_mwth = _nonnegative_finite(
+        "storage_discharge_power_mwth", storage_discharge_power_mwth
+    )
+    storage_standing_loss_per_h = _nonnegative_finite(
+        "storage_standing_loss_per_h", storage_standing_loss_per_h
+    )
     allowed_charge_hours = _validate_local_charge_hours(
         storage_charge_allowed_hours_local
     )
 
     storage = kuopio_storage_config()
+    if storage_energy_capacity_mwhth is not None:
+        storage = replace(
+            storage,
+            energy_capacity=ParameterValue(
+                storage_energy_capacity_mwhth,
+                "MWhth",
+                Provenance(
+                    "A",
+                    f"Hypothetical annual scenario sets storage energy capacity to {storage_energy_capacity_mwhth:g} MWhth.",
+                    uncertainty="Scenario value; usable physical capacity not independently verified.",
+                ),
+            ),
+        )
+    if storage_discharge_power_mwth is not None:
+        storage = replace(
+            storage,
+            max_discharge_power=ParameterValue(
+                storage_discharge_power_mwth,
+                "MWth",
+                Provenance(
+                    "A",
+                    f"Hypothetical annual scenario limits storage discharge power to {storage_discharge_power_mwth:g} MWth.",
+                    uncertainty="Scenario cap only; no verified operational discharge profile.",
+                ),
+            ),
+        )
+    if storage_standing_loss_per_h is not None:
+        storage = replace(
+            storage,
+            standing_loss_rate=ParameterValue(
+                storage_standing_loss_per_h,
+                "1/h",
+                Provenance(
+                    "A",
+                    f"Hypothetical annual scenario sets storage standing loss to {storage_standing_loss_per_h:g} per hour.",
+                    uncertainty="Scenario simplification; measured loss rate is not supplied.",
+                ),
+            ),
+        )
     if storage_charge_power_mwth is not None:
         storage = replace(
             storage,
