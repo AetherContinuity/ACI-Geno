@@ -19,7 +19,7 @@ Nykyinen 8 784 tunnin S1-2024-ajo säilytetään muuttamattomana vertailuna. Haa
 
 ### Kevät 2026 alkaen — nykyjärjestelmän kokoonpano
 
-Kuopion Energian 10.6.2026 tiedotteen mukaan 60 MW:n sähkökattila otettiin vastaan koekäytön jälkeen. Yhtiön vastuullisuussivun mukaan sähkökattilalla tuotetaan kaukolämpöä keväästä 2026 alkaen. Sähkökattila on siten nykyjärjestelmän aktiivinen tuotantokomponentti, mutta sen tuntikohtainen käyttö, saatavuus ja verkon tehorajoite eivät ole tässä vielä tiedossa.
+Kuopion Energian 10.6.2026 tiedotteen mukaan 60 MW:n sähkökattila otettiin vastaan koekäytön jälkeen. Käyttäjän vahvistuksen mukaan laitos on luovutettu ja valmis tuotantoon. Sähkökattila käsitellään siten 2026+ kokoonpanossa tuotantovalmiina, ei suunniteltuna tai keskeneräisenä hankkeena. Tuntikohtainen ajoteho määräytyy kuitenkin markkinahinnan, sähköliittymän käytettävissä olevan tehon, ohjauksen ja mahdollisten käyttörajoitteiden mukaan.
 
 Nimellismuunnos: enintään 60 MWe sähköä → 60 MWth lämpöä. Tämä ei tarkoita 60 MW:n jatkuvaa tai jokaisella tunnilla käytettävissä olevaa tehoa.
 
