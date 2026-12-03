@@ -44,6 +44,14 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             cap: run_annual_s1(points, haapaniemi_offer_mwth=cap)
             for cap in (250.0, 200.0, 150.0)
         }
+        heat_centre_sensitivities = {
+            cap: run_annual_s1(
+                points,
+                charge_surplus_from_haapaniemi=True,
+                heat_centres_offer_mwth=cap,
+            )
+            for cap in (100.0, 75.0, 50.0)
+        }
 
         self.assertEqual(baseline.interval_count, 8784)
         self.assertAlmostEqual(baseline.annual_heat_demand_mwhth, 1_015_600.0, places=6)
@@ -91,6 +99,14 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             self.assertAlmostEqual(summary.storage_discharge_mwhth, 0.0, places=8)
             self.assertAlmostEqual(summary.storage_final_soc_mwhth, 0.0, places=8)
             print(f"S1_2024_HAAPANIEMI_{cap:g}MW=" + json.dumps(
+                summary.to_dict(), ensure_ascii=False, sort_keys=True
+            ))
+        for cap, summary in heat_centre_sensitivities.items():
+            self.assertEqual(summary.interval_count, 8784)
+            self.assertAlmostEqual(summary.annual_heat_demand_mwhth, 1_015_600.0, places=6)
+            self.assertLessEqual(summary.heat_centres_peak_mwth, cap + 1e-8)
+            self.assertLessEqual(summary.storage_max_soc_mwhth, 800.0 + 1e-8)
+            print(f"S1_2024_HEAT_CENTRES_{cap:g}MW=" + json.dumps(
                 summary.to_dict(), ensure_ascii=False, sort_keys=True
             ))
 
