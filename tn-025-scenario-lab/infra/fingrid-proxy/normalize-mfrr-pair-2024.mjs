@@ -46,7 +46,7 @@ const manifest = {
   schema:"aci.fingrid-mfrr-hourly-paired.v1",
   coverage:{timezone:"Europe/Helsinki",start_local:"2024-01-01T00:00:00",end_local_exclusive:"2025-01-01T00:00:00",expected_intervals:8784,observed_paired_intervals:8784-missing.length,missing_intervals:missing},
   semantics:{dataset_33:"Down-regulation energy; original sign retained",dataset_34:"Up-regulation energy; original sign retained",transformation:"Timestamp alignment and ascending sort only; no interpolation, aggregation, sign conversion or zero filling"},
-  sources:sources.map(s=>({dataset_id:s.id,path:s.file,record_count:s.count,sha256_utf8:s.sha256})),
+  sources:sources.map(s=>({dataset_id:s.id,path:`tn-025-scenario-lab/evidence/raw/fingrid/2024/${s.file}`,record_count:s.count,sha256_utf8:s.sha256})),
   shards:[...parts].map(([month,rows])=>({month,path:`part-${month}.json`,record_count:rows.length,observed:rows.filter(r=>r.status==="observed").length,missing:rows.filter(r=>r.status!=="observed").length}))
 };
 fs.writeFileSync(path.join(outputDir,"manifest.json"),JSON.stringify(manifest,null,2)+"\n");
@@ -68,7 +68,7 @@ const validation = {
     {name:"Transformation",result:"INFO",detail:"Timestamp alignment and ascending sort only; no interpolation, aggregation, sign conversion or zero filling."}
   ],
   statistics: stats,
-  source_integrity: sources.map(source => ({dataset_id:source.id,path:source.file,record_count:source.count,sha256_utf8:source.sha256})),
+  source_integrity: sources.map(source => ({dataset_id:source.id,path:`tn-025-scenario-lab/evidence/raw/fingrid/2024/${source.file}`,record_count:source.count,sha256_utf8:source.sha256})),
   missing_intervals: missing
 };
 fs.writeFileSync(path.join(outputDir,"validation-report.json"),JSON.stringify(validation,null,2)+"\n");
