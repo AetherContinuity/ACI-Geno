@@ -110,3 +110,5 @@ Haapaniemi 2:n julkaistut arvot eroavat lähteittäin: tammikuun 2016 kortti 245
 Haapaniemi 3:n polttoaineteho on 159 MW Kuopion Energian tietokortissa ja AVI:n 2019 päätöksessä, mutta 180 MW SaVE-raportissa. Nämä säilytetään eri lähdevariantteina.
 
 Koodin `fuel_input_mw` ei oleta lähteissä yksilöimätöntä LHV-perustetta. Operaattorin ilmoittama Haapaniemen 300 MWth laitoshuippu pidetään erillään yksikkökohtaisten komponenttien summasta. Katso raportin luku 13.
+
+AVI:n vuoden 2019 päätöksen käyttöaika-arviot: HP2 7 500 h/a, HP3 2 500–3 000 h/a. Nämä eivät ole vuoden 2024 tuntikohtaisia toteumia eivätkä osoita yksiköiden samanaikaista käytettävyyttä.
