@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "experiment_id": "TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE",
   "title": "Kuopio 2024 annual heat balance — 50 MWth heat-centre cap with thermal storage charging",
-  "status": "historical_reference_not_reexecuted",
+  "status": "validated",
   "question": "How does the 2024 hourly heat balance behave when aggregate heat-centre availability is capped at 50 MWth and surplus Haapaniemi heat may charge the thermal store?",
   "hypothesis": "With the 50 MWth heat-centre cap and idealized surplus charging, the model uses stored heat during constrained hours but still records a non-zero annual heat deficit.",
   "falsifier": "A manifest-driven replay that does not reproduce the reference unmet-heat energy, unmet hours, charge/discharge totals and storage state within the declared tolerance falsifies this experiment's reproducibility.",
@@ -155,7 +155,7 @@
   "reference_result": {
     "source_report": "tn-025-scenario-lab/S1-koko-vuoden-ajo-2024.md",
     "historical_ci_run": "https://github.com/AetherContinuity/ACI-Geno/actions/runs/47116412114",
-    "reproduction_status": "Reference values were previously emitted by the S1 annual integration test for the 50 MWth heat-centre sensitivity. This new manifest-driven replay is required to validate the experiment.",
+    "reproduction_status": "Manifest-driven replay passed in GitHub Actions run #145 as part of the 84-test model suite. The 8,784-hour annual calculation matched all stored reference metrics within the declared 0.0005 absolute tolerance. The workflow now also exports this experiment as a separate result artifact.",
     "comparison_tolerance_absolute": 0.0005,
     "metrics": {
       "interval_count": 8784,
