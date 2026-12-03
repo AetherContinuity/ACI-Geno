@@ -141,4 +141,19 @@ Rajoitteet ajetaan erikseen, ei samanaikaisesti, jotta energiarajan ja tehorajan
 
 **Tulkinnan raja:** 400 MWh ja 42,5 MWth ovat koetta varten valittuja oletuksia, eivät Kuopion Energian vahvistamia käyttörajoja. Koe ei vielä mallinna latauksen kellonaikaikkunoita, seisokkeja, lämpötilariippuvaista varaston käytettävyyttä eikä todellista CHP:n käyttöaluetta.
 
-**Todennus:** koodi ja integraatiotestit on lisätty PR-haaraan. Uuden commitin GitHub Actions -ajoa ei ole tässä vaiheessa saatu näkyviin, joten numeerisia tuloksia tai testien läpäisyä ei vielä kirjata vahvistetuiksi.
+**Tulokset (GitHub Actions -ajo #47102000787, commit `5febaa7`):**
+
+| Latausskenaario | Lataus | Purku | Varaston suurin SOC | Lämpövaje | Vajetunnit |
+|---|---:|---:|---:|---:|---:|
+| Ei latausta | 0 MWh | 0 MWh | 0 MWh | 644,552 MWh | 51 h |
+| Vapaa ylijäämälataus | 1 103,189 MWh | 303,189 MWh | 800 MWh | 341,362 MWh | 19 h |
+| Latausenergia enintään 400 MWh | 400 MWh | 303,189 MWh | 275,553 MWh | 341,362 MWh | 19 h |
+| Latausteho enintään 42,5 MWth | 1 103,189 MWh | 303,189 MWh | 800 MWh | 341,362 MWh | 19 h |
+
+Kaikissa skenaarioissa suurin yksittäinen tuntivaje oli 24,735 MWth.
+
+**Tulkinta:** 400 MWh:n vuotuinen latausenergiakatto ei tässä vuoden 2024 tapauksessa kasvattanut lämpövajausta verrattuna vapaaseen lataukseen. Se kuitenkin muutti varaston varaustilan huippua ja loppuvarastoa: vapaan latauksen 800 MWh:n huippu-SOC ja loppu-SOC putosivat 275,553 MWh:n huippuun ja 96,811 MWh:n loppu-SOC:iin. 42,5 MWth:n lataustehoraja ei muuttanut vajetta eikä latauksen kokonaisenergiaa, mutta lataus jakautui 45 tuntiin vapaan latauksen 38 tunnin sijasta. Tämä tarkoittaa, että tässä aineistossa latausikkunan ajoittuminen ja riittävä kokonaislataus olivat tehorajaa ratkaisevampia.
+
+Nämä ovat vain vuoden 2024 kysynnän ja mallin oletusten mukaisia tuloksia. Ne eivät todista todellisen varaston latausmahdollisuuksia.
+
+**CI-todennus:** GitHub Actions [#47102000787](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47102000787) onnistui. Mallin 68 testiä ja tieto/FMI-validoinnin 78 testiä läpäisivät; FMI-aineistossa oli 8 784 havaintoa ja 0 puuttuvaa tuntia.
