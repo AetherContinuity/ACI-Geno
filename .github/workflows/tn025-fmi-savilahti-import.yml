@@ -1,0 +1,97 @@
+name: tn025-fmi-savilahti-import
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Haara, johon FMI-aineisto puretaan"
+        required: true
+        default: "fmi-savilahti-interpolointi"
+      archive_path:
+        description: "Arkiston polku kohdehaarassa"
+        required: true
+        default: "tieto/syotteet/kuopio-savilahti-fmi-2024-github-siirto.zip"
+permissions:
+  contents: write
+concurrency:
+  group: tn025-fmi-savilahti-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Tarkista kohdehaara
+        env:
+          TARGET: ${{ inputs.target_branch }}
+        run: |
+          case "$TARGET" in
+            fmi-savilahti-interpolointi) ;;
+            *) echo "Kohdehaara ei ole sallittu." >&2; exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch }}
+          fetch-depth: 0
+      - name: Tarkista ja pura arkisto
+        env:
+          ARCHIVE: ${{ inputs.archive_path }}
+        run: |
+          python3 - <<'PY'
+          import os, zipfile, pathlib, shutil, csv, json, hashlib
+          archive = pathlib.Path(os.environ["ARCHIVE"])
+          if not archive.is_file():
+              raise SystemExit("Arkistoa ei löydy kohdehaarasta")
+          expected = {
+              "kuopio-savilahti-fmi-2024-raaka-osittainen.csv",
+              "kuopio-savilahti-fmi-2024.csv",
+              "kuopio-savilahti-fmi-2024.json",
+              "kuopio-savilahti-fmi-2024-taydennys.json",
+          }
+          with zipfile.ZipFile(archive) as z:
+              files = [p for p in z.namelist() if not p.endswith("/")]
+              names = {pathlib.PurePosixPath(p).name for p in files}
+              if names != expected or len(files) != len(expected):
+                  raise SystemExit("Arkiston sisältö ei vastaa neljän tiedoston sopimusta")
+              tmp = pathlib.Path(".fmi-import-tmp")
+              if tmp.exists(): shutil.rmtree(tmp)
+              tmp.mkdir()
+              for p in files:
+                  info = z.getinfo(p)
+                  if pathlib.PurePosixPath(p).is_absolute() or ".." in pathlib.PurePosixPath(p).parts:
+                      raise SystemExit("Arkistossa on kielletty polku")
+                  (tmp / pathlib.PurePosixPath(p).name).write_bytes(z.read(p))
+          raw = tmp / "kuopio-savilahti-fmi-2024-raaka-osittainen.csv"
+          derived = tmp / "kuopio-savilahti-fmi-2024.csv"
+          manifest = tmp / "kuopio-savilahti-fmi-2024.json"
+          report = tmp / "kuopio-savilahti-fmi-2024-taydennys.json"
+          with derived.open(encoding="utf-8", newline="") as f:
+              rows = list(csv.DictReader(f))
+          if len(rows) != 8784 or len({r["aika_utc"] for r in rows}) != 8784:
+              raise SystemExit("Täydennetty CSV ei sisällä 8 784 yksilöllistä tuntia")
+          m = json.loads(manifest.read_text(encoding="utf-8"))
+          if m.get("rivit") != 8784 or m.get("sha256") != hashlib.sha256(derived.read_bytes()).hexdigest():
+              raise SystemExit("Manifestin rivimäärä tai SHA-256 ei täsmää")
+          if m.get("data") != derived.name:
+              raise SystemExit("Manifestin data-viite ei vastaa CSV:tä")
+          if len(list(csv.DictReader(raw.open(encoding="utf-8", newline="")))) != 8776:
+              raise SystemExit("Raaka osittainen CSV ei sisällä odotettua 8 776 havaintoa")
+          out = pathlib.Path("tieto/syotteet")
+          diag = pathlib.Path("fmi-diagnostiikka")
+          out.mkdir(parents=True, exist_ok=True); diag.mkdir(parents=True, exist_ok=True)
+          shutil.copy2(derived, out / derived.name)
+          shutil.copy2(manifest, out / manifest.name)
+          shutil.copy2(raw, diag / raw.name)
+          shutil.copy2(report, diag / report.name)
+          shutil.rmtree(tmp)
+          print("Aineistot tarkistettu: 8 784 johdettua tuntia, 8 776 raakaa havaintoa.")
+          PY
+      - name: Tallenna tuotos kohdehaaraan
+        env:
+          TARGET: ${{ inputs.target_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tieto/syotteet/kuopio-savilahti-fmi-2024.csv tieto/syotteet/kuopio-savilahti-fmi-2024.json fmi-diagnostiikka/
+          git diff --cached --quiet && { echo "Ei uusia muutoksia."; exit 0; }
+          git commit -m "TN-025: tuo FMI Savilahti 2024 johdettu aineisto"
+          git push origin "HEAD:$TARGET"
