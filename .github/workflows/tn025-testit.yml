@@ -3,10 +3,10 @@ name: tn025-testit
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["tn-025-scenario-lab/malli/**", "tieto/**"]
+    paths: ["tn-025-scenario-lab/malli/**", "tn-025-scenario-lab/experiments/**", "tieto/**"]
   push:
     branches: [main]
-    paths: ["tn-025-scenario-lab/malli/**", "tieto/**"]
+    paths: ["tn-025-scenario-lab/malli/**", "tn-025-scenario-lab/experiments/**", "tieto/**"]
 permissions:
   contents: read
 jobs:
