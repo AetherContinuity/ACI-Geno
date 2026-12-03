@@ -4,7 +4,7 @@ Status: design and test gate; **not yet live-validated**.
 
 ## Why this protocol exists
 
-The current Worker performs exactly one upstream request for each acquisition. It does not paginate. The legacy WEM harvester splits selected high-volume series into 12-hour requests, but averages the returned observations into hourly rows and deduplicates timestamps before export. Neither implementation currently proves complete raw-series retrieval over a calendar year.
+The current Worker performs exactly one upstream request for each acquisition. It does not paginate. The legacy WEM harvester splits selected high-volume series into 12-hour requests, but averages the returned observations into hourly rows and deduplicates timestamps before export. Neither implementation currently proves complete raw-series retrieval over a calendar year. Previous automated acquisition attempts have also shown that aggressive request cadence and large/dense requests are operational risks even where a manual year export succeeds; the exact failure mechanism must be established from request/response evidence rather than guessed.
 
 Fingrid documents a limit of 10,000 API requests per 24 hours and one request every two seconds per API key. The API documentation also warns that dataset update frequency varies and that source data can contain missing or erroneous observations. Therefore acquisition must be resumable and completeness must be measured, not inferred from HTTP success.
 
@@ -115,10 +115,12 @@ Do not infer that a tested dataset's response semantics apply to all other datas
 
 - Worker raw-body archival and receipt: implemented and covered by mocked tests.
 - Worker API pagination: **not implemented**.
-- Multi-day orchestration and resumable manifest: **not implemented**.
+- Multi-day orchestration and resumable manifest: implemented in `acquisition-client.mjs`; supports `--datasets=...`, sequential requests, five-second default pacing, per-slice checkpointing and resume.
 - Live Fingrid response envelope / pagination semantics: **not yet verified in this project**.
 - Live R2 round-trip: **not yet verified**.
 - Full-year acquisition: **not authorized by evidence yet**.
+- Multi-dataset client tests: implemented; current CI run must verify the latest commit before this change is treated as passing.
+- Dataset-specific chunk size: currently supplied per run, not automatically selected by dataset. Start with hourly/15-minute datasets in daily slices; run the one-minute dataset 342 separately with shorter slices (initially 6 hours) until payload size and completeness are measured.
 
 ## Sources
 
