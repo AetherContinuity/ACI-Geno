@@ -217,6 +217,42 @@
               }
             }
           }
+        },
+        "storage_energy_capacity_mwhth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_charge_power_mwth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_discharge_power_mwth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_standing_loss_per_h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_charge_energy_limit_mwhth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "haapaniemi_surplus_available_mwth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_charge_allowed_hours_local": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "uniqueItems": true
         }
       }
     },
