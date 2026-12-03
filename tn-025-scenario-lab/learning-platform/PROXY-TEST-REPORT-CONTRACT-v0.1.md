@@ -132,4 +132,4 @@ The contract is ready for implementation when:
 - route-specific validation and source rate limits remain in their adapters;
 - no repository write or automatic publication is performed.
 
-**Current status (2026-12-03):** contract and schema refined; shared source-neutral report helpers and synthetic unit tests added. The ENTSO-E smoke-test acquisition logic and Actions workflows have not yet been modified. Synthetic tests have not yet been executed in this environment.
+**Current status (2026-12-03):** contract and schema refined; shared source-neutral report helpers and an ENTSO-E-specific report adapter added. The existing smoke test now writes the common report to report.json and retains its former detailed diagnostics as report-detail.json. Synthetic unit tests cover report-state logic, ENTSO-E inner errors and evidence mapping. The tests have been committed but have not yet been executed. No Actions workflow or Worker proxy has been modified.
