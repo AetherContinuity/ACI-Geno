@@ -39,9 +39,10 @@ export function makeSlices({ datasetId, start, end, chunkHours = 24 }) {
 }
 
 function freshManifest(plan, slices) {
+  const { ingestToken, ...safePlan } = plan;
   return {
     manifest_schema_version: "0.1",
-    plan: { ...plan },
+    plan: safePlan,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
     acquisition_status: "in_progress",
