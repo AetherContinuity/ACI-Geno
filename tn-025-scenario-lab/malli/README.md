@@ -47,3 +47,11 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - Molemmat ajot käyttävät 300 MW Haapaniemen ja 362,1 MW lämpökeskusten nimellistehojen ylärajaskenaariota. Nämä eivät ole vahvistettuja tuntikäytettävyyksiä.
 - Seisontahäviö on asetettu nollaksi vain laskennan yksinkertaistamiseksi. Varaston 800 MWh ja 85 MW arvot ovat toissijaisesta lähteestä.
 - Testitulokset raportoidaan tiedostossa `../S1-koko-vuoden-ajo-2024.md`. Tulokset ovat mallinnettuja, eivät mitattua tuotantoa tai käyttövarmuustodiste.
+
+
+### Haapaniemen tehon herkkyys
+
+- `run_annual_s1(..., haapaniemi_offer_mwth=...)` sallii skenaariokohtaisen Haapaniemen tarjontarajan ilman tuotantorekisterin nimellisarvon muuttamista.
+- Parametrin oletusarvo `None` säilyttää rekisterin 300 MW:n ylärajaskenaarion. Herkkyysparametrin arvot kirjataan mallissa luokkaan A: ne ovat hypoteettisia, eivät mitattuja käytettävyysarvoja.
+- Koko vuoden integraatiotesti ajaa 250, 200 ja 150 MWth herkkyydet samalla 8 784 tunnin FMI-kysyntäsarjalla. Näissä ajoissa varaston lataus on pois päältä.
+- Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 7.
