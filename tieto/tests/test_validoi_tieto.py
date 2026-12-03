@@ -931,3 +931,13 @@ class JohdannainenTestit(Pohja):
         event["lahde_haku_id"] = "ei-alkuperainen"
         self.loki([event])
         self.hylatty("E-JOHDANNAINEN")
+
+    def test_johdannaisen_tulostiedosto_tarkistetaan(self):
+        self.rakenna()
+        self.kirjoita("tieto/syotteet/derived.csv", "muutettu")
+        self.hylatty("E-JOHDANNAINEN-SHA256")
+
+    def test_johdannaisraportin_tiiviste_tarkistetaan(self):
+        self.rakenna()
+        self.kirjoita("fmi-diagnostiikka/report.json", "{}")
+        self.hylatty("E-JOHDANNAINEN-SHA256")
