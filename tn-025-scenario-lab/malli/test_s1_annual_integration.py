@@ -71,6 +71,19 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             heat_centres_offer_mwth=50.0,
             storage_charge_power_mwth=42.5,
         )
+        # Synthetic local-clock windows [A], not actual operator schedules.
+        charge_night_window = run_annual_s1(
+            points,
+            charge_surplus_from_haapaniemi=True,
+            heat_centres_offer_mwth=50.0,
+            storage_charge_allowed_hours_local=tuple(range(0, 6)),
+        )
+        charge_day_window = run_annual_s1(
+            points,
+            charge_surplus_from_haapaniemi=True,
+            heat_centres_offer_mwth=50.0,
+            storage_charge_allowed_hours_local=tuple(range(10, 16)),
+        )
 
         self.assertEqual(baseline.interval_count, 8784)
         self.assertAlmostEqual(baseline.annual_heat_demand_mwhth, 1_015_600.0, places=6)
@@ -138,6 +151,27 @@ class S1AnnualIntegrationTests(unittest.TestCase):
         ))
         print("S1_2024_CHARGE_POWER_LIMIT_42_5MW=" + json.dumps(
             charge_power_limited.to_dict(), ensure_ascii=False, sort_keys=True
+        ))
+
+        # Charging must occur only inside the requested local-time windows.
+        for summary in (charge_night_window, charge_day_window):
+            self.assertEqual(summary.interval_count, 8784)
+            self.assertLessEqual(summary.storage_max_soc_mwhth, 800.0 + 1e-8)
+            self.assertLessEqual(summary.storage_charge_peak_mwth, 85.0 + 1e-8)
+            self.assertGreater(summary.storage_charge_hours, 0)
+        self.assertLessEqual(
+            charge_night_window.storage_charge_hours,
+            8784 * 6 // 24 + 2,
+        )
+        self.assertLessEqual(
+            charge_day_window.storage_charge_hours,
+            8784 * 6 // 24 + 2,
+        )
+        print("S1_2024_CHARGE_WINDOW_NIGHT_00_06_LOCAL=" + json.dumps(
+            charge_night_window.to_dict(), ensure_ascii=False, sort_keys=True
+        ))
+        print("S1_2024_CHARGE_WINDOW_DAY_10_16_LOCAL=" + json.dumps(
+            charge_day_window.to_dict(), ensure_ascii=False, sort_keys=True
         ))
 
         for cap, summary in heat_centre_sensitivities.items():
