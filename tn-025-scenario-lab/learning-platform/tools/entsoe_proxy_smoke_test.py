@@ -40,6 +40,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from entsoe_report_adapter import adapt_entsoe_report
+
 
 DEFAULT_BASE_URL = "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev"
 DEFAULT_START = "2024-01-15T00:00:00Z"
@@ -380,8 +382,26 @@ def main() -> int:
     report["overall_pass"] = overall
     report["result"] = "PASS" if overall else "FAIL_OR_INCOMPLETE"
 
+    # Preserve detailed legacy diagnostics; report.json uses the common contract.
+    # No requests are repeated and raw evidence is untouched.
+    detail_report = report
+    report = adapt_entsoe_report(
+        manifest=manifest,
+        detail_report=detail_report,
+        parsed=parsed,
+        started_at=manifest["created_at"],
+        requested_period=common,
+        from_zone=args.from_zone,
+        to_zone=args.to_zone,
+        bzn=args.bzn,
+    )
+
     (out_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (out_dir / "report-detail.json").write_text(
+        json.dumps(detail_report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     (out_dir / "report.json").write_text(
