@@ -122,5 +122,13 @@
     "This baseline does not charge or discharge storage.",
     "Hydraulic network limits, unit outages, fuel availability, ramp/start times and CHP heat-electric operating maps are outside this model.",
     "Reference metrics are historical report values and have not yet been reproduced from this manifest."
-  ]
+  ],
+  "demand_calibration": {
+    "heat_annual_mwh": 1015600,
+    "heat_base_mw": 35,
+    "electricity_annual_mwh": 606700,
+    "electricity_temperature_share": 0.3,
+    "balance_temperature_c": 17,
+    "evidence_note": "Current S1 temperature-demand calibration values. Annual energy targets are source-reported/calibration targets; base load, temperature share and balance temperature are explicit modelling assumptions. The hourly demand profile is modelled, not measured."
+  }
 }
