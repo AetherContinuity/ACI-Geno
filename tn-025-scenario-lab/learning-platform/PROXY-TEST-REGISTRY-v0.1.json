@@ -1,5 +1,5 @@
 {
-  "schema": "aci-proxy-test-registry/0.2",
+  "schema": "aci-proxy-test-registry/0.1",
   "updated_at": "2026-12-03",
   "status": "draft",
   "purpose": "Rekisteri ACI:n olemassa olevien Worker/proxy-palvelujen ja niitä käyttävien suorien aineistonhakujen testauksen koordinointiin. Rekisteri ei itsessään todista palvelun nykyistä saatavuutta.",
@@ -80,356 +80,122 @@
       "id": "aci-fingrid-proxy",
       "repository": "AetherContinuity/aci-fingrid-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-fingrid-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "GET /?ds=&start=&end=&size="
-      ],
-      "known_datasets": [
-        "124",
-        "74",
-        "75",
-        "201",
-        "202",
-        "30",
-        "31",
-        "140"
-      ],
-      "existing_tests": [
-        "tn-025-scenario-lab/infra/fingrid-proxy/*.test.mjs",
-        ".github/workflows/fingrid-proxy-tests.yml"
-      ],
+      "known_routes_or_interfaces": ["GET /?ds=&start=&end=&size="],
+      "known_datasets": ["124", "74", "75", "201", "202", "30", "31", "140"],
+      "existing_tests": ["tn-025-scenario-lab/infra/fingrid-proxy/*.test.mjs", ".github/workflows/fingrid-proxy-tests.yml"],
       "first_test": "Rajattu yhden datasetin live-haku; varmista runkosisäinen virhe, aikajärjestys, yksiköt ja rivimäärä.",
-      "constraints": [
-        "Enintään 400 riviä kutsua kohti; käytä size <= 380.",
-        "Kutsut sarjallisesti; vähintään 1,8 s kutsujen välissä.",
-        "429 voi tulla HTTP 200 -rungossa.",
-        "DS 105 tunnettu epäluotettava nollasarja; älä käytä hintana.",
-        "Vanhoja pitkiä historiajaksoja ei haeta proxyn kautta."
-      ],
-      "route_inventory": "Not source-verified in this audit: repository path could not be resolved. Keep the known PROXYOPAS interface provisional.",
-      "repository_verification": {
-        "status": "unresolved",
-        "evidence": "PROXYOPAS.md and proxyt.json list AetherContinuity/aci-fingrid-proxy, but GitHub repository lookup/fetch returned 404 in this audit.",
-        "implication": "Do not assume source repository or Worker entrypoint is available; continue using documented live Worker URL only after confirming it through the existing inventory."
-      }
+      "constraints": ["Enintään 400 riviä kutsua kohti; käytä size <= 380.", "Kutsut sarjallisesti; vähintään 1,8 s kutsujen välissä.", "429 voi tulla HTTP 200 -rungossa.", "DS 105 tunnettu epäluotettava nollasarja; älä käytä hintana.", "Vanhoja pitkiä historiajaksoja ei haeta proxyn kautta."],
+      "route_inventory": "Osittainen; tarkista Worker-repon README ja lähdekoodi ennen live-adapteria."
     },
     {
       "id": "aci-entsoe-proxy",
       "repository": "AetherContinuity/aci-entsoe-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-entsoe-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "adapter_created_live_run_pending",
-      "known_routes_or_interfaces": [
-        "GET /status",
-        "GET /wind-generation?bzn=&periodStart=&periodEnd=",
-        "GET /cross-border-flow?from=&to=&periodStart=&periodEnd=",
-        "GET /installed-capacity?bzn=&year=&psrType=",
-        "GET /transmission-unavailability?from=&to=&periodStart=&periodEnd=&offset=&revisions=",
-        "GET /generation-by-type?bzn=&periodStart=&periodEnd=&psrType=",
-        "GET /generation-unavailability?bzn=&periodStart=&periodEnd=&offset=&revisions=",
-        "GET /balance",
-        "GET /day-ahead-price?bzn=&periodStart=&periodEnd="
-      ],
-      "existing_tests": [
-        "tn-025-scenario-lab/learning-platform/tools/entsoe_proxy_smoke_test.py"
-      ],
+      "known_routes_or_interfaces": ["/status", "/cross-border-flow", "/generation-by-type", "/day-ahead-price"],
+      "existing_tests": ["tn-025-scenario-lab/learning-platform/tools/entsoe_proxy_smoke_test.py"],
       "first_test": "Aja olemassa oleva smoke test; tarkista FI->SE1 ja SE1->FI erikseen sekä A75:n sarjakohtainen resoluutio.",
-      "constraints": [
-        "A11 kuvaa fyysistä virtausta, ei kaupallista vaihtoa.",
-        "HTTP 200 voi sisältää suunnan sisäisen virheen.",
-        "Proxy carry-forward-täydennys ei tällä hetkellä säilytä alkuperäisten XML Point-elementtien sijainteja.",
-        "Aiempi 96/96 pisteen testihistoria ei korvaa uutta live-testiä."
-      ],
-      "route_inventory": "README and Worker source checked. README is behind some later routes/updates; retain live-tested status per route separately. Source README blob 6c694167a5a0b2c1b7a904f779b1ba1be43f4244.",
-      "source_audit": {
-        "readme_blob": "6c694167a5a0b2c1b7a904f779b1ba1be43f4244",
-        "worker_entrypoint": "src/index.js",
-        "worker_outages": "src/outages.js",
-        "live_tested_routes_per_readme": [
-          "/wind-generation",
-          "/transmission-unavailability",
-          "/generation-unavailability"
-        ],
-        "not_live_tested_or_not_proven": [
-          "/cross-border-flow",
-          "/installed-capacity"
-        ],
-        "note": "/generation-by-type added 2026-12-01; /balance is a separate 36-call source route with 6h TTL."
-      }
+      "constraints": ["A11 kuvaa fyysistä virtausta, ei kaupallista vaihtoa.", "HTTP 200 voi sisältää suunnan sisäisen virheen.", "Proxy carry-forward-täydennys ei tällä hetkellä säilytä alkuperäisten XML Point-elementtien sijainteja.", "Aiempi 96/96 pisteen testihistoria ei korvaa uutta live-testiä."],
+      "route_inventory": "Osittainen; A80/A78-katkoreittien parametrit eivät ole tässä rekisterissä varmennettuja."
     },
     {
       "id": "aci-pxweb-proxy",
       "repository": "AetherContinuity/aci-pxweb-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-pxweb-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "GET /?up=statfin|vero&p=<PxWeb table path> (table metadata)",
-        "POST /?up=statfin|vero&p=<PxWeb table path> (data query JSON body)",
-        "Optional &fmt=csv"
-      ],
+      "known_routes_or_interfaces": ["GET metatiedot: up=statfin|vero, p=<polku>", "POST PxWeb-kyselyrunko"],
       "existing_tests": [],
       "first_test": "GET ensin, tarkista muuttujat ja kategoriat, sitten pieni rajattu POST ja json-stat2-indeksien oikea tulkinta.",
-      "constraints": [
-        "Tyhjä query hylätään.",
-        "Vastausraja 300 000 solua.",
-        "dimension.category.index on koodi->indeksi-sanakirja, ei lista.",
-        "Muuttujakoodit muuttuivat 8.6.2026."
-      ],
-      "route_inventory": "Worker source verified; README.md is absent from repository root. GET metadata before bounded POST. Both StatFin and Verohallinto upstreams are present.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "1c0de7541ee7f42164c47db8d4c341e84477e078",
-        "readme": "not present at repository root"
-      }
+      "constraints": ["Tyhjä query hylätään.", "Vastausraja 300 000 solua.", "dimension.category.index on koodi->indeksi-sanakirja, ei lista.", "Muuttujakoodit muuttuivat 8.6.2026."],
+      "route_inventory": "Perusrajapinta dokumentoitu; tarkat testiesimerkit puuttuvat."
     },
     {
       "id": "aci-policy-proxy",
       "repository": "AetherContinuity/aci-policy-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-policy-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "?hi=asettajat",
-        "?hi=kohteet/uuid/<uuid>",
-        "POST ?hi=kohteet/haku",
-        "?hi_since=<timestamp>&tyyppi=",
-        "?series=HI-LAIT",
-        "?asia=<Eduskunta case>",
-        "?edk_search=<json>",
-        "?fx=<Finlex Akoma Ntoso path>",
-        "?votes=<HE identifier>",
-        "?doc=<allowlisted Hankeikkuna document URL>",
-        "?dod=<allowlisted DoD PDF path>",
-        "?usa=<allowlisted USAspending path>",
-        "?gov=<allowlisted public defence/infrastructure URL>"
-      ],
+      "known_routes_or_interfaces": ["?hi=", "?hi_since=", "?asia=", "?votes=", "?fx=", "?doc=", "?meri=", "POST ?hi=kohteet/haku"],
       "existing_tests": [],
       "first_test": "Pienet täsmähaut eri lähdetyypeille; tarkista että hakuehto todella suodattaa eikä vain järjestä tuloksia.",
-      "constraints": [
-        "Hankeikkunan tuntematon hakukenttä voidaan ohittaa.",
-        "Eduskunnan search voi järjestää mutta ei suodattaa; vertaa palautettua tunnusta pyydettyyn.",
-        "Talvimerenkulusta julkaistaan vain aggregaatit, ei alusten tai yksittäisten tapahtumien tietoja."
-      ],
-      "route_inventory": "README and Worker source checked. It is broader than a Hankeikkuna/Eduskunta/Finlex-only proxy: includes document retrieval, USAspending and allowlisted government publications. Preserve allowlists and method-specific contracts.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "713793d18ba42c9c975aa25d6f3b30697852f932"
-      }
+      "constraints": ["Hankeikkunan tuntematon hakukenttä voidaan ohittaa.", "Eduskunnan search voi järjestää mutta ei suodattaa; vertaa palautettua tunnusta pyydettyyn.", "Talvimerenkulusta julkaistaan vain aggregaatit, ei alusten tai yksittäisten tapahtumien tietoja."],
+      "route_inventory": "Dokumentoitu PROXYOPAS.md:ssä; testikohtaiset odotukset täydennettävä."
     },
     {
       "id": "aci-ecb-proxy",
       "repository": "AetherContinuity/aci-ecb-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-ecb-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "?series=FI10Y|DE10Y|SE10Y|DK10Y|FI-DE|FI-SE|FI-DK|ALL",
-        "?ecb=<SDMX series key>&start=&end= OR &last=",
-        "?struct=<ECB dataflow>",
-        "?bofdatasets=1",
-        "?bofstruct=<dataset>",
-        "?bofseries=<dataset>&pageSize=&page=",
-        "?bof=<dataset>.<series>&bofStart=&bofEnd=",
-        "?vk=1&paaluokka|momentti|luku=...&yearFrom=&yearTo=",
-        "?vkdebt=<slug>&lang=",
-        "?vkapi=<family/version/operation>"
-      ],
+      "known_routes_or_interfaces": ["series=", "?ecb=", "?vk=", "?vkdebt=", "?vkapi=", "?bof="],
       "existing_tests": [],
       "first_test": "Rajattu tunnetun sarjan haku; tarkista päivämäärät, yksiköt, sarjatunniste ja tyhjän vastauksen merkitys.",
-      "constraints": [
-        "Valtiokonttorin yli kolmen vuoden ikkuna voi palauttaa tyhjää.",
-        "Momenttikoodin muoto on tarkka.",
-        "workers.dev Cache API ei toimi dokumentoidulla tavalla."
-      ],
-      "route_inventory": "README and Worker source checked. Actual source set includes ECB, Eurostat, Suomen Pankki, Valtiokonttori, plus one Fingrid EPP route. More routes than the historical name suggests.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "155ddb14d2f131539bf597850275f46ceb5a321d",
-        "wrangler_cache_enabled": true
-      }
+      "constraints": ["Valtiokonttorin yli kolmen vuoden ikkuna voi palauttaa tyhjää.", "Momenttikoodin muoto on tarkka.", "workers.dev Cache API ei toimi dokumentoidulla tavalla."],
+      "route_inventory": "Osittainen; sarjakohtaiset reitit ja virhetilanteet tarkistettava."
     },
     {
       "id": "aci-yva-proxy",
       "repository": "AetherContinuity/aci-yva-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-yva-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "?index=A-N|O-Ö|all",
-        "?filter=<search term>",
-        "?project=<slug|path|url>",
-        "?project=<slug>&raw=1",
-        "?diag=A-N|O-Ö",
-        "&fresh=1"
-      ],
+      "known_routes_or_interfaces": ["?index=", "?filter=", "?project="],
       "existing_tests": [],
       "first_test": "Yksi kevyt indeksihaku ja yhden projektin tarkistus; vertaa HTML-jäsennyksen kenttiä tallennettuun esimerkkiin.",
-      "constraints": [
-        "HTML-rakenne voi muuttua ilman selvää virhettä.",
-        "Yksi hakija kerrallaan.",
-        "4 rinnakkaista istuntoa aiheutti 406-virheen 2.12.2026."
-      ],
-      "route_inventory": "Worker source verified; README.md is absent at repository root. HTML index/project parser with fail-closed minimum-index threshold; upstream 406 must not trigger retries. Worker has both Cache API calls and [cache] enabled configuration; treat the mechanisms separately.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "50bfb77a3828eeb9c8f16a29dde32857b8615a15",
-        "wrangler_blob": "e5c3c291d322a199fcd9d25761ae215807fe41e3",
-        "readme": "not present at repository root"
-      }
+      "constraints": ["HTML-rakenne voi muuttua ilman selvää virhettä.", "Yksi hakija kerrallaan.", "4 rinnakkaista istuntoa aiheutti 406-virheen 2.12.2026."],
+      "route_inventory": "Perusreitit dokumentoitu; odotettu HTML-skeema puuttuu."
     },
     {
       "id": "aci-avoimuus-proxy",
       "repository": "AetherContinuity/aci-avoimuus-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-avoimuus-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "?r=registrations|exits|terms|terms_all|targets|penalties",
-        "?term_route=activities_term|targets_term&termId=<id>",
-        "?report=topic_count|top_topics|top_topics_latest|activity_count|activity_by_term",
-        "?spec=1 or ?spec=<upstream path>"
-      ],
+      "known_routes_or_interfaces": ["?spec=", "?r=terms_all", "?term_route=", "?report="],
       "existing_tests": [],
       "first_test": "Ainoastaan kevyt valmis kooste ?report=-reitillä; ei massahakua.",
-      "constraints": [
-        "403/429: lopeta, älä yritä uudelleen.",
-        "Sama tulos käytetään uudelleen 30 vrk.",
-        "Workerin yhteinen IP tarkoittaa, että rajoitus vaikuttaa kaikkiin käyttäjiin."
-      ],
-      "route_inventory": "README and Worker source checked. README's simplified ?r=activities description is not the Worker contract: activity data is term-scoped via ?term_route=activities_term&termId=. Aggregated reports are preferred; unbounded activity route was removed. Respect 30-day cache, 500ms spacing, serial requests, and stop on 403/429.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "aaeeae48f09695a1f4a74dc4879ffe7b01d78c0d",
-        "readme_blob": "07cb5eafd59bd4f1c61022766357f16ca37de07f"
-      }
+      "constraints": ["403/429: lopeta, älä yritä uudelleen.", "Sama tulos käytetään uudelleen 30 vrk.", "Workerin yhteinen IP tarkoittaa, että rajoitus vaikuttaa kaikkiin käyttäjiin."],
+      "route_inventory": "Perusreitit dokumentoitu; testattavat kentät täydennettävä."
     },
     {
       "id": "aci-nve-proxy",
       "repository": "AetherContinuity/aci-nve-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-nve-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "partially_live_verified_route",
-      "known_routes_or_interfaces": [
-        "GET / (NVE reservoir status + weekly median)",
-        "GET /nve/raw?e=SisteUke|MinMaxMedian&omr=&nr=&uke=",
-        "GET /syke?entity=&$filter=&$select=&$orderby=&$top=&$skip=",
-        "GET /syke/meta?entity=",
-        "GET /syke/wsfs?point=",
-        "GET /vesiraja[/stations|/variables|/statistics]",
-        "GET /era5?lat=&lng=&start=",
-        "GET /era5/hourly?lat=&lng=&start=&end=",
-        "GET /version"
-      ],
-      "existing_tests": [
-        "tieto/tools/era5_tuntisarja.py",
-        ".github/workflows/tieto-lampotila"
-      ],
+      "known_routes_or_interfaces": ["/syke", "/era5", "/era5/hourly"],
+      "existing_tests": ["tieto/tools/era5_tuntisarja.py", ".github/workflows/tieto-lampotila"],
       "first_test": "Toista pieni kahden vuorokauden /era5/hourly-haku ja tarkista n, tuntimäärä, UTC-aikaleimat ja null-arvot.",
-      "constraints": [
-        "end-päivä on sisältyvä.",
-        "Enimmäisikkuna 400 vrk.",
-        "Open-Meteo käyttää malliyhdistelmää, ei puhdasta ERA5-aineistoa.",
-        "Aikaleimat ovat UTC:tä ilman Z-merkkiä."
-      ],
-      "route_inventory": "Worker source is broader than README, which documents only the legacy root endpoint. Includes NVE raw, SYKE OData, WSFS forecast, Vesiraja, ERA5 and hourly ERA5. Root route retains fixed 58.0 fallback if weekly median unavailable; test must expose medianSource and fallback state.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "99005d0174c7ff24b76cbf40750cf423dd0d04f3",
-        "readme_blob": "b1c68bd8574eceb0e50dfebd37869958ba57f03a"
-      }
+      "constraints": ["end-päivä on sisältyvä.", "Enimmäisikkuna 400 vrk.", "Open-Meteo käyttää malliyhdistelmää, ei puhdasta ERA5-aineistoa.", "Aikaleimat ovat UTC:tä ilman Z-merkkiä."],
+      "route_inventory": "ERA5 hourly dokumentoitu ja aiemmin live-testattu; muiden reittien kattavuus tarkistettava."
     },
     {
       "id": "aci-corine-proxy",
       "repository": "AetherContinuity/aci-corine-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-corine-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "/status",
-        "/version",
-        "/fragmentation?bbox=&grid=",
-        "/ndvi?bbox=&months=",
-        "/ndvi-image?bbox=&months=&w=&h=",
-        "/mndwi?bbox=|polygon=&months=",
-        "/mndwi-image?bbox=&months=&w=&h=",
-        "/ndci?bbox=|polygon=&months=",
-        "/ndci-image?bbox=&months=&w=&h=",
-        "/syke-eo?ws=&svc=&<OGC parameters>",
-        "/lake-timeseries?bbox=|polygon=&startYear=&endYear=&indices=",
-        "/catalog-check?bbox=&from=&to=",
-        "/combined?bbox=&grid=&months=",
-        "/recovery?bbox=&grid="
-      ],
+      "known_routes_or_interfaces": ["CORINE", "NDVI", "MNDWI", "NDCI", "?polygon="],
       "existing_tests": [],
       "first_test": "Tarkista ensin README ja Worker-koodi; sen jälkeen yksi pieni tunnettu polygonikysely ja vastauksen geometria-/tilastorakenne.",
-      "constraints": [
-        "Käyttöehdot, rajat ja virhekäyttäytyminen eivät ole PROXYOPAS.md:ssä dokumentoituja."
-      ],
-      "route_inventory": "README and Worker source checked. Earlier registry route list (MNDWI/NDCI/polygon only) was incomplete; Worker exposes 14 routes including lake time series, SYKE EO passthrough, catalog diagnostics and combined/recovery routes. Treat CORINE fragmentation and protected-area outputs as point-sample proxies, not exhaustive spatial analysis; NDVI is cloud-computed statistics, not raw pixels.",
-      "source_audit": {
-        "worker_entrypoint": "src/index.js",
-        "worker_blob": "d3f3487e6c86c490d25517284789263c218e838e",
-        "readme_blob": "6fe239311293f6fcc7093b286a83dc7fb5275e71"
-      }
+      "constraints": ["Käyttöehdot, rajat ja virhekäyttäytyminen eivät ole PROXYOPAS.md:ssä dokumentoituja."],
+      "route_inventory": "Puutteellinen; älä tee laajaa live-testiä ennen rajoitteiden selvittämistä."
     },
     {
       "id": "aci-metsa-proxy",
       "repository": "AetherContinuity/aci-metsa-proxy",
       "documentation": "tieto/PROXYOPAS.md#aci-metsa-proxy",
-      "documented_environment": [
-        "tyotila",
-        "actions"
-      ],
+      "documented_environment": ["tyotila", "actions"],
       "test_state": "not_tested_in_common_harness",
-      "known_routes_or_interfaces": [
-        "/version",
-        "?caps&src=mki|ruoka|ryhti|ryhtilupa",
-        "?describe&src=&typeName=",
-        "?typeName=&src=&bbox=&cql=&count=&start=&sortBy=&hits=&fmt=gml&props=",
-        "?s2search&bbox=&datetime=&cloud=&limit=",
-        "?cog=<COG key> (GET/HEAD; Range forwarded)"
-      ],
+      "known_routes_or_interfaces": ["?typeName=", "props=", "src="],
       "existing_tests": [],
       "first_test": "Tarkista README ja Worker-koodi; tee pieni rajattu WFS-kysely ilman geometriaa ja tarkista kenttien nimet.",
-      "constraints": [
-        "props-parametrilla voidaan rajata kentät.",
-        "Käyttöehdot ja kutsurajat eivät ole dokumentoituja."
-      ],
-      "route_inventory": "Worker source verified; README.md absent at repository root. WFS sources are Metsäkeskus, Ruokavirasto, SYKE Ryhti buildings and Ryhti permits; Sentinel-2 STAC search and COG range proxy also present. max count 1000; CQL only for GeoServer sources mki/ruoka; no CQL for Ryhti.",
-      "source_audit": {
-        "worker_entrypoint": "index.js",
-        "worker_blob": "66e154f3b5705ad133701f314aede7fbce9d1571",
-        "readme": "not present at repository root"
-      }
+      "constraints": ["props-parametrilla voidaan rajata kentät.", "Käyttöehdot ja kutsurajat eivät ole dokumentoituja."],
+      "route_inventory": "Puutteellinen testauksen kannalta."
     },
     {
       "id": "aci-baltic-proxy",
@@ -437,28 +203,11 @@
       "documentation": "tieto/PROXYOPAS.md#aci-baltic-proxy",
       "documented_environment": [],
       "test_state": "blocked_by_missing_documentation",
-      "known_routes_or_interfaces": [
-        "/ (route index)",
-        "?el=<Elering path>&start=&end=",
-        "?el_spec=1",
-        "?eg=<ENTSOG endpoint>&...",
-        "?eg_points=<term>",
-        "?btd=export|export-multiple&..."
-      ],
-      "existing_tests": [
-        "ogas3 tools/btd.py (ulkoinen olemassa oleva käyttö)"
-      ],
+      "known_routes_or_interfaces": [],
+      "existing_tests": ["ogas3 tools/btd.py (ulkoinen olemassa oleva käyttö)"],
       "first_test": "Inventoi README, Worker-koodi ja btd.py; täydennä reitit, parametrit, lähteet ja rajoitteet ennen live-testiä.",
-      "constraints": [
-        "PROXYOPAS.md kieltää uudet moduulin haut ennen kohtien 4-7 täyttämistä.",
-        "ENTSOG:n oletusrivimäärä ja aikavyöhykkeet tarkistettava lähdekohtaisesti."
-      ],
-      "route_inventory": "README and Worker source checked. README confirms live test 2026-11-03. Elering verified paths include system/with-plan, transmission/cross-border and gas-transmission/cross-border; ENTSOG point directions must be discovered via eg_points; BTD parameters remain based on client docs and require a first bounded live confirmation. Earlier registry state blocked_by_missing_documentation is too strong; documentation exists, but not every upstream route/parameter is verified.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "93a1c04aa392018379abcc8d9ec14c42ad2d1d09",
-        "readme_blob": "dd29458fb91f7f43d03fb274016b884c9096ef87"
-      }
+      "constraints": ["PROXYOPAS.md kieltää uudet moduulin haut ennen kohtien 4-7 täyttämistä.", "ENTSOG:n oletusrivimäärä ja aikavyöhykkeet tarkistettava lähdekohtaisesti."],
+      "route_inventory": "Ei riittävästi dokumentoitu."
     },
     {
       "id": "aci-transmission-proxy",
@@ -466,26 +215,11 @@
       "documentation": "tieto/PROXYOPAS.md#aci-transmission-proxy",
       "documented_environment": [],
       "test_state": "blocked_by_missing_documentation",
-      "known_routes_or_interfaces": [
-        "?catalog=<search>&page=",
-        "?meta=<dataset id>",
-        "&raw=1",
-        "?ds=<allowed dataset>&start=&end=&size="
-      ],
+      "known_routes_or_interfaces": [],
       "existing_tests": [],
       "first_test": "Inventoi README, Worker-koodi ja käytössä olevat Fingrid-rajapintatyökalut; selvitä API-avaimen tarve ja datasetit ennen live-testiä.",
-      "constraints": [
-        "FINGRID_NEW_API_KEY vaaditaan dokumentoidusti.",
-        "Noin 8 sekunnin katalogirytmi ja DS 142:n epävarma ajantasaisuus on huomioitava.",
-        "Reittejä ei ole PROXYOPAS.md:ssä dokumentoitu."
-      ],
-      "route_inventory": "README and Worker source checked. README documents catalog v6, meta, raw response and allowed data route; catalogue is deliberately not restricted by ALLOWED. Dataset status must be read from ?meta=; inactive datasets can still return plausible-looking history. Live test evidence exists 2026-11-03 for catalogue fields, not every dataset. API key required.",
-      "source_audit": {
-        "worker_entrypoint": "worker.js",
-        "worker_blob": "c014a7fa5eed85950579f1229a3f761f90f0b564",
-        "readme_blob": "5abaff15cec5b08dec86276871ea32c2bf48a2c0",
-        "wrangler_cache_enabled": true
-      }
+      "constraints": ["FINGRID_NEW_API_KEY vaaditaan dokumentoidusti.", "Noin 8 sekunnin katalogirytmi ja DS 142:n epävarma ajantasaisuus on huomioitava.", "Reittejä ei ole PROXYOPAS.md:ssä dokumentoitu."],
+      "route_inventory": "Ei riittävästi dokumentoitu."
     }
   ],
   "direct_sources": [
@@ -494,50 +228,16 @@
       "type": "direct_source_not_worker_proxy",
       "documentation": "tieto/PROXYOPAS.md#fmi-wfs",
       "test_state": "synthetic_tests_exist_live_source_validation_pending",
-      "existing_tests": [
-        "tieto/tools/fmi_savilahti.py",
-        "tieto/tests/test_fmi_savilahti.py",
-        ".github/workflows/tieto-fmi-savilahti.yml"
-      ],
+      "existing_tests": ["tieto/tools/fmi_savilahti.py", "tieto/tests/test_fmi_savilahti.py", ".github/workflows/tieto-fmi-savilahti.yml"],
       "first_test": "Käytä olemassa olevaa workflow'ta pienellä tai rajatulla aikavälillä; varmista oikea FMI WFS -vastaus ja asematunniste.",
-      "constraints": [
-        "Enintään 7 vuorokauden palat.",
-        "Yksi pyyntö kerrallaan ja 0,5 s tauko.",
-        "Synteettiset parseritestit eivät todista oikean lähdevastauksen rakennetta."
-      ]
+      "constraints": ["Enintään 7 vuorokauden palat.", "Yksi pyyntö kerrallaan ja 0,5 s tauko.", "Synteettiset parseritestit eivät todista oikean lähdevastauksen rakennetta."]
     }
   ],
   "next_actions": [
-    "Resolve the documented aci-fingrid-proxy repository/source path; until then do not write a source-code adapter against assumed implementation.",
-    "Compare the verified routes above with existing scripts and collected datasets in ogas3 and ACI-Geno; reuse existing collectors before adding adapters.",
-    "Inventory the existing Actions workflows and tests for each selected proxy, then choose the smallest reusable runner design.",
-    "Start with low-risk synthetic tests and existing ENTSO-E smoke script; live calls remain serial and source-policy constrained.",
-    "Keep Baltic live tests route-scoped: its existing 2026-11-03 tests establish some Elering/ENTSOG routes, not every BTD route or parameter.",
-    "Do not add BEM, AMOC or Lausuntopalvelu proxies to the TN-025 core set without an explicit scope decision."
-  ],
-  "inventory_basis": {
-    "authoritative_list": "tieto/proxyt.json (tn025-proxyt/1), fetched from branch learning-platform/tn025-s1-foundation",
-    "authoritative_list_sha256_blob": "ac7d04e8bac94f067afd54064db6821b6272437a",
-    "core_scope_count": 12,
-    "scope_note": "12 TN-025 proxies in proxyt.json. Three additional repositories (aci-bem-proxy, aci-amoc-proxy, aci-lausunto-proxy) were discovered but are not in that TN-025 proxy list; they are recorded separately and not silently added to the 12.",
-    "audit_method": "Read repository README and Worker entrypoint/source where accessible. Route inventory below distinguishes README/source evidence from live verification. This audit is not a live availability test.",
-    "cache_note": "Do not conflate Cache API (caches.default) with Workers Cache ([cache] enabled in wrangler.toml). Cloudflare documents these as separate mechanisms; Workers Cache is supported for workers.dev. Cache API availability/behavior must be verified separately. See https://developers.cloudflare.com/workers/cache/ and https://developers.cloudflare.com/workers/runtime-apis/cache/."
-  },
-  "auxiliary_repositories_not_in_tn025_proxy_list": [
-    {
-      "id": "aci-bem-proxy",
-      "repository": "AetherContinuity/aci-bem-proxy",
-      "reason": "Found in GitHub org search; not listed in tieto/proxyt.json. Separate BEM proxy, outside the 12-proxy TN-025 inventory."
-    },
-    {
-      "id": "aci-amoc-proxy",
-      "repository": "AetherContinuity/aci-amoc-proxy",
-      "reason": "Found in GitHub org search; not listed in tieto/proxyt.json. AMOC domain proxy, outside the 12-proxy TN-025 inventory."
-    },
-    {
-      "id": "aci-lausunto-proxy",
-      "repository": "AetherContinuity/aci-lausunto-proxy",
-      "reason": "Found in GitHub org search; not listed in tieto/proxyt.json. Lausuntopalvelu proxy, separate from the 12-proxy inventory."
-    }
+    "Tarkista proxy-repositorioiden README:t ja Worker-lähdekoodit ennen kuin merkitset reittiluettelon täydelliseksi.",
+    "Tee yhteinen Actions workflow_dispatch -käynnistin, joka valitsee yhden adapterin kerrallaan.",
+    "Kytke ENTSO-E smoke test ensimmäiseksi live-adapteriksi; älä muuta sen dataa tai proxyä tässä vaiheessa.",
+    "Lisää seuraavaksi Fingridin ja NVE:n live-adapterit lähdekohtaiset käyttörajat säilyttäen.",
+    "Älä käynnistä puutteellisesti dokumentoitujen Baltic- tai Transmission-proxyjen live-testejä ennen inventaariota."
   ]
 }
