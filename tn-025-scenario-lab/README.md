@@ -220,3 +220,8 @@ Tietopyyntöjä ei lähetetä. Puuttuvat paikalliset sarjat mallinnetaan julkisi
 ## 14. Rajasiirtojen markkina- ja verkkomekanismit
 
 Rajasiirtojen kapasiteettilaskenta, kaupallinen markkinatulos, sopimusjärjestelyt, fyysinen virta ja tasapainotus erotetaan omiksi kerroksikseen. Tietomalli, yhteyskohtainen menetelmäinventaario ja ensimmäiset falsifioitavat testit on kuvattu dokumentissa [Rajasiirtojen markkina- ja verkkomekanismimatriisi v0.1](cross-border-market-mechanism-matrix-v0.1.md). Dokumentti on tutkimus- ja aineistorakenne, ei vielä empiirinen tulos.
+
+
+## 15. Rajasiirtojen ensimmäinen aineistokeruu
+
+Vuoden 2024 rajasiirtojen raw-aineistot, Fingridin dataset-tunnukset 60, 31, 55 ja 140, suuntakonventiot, resoluutioerot, normalisointisäännöt ja ENTSO-E-ristivarmistuksen rajat on määritelty dokumentissa [Rajasiirtojen aineistonkeruun suunnitelma v0.1](cross-border-acquisition-plan-v0.1.md). Suunnitelma ei ole aineiston lataus eikä analyysitulos.
