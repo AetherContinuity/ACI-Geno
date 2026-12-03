@@ -93,5 +93,5 @@
       "interpoloitu_c": 23.5
     }
   ],
-  "kayttorajoite": "Sekasarja: 8776 O-havaintoa + 8 A-laskettua arvoa. Ei puhdas havaintosarja. 8.7.2024 neljän tunnin aukon tasoitus voi ohittaa lyhytaikaisen lämpötilavaihtelun."
+  "kayttorajoite": "Sekasarja: 8776 O-havaintoa + 8 A-laskettua arvoa. Ei puhdas havaintosarja. 8.–9.7.2024 viisi peräkkäistä puuttuvaa tuntiarvoa (21:00–01:00 UTC) interpoloidaan kuuden tunnin havaintovälin (20:00–02:00 UTC) yli; tasoitus voi ohittaa lyhytaikaisen lämpötilavaihtelun."
 }

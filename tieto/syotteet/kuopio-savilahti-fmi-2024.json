@@ -18,7 +18,7 @@
   "kuvaus": "Sekasarja: 8776 FMI:n Kuopio Savilahden TA_PT1H_AVG-havaintoa (O) ja 8 lineaarisesti interpoloitua tuntiarvoa (A). Alkuperäinen 8776 rivin aineisto säilytetään erillisenä.",
   "lahde_url": "https://opendata.fmi.fi/wfs",
   "paikannin": "FMI fmisid 101586; raw partial CSV SHA-256 71ae137ef85801e760e9c5c7afbb61b5e067ff51d1548d2c775a4e85a8359ca6; Actions run 47068419387; interpolation report fmi-savilahti-fmi-2024-taydennys.json",
-  "epavarmuus": "Interpolointi olettaa lämpötilan muuttuvan lineaarisesti havaittujen tuntien välillä. Neljän tunnin yhtenäinen aukko 8.7.2024 tasoittaa mahdolliset lyhytaikaiset muutokset. Täydennetyt arvot eivät ole FMI-havaintoja.",
+  "epavarmuus": "Interpolointi olettaa lämpötilan muuttuvan lineaarisesti havaittujen tuntien välillä. 8.–9.7.2024 viisi peräkkäistä puuttuvaa tuntiarvoa (21:00–01:00 UTC) interpoloidaan kuuden tunnin havaintovälin (20:00–02:00 UTC) yli; tämä voi tasoittaa mahdolliset lyhytaikaiset muutokset. Täydennetyt arvot eivät ole FMI-havaintoja.",
   "korvaa_paikallisen_havainnon": false
  },
  "rekisteri_viite": "tn-025-scenario-lab/S0-S1-aineistorekisteri.md#3",
