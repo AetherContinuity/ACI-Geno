@@ -23,6 +23,33 @@ class FmiTests(unittest.TestCase):
         self.assertEqual(fmi.parse_observations(b'<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0"/>'),{})
     def test_duplicate_rejected(self):
         with self.assertRaises(ValueError): fmi.parse_observations(xml([("2024-01-01T01:00:00Z","1"),("2024-01-01T01:00:00Z","2")]))
+    def test_duplicate_nan_then_value_rejected(self):
+        with self.assertRaises(ValueError):
+            fmi.parse_observations(xml([("2024-01-01T01:00:00Z","NaN"),
+                                        ("2024-01-01T01:00:00Z","-12.3")]))
+
+    def test_duplicate_nan_rows_rejected(self):
+        with self.assertRaises(ValueError):
+            fmi.parse_observations(xml([("2024-01-01T01:00:00Z","NaN"),
+                                        ("2024-01-01T01:00:00Z","NaN")]))
+
+    def test_failed_later_chunk_preserves_partial_data(self):
+        calls = []
+        def fake(url):
+            calls.append(url)
+            if "fmi%3A%3Aef%3A%3Astations" in url:
+                return 200, STATION
+            if len(calls) == 2:
+                return 200, xml([("2024-01-01T01:00:00Z", "-8.0")])
+            return 503, b"temporary failure"
+        with self.assertRaises(fmi.AcquisitionError) as caught:
+            fmi.fetch_series(date(2024,1,1), date(2024,1,10),
+                             fetch=fake, pause=0)
+        self.assertEqual(len(caught.exception.data), 1)
+        self.assertEqual(next(iter(caught.exception.data.values())), -8.0)
+        self.assertEqual(caught.exception.station["fmisid"], "101586")
+        self.assertEqual(caught.exception.attempts[-1]["http_tila"], 503)
+
     def test_wrong_parameter_rejected(self):
         with self.assertRaises(ValueError): fmi.parse_observations(xml([("2024-01-01T01:00:00Z","1")]).replace(b"TA_PT1H_AVG",b"T2M"))
     def test_non_hour_time_rejected(self):
