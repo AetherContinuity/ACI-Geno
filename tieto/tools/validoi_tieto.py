@@ -585,7 +585,8 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
     if not isinstance(lahde_id, str) or not re.fullmatch(r"actions:\d+:\d+", lahde_id):
         v.lisaa("E-JOHDANNAINEN", nimi, n, "lahde_haku_id")
     if not tarkista_objekti(la, ("actions_run_id", "actions_run_attempt", "artifact_id",
-                                 "artifact_sha256", "ehdokas_sha256"), nimi, n, v, "lahde_ajo"):
+                                 "artifact_sha256", "ehdokas_sha256", "lahde_tila", "lahde_tulos_tyyppi"),
+                            nimi, n, v, "lahde_ajo"):
         la = {}
     if la:
         rid, att = la.get("actions_run_id"), la.get("actions_run_attempt")
@@ -594,8 +595,9 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
             v.lisaa("E-JOHDANNAINEN", nimi, n, "lähdeajon tunnisteet eivät täsmää")
         if not (isinstance(la.get("artifact_id"), str) and la["artifact_id"].isdigit()
                 and isinstance(la.get("artifact_sha256"), str) and HEX64.fullmatch(la["artifact_sha256"])
-                and isinstance(la.get("ehdokas_sha256"), str) and HEX64.fullmatch(la["ehdokas_sha256"])):
-            v.lisaa("E-JOHDANNAINEN", nimi, n, "lähdeartefaktin tunniste tai tiiviste")
+                and isinstance(la.get("ehdokas_sha256"), str) and HEX64.fullmatch(la["ehdokas_sha256"])
+                and la.get("lahde_tila") == "tyhja" and la.get("lahde_tulos_tyyppi") == "ei-julkaistu"):
+            v.lisaa("E-JOHDANNAINEN", nimi, n, "lähdeartefaktin tunniste, tila tai tiiviste")
     mu = r.get("muunnos")
     if not tarkista_objekti(mu, ("menetelma", "raportti_polku", "raportti_sha256", "raaka_polku", "raaka_sha256",
                                  "havaintoja", "interpoloituja"), nimi, n, v, "muunnos"):
