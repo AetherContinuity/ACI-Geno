@@ -33,3 +33,24 @@ The Durable Object serializes requests for one Fingrid API key and enforces a mi
 - No credentials are needed or accepted in repository files.
 
 Do not connect this prototype to the WEM instrument or replace the legacy proxy until deployment gates in `TECHNICAL-SPEC-v0.1.md` are met.
+
+## Resumable UTC-sliced acquisition client
+
+`acquisition-client.mjs` calls the new Worker once per bounded UTC slice and writes a local, resumable JSON manifest after each slice. It never writes credentials to the manifest. A stored slice is marked `stored_pending_validation`, **not complete**: the raw response still needs native-resolution validation and any provider pagination/truncation semantics must first be verified.
+
+Example (run locally with Node.js 20+; set `INGEST_TOKEN` in the shell environment):
+
+```sh
+node acquisition-client.mjs \
+  --dataset=34 \
+  --start=2024-01-01T00:00:00Z \
+  --end=2024-01-02T00:00:00Z \
+  --chunk-hours=24 \
+  --worker=https://YOUR-STAGING-WORKER \
+  --manifest=ds34-2024-01-01.json \
+  --purpose=TN025-stage-A-probe
+```
+
+The client stops on the first failed slice. Re-running with the same plan and manifest resumes failed/pending slices and does not refetch slices already marked `stored_pending_validation`. Re-fetching a slice deliberately requires a new manifest or an explicit future re-acquisition workflow; the Worker always creates a new raw acquisition vintage.
+
+The client does not yet download R2 objects or parse Fingrid's response envelope. It cannot certify native-resolution coverage or detect an upstream page cap by itself. Do not use its summary as a completeness assertion.
