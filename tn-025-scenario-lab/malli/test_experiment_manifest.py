@@ -36,7 +36,7 @@ class ExperimentManifestTests(unittest.TestCase):
             data_file = root / "input.csv"
             data_file.write_text("changed\n", encoding="utf-8")
             model_file = root / "model.py"
-            model_file.write_text("model\\n", encoding="utf-8")
+            model_file.write_text("model\n", encoding="utf-8")
             manifest = {
                 "schema_version": "0.1",
                 "experiment_id": "TEST",
@@ -58,8 +58,8 @@ class ExperimentManifestTests(unittest.TestCase):
                 "model": {
                     "entrypoint": "test",
                     "files": [{
-                        "path": "input.csv",
-                        "git_blob_sha": git_blob_sha1(b"original\n"),
+                        "path": "model.py",
+                        "git_blob_sha": git_blob_sha1(b"model\n"),
                     }],
                 },
                 "scenario": {
