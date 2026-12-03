@@ -23,6 +23,14 @@ jobs:
           python3 -m unittest discover -v 2>&1 | tee /tmp/testit.txt
       - name: tieto
         run: python3 -m unittest discover -s tieto/tests -v && python3 tieto/tools/validoi_tieto.py --repo-juuri .
+      - name: manifest-driven S1 annual replay
+        run: python3 tn-025-scenario-lab/malli/run_s1_manifest.py --repo-root . --output artifacts/TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE.json
+      - name: upload reproducible experiment result
+        uses: actions/upload-artifact@v4
+        with:
+          name: tn025-s1-manifest-run-${{ github.run_id }}
+          path: artifacts/TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE.json
+          if-no-files-found: error
       - if: always()
         run: |
           { echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
