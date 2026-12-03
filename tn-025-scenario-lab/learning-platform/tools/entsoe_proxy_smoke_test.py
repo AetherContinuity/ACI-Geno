@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -104,8 +105,26 @@ def fetch(url: str, timeout: int) -> dict[str, Any]:
 
 
 def point_summary(points: list[dict[str, Any]], start: datetime, end: datetime,
-                  interval_minutes: int) -> dict[str, Any]:
-    expected = int((end - start).total_seconds() // (interval_minutes * 60))
+                  interval_minutes: int | None) -> dict[str, Any]:
+    # A75 may have a different resolution from A11 (for example PT60M vs PT15M).
+    # Infer A75 resolution from the proxy's per-point resolution field.
+    used_interval = interval_minutes
+    if used_interval is None:
+        for point in points:
+            resolution = str(point.get("resolution") or "")
+            match = re.fullmatch(r"PT(\\d+)([MH])", resolution)
+            if match:
+                used_interval = int(match.group(1)) * (60 if match.group(2) == "H" else 1)
+                break
+    if not used_interval or used_interval <= 0:
+        return {
+            "point_count": len(points),
+            "expected_point_count": None,
+            "interval_minutes_used": None,
+            "grid_ok": False,
+            "error": "Mittausväliä ei voitu päätellä resolution-kentästä.",
+        }
+    expected = int((end - start).total_seconds() // (used_interval * 60))
     timestamps: list[datetime] = []
     invalid_timestamps = 0
     null_values = 0
@@ -130,6 +149,7 @@ def point_summary(points: list[dict[str, Any]], start: datetime, end: datetime,
     return {
         "point_count": len(points),
         "expected_point_count": expected,
+        "interval_minutes_used": used_interval,
         "unique_timestamp_count": len(unique),
         "duplicate_timestamp_count": duplicates,
         "invalid_timestamp_count": invalid_timestamps,
@@ -180,7 +200,8 @@ def main() -> int:
     parser.add_argument("--from-zone", default="FI")
     parser.add_argument("--to-zone", default="SE1")
     parser.add_argument("--bzn", default="FI")
-    parser.add_argument("--interval-minutes", type=int, default=15)
+    parser.add_argument("--interval-minutes", type=int, default=15,
+                        help="A11-rajavirran odotettu mittausväli minuutteina (oletus 15). A75 päättelee välin resolution-kentästä.")
     parser.add_argument("--timeout", type=int, default=45)
     parser.add_argument("--out", default="entsoe-proxy-test")
     args = parser.parse_args()
@@ -328,7 +349,7 @@ def main() -> int:
             points = series.get("points", [])
             summary = point_summary(
                 points if isinstance(points, list) else [],
-                start, end, args.interval_minutes,
+                start, end, None,
             )
             generation_checks.append({
                 "index": index,
