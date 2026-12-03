@@ -85,28 +85,29 @@ export default {
       upstream.searchParams.set("pageSize", String(input.page_size));
     }
 
+    if (!env.RATE_LIMITER) return json({ error: "rate_limiter_not_configured" }, 503);
+    const limiterId = env.RATE_LIMITER.idFromName("fingrid-api-key-global");
+    const limiter = env.RATE_LIMITER.get(limiterId);
     let upstreamResponse;
     try {
-      const doFetch = () => fetch(upstream.toString(), {
-        headers: { "x-api-key": env.FINGRID_API_KEY, "accept": "application/json" },
-        signal: AbortSignal.timeout(25000),
-      });
-      if (env.RATE_LIMITER) {
-        const id = env.RATE_LIMITER.idFromName("fingrid-api-key-global");
-        upstreamResponse = await env.RATE_LIMITER.get(id).fetch("https://limiter/acquire", {
-          method: "POST",
-          body: JSON.stringify({ url: upstream.toString() }),
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const permit = await limiter.fetch("https://limiter/acquire", { method: "POST" });
+        if (permit.status !== 200) return json({ error: "rate_limiter_failed" }, 503);
+        upstreamResponse = await fetch(upstream.toString(), {
+          headers: { "x-api-key": env.FINGRID_API_KEY, "accept": "application/json" },
+          signal: AbortSignal.timeout(25000),
         });
-        if (upstreamResponse.status !== 200) return json({ error: "rate_limiter_failed" }, 503);
-        const permitted = await doFetch();
-        upstreamResponse = permitted;
-      } else {
-        return json({ error: "rate_limiter_not_configured" }, 503);
+        if (upstreamResponse.status !== 429 && upstreamResponse.status < 500) break;
+        if (attempt === 3) break;
+        const retryAfter = Number(upstreamResponse.headers.get("retry-after"));
+        const delay = Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, 10000)
+          : Math.min(1000 * (2 ** attempt), 8000);
+        await new Promise((resolve) => setTimeout(resolve, delay));
       }
     } catch (error) {
       return json({ error: error?.name === "TimeoutError" ? "upstream_timeout" : "upstream_unavailable" }, 504);
     }
-
     if (upstreamResponse.status === 429 || upstreamResponse.status >= 500) {
       return json({ error: "upstream_retry_exhausted", upstream_status: upstreamResponse.status }, 502);
     }
