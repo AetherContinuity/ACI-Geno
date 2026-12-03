@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aethercontinuity.org/schemas/tn025-learning-record-v0.1.json",
+  "title": "TN-025 learning record v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "learning_record_id",
+    "created_at",
+    "experiment_refs",
+    "question",
+    "evidence",
+    "observations",
+    "interpretation",
+    "limitations",
+    "decision",
+    "next_test"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "learning_record_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,63}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "experiment_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "experiment_id",
+          "manifest_path",
+          "manifest_git_blob_sha",
+          "workflow_run_url",
+          "result_artifact_id"
+        ],
+        "properties": {
+          "experiment_id": {
+            "type": "string"
+          },
+          "manifest_path": {
+            "type": "string"
+          },
+          "manifest_git_blob_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "workflow_run_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "result_artifact_id": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "statement",
+          "source"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "O",
+              "S",
+              "A",
+              "?",
+              "C"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "value",
+          "unit",
+          "experiment_id"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "integer"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "experiment_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "model_changed",
+        "reason"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "retain_model",
+            "change_assumption",
+            "change_model",
+            "seek_more_evidence",
+            "reject_hypothesis"
+          ]
+        },
+        "model_changed": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "next_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "hypothesis",
+        "falsifier"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hypothesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "falsifier": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
