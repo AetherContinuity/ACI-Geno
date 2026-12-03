@@ -5,6 +5,7 @@ on:
     branches: [learning-platform/tn025-s1-foundation]
     paths:
       - '.github/workflows/tn025-spot-2024.yml'
+      - 'tn-025-scenario-lab/learning-platform/tools/fetch_spot_2024.py'
 permissions:
   contents: read
 jobs:
