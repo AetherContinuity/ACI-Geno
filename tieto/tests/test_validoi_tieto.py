@@ -869,3 +869,65 @@ class V011Testit(KeraajaPohja):
         self.loki([r])
         self.assertEqual(self.aja_vaihe("lopullinen"), 1)
         self.assertIn("E-SYOTE-HAKULINKKI", self.koodit())
+
+
+class JohdannainenTestit(Pohja):
+    """Johdannaisvaiheen lähde-, muunnos- ja tulosketjun hyväksymistestit."""
+
+    def rakenna(self):
+        import hashlib
+        csv_data = "aika_utc,lampotila_c\n2024-01-01T00:00:00Z,1.0\n"
+        raw_data = "aika_utc,lampotila_c\n2024-01-01T00:00:00Z,0.5\n"
+        report_data = json.dumps({"menetelma": "lineaarinen interpolointi", "interpoloituja": 1})
+        self.kirjoita("fmi-diagnostiikka/raw.csv", raw_data)
+        self.kirjoita("fmi-diagnostiikka/report.json", report_data)
+        self.kirjoita("tieto/syotteet/derived.csv", csv_data)
+        sha = lambda x: hashlib.sha256(x.encode("utf-8")).hexdigest()
+        manifest = {
+            "skeema": "tn025-syote/1", "aineisto_id": "derived", "haku_id": "johdannainen:derived:v1",
+            "data": "derived.csv", "sha256": sha(csv_data), "suure": "ulkolampotila", "yksikko": "°C",
+            "aikaleima": "UTC", "vali_sekuntia": 3600, "alku_utc": "2024-01-01T00:00:00Z",
+            "loppu_utc": "2024-01-01T01:00:00Z", "rivit": 1, "kattavuus": "jatkuva-vali",
+            "provenienssi": {"luokka": "A", "aineistolaji": "laskettu", "kuvaus": "Synteettinen johdannainen",
+                "lahde_url": "https://example.invalid/source", "paikannin": "synteettinen lähde",
+                "epavarmuus": "Synteettinen testi", "korvaa_paikallisen_havainnon": False},
+            "rekisteri_viite": "synteettinen", "julkaisu": {"luokka": "julkinen",
+                "lahdeviite": "synteettinen", "lisenssi": "synteettinen"}
+        }
+        manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+        self.kirjoita("tieto/syotteet/derived.json", manifest_text)
+        event = {
+            "skeema": "tn025-haku/1", "haku_id": "johdannainen:derived:v1",
+            "alku_utc": "2026-12-03T10:00:00Z", "loppu_utc": "2026-12-03T10:00:10Z",
+            "ymparisto": "actions", "tekija": "synteettinen-johdannainen", "laji": "johdannainen",
+            "ihmistarkastus": {"tarkistaja": "testaaja", "aika_utc": "2026-12-03T10:00:11Z",
+                "runko_ja_ansat": True, "julkaisu_ja_salaisuus": True},
+            "lahde_haku_id": "actions:123:1",
+            "lahde_ajo": {"actions_run_id": "123", "actions_run_attempt": 1, "artifact_id": "456",
+                "artifact_sha256": "a"*64, "ehdokas_sha256": "b"*64},
+            "muunnos": {"menetelma": "lineaarinen interpolointi", "raportti_polku": "fmi-diagnostiikka/report.json",
+                "raaka_polku": "fmi-diagnostiikka/raw.csv", "raaka_sha256": sha(raw_data),
+                "havaintoja": 1, "interpoloituja": 1},
+            "tuonti": {"actions_run_id": "789", "actions_run_attempt": 1},
+            "tulos": {"data_polku": "tieto/syotteet/derived.csv", "data_sha256": sha(csv_data),
+                "manifesti_polku": "tieto/syotteet/derived.json", "manifesti_sha256": sha(manifest_text)}
+        }
+        self.loki([event])
+
+    def test_johdannainen_hyvaksytaan_ja_linkittyy_manifestiin(self):
+        self.rakenna()
+        self.hyvaksytty()
+
+    def test_johdannaisen_raaka_sha256_tarkistetaan(self):
+        self.rakenna()
+        self.kirjoita("fmi-diagnostiikka/raw.csv", "muutettu")
+        self.hylatty("E-JOHDANNAINEN-SHA256")
+
+    def test_johdannainen_ei_salli_virheellista_lahdehakua(self):
+        self.rakenna()
+        p = os.path.join(self.juuri, "tieto/loki/haut.jsonl")
+        with open(p, encoding="utf-8") as f:
+            event = json.loads(f.read())
+        event["lahde_haku_id"] = "ei-alkuperainen"
+        self.loki([event])
+        self.hylatty("E-JOHDANNAINEN")
