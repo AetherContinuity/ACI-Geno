@@ -20,7 +20,7 @@ class ExperimentManifestTests(unittest.TestCase):
             result["experiment_id"],
             "TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE",
         )
-        self.assertEqual(result["pinned_file_count"], 6)
+        self.assertEqual(result["pinned_file_count"], 9)
         self.assertEqual(result["data_record_count"], 8784)
         self.assertTrue(result["verified_git_blob_ids"])
 
