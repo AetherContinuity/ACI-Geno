@@ -50,4 +50,26 @@ const manifest = {
   shards:[...parts].map(([month,rows])=>({month,path:`part-${month}.json`,record_count:rows.length,observed:rows.filter(r=>r.status==="observed").length,missing:rows.filter(r=>r.status!=="observed").length}))
 };
 fs.writeFileSync(path.join(outputDir,"manifest.json"),JSON.stringify(manifest,null,2)+"\n");
-console.log(JSON.stringify({expected:8784,observed:8784-missing.length,missing},null,2));
+const stats = Object.fromEntries(sources.map(source => [source.id, {
+  count: source.count,
+  min: Math.min(...source.rows.map(r => r.value)),
+  max: Math.max(...source.rows.map(r => r.value)),
+  mean: source.rows.reduce((sum,r) => sum + r.value,0) / source.count
+}]));
+const validation = {
+  title: "Fingrid 2024 paired regulation-energy validation",
+  result: missing.length === 0 ? "PASS" : "PASS_WITH_MISSING_INTERVALS",
+  checks: [
+    {name:"JSON parsing and record schema",result:"PASS",detail:"Both source files parsed; datasetId, startTime, endTime and numeric value fields validated."},
+    {name:"Duplicate timestamps",result:"PASS",detail:"No duplicate startTime values in either source."},
+    {name:"Timestamp alignment",result:"PASS",detail:"The two source timestamp sets are identical."},
+    {name:"Annual coverage",result:missing.length ? "WARNING" : "PASS",detail:`${8784-missing.length} of 8784 expected Finnish-local-year hourly intervals are present.`},
+    {name:"Value semantics",result:"INFO",detail:"Original signs retained: ID 33 down-regulation values and ID 34 up-regulation values."},
+    {name:"Transformation",result:"INFO",detail:"Timestamp alignment and ascending sort only; no interpolation, aggregation, sign conversion or zero filling."}
+  ],
+  statistics: stats,
+  source_integrity: sources.map(source => ({dataset_id:source.id,path:source.file,record_count:source.count,sha256_utf8:source.sha256})),
+  missing_intervals: missing
+};
+fs.writeFileSync(path.join(outputDir,"validation-report.json"),JSON.stringify(validation,null,2)+"\n");
+console.log(JSON.stringify({expected:8784,observed:8784-missing.length,missing,statistics:stats},null,2));
