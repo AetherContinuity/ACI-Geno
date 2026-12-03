@@ -112,7 +112,7 @@ def point_summary(points: list[dict[str, Any]], start: datetime, end: datetime,
     if used_interval is None:
         for point in points:
             resolution = str(point.get("resolution") or "")
-            match = re.fullmatch(r"PT(\\d+)([MH])", resolution)
+            match = re.fullmatch(r"PT(\d+)([MH])", resolution)
             if match:
                 used_interval = int(match.group(1)) * (60 if match.group(2) == "H" else 1)
                 break
@@ -129,6 +129,9 @@ def point_summary(points: list[dict[str, Any]], start: datetime, end: datetime,
     invalid_timestamps = 0
     null_values = 0
     for point in points:
+        if not isinstance(point, dict):
+            invalid_timestamps += 1
+            continue
         raw_ts = point.get("timestamp")
         try:
             timestamps.append(parse_utc(str(raw_ts)))
@@ -140,7 +143,7 @@ def point_summary(points: list[dict[str, Any]], start: datetime, end: datetime,
     unique = set(timestamps)
     duplicates = len(timestamps) - len(unique)
     expected_times = {
-        start + timedelta(minutes=interval_minutes * i) for i in range(expected)
+        start + timedelta(minutes=used_interval * i) for i in range(expected)
     }
     actual_times = set(timestamps)
     missing_times = sorted(expected_times - actual_times)
