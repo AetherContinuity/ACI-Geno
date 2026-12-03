@@ -78,6 +78,9 @@ def execute_manifest(repo_root: Path, manifest_path: Path) -> dict[str, Any]:
     ).to_dict()
 
     expected = manifest["reference_result"]["metrics"]
+    tolerance = manifest["reference_result"]["comparison_tolerance_absolute"]
+    if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or tolerance < 0:
+        raise ValueError("reference_result.comparison_tolerance_absolute must be non-negative")
     actual_map = {
         "interval_count": summary["interval_count"],
         "annual_heat_demand_mwhth": summary["annual_heat_demand_mwhth"],
@@ -101,7 +104,7 @@ def execute_manifest(repo_root: Path, manifest_path: Path) -> dict[str, Any]:
         if key in integer_metrics:
             matches = actual_value == expected_value
         else:
-            matches = math.isclose(float(actual_value), float(expected_value), rel_tol=0.0, abs_tol=1e-5)
+            matches = math.isclose(float(actual_value), float(expected_value), rel_tol=0.0, abs_tol=float(tolerance))
         if not matches:
             mismatches[key] = {"expected": expected_value, "actual": actual_value}
 
@@ -118,7 +121,7 @@ def execute_manifest(repo_root: Path, manifest_path: Path) -> dict[str, Any]:
         },
         "metrics": actual_map,
         "reference_comparison": {
-            "tolerance_absolute": 1e-5,
+            "tolerance_absolute": tolerance,
             "matched": not mismatches,
             "mismatches": mismatches,
         },
