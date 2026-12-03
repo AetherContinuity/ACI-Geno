@@ -1,0 +1,18 @@
+name: tieto-fmi-testit
+on:
+  pull_request:
+    paths: ["tieto/tools/fmi_savilahti.py", "tieto/tests/test_fmi_savilahti.py", ".github/workflows/tieto-fmi-savilahti.yml", ".github/workflows/tieto-fmi-testit.yml"]
+  push:
+    branches: [main]
+    paths: ["tieto/tools/fmi_savilahti.py", "tieto/tests/test_fmi_savilahti.py", ".github/workflows/tieto-fmi-savilahti.yml", ".github/workflows/tieto-fmi-testit.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python3 -m unittest discover -s tieto/tests -p 'test_fmi_savilahti.py' -v
