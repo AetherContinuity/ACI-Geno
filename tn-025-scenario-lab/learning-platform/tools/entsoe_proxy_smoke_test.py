@@ -115,23 +115,21 @@ def fetch(url: str, timeout: int) -> dict[str, Any]:
 
 def point_summary(points: list[dict[str, Any]], start: datetime, end: datetime,
                   interval_minutes: int | None) -> dict[str, Any]:
-    # A75 may have a different resolution from A11 (for example PT60M vs PT15M).
-    # Infer A75 resolution from the proxy's per-point resolution field.
-    used_interval = interval_minutes
-    if used_interval is None:
-        for point in points:
-            resolution = str(point.get("resolution") or "")
-            match = re.fullmatch(r"PT(\d+)([MH])", resolution)
-            if match:
-                used_interval = int(match.group(1)) * (60 if match.group(2) == "H" else 1)
-                break
-    if not used_interval or used_interval <= 0:
+    # Both A11 and A75 use the resolution declared by every point.
+    resolutions = set()
+    for point in points:
+        match = re.fullmatch(r"PT(\d+)([MH])", str(point.get("resolution") or "")) if isinstance(point, dict) else None
+        resolutions.add(int(match.group(1)) * (60 if match.group(2) == "H" else 1) if match else None)
+    used_interval = next(iter(resolutions)) if len(resolutions) == 1 else None
+    if (not used_interval or used_interval <= 0
+            or (interval_minutes is not None and interval_minutes != used_interval)
+            or (end - start).total_seconds() % (used_interval * 60)):
         return {
             "point_count": len(points),
             "expected_point_count": None,
             "interval_minutes_used": None,
             "grid_ok": False,
-            "error": "Mittausväliä ei voitu päätellä resolution-kentästä.",
+            "error": "Puuttuva, ristiriitainen tai aikaväliin sopimaton resoluutio.",
         }
     expected = int((end - start).total_seconds() // (used_interval * 60))
     timestamps: list[datetime] = []
@@ -214,8 +212,8 @@ def main() -> int:
     parser.add_argument("--from-zone", default="FI")
     parser.add_argument("--to-zone", default="SE1")
     parser.add_argument("--bzn", default="FI")
-    parser.add_argument("--interval-minutes", type=int, default=15,
-                        help="A11-rajavirran odotettu mittausväli minuutteina (oletus 15). A75 päättelee välin resolution-kentästä.")
+    parser.add_argument("--interval-minutes", type=int, default=None,
+                        help="Valinnainen A11-resoluution tarkistus; oletuksena käytetään aineiston resolution-kenttää.")
     parser.add_argument("--timeout", type=int, default=45)
     parser.add_argument("--out", default="entsoe-proxy-test")
     args = parser.parse_args()
@@ -226,9 +224,9 @@ def main() -> int:
         parser.error(str(exc))
     if end <= start:
         parser.error("--end pitää olla --start-arvoa myöhempi.")
-    if args.interval_minutes <= 0:
+    if args.interval_minutes is not None and args.interval_minutes <= 0:
         parser.error("--interval-minutes pitää olla positiivinen.")
-    if (end - start).total_seconds() % (args.interval_minutes * 60):
+    if args.interval_minutes is not None and (end - start).total_seconds() % (args.interval_minutes * 60):
         parser.error("Aikavälin pituuden pitää olla jaollinen mittausvälillä.")
 
     base = args.base_url.rstrip("/")
@@ -265,7 +263,7 @@ def main() -> int:
         "interval_minutes": args.interval_minutes,
         "expected_points_per_series": int(
             (end - start).total_seconds() // (args.interval_minutes * 60)
-        ),
+        ) if args.interval_minutes is not None else None,
         "requests": {},
         "provenance_note": (
             "Proxy response only. No interpolation by this client. The proxy's "
