@@ -616,9 +616,9 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                     try:
                         with gzip.open(arkisto, "rb") as f:
                             alkuperainen = f.read()
-                        alkuperainen_rivi = lue_json(alkuperainen.decode("utf-8").rstrip("\\n"))
+                        alkuperainen_rivi = lue_json(alkuperainen.decode("utf-8").rstrip("\n"))
                         if hashlib.sha256(alkuperainen).hexdigest() != arkisto_arvot[2] \\
-                                or not alkuperainen.endswith(b"\\n") \\
+                                or not alkuperainen.endswith(b"\n") \\
                                 or alkuperainen_rivi.get("haku_id") != lahde_id \\
                                 or alkuperainen_rivi.get("tila") != "tyhja" \\
                                 or alkuperainen_rivi.get("tulos", {}).get("tyyppi") != "ei-julkaistu" \\
