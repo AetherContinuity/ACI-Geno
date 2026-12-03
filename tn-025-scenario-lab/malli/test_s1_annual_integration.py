@@ -54,6 +54,11 @@ class S1AnnualIntegrationTests(unittest.TestCase):
         }
         # Hypothetical charging constraints [A], tested at the 50 MWth
         # heat-centre availability case where storage is actually dispatched.
+        charge_disabled_50mw = run_annual_s1(
+            points,
+            charge_surplus_from_haapaniemi=False,
+            heat_centres_offer_mwth=50.0,
+        )
         charge_energy_limited = run_annual_s1(
             points,
             charge_surplus_from_haapaniemi=True,
@@ -115,6 +120,9 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             print(f"S1_2024_HAAPANIEMI_{cap:g}MW=" + json.dumps(
                 summary.to_dict(), ensure_ascii=False, sort_keys=True
             ))
+        self.assertAlmostEqual(charge_disabled_50mw.storage_charge_mwhth, 0.0, places=8)
+        self.assertAlmostEqual(charge_disabled_50mw.storage_discharge_mwhth, 0.0, places=8)
+        self.assertGreater(charge_disabled_50mw.unmet_heat_mwhth, 0.0)
         self.assertLessEqual(charge_energy_limited.storage_charge_mwhth, 400.0 + 1e-8)
         self.assertAlmostEqual(charge_energy_limited.storage_charge_mwhth, 400.0, places=6)
         self.assertLessEqual(charge_energy_limited.storage_max_soc_mwhth, 800.0 + 1e-8)
@@ -122,6 +130,9 @@ class S1AnnualIntegrationTests(unittest.TestCase):
         self.assertLessEqual(charge_power_limited.storage_max_soc_mwhth, 800.0 + 1e-8)
         self.assertEqual(charge_energy_limited.interval_count, 8784)
         self.assertEqual(charge_power_limited.interval_count, 8784)
+        print("S1_2024_CHARGE_DISABLED_HEAT_CENTRES_50MW=" + json.dumps(
+            charge_disabled_50mw.to_dict(), ensure_ascii=False, sort_keys=True
+        ))
         print("S1_2024_CHARGE_ENERGY_LIMIT_400MWH=" + json.dumps(
             charge_energy_limited.to_dict(), ensure_ascii=False, sort_keys=True
         ))
