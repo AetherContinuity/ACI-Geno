@@ -124,6 +124,11 @@ S1 on alustan ensimmäinen koetapaus, koska siinä on jo todellinen tuntiaineist
 - Hypoteettiset tarjonta-, saatavuus- ja varaston latausrajoitteiden herkkyyskokeet.
 - Haapaniemen CHP:n päivätyt lähdevariantit, joita ei vielä käytetä vuotuisessa dispatchissä.
 
+### S1:n ensimmäiset oppimiskokeet
+
+1. **Perustase:** manifestiohjattu vuoden 2024 ajo ilman varaston latausta. Tila `validated`; 8 784 tuntia ja vertailumittarit täsmäävät historialliseen perustulokseen.
+2. **50 MW lämpökeskusrajoite + lämpövarasto:** erillinen manifesti, jossa lämpökeskusten yhteistarjonta rajataan hypoteettisesti 50 MWth:iin ja varaston 800 MWhth kapasiteetti, 85 MWth lataus-/purkuteho sekä nollahäviö kirjataan näkyviksi skenaario-oletuksiksi. Aiemman S1-ajon vertailuarvo on 341,362 MWh lämpövaje 19 tunnilla, 1 103,189 MWh latausta ja 303,189 MWh purkausta. Manifestiohjattu testi on läpäissyt vertailun; tulos ei ole mitattu käyttödata tai ennuste.
+
 ### S1:n ensimmäiset oppimiskysymykset
 
 1. Kuinka paljon tuloksista riippuu lämpökysynnän kalibroinnista eikä mitatusta tuntikulutuksesta?
@@ -174,6 +179,6 @@ Ensimmäinen koneellisesti luettava manifesti on lisätty hakemistoon experiment
 
 Kaikkien yhdeksän aineisto- ja ajonaikaisen kooditiedoston blob-tunnisteet tarkistettiin GitHubin sisältörajapinnasta ja ne täsmäsivät manifestiin. Manifestiohjattu uusinta-ajo toteutettiin GitHub Actions -ajossa #138. Ajo luki 8 784 FMI-tuntia, suoritti kysyntäkalibroinnin manifestin arvoilla ja ajoi S1:n vuosimallin. Vertailu historiallisiin tuloksiin täsmäsi 0,0005:n absoluuttisella toleranssilla. Tulos tallennettiin Actions-artefaktiksi. Manifestin tila päivitettiin tämän jälkeen arvoon validated; CI käynnistyy jatkossa myös manifesti- ja skeemamuutoksista.
 
-Manifestin koneellinen validoija ja sitä koskevat testit ovat osa mallihakemistoa. Actions-ajo #138 läpäisi mallin unittest-testit, tieto/FMI-testit ja erillisen manifestiohjatun vuosiajon. Ajon tulosartefakti tallennettiin nimellä tn025-s1-manifest-run-47116412114. Aiemmat epäonnistuneet väliajot paljastivat ensin liian tiukan vertailun pyöristettyyn historialliseen raporttilukuun sekä testin vanhentuneen tiedostomääräodotuksen; nämä korjattiin ennen onnistunutta ajoa. Vertailutoleranssi on nyt eksplisiittisesti manifestissa.
+Manifestin koneellinen validoija ja sitä koskevat testit ovat osa mallihakemistoa. Actions-ajo #139 läpäisi 83 mallin unittest-testiä, 78 tieto/FMI-testiä sekä manifestiohjatun perustaseajon. Ajo #145 läpäisi 84 mallin unittest-testiä ja 78 tieto/FMI-testiä; sen testipaketti ajoi sekä perustaseen että 50 MW lämpökeskusrajoitteen varastoskenaarion manifestien kautta. Vertailutoleranssi on eksplisiittisesti manifestissa. Aiemmat epäonnistuneet väliajot paljastivat liian tiukan vertailun pyöristettyihin raporttilukuihin ja vanhentuneen testin tiedostomääräodotuksen; molemmat korjattiin ennen onnistuneita ajoja.
 
-Seuraava vaihe on laajentaa samaa mekanismia uusiin kokeisiin: ensin varastolliseen herkkyystapaukseen ja sen jälkeen laitoskohtaiseen käyttörajoitteeseen. Perustase säilyy muuttumattomana vertailukohtana.
+Seuraava vaihe on laajentaa oppimissilmukkaa lähde- ja laitoskohtaisiin käyttörajoitteisiin. Varastoskenaarion oletuksia ei saa siirtää havaintotietoon: 50 MWth, 800 MWhth, 85 MWth ja nollahäviö ovat tämän kokeen näkyviä parametreja. Perustase säilyy muuttumattomana vertailukohtana.
