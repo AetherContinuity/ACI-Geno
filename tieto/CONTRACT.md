@@ -215,7 +215,7 @@ Lokiin ei kirjoiteta vastausriviä, vastausotosta, raaka-URL:ia salaisuuksineen,
 | `alku_utc`, `loppu_utc` | UTC-aikaleima, `Z` | aina | kone: syntaksi ja järjestys |
 | `ymparisto` | `tyotila` tai `actions` | aina | kone |
 | `tekija` | rooli tai julkinen alias | aina | kone: ei-tyhjä; ihminen: oikeellisuus |
-| `laji` | `julkinen-haku` tai `umm-tapahtuma` | aina | kone |
+| `laji` | `julkinen-haku`, `umm-tapahtuma` tai `johdannainen` | aina | kone |
 | `ihmistarkastus` | alla kuvattu objekti | aina | rakenne kone, sisältö ihminen |
 
 `ihmistarkastus`:
@@ -362,6 +362,21 @@ Off-record-aineistoa ei käsitellä tässä moduulissa. Siitä ei kirjoiteta ede
 
 Jos UMM- tai off-record-sisältöä pääsee vahingossa Actions-lokiin, sitä ei kopioida PR:ään, issueen tai uuteen virheilmoitukseen. Valvoja päättää julkisen ajo- ja lokitiedon käsittelystä. Repossa oleva validaattori ei voi puhdistaa GitHubin omia lokeja.
 
+## 4.7 Johdannaisvaiheen tapahtuma
+
+Johdettu aineisto ei ole uusi verkkohaku. Sitä ei saa kirjata julkisen haun riviksi eikä alkuperäistä hakuriviä saa muuttaa onnistuneeksi. Johdannainen kirjataan erillisenä laji=johdannainen-tapahtumana.
+
+Rivillä on yhteiset kentät §4.2:n mukaisesti sekä täsmälleen seuraavat lisäkentät:
+
+- lahde_haku_id: alkuperäisen Actions-haun tunniste muodossa actions:<run_id>:<attempt>.
+- lahde_ajo: actions_run_id, actions_run_attempt, artifact_id, artifact_sha256 ja ehdokas_sha256. Nämä yksilöivät alkuperäisen FMI-keruun Actions-artefaktin ja sen muuttumattoman ehdokasrivin.
+- muunnos: menetelma, raportti_polku, raaka_polku, raaka_sha256, havaintoja ja interpoloituja. Polut ovat repojuuren suhteellisia polkuja. Raaka-aineiston tiiviste tarkistetaan.
+- tuonti: actions_run_id ja actions_run_attempt yksilöivät erillisen tuontiajon.
+- tulos: data_polku, data_sha256, manifesti_polku ja manifesti_sha256. Molemmat tiedostot ja niiden SHA-256-tiivisteet tarkistetaan.
+
+Syötemanifestin haku_id viittaa johdannaistapahtumaan, ei alkuperäiseen keruutapahtumaan. Alkuperäinen lahde_haku_id säilyy johdannaistapahtumassa. Validaattori tarkistaa, että johdannaistapahtuman tulospolut ja tiivisteet vastaavat manifestia. Tämä on taaksepäin yhteensopiva lisäys: aiemmat julkinen-haku- ja umm-tapahtuma-rivit säilyvät ennallaan.
+
+ihmistarkastus täytetään vasta, kun alkuperäinen keruuartefakti, raaka-aineisto, interpolointiraportti ja johdettu CSV on tarkastettu. Tapahtuma ei väitä alkuperäistä FMI-hakua täydelliseksi. Johdannaisrivi ei korvaa eikä kirjoita uudelleen alkuperäistä hakuriviä.
 ## 5. Säästeliään käytön tarkistettavat säännöt
 
 Säännöt koskevat vain lokiin kirjattuja hakuja. Validaattori ei voi todistaa, ettei samanaikaisia kirjaa mattomia hakuja ole.
