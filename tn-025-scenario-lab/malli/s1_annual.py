@@ -31,6 +31,7 @@ class AnnualHeatBalanceSummary:
     storage_charge_mwhth: float
     storage_discharge_mwhth: float
     storage_charge_hours: int
+    storage_charge_peak_mwth: float
     storage_discharge_hours: int
     storage_max_soc_mwhth: float
     storage_final_soc_mwhth: float
@@ -110,6 +111,7 @@ def run_annual_s1(
     active_heat_centre_hours = 0
     unmet_hours = 0
     charge_hours = 0
+    peak_charge_power = 0.0
     discharge_hours = 0
     peak_demand = -1.0
     peak_timestamp = ""
@@ -169,6 +171,7 @@ def run_annual_s1(
         totals["charge"] += charged_energy
         if charged_power > 1e-9:
             charge_hours += 1
+        peak_charge_power = max(peak_charge_power, charged_power)
         if remaining_charge_budget is not None:
             remaining_charge_budget = max(
                 0.0, remaining_charge_budget - charged_energy
@@ -201,6 +204,7 @@ def run_annual_s1(
         storage_charge_mwhth=totals["charge"],
         storage_discharge_mwhth=totals["discharge"],
         storage_charge_hours=charge_hours,
+        storage_charge_peak_mwth=peak_charge_power,
         storage_discharge_hours=discharge_hours,
         storage_max_soc_mwhth=max_soc,
         storage_final_soc_mwhth=opening_soc,
