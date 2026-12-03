@@ -30,7 +30,7 @@ class ManifestDrivenS1Tests(unittest.TestCase):
         self.assertEqual(result["metrics"]["unmet_heat_hours"], 19)
         self.assertAlmostEqual(result["metrics"]["storage_charge_mwhth"], 1103.189, places=3)
         self.assertAlmostEqual(result["metrics"]["storage_discharge_mwhth"], 303.189, places=3)
-        self.assertAlmostEqual(result["metrics"]["storage_final_soc_mwhth"], 800.0, places=6)
+        self.assertAlmostEqual(result["metrics"]["final_storage_mwhth"], 800.0, places=6)
 
 
 if __name__ == "__main__":
