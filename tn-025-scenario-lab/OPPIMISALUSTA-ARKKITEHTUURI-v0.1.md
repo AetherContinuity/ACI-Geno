@@ -57,7 +57,7 @@ Pakolliset kentät:
 - uri — alkuperäinen sijainti
 - published_at — julkaisuaika, jos tiedossa
 - retrieved_at — noutoaika
-- content_hash — tallennetun aineistoversion tarkistussumma
+- content_hash ja hash_algorithm — tallennetun aineistoversion tarkistussumma ja käytetty algoritmi (esim. Git blob SHA-1 tai SHA-256)
 - source_type — mittaus, viranomaisasiakirja, operaattorin julkaisu, tutkimus, muu
 - limitations — tunnetut rajaukset
 
@@ -174,4 +174,6 @@ Ensimmäinen koneellisesti luettava manifesti on lisätty hakemistoon experiment
 
 Kaikkien kuuden aineisto-/kooditiedoston blob-tunnisteet tarkistettiin GitHubin sisältörajapinnasta ja ne täsmäsivät manifestiin. Tämä tarkistus ei vielä ole manifestin JSON Schema -validointi eikä laskennan uudelleenajo. Manifestin tila on siksi historical_reference_not_reexecuted.
 
-Seuraava toteutusvaihe on kirjoittaa manifestin koneellinen validoija, kytkeä se S1:n testiajoon ja suorittaa sama koe lukituilla syötteillä. Vasta onnistunut uusinta-ajo voi nostaa manifestin tilan historiallisesta vertailusta toistetuksi kokeeksi.
+Manifestin koneellinen validoija ja neljä sitä koskevaa testiä on nyt lisätty S1:n mallihakemistoon. GitHub Actions -ajo #47108504581 onnistui: mallihakemiston 82 testiä ja tieto/FMI-kerroksen 78 testiä läpäisivät. Validoija tarkistaa kuuden aineisto- ja kooditiedoston Git blob SHA -tunnisteet, manifestin pakolliset kentät, oletusten näyttöluokat sekä polkujen turvallisuuden.
+
+Tämä CI-ajo ei vielä suorittanut laskentaa manifestin konfiguraatiosta käsin. Nykyiset vuotuiset integraatiotestit ajettiin osana samaa testipakettia, mutta manifesti on yhä historiallinen viite eikä sen status ole muuttunut. Seuraava vaihe on tehdä manifestista ajon todellinen konfiguraatiolähde, suorittaa täsmälleen lukittu S1-koe ja verrata tulosta kirjattuun vertailutulokseen.
