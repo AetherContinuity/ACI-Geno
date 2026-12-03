@@ -124,3 +124,20 @@ Tämä koe osoittaa mallissa olennaisen kynnyksen: 75 MWth:n hypoteettinen käyt
 ### Tulkinnan raja
 
 Varaston lataus perustuu oletukseen, että Haapaniemen käyttämätön tarjonta voidaan ohjata varastoon kaikilla mallin sallimilla tunneilla. Nollan seisontahäviö, 800 MWh kapasiteetti ja 85 MW lataus-/purkuteho ovat mallin nykyiset yksinkertaistukset / lähdearvot, eivät tämän kokeen yhteydessä varmennettuja operaattorin käyttöarvoja. Kokeessa ei ole yksikkökohtaisia seisokkeja, polttoainevarmuutta, käynnistys- ja rampitusrajoja, CHP:n sähkön ja lämmön yhteistuotannon käyttöaluetta eikä verkon hydraulisia rajoja. Tulos on oppimisalustan herkkyyskoe, ei käyttövarmuustodiste.
+
+
+## 9. Varaston latausrajoitteiden herkkyys — toteutus
+
+**Koodimuutokset:** `malli/s1_annual.py`, `malli/test_s1_annual_integration.py`  
+**Vertailukohta:** luvun 8 lämpökeskusten 50 MWth:n hypoteettinen saatavuusraja, jossa varasto latautuu ja purkautuu.
+
+Toteutettiin kaksi toisistaan erotettua [A]-rajoitetta:
+
+1. **Latausenergian kumulatiivinen katto 400 MWh.** Tämä on puolet luvun 8 idealisoidun skenaarion 800 MWh:n latausenergiasta. Katto rajoittaa vuoden aikana varastoon syötettävää energiaa; se ei muuta varaston 800 MWh:n nimellistä energiakapasiteettia.
+2. **Lataustehon katto 42,5 MWth.** Tämä on puolet varastolle ilmoitetusta 85 MWth:n lataustehon arvosta. Se rajoittaa lataustehoa jokaisella tunnilla.
+
+Rajoitteet ajetaan erikseen, ei samanaikaisesti, jotta energiarajan ja tehorajan vaikutukset voidaan erottaa. Testi tulostaa kummankin skenaarion vuosiyhteenvedon ja tarkistaa latausrajan, varaustilan kapasiteetin sekä lataustehon ylärajan.
+
+**Tulkinnan raja:** 400 MWh ja 42,5 MWth ovat koetta varten valittuja oletuksia, eivät Kuopion Energian vahvistamia käyttörajoja. Koe ei vielä mallinna latauksen kellonaikaikkunoita, seisokkeja, lämpötilariippuvaista varaston käytettävyyttä eikä todellista CHP:n käyttöaluetta.
+
+**Todennus:** koodi ja integraatiotestit on lisätty PR-haaraan. Uuden commitin GitHub Actions -ajoa ei ole tässä vaiheessa saatu näkyviin, joten numeerisia tuloksia tai testien läpäisyä ei vielä kirjata vahvistetuiksi.
