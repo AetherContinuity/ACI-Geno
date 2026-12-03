@@ -215,3 +215,8 @@ Julkiset sähkö-, sää- ja hintasarjat sekä Kuopion paikallisten lämpö- ja 
 ## 13. Paikalliset aineistot
 
 Tietopyyntöjä ei lähetetä. Puuttuvat paikalliset sarjat mallinnetaan julkisista lähteistä ja merkitään luokalla A tai ? (ks. aineistorekisterin § 5).
+
+
+## 14. Rajasiirtojen markkina- ja verkkomekanismit
+
+Rajasiirtojen kapasiteettilaskenta, kaupallinen markkinatulos, sopimusjärjestelyt, fyysinen virta ja tasapainotus erotetaan omiksi kerroksikseen. Tietomalli, yhteyskohtainen menetelmäinventaario ja ensimmäiset falsifioitavat testit on kuvattu dokumentissa [Rajasiirtojen markkina- ja verkkomekanismimatriisi v0.1](cross-border-market-mechanism-matrix-v0.1.md). Dokumentti on tutkimus- ja aineistorakenne, ei vielä empiirinen tulos.
