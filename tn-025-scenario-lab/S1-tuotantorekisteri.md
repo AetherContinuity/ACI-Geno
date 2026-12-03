@@ -38,11 +38,13 @@ Nimellisteho ei ole sama asia kuin kullakin tunnilla käytettävissä oleva teho
 
 **Erilliset lisäykset:** Pitkälahden uusi 3–4 MW biokaasukattila ja Haapaniemen 60 MW sähkökattila eivät sisälly yllä olevaan 362,1 MW:n lämpökeskussummaan. Niiden lisääminen järjestelmän nimellistehojen summaksi ei silti kerro samanaikaisesti käytettävissä olevaa tuotantotehoa.
 
-## 3. Haapaniemen CHP — kapasiteetti jätetään avoimeksi
+## 3. Haapaniemen CHP — laitoskohtaiset arvot ja laitosalueen huipputeho erotettava
 
-Kuopion Energian vuoden 2025 vastuullisuusraportin mukaan noin 98 % yhtiön lämmöntuotannosta tulee Haapaniemestä. Laitoksessa on kaksi voimalaitosyksikköä, mutta tässä rekisterissä ei vahvisteta niiden nykyistä erillistä MWth-kapasiteettia eikä tuntikohtaista minimikuormaa, maksimikuormaa tai käytettävyyttä.
+Kuopion Energian vuoden 2025 vastuullisuusraportin mukaan noin 98 % yhtiön lämmöntuotannosta tulee Haapaniemestä. Operaattori ilmoittaa 12.3.2025 julkaistussa tiedotteessaan Haapaniemen voimalaitoksen nykyiseksi kaukolämmön huipputehoksi **300 MW**. Tämä on nyt lähteistetty laitosalueen huipputeholuku, ei mielivaltainen S1:n vertailuraja. Se ei kuitenkaan yksin kerro kummankaan yksikön tuntikohtaista käytettävissä olevaa tehoa, minimikuormaa tai käytettävyyttä.
 
-S1:n aiempi `chp_mw=250.0` on malliparametri, jonka alkuperä ja fysikaalinen tulkinta on dokumentoitava ennen käyttöä. Sitä ei saa esittää varmennettuna Haapaniemen nimellislämpötehona. Myöskään vanhojen selvitysten Haapaniemi 2/3 -teholukuja ei siirretä nykytilan rekisteriin ilman operaattorin ajantasaista vahvistusta.
+Julkisissa vanhemmissa aineistoissa yksikkökohtaiset luvut poikkeavat toisistaan ja niiden määrittelyt vaihtelevat. Kuopion kaupungin energiankäytön selvityksessä Haapaniemi 2:lle ilmoitetaan 200 MW lämpötehoa ja savukaasupesurin lämmöntalteenotolle lisäksi 50 MW; Haapaniemi 3:lle ilmoitetaan 110 MW lämpötehoa. Vuoden 2018 ympäristölupalausunnossa yksiköiden polttoainetehoiksi ilmoitetaan HP2 245 MW ja HP3 159 MW. Nämä ovat historiallisia lähdetietoja, eivät sellaisenaan vuoden 2026 käyttöarvoja. Niitä ei pidä summata eikä rinnastaa suoraan operaattorin vuonna 2025 ilmoittamaan 300 MW:n laitosalueen huipputehoon.
+
+S1:n aiempi `chp_mw=250.0` ei siten ole automaattisesti Haapaniemen koko CHP-tuotannon kapasiteetti. Sen alkuperä ja fysikaalinen tulkinta on tarkistettava. Rekisteriin kirjataan erikseen operaattorin ilmoittama laitosalueen 300 MW huipputeho sekä historialliset yksikköarvot lähteineen; aktiiviset yksikkökohtaiset dispatch-rajat jäävät avoimiksi, kunnes operaattorin ajantasainen tieto saadaan.
 
 Tarvittavat erilliset kentät Haapaniemen kummallekin yksikölle:
 - sähköteho MW_e;
@@ -95,12 +97,12 @@ ja rajoitteet `0 <= E[t] <= E_max`, `0 <= P_charge[t] <= P_charge_max`, `0 <= P_
 
 ## 7. S1:n korjausvaatimukset ennen tuotantokapasiteettia koskevia johtopäätöksiä
 
-1. Nimeä `300 MW` vertailurajaksi tai poista se, jos sen fysikaalista perustaa ei ole dokumentoitu. Älä esitä sitä Haapaniemen kapasiteettina.
-2. Älä tulkitse 374,7 MW:n mallinnettua kysyntähuippua tuotantokapasiteetin tarpeeksi. Se on kysyntäkäyrän tulos, ei mitattu huippukuorma eikä kapasiteettivaatimus.
+1. Säilytä `300 MW` Haapaniemen voimalaitoksen operaattorin ilmoittamana nykyisenä kaukolämmön huipputehona (tiedote 12.3.2025). Älä kuitenkaan käsittele sitä jokaisen tunnin käytettävissä olevana tuotantotehona tai yksittäisen kattilan teholukuna.
+2. Älä tulkitse 374,7 MW:n mallinnettua kysyntähuippua mitatuksi huipuksi tai suoraan kapasiteettivaatimukseksi. Se on mallin lämpötilapohjaisen kysyntäkäyrän tulos. Sen 74,7 MW:n ero Haapaniemen ilmoitettuun 300 MW:n huipputehoon on kuitenkin selvitettävä järjestelmärajojen, muiden lämpökeskusten, varaston, kuormaprofiilin ja kysyntäkäyrän kalibroinnin kautta — eroa ei saa kuitata eikä nimetä kapasiteettivajeeksi ilman tuntitasetta.
 3. Älä vertaa kysyntähuippua suoraan 362,1 MW:n lämpökeskussummaan: summa sisältää huippu-/varayksiköitä eikä Haapaniemen CHP:tä tai uutta Pitkälahden biokaasukattilaa.
 4. Älä lisää lämpövarastoa tuotantotehoon. Varasto siirtää lämpöä ajassa; se ei ole primäärinen energialähde.
 5. Älä anna varastolle täyttä alkutilaa ilman eksplisiittistä skenaario-oletusta.
-6. Älä sekoita sähkökattilan 60 MW sähkötehoa automaattisesti 60 MWth:n toimitettuun lämpöön ilman hyötysuhde-/käyttöehtoa. S1-syötteessä 60 MW → 60 MW on nimellisarvo, jonka tekninen suorituskyky pitää varmistaa.
+6. Kuopion Energia ilmoittaa sähkökattilan sähkötehoksi enintään 60 MW ja vastaavaksi lämpötehoksi 60 MW. S1 voi käyttää tätä nimellistä 1:1-muunnosta lähteistettynä arvona, mutta tuntikäyttö riippuu sähköverkon ja laitoksen käyttörajoista.
 7. Lisää lähde- ja aikaleimakentät jokaiseen yksikköön. Kapasiteettia, polttoainetta, verkkoryhmää tai käyttötilaa koskeva muutos ei saa ylikirjoittaa aiempaa tietoa jälkiä jättämättä.
 
 ## 8. Lähteet
@@ -111,11 +113,14 @@ ja rajoitteet `0 <= E[t] <= E_max`, `0 <= P_charge[t] <= P_charge_max`, `0 <= P_
 4. Kuopion Energia, [Kaukolämpöverkosto](https://www.kuopionenergia.fi/yritys/tuotanto-ja-jakelu/kaukolampoverkosto/) — keskusverkon yli 500 km laajuus.
 5. Kuopion kaupunki, [Energiatehokkuussopimuksen raportointi / Kuopion energiankäyttö](https://www.kuopio.fi/uploads/2023/06/uekk_kuopio_2018.pdf) — historiallinen kuvaus keskusverkosta ja erillisistä Vehmersalmen ja Riistaveden aluelämpöverkoista; ei nykytilan kapasiteettilähde.
 6. Heikkinen, Savonia-opinnäytetyö (2019), [Kaukolämmitys Kuopiossa](https://www.theseus.fi/bitstream/handle/10024/315108/Heikkinen_Kaisa.pdf?sequence=2) — historiallinen maininta Vehmersalmen ja Melalahden erillisistä alueverkoista; nykytila tarkistettava.
-7. Lämpö kiertoon, [Kuopion Energia varastoi lämpöä veteen](https://lampokiertoon.fi/kuopion-energia-varastoi-lampoa-veteen/) — toissijainen lähde kaukolämpöakun 15 000 m³, 800 MWh ja 85 MW tiedoille; operaattorin ensisijainen vahvistus puuttuu.
+7. Lämpö kiertoon, [Kuopion Energia varastoi lämpöä veteen](https://lampokiertoon.fi/kuopion-energia-varastoi-lampoa-veteen/) — toissijainen lähde kaukolämpöakun 15 000 m³, 800 MWh, 85 MW lataus-/purkaustehon, keskimääräisen 13 500 m³ vesimäärän, 75–98 °C veden ja enintään 500 l/s virtauksen tiedoille; operaattorin ensisijainen vahvistus puuttuu.
+8. Kuopion Energia, [Kaukolämpöä sähköllä ensi vuonna – joustavasti polttoaineita säästäen](https://www.kuopionenergia.fi/ajankohtaista/kaukolampoa-sahkolla-ensi-vuonna-joustavasti-polttoaineita-saastaen/), 12.3.2025 — Haapaniemen voimalaitoksen nykyiseksi kaukolämmön huipputehoksi ilmoitetaan 300 MW; sähkökattilan enimmäisteho 60 MW sähköä ja 60 MW lämpöä.
+9. Kuopion kaupunki, [Energiatehokkuussopimuksen raportointi / Kuopion energiankäyttö](https://www.kuopio.fi/uploads/2023/06/uekk_kuopio_2018.pdf) — historialliset Haapaniemi 2/3 -lämpötehot; eivät ole vuoden 2026 käyttöarvoja.
+10. Kuopion kaupunki, [Ympäristö- ja rakennuslautakunnan lausunto Haapaniemen ympäristöluvasta](https://publish.kuopio.fi/kokous/2018523479-3.PDF), 15.11.2018 — HP2:n ja HP3:n tuolloin ilmoitetut polttoainetehot; historiallinen lupatieto.
 
 ## 9. Avoimet tarkistukset
 
-- Haapaniemi 2:n ja 3:n nykyiset MWth/MWe/MWfuel-arvot, minimi-/maksimikuormat ja CHP-käyrät.
+- Haapaniemi 2:n ja 3:n nykyiset erilliset MWth/MWe/MWfuel-arvot, minimi-/maksimikuormat ja CHP-käyrät; erityisesti 300 MW laitosalueen huipputehon ja historiallisten yksikköarvojen suhde.
 - Haapaniemen 60 MW sähkökattilan käyttöönotto, hyötysuhde ja sähköverkon tehorajoite.
 - Pitkälahden uuden biokaasukattilan käyttöönoton toteutunut päivämäärä, teho ja verkkokytkentä.
 - Kaukolämpöakun tekniset rajat ja varaustilan mittaus-/ohjauslogiikka ensisijaisesta lähteestä.
