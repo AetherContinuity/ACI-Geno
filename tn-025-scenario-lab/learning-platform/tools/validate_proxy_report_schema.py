@@ -59,7 +59,7 @@ def main() -> int:
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Schema valid: {schema_path}")
     print(f"Synthetic report valid: {output}")
     print("Conditional negative test: rejected live_pass for synthetic test level.")
