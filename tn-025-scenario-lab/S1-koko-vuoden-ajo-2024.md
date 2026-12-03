@@ -243,3 +243,33 @@ GitHub Actions [#47104972940](https://github.com/AetherContinuity/ACI-Geno/actio
 - Uusi 4 × 3 matriisi suoritettiin osana koko vuoden integraatiotestiä.
 
 **Rajaus:** kaikki lähdeylijäämä- ja varaston vastaanottotehorajat ovat synteettisiä [A]-oletuksia. Malli ei vielä sisällä Haapaniemen CHP-yksiköiden sähkö-lämpö-käyttöaluetta, yksikkökohtaisia käytettävyys-/seisokkitietoja, käynnistys- ja rampitusrajoja, polttoaineen saatavuutta eikä kaukolämpöverkon hydraulisia siirtorajoja. Kyseessä on TN-025:n oppimisalustan herkkyyskoe, ei toteutuneen käyttötilanteen rekonstruktio.
+
+
+## 12. Haapaniemen CHP-yksiköiden lämpö–sähkö-kytkentä — ensimmäinen parametrirakenne
+
+### Lähteistä erotetut yksikkötiedot
+
+Haapaniemeä ei käsitellä yhtenä 300 MWth CHP-yksikkönä. Kuopion Energian nykyinen tuotantosivu vahvistaa kahden erillisen voimalaitosyksikön rakenteen. Haapaniemi 2:n vuoden 2016 tietokortti ilmoittaa vastapaineturbiinille 70 MWe ja 200 MWth, polttoainetehoksi 280 MWpa. Kuopion kaupungin SaVE-raportin historiallinen laitoskuvaus ilmoittaa Haapaniemi 3:lle 50 MWe, 100 MWth ja 180 MW polttoainetehoa.
+
+Haapaniemi 2:n 2015 savukaasupesuri/lämmöntalteenotto on erotettava turbiiniin kytketystä lämpötehosta: vanhassa lähdekuvauksessa lisälämmöntalteenoton teho on 50 MW. Siksi mallin H2-rakenne on 200 MWth CHP-lämpö + enintään 50 MWth erillistä talteenottolämpöä, ei 250 MWth:n ja 70 MWe:n yksi jakamaton turbiinipiste.
+
+Lähteet:
+- Kuopion Energia, Haapaniemi 2 -tietokortti (2016): https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf
+- Kuopion kaupunki, SaVE-loppuraportti (2017): https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf
+- Kuopion Energia, nykyinen tuotanto- ja laitoskuvaus: https://www.kuopionenergia.fi/yritys/tuotanto-ja-jakelu/voimalaitokset-ja-lampokeskukset/
+
+### Koodiin lisätty rakenne
+
+- `malli/chp_envelope.py` sisältää yksikkökohtaiset, päivättyihin lähdearvoihin perustuvat nimellispisteet.
+- `evaluate_nominal_line` laskee nimellispisteen lineaarisen osakuormaskaalauksen. Tämä on eksplisiittinen [A]-skenaarioviiva, ei mitattu käyttöalue eikä todellinen CHP:n toimintakäyrä.
+- H2:n savukaasulämmön talteenotto pidetään erillisenä lämpökomponenttina. Se ei kasvata turbiinin sähkötehoa.
+- `evaluate_heat_only_bypass` mallintaa turbiinin ohituksen laadullisen toimintatilan. Haapaniemen turbiinin ohituskäytöstä on julkinen kuvaus, mutta tässä käytetyistä lähteistä ei saada yksikkökohtaista lämpötehon ylärajaa eikä polttoainekäyrää. Siksi lämpötehoraja on pakollinen hypoteettinen syöte ja polttoaineenkulutus palautetaan tuntemattomana, ei arvattuna.
+- `test_chp_envelope.py` testaa nimellispisteet, erillisen lämmöntalteenoton, osakuormaskaalauksen, ohitustilan ja parametrien rajat.
+
+### Tärkeä ristiriita / rajoitus
+
+Historiallisten yksikkötietojen yhteenlasku tuottaisi H2:n 200 + 50 MWth ja H3:n 100 MWth eli 350 MWth, kun taas Kuopion Energian myöhempi tiedote ilmoittaa Haapaniemen voimalaitoksen kaukolämmön huipputehoksi 300 MW. Näitä lukuja ei saa yhdistää yhdeksi nykyiseksi kapasiteetiksi. Lähteiden vuosiluvut, tehomääritelmät, yksiköiden samanaikaisuus ja laitoksen myöhemmät muutokset eivät ole yhteismitallisesti selvitettyjä.
+
+Siksi uutta CHP-rakennetta ei vielä kytketä S1:n vuotuiseen lämpödispatchiin eikä sillä muuteta aiempia 2024 tuloksia. Seuraava tarvittava aineisto on yksikkökohtainen, ajantasainen käyttöalue: vähimmäiskuorma, sähkötehon ja lämpötehon riippuvuus kuormasta, turbiinin ohitustilan rajat, savukaasupesurin lämpöteho käyttötilanteittain sekä yksiköiden saatavuus. Ilman niitä voidaan tehdä vain nimellispisteisiin perustuvia skenaarioita, ei todellista tuntikohtaista CHP-dispatchia.
+
+Tämä vaihe on siis parametrirakenteen ja lähderajojen toteutus, ei Haapaniemen CHP:n käyttöalueen validointi.
