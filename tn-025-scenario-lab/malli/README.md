@@ -37,3 +37,13 @@ S1 v0.2:n tiedostot ja tulokset säilytetään vertailupohjana. Modulaariset tot
 - Tulos on mallinnettu tuntitase nimellistehojen ylärajaskenaariossa, ei mitattu kulutus eikä todellisen käytettävyyden osoitus.
 
 Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapintaintegraation. Se ei vahvista kaikkien tuotantoyksiköiden samanaikaista käytettävyyttä eikä mallin ennustetarkkuutta.
+
+
+### Koko vuoden tuntiajo (Kuopio 2024)
+
+- `s1_annual.py` ajaa koko DemandPoint-sarjan tunti kerrallaan ja siirtää lämpövaraston sulkeutuvan varaustilan seuraavan tunnin alkutilaksi.
+- `test_s1_annual_integration.py` ajaa 8 784 FMI-tuntia kahdessa skenaariossa: perustase ilman ylijäämälatausta sekä idealisoitu ylijäämälataus, jossa Haapaniemen käyttämätön nimellisteho voidaan ohjata varastoon.
+- Perustaseessa varaston alkutila on 0 MWh eikä varastoa ladata. Ylijäämäskenaarion latausmahdollisuus on oletus, ei operaattorin ajotavan kuvaus.
+- Molemmat ajot käyttävät 300 MW Haapaniemen ja 362,1 MW lämpökeskusten nimellistehojen ylärajaskenaariota. Nämä eivät ole vahvistettuja tuntikäytettävyyksiä.
+- Seisontahäviö on asetettu nollaksi vain laskennan yksinkertaistamiseksi. Varaston 800 MWh ja 85 MW arvot ovat toissijaisesta lähteestä.
+- Testitulokset raportoidaan tiedostossa `../S1-koko-vuoden-ajo-2024.md`. Tulokset ovat mallinnettuja, eivät mitattua tuotantoa tai käyttövarmuustodiste.
