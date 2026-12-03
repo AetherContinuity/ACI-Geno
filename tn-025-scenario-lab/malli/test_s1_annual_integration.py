@@ -1,0 +1,82 @@
+"""Full-year sequential S1 integration tests for Kuopio 2024."""
+from __future__ import annotations
+
+import csv
+import json
+import unittest
+from datetime import datetime
+from pathlib import Path
+
+from core.types import HourlyInput, TimeStep
+from demand.temperature_demand import calibrate_demand, calculate_demand
+from s1_annual import run_annual_s1
+
+
+DATA = Path("../../tieto/syotteet/kuopio-savilahti-fmi-2024.csv")
+
+
+def read_fmi_inputs(path: Path) -> list[HourlyInput]:
+    rows: list[HourlyInput] = []
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != ["aika_utc", "lampotila_c"]:
+            raise ValueError(f"Unexpected FMI CSV columns: {reader.fieldnames!r}")
+        for row in reader:
+            timestamp = datetime.fromisoformat(row["aika_utc"].replace("Z", "+00:00"))
+            rows.append(HourlyInput(
+                step=TimeStep(start_utc=timestamp, duration_h=1.0),
+                temperature_c=float(row["lampotila_c"]),
+                electricity_price_eur_mwh=None,
+            ))
+    return rows
+
+
+class S1AnnualIntegrationTests(unittest.TestCase):
+    def test_kuopio_2024_full_year_with_sequential_storage_state(self):
+        inputs = read_fmi_inputs(DATA)
+        self.assertEqual(len(inputs), 8784, "2024 is a leap year: expect 8,784 hourly records")
+
+        calibration = calibrate_demand(inputs)
+        points = calculate_demand(inputs, calibration)
+        baseline = run_annual_s1(points, charge_surplus_from_haapaniemi=False)
+        surplus = run_annual_s1(points, charge_surplus_from_haapaniemi=True)
+
+        self.assertEqual(baseline.interval_count, 8784)
+        self.assertAlmostEqual(baseline.annual_heat_demand_mwhth, 1_015_600.0, places=6)
+        self.assertAlmostEqual(surplus.annual_heat_demand_mwhth, 1_015_600.0, places=6)
+
+        # The nominal upper-bound supply stack covers all modelled 2024 hours.
+        self.assertAlmostEqual(baseline.unmet_heat_mwhth, 0.0, places=8)
+        self.assertEqual(baseline.unmet_heat_hours, 0)
+        self.assertAlmostEqual(surplus.unmet_heat_mwhth, 0.0, places=8)
+        self.assertEqual(surplus.unmet_heat_hours, 0)
+
+        # Heat centres are required whenever modelled demand exceeds 300 MW.
+        self.assertGreater(baseline.heat_centres_active_hours, 0)
+        self.assertGreater(baseline.heat_centres_heat_mwhth, 0.0)
+        self.assertLessEqual(baseline.heat_centres_peak_mwth, 362.1)
+
+        # Baseline deliberately does not charge from assumed surplus.
+        self.assertAlmostEqual(baseline.storage_charge_mwhth, 0.0, places=8)
+        self.assertAlmostEqual(baseline.storage_discharge_mwhth, 0.0, places=8)
+        self.assertAlmostEqual(baseline.storage_final_soc_mwhth, 0.0, places=8)
+
+        # Upper-bound surplus scenario carries SOC between hours and respects limits.
+        self.assertGreater(surplus.storage_charge_mwhth, 0.0)
+        self.assertGreater(surplus.storage_charge_hours, 0)
+        self.assertLessEqual(surplus.storage_max_soc_mwhth, 800.0 + 1e-8)
+        self.assertAlmostEqual(surplus.storage_max_soc_mwhth, 800.0, places=6)
+        self.assertAlmostEqual(surplus.storage_final_soc_mwhth, 800.0, places=6)
+        self.assertAlmostEqual(surplus.storage_discharge_mwhth, 0.0, places=8)
+        self.assertEqual(surplus.storage_discharge_hours, 0)
+
+        print("S1_2024_ANNUAL_BASELINE=" + json.dumps(
+            baseline.to_dict(), ensure_ascii=False, sort_keys=True
+        ))
+        print("S1_2024_ANNUAL_SURPLUS_CHARGE=" + json.dumps(
+            surplus.to_dict(), ensure_ascii=False, sort_keys=True
+        ))
+
+
+if __name__ == "__main__":
+    unittest.main()
