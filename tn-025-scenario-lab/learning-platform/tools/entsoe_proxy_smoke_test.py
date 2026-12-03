@@ -187,6 +187,7 @@ def save_response(name: str, response: dict[str, Any], raw_dir: Path) -> dict[st
     return {
         "retrieved_at": response["retrieved_at"],
         "http_status": response["http_status"],
+        "response_content_type": next((v for k, v in response["headers"].items() if k.lower() == "content-type"), None),
         "transport_error": response["transport_error"],
         "headers_file": str(headers_path.relative_to(raw_dir.parent)),
         "body_file": str(body_path.relative_to(raw_dir.parent)),
