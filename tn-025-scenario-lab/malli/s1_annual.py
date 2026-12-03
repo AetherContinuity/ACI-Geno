@@ -42,6 +42,7 @@ def run_annual_s1(
     *,
     charge_surplus_from_haapaniemi: bool = False,
     haapaniemi_offer_mwth: float | None = None,
+    heat_centres_offer_mwth: float | None = None,
 ) -> AnnualHeatBalanceSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -53,6 +54,8 @@ def run_annual_s1(
         raise ValueError("demand_points must not be empty")
     if haapaniemi_offer_mwth is not None and haapaniemi_offer_mwth < 0:
         raise ValueError("haapaniemi_offer_mwth must be non-negative")
+    if heat_centres_offer_mwth is not None and heat_centres_offer_mwth < 0:
+        raise ValueError("heat_centres_offer_mwth must be non-negative")
 
     storage = kuopio_storage_config()
     charge_priority = (
@@ -85,6 +88,7 @@ def run_annual_s1(
             storage=storage,
             storage_charge_priority=charge_priority,
             haapaniemi_offer_mwth=haapaniemi_offer_mwth,
+            heat_centres_offer_mwth=heat_centres_offer_mwth,
         )
         totals["demand"] += point.heat_demand_mwth * duration
         totals["haapaniemi"] += (
