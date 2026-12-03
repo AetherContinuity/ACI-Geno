@@ -135,12 +135,12 @@ class EntsoeAdapterTests(unittest.TestCase):
             requested_period={"periodStart": "2024-01-15T00:00:00Z", "periodEnd": "2024-01-16T00:00:00Z"},
         )
 
-    def test_http_200_with_inner_entsoe_error_is_source_error(self):
+    def test_entsoe_no_matching_data_is_partial_not_source_outage(self):
         report = self.make(flow_payload={
             "FI_to_SE1": {"series": []},
             "SE1_to_FI": {"error": "ENTSO-E ilmoitus: No matching data found (koodi 999)"},
         })
-        self.assertEqual(report["result_state"], "source_error")
+        self.assertEqual(report["result_state"], "partial")
 
     def test_http_200_with_unknown_inner_error_is_not_guessed_as_source_error(self):
         report = self.make(flow_payload={
