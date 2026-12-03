@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -54,6 +55,7 @@ YHTEISET = ("skeema", "haku_id", "alku_utc", "loppu_utc", "ymparisto", "tekija",
 JULKINEN_LISA = ("tarkoitus", "kohde", "pyynto", "yritykset", "tila", "raskas", "valmis_haku",
                  "uudelleenhaku", "tulos", "opas_viite", "kuivaharjoitus", "ajotodiste")
 UMM_KENTAT = frozenset(YHTEISET)
+JOHDANNAIS_KENTAT = ("lahde_haku_id", "lahde_ajo", "muunnos", "tuonti", "tulos")
 TARKASTUS_KENTAT = ("tarkistaja", "aika_utc", "runko_ja_ansat", "julkaisu_ja_salaisuus")
 YRITYS_KENTAT = ("jarjestys", "alku_utc", "loppu_utc", "http_tila", "runko", "virhe_luokka")
 
@@ -574,6 +576,111 @@ def tarkista_julkinen(r, n, nimi, juuri, katalogi, osiot, vaihe, v) -> dict | No
     }
 
 
+
+def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
+    """Johdannaisvaiheen provenienssi ja tiedostotiivisteet."""
+    if r.get("ymparisto") != "actions":
+        v.lisaa("E-JOHDANNAINEN", nimi, n, "johdannainen vain Actions-ympäristöstä")
+    lahde_id = r.get("lahde_haku_id")
+    la = r.get("lahde_ajo")
+    if not isinstance(lahde_id, str) or not re.fullmatch(r"actions:\d+:\d+", lahde_id):
+        v.lisaa("E-JOHDANNAINEN", nimi, n, "lahde_haku_id")
+    if not tarkista_objekti(la, ("actions_run_id", "actions_run_attempt", "artifact_id",
+                                 "artifact_sha256", "ehdokas_sha256", "lahde_tila", "lahde_tulos_tyyppi",
+                                 "arkisto_polku", "arkisto_gzip_sha256", "alkuperainen_rivi_sha256"),
+                            nimi, n, v, "lahde_ajo"):
+        la = {}
+    if la:
+        rid, att = la.get("actions_run_id"), la.get("actions_run_attempt")
+        if not (isinstance(rid, str) and rid.isdigit() and on_int(att) and att >= 1
+                and lahde_id == f"actions:{rid}:{att}"):
+            v.lisaa("E-JOHDANNAINEN", nimi, n, "lähdeajon tunnisteet eivät täsmää")
+        if not (isinstance(la.get("artifact_id"), str) and la["artifact_id"].isdigit()
+                and isinstance(la.get("artifact_sha256"), str) and HEX64.fullmatch(la["artifact_sha256"])
+                and isinstance(la.get("ehdokas_sha256"), str) and HEX64.fullmatch(la["ehdokas_sha256"])
+                and la.get("lahde_tila") == "tyhja" and la.get("lahde_tulos_tyyppi") == "ei-julkaistu"):
+            v.lisaa("E-JOHDANNAINEN", nimi, n, "lähdeartefaktin tunniste, tila tai tiiviste")
+        arkisto_kentat = ("arkisto_polku", "arkisto_gzip_sha256", "alkuperainen_rivi_sha256")
+        arkisto_arvot = [la.get(k) for k in arkisto_kentat]
+        if any(x is not None for x in arkisto_arvot):
+            if not (isinstance(arkisto_arvot[0], str) and arkisto_arvot[0].strip()
+                    and all(isinstance(x, str) and HEX64.fullmatch(x) for x in arkisto_arvot[1:])):
+                v.lisaa("E-JOHDANNAINEN-ARKISTO", nimi, n, "arkistoviitteiden kentät")
+            else:
+                arkisto = turvallinen_polku(juuri, arkisto_arvot[0])
+                if arkisto is None or not os.path.isfile(arkisto):
+                    v.lisaa("E-JOHDANNAINEN-POLKU", nimi, n, "alkuperäisen hakurivin arkisto puuttuu")
+                elif sha256_tiedosto(arkisto) != arkisto_arvot[1]:
+                    v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, "arkiston gzip-tiiviste ei täsmää")
+                else:
+                    try:
+                        with gzip.open(arkisto, "rb") as f:
+                            alkuperainen = f.read()
+                        alkuperainen_rivi = lue_json(alkuperainen.decode("utf-8").rstrip("\n"))
+                        if hashlib.sha256(alkuperainen).hexdigest() != arkisto_arvot[2] \
+                                or not alkuperainen.endswith(b"\n") \
+                                or alkuperainen_rivi.get("haku_id") != lahde_id \
+                                or alkuperainen_rivi.get("tila") != "tyhja" \
+                                or alkuperainen_rivi.get("tulos", {}).get("tyyppi") != "ei-julkaistu" \
+                                or alkuperainen_rivi.get("ajotodiste", {}).get("ehdokas_sha256") != la.get("ehdokas_sha256"):
+                            v.lisaa("E-JOHDANNAINEN-ARKISTO", nimi, n, "alkuperäisen hakurivin sisältö tai tiiviste ei täsmää")
+                    except (OSError, EOFError, UnicodeDecodeError, ValueError, AttributeError):
+                        v.lisaa("E-JOHDANNAINEN-ARKISTO", nimi, n, "alkuperäistä hakuriviä ei voi purkaa tai lukea")
+    mu = r.get("muunnos")
+    if not tarkista_objekti(mu, ("menetelma", "raportti_polku", "raportti_sha256", "raaka_polku", "raaka_sha256",
+                                 "havaintoja", "interpoloituja"), nimi, n, v, "muunnos"):
+        mu = {}
+    if mu:
+        if not isinstance(mu["menetelma"], str) or not mu["menetelma"].strip() \
+                or not on_int(mu["havaintoja"]) or mu["havaintoja"] < 0 \
+                or not on_int(mu["interpoloituja"]) or mu["interpoloituja"] < 0:
+            v.lisaa("E-JOHDANNAINEN", nimi, n, "muunnoksen menetelmä tai rivimäärät")
+        for kentta, tiiviste in (("raportti_polku", "raportti_sha256"), ("raaka_polku", "raaka_sha256")):
+            polku = turvallinen_polku(juuri, mu[kentta])
+            if polku is None or not os.path.isfile(polku):
+                v.lisaa("E-JOHDANNAINEN-POLKU", nimi, n, f"{kentta} puuttuu")
+            elif not isinstance(mu[tiiviste], str) or not HEX64.fullmatch(mu[tiiviste]) \
+                    or sha256_tiedosto(polku) != mu[tiiviste]:
+                v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, f"{tiiviste} ei täsmää")
+            elif kentta == "raportti_polku":
+                try:
+                    with open(polku, encoding="utf-8") as f:
+                        raportti = lue_json(f.read())
+                    taydennetty = raportti.get("taydennetty_aineisto", {})
+                    with open(turvallinen_polku(juuri, mu["raaka_polku"]), encoding="utf-8", newline="") as raw_f:
+                        raaka_rivit = sum(1 for _ in csv.DictReader(raw_f))
+                    if raportti.get("interpoloituja") != mu["interpoloituja"] \
+                            or len(raportti.get("interpolaatiot", [])) != mu["interpoloituja"] \
+                            or raportti.get("raaka_aineisto", {}).get("rivit") != mu["havaintoja"] \
+                            or raaka_rivit != mu["havaintoja"] \
+                            or raportti.get("raaka_aineisto", {}).get("csv_sha256") != mu["raaka_sha256"] \
+                            or taydennetty.get("rivit") != mu["havaintoja"] + mu["interpoloituja"] \
+                            or taydennetty.get("csv_sha256") != r.get("tulos", {}).get("data_sha256"):
+                        v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raportin rivimäärät tai aineistotiivisteet")
+                except (OSError, ValueError, AttributeError):
+                    v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raporttia ei voi tarkistaa")
+    tu = r.get("tuonti")
+    if not tarkista_objekti(tu, ("actions_run_id", "actions_run_attempt"), nimi, n, v, "tuonti"):
+        tu = {}
+    if tu and (not isinstance(tu["actions_run_id"], str) or not tu["actions_run_id"].isdigit()
+               or not on_int(tu["actions_run_attempt"]) or tu["actions_run_attempt"] < 1):
+        v.lisaa("E-JOHDANNAINEN", nimi, n, "tuontiajon tunnisteet")
+    tul = r.get("tulos")
+    if not tarkista_objekti(tul, ("data_polku", "data_sha256", "manifesti_polku", "manifesti_sha256"),
+                            nimi, n, v, "tulos"):
+        tul = {}
+    if tul:
+        for kentta, tiiviste in (("data_polku", "data_sha256"), ("manifesti_polku", "manifesti_sha256")):
+            polku = turvallinen_polku(juuri, tul[kentta])
+            if polku is None or not os.path.isfile(polku):
+                v.lisaa("E-JOHDANNAINEN-POLKU", nimi, n, f"{kentta} puuttuu")
+            elif not isinstance(tul[tiiviste], str) or not HEX64.fullmatch(tul[tiiviste]) \
+                    or sha256_tiedosto(polku) != tul[tiiviste]:
+                v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, f"{tiiviste} ei täsmää")
+    return {"johdannainen": True, "tulos": tul if isinstance(tul, dict) else {},
+            "lahde_haku_id": lahde_id}
+
+
 def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, vaihe, v) -> dict[str, dict]:
     rivit = lue_loki(lokipolku, lokinimi, v)
     idt: dict[str, int] = {}
@@ -582,7 +689,7 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, vaihe, v) -> dict
         if etsi_avaimet(r, lambda k: isinstance(k, str) and bool(OFFRECORD.search(k))):
             v.lisaa("E-OFFRECORD", lokinimi, n, "off-record-merkintä")
         laji = r.get("laji")
-        if laji not in ("julkinen-haku", "umm-tapahtuma"):
+        if laji not in ("julkinen-haku", "umm-tapahtuma", "johdannainen"):
             koodi = "E-OFFRECORD" if isinstance(laji, str) and OFFRECORD.search(laji) else "E-ENUM"
             v.lisaa(koodi, lokinimi, n, "laji")
             continue
@@ -593,7 +700,7 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, vaihe, v) -> dict
                 continue
             if r.get("ymparisto") != "actions":
                 v.lisaa("E-RAJOITUS-YMPARISTO", lokinimi, n, "UMM-tapahtuma vain Actionsista")
-        sallitut = YHTEISET + (JULKINEN_LISA if laji == "julkinen-haku" else ())
+        sallitut = YHTEISET + (JULKINEN_LISA if laji == "julkinen-haku" else JOHDANNAIS_KENTAT if laji == "johdannainen" else ())
         if not tarkista_objekti(r, sallitut, lokinimi, n, v, "rivi"):
             continue
         if r["skeema"] != LOKI_SKEEMA:
@@ -625,6 +732,14 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, vaihe, v) -> dict
             if tieto:
                 tieto["haku_id"] = hid
                 julkiset.append(tieto)
+        elif laji == "johdannainen":
+            try:
+                tieto = tarkista_johdannainen(r, n, lokinimi, juuri, v)
+            except (TypeError, AttributeError, KeyError, ValueError):
+                v.lisaa("E-JOHDANNAINEN", lokinimi, n, "johdannaisrivin arvot")
+                tieto = None
+            if tieto:
+                idt[hid] = tieto
 
     # Ristiintarkistukset (§5), deterministisessä järjestyksessä.
     aikajarj = sorted((t for t in julkiset if t["alku"] and t["loppu"]),
@@ -654,7 +769,7 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, vaihe, v) -> dict
                 v.lisaa("E-PARALLELLI", lokinimi, s["n"], "saman proxyn haut päällekkäin")
             if proxy == FINGRID and (s["alku"] - e["loppu"]).total_seconds() < 1.8:
                 v.lisaa("E-FINGRID-VALI", lokinimi, s["n"], "alle 1,8 s edellisestä Fingrid-hausta")
-    tiedot = {hid: {} for hid in idt}
+    tiedot = {hid: (dict(info) if isinstance(info, dict) else {}) for hid, info in idt.items()}
     for t in julkiset:
         if isinstance(t.get("haku_id"), str):
             tiedot[t["haku_id"]] = t
@@ -797,15 +912,24 @@ def tarkista_manifesti(juuri, syotedir, tiedosto, idt, v):
     if not isinstance(m["sha256"], str) or not HEX64.match(m["sha256"]) or sha256_tiedosto(polku) != m["sha256"]:
         v.lisaa("E-SYOTE-SHA256", nimi, 0, "tiiviste puuttuu tai ei täsmää")
     if rivi:
-        tulos = rivi.get("tulos", {})
         odotettu = os.path.relpath(polku, juuri).replace(os.sep, "/")
-        if tulos.get("tyyppi") == "actions-ajo":
-            v.lisaa("E-TULOS-TYYPPI", nimi, 0, "manifestin repo-data ja actions-ajo-tyyppi")
-        elif tulos.get("tyyppi") != "repo-polku" or tulos.get("paikannin") != odotettu \
-                or tulos.get("sha256") != m["sha256"] or not tulos.get("manifesti_sha256"):
-            v.lisaa("E-SYOTE-HAKULINKKI", nimi, 0, "lokirivin tulos ei vastaa manifestia")
-        elif tulos["manifesti_sha256"] != sha256_tiedosto(os.path.join(syotedir, tiedosto)):
-            v.lisaa("E-TULOS-SHA256", nimi, 0, "manifestin tiiviste ei vastaa lokiriviä")
+        if rivi.get("johdannainen"):
+            tulos = rivi.get("tulos", {})
+            manifesti_polku = os.path.relpath(os.path.join(syotedir, tiedosto), juuri).replace(os.sep, "/")
+            if tulos.get("data_polku") != odotettu or tulos.get("data_sha256") != m["sha256"] \
+                    or tulos.get("manifesti_polku") != manifesti_polku:
+                v.lisaa("E-SYOTE-HAKULINKKI", nimi, 0, "johdannaislokin tulos ei vastaa manifestia")
+            elif tulos.get("manifesti_sha256") != sha256_tiedosto(os.path.join(syotedir, tiedosto)):
+                v.lisaa("E-TULOS-SHA256", nimi, 0, "manifestin tiiviste ei vastaa johdannaislokiriviä")
+        else:
+            tulos = rivi.get("tulos", {})
+            if tulos.get("tyyppi") == "actions-ajo":
+                v.lisaa("E-TULOS-TYYPPI", nimi, 0, "manifestin repo-data ja actions-ajo-tyyppi")
+            elif tulos.get("tyyppi") != "repo-polku" or tulos.get("paikannin") != odotettu \
+                    or tulos.get("sha256") != m["sha256"] or not tulos.get("manifesti_sha256"):
+                v.lisaa("E-SYOTE-HAKULINKKI", nimi, 0, "lokirivin tulos ei vastaa manifestia")
+            elif tulos["manifesti_sha256"] != sha256_tiedosto(os.path.join(syotedir, tiedosto)):
+                v.lisaa("E-TULOS-SHA256", nimi, 0, "manifestin tiiviste ei vastaa lokiriviä")
     tarkista_csv(polku, os.path.relpath(polku, juuri).replace(os.sep, "/"), m, v)
 
 

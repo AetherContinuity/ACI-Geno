@@ -15,7 +15,8 @@
   "tekija": "rooli tai julkinen alias",
   "laji": [
    "julkinen-haku",
-   "umm-tapahtuma"
+   "umm-tapahtuma",
+    "johdannainen"
   ],
   "ihmistarkastus": {
    "tarkistaja": "julkinen alias",
@@ -102,6 +103,41 @@
   ],
   "ymparisto": "actions"
  },
+ "johdannainen": {
+  "lahde_haku_id": "alkuperäinen actions:<run_id>:<attempt>",
+  "lahde_ajo": {
+   "actions_run_id": "merkkijono",
+   "actions_run_attempt": "kokonaisluku",
+   "artifact_id": "merkkijono",
+   "artifact_sha256": "64 heksaa",
+   "ehdokas_sha256": "64 heksaa",
+   "lahde_tila": "tyhja",
+   "lahde_tulos_tyyppi": "ei-julkaistu",
+   "arkisto_polku": "repojuuren suhteellinen polku tai null",
+   "arkisto_gzip_sha256": "64 heksaa tai null",
+   "alkuperainen_rivi_sha256": "64 heksaa tai null"
+  },
+  "muunnos": {
+   "menetelma": "ei-tyhjä",
+   "raportti_polku": "repojuuren suhteellinen polku",
+   "raportti_sha256": "64 heksaa",
+   "raaka_polku": "repojuuren suhteellinen polku",
+   "raaka_sha256": "64 heksaa",
+   "havaintoja": "kokonaisluku",
+   "interpoloituja": "kokonaisluku"
+  },
+  "tuonti": {
+   "actions_run_id": "merkkijono",
+   "actions_run_attempt": "kokonaisluku"
+  },
+  "tulos": {
+   "data_polku": "repojuuren suhteellinen polku",
+   "data_sha256": "64 heksaa",
+   "manifesti_polku": "repojuuren suhteellinen polku",
+   "manifesti_sha256": "64 heksaa"
+  },
+  "kuvaus": "Johdannaisen erillinen käsittelytapahtuma; ei verkkohaku. Syötemanifestin haku_id viittaa tähän tapahtumaan."
+ },
  "kone": [
   "syntaksi",
   "kaksoisavaimet",
@@ -113,7 +149,8 @@
   "UMM-kenttäjoukko",
   "HTTP- ja runkoristiriidat",
   "säännöt S-02…S-15 koneellisilta osin",
-  "julkisen tuloksen polku ja tiiviste"
+  "julkisen tuloksen polku ja tiiviste",
+  "johdannaisrivin lähdeviite, muunnos, tuontiajo ja tulostiedostojen tiivisteet"
  ],
  "ihminen": [
   "tekijän ja tarkistajan oikeellisuus",
