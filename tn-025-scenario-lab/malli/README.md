@@ -4,39 +4,36 @@
 **Liaison ja tarkistus:** Claude-istunto. Koodi on Kimin raakatulos sellaisenaan.
 
 - Pyynnöt, raakavastaukset ja käsittelyt: ogas3 `katselmoinnit/tn025-s1-malli-*` (PR #123).
-- Testit: `python3 -m unittest test_s1_tase` (10 testiä, joista 3 käsin laskettua tuntia).
-- Ajo: `python3 s1_tase.py sarja.csv --skenaario S0|S1a|S1b|S1c [--saarto]`
+- Vertailumallin testit: `python3 -m unittest test_s1_tase`.
+- Vertailumallin ajo: `python3 s1_tase.py sarja.csv --skenaario S0|S1a|S1b|S1c [--saarto]`.
   CSV: `aika_utc, lampotila_c, hinta_eur_mwh`, tunti- tai 15 min resoluutio, koko vuosi.
 
-## Tunnetut rajat (käsittely v0.2)
-1. Datakeskuksen lämpöpumput ja pienydinvoimala eivät leikkaudu kysynnän mukaan; hylätty lämpö voi kuluttaa sähköä. Korjataan v0.3:ssa.
-2. Ajettu vain synteettisellä säällä. Tulokset eivät ole TN-025:n lukuja ennen ajoa Kuopion toteutuneella säällä ja ENTSO-E-hinnoilla.
-3. Parametrien luokat (O/S/A/H) ovat `Parametrit`-luokan docstringissä; syötteet vastaavat tiedostoa `../S1-syotteet.md`.
+## Modulaarinen toteutus (TN-025 Modular Core)
 
+S1 v0.2:n tiedostot ja tulokset säilytetään vertailupohjana. Modulaariset toteutukset ovat erillisiä, eikä vanhaa monoliittia korvata hiljaisesti.
 
----
+### Moduulien vastuut
 
-# Modulaarinen toteutus (TN-025 Modular Core)
+| Moduuli | Tehtävä |
+|---|---|
+| `demand/temperature_demand.py` | Ulkolämpötilasta kalibroidut Kuopion kaukolämpö- ja sähkökuorman tuntiprofiilit |
+| `heat/dispatch.py` | Lämpölähteiden prioriteettiperusteinen dispatch |
+| `heat_balance/balance.py` | Lämpötase, varaston lataus/purkaus ja lähdekohtainen sähkönkulutus |
+| `s1_hourly.py` | Kysyntäpisteen, Kuopion tuotantorekisterin skenaariotarjousten ja lämpötaseen yhdistävä yhden tunnin sovitin |
 
-S1 v0.2:n tiedostot ja tulokset säilytetään vertailupohjana. Modulaariset toteutukset tehdään erillisissä moduuleissa; samaa moduulia ei rakenneta kahdesti.
+### Ensimmäinen rekisteri-integraatio
 
-## Kierros 1 — arkkitehdin määrittelyt
+- `s1_hourly.py` sisältää eksplisiittisen nimellistehojen ylärajaskenaarion: Haapaniemi 300 MW ja lämpökeskusten 362,1 MW.
+- Lämpökeskusten summa ei ole tuntikohtainen käytettävyys. Haapaniemen 300 MW on laitosalueen ilmoitettu huipputeho, ei CHP-yksikön dispatch-raja.
+- Pitkälahden uusi biokaasukattila ja Haapaniemen sähkökattila ovat integraation perustilassa pois käytöstä, koska niiden toteutunutta käyttöönottoa/tuntikäytettävyyttä ei ole tässä rekisterissä vahvistettu.
+- Lämpövarasto käyttää ilmoitettuja 800 MWh / 85 MW rajoja. Alkutila annetaan aina eksplisiittisesti. Nollan seisontahäviö on yhden tunnin demonstraation oletus, ei fyysinen väite.
+- Yhden keskusverkon tuntitase ei sisällä hydraulisia siirtorajoja eikä paikallisverkkoja.
 
-- [Yhteinen rajapintasopimus](../INTERFACE-CONTRACT.md)
-- [DeepSeek: kysyntämoduulin sopimus ja testit](demand/CONTRACT.md)
-- [Kimi: lämpömoduulin sopimus ja testit](heat/CONTRACT.md)
+### Testaus
 
-## Moduulien vastuut
+- `python3 -m unittest discover -v` suorittaa kaikki moduulitestit.
+- `test_s1_hourly_integration.py` käyttää repossa olevaa Kuopion Savilahden FMI:n vuoden 2024 tuntisarjaa, kalibroi kysyntäprofiilin koko vuodelle ja laskee suurimman mallinnetun kysyntätunnin taseen.
+- Integraatiotesti tulostaa tunnin ajan, lämpötilan, mallinnetun kysynnän, lähteittäin toimitetun lämmön ja varaston tilan.
+- Tulos on mallinnettu tuntitase nimellistehojen ylärajaskenaariossa, ei mitattu kulutus eikä todellisen käytettävyyden osoitus.
 
-| Moduuli | Rakentaja | Tehtävä |
-|---|---|---|
-| kysyntä | DeepSeek | Kaukolämmön ja Kuopion nykyisen sähkökuorman lämpötilapohjaiset tuntiprofiilit |
-| lämpö | Kimi | Lämpölähteiden tuntikohtainen dispatch, hylätty lämpö ja toteutunut lämpöpumppujen sähkönkulutus |
-
-Kysyntämoduuli ei kutsu lämpömoduulia. Lämpömoduuli käyttää kysyntämoduulin palauttamaa lämpökysyntää ydintyyppien kautta. Moduulit eivät saa toteuttaa toistensa laskentaa.
-
-## Testausmenettely
-
-Rakentaja toimittaa moduulin ja omat testinsä. Tarkastaja tallentaa ensin rakentajan raakavastauksen muuttamattomana, ajaa testit ja laskee käsin määritellyt vertailutapaukset uudelleen. Testien läpäisy ei ole epäluottamuslause vaan rajapinnan hyväksymisehto.
-
-Tässä vaiheessa sopimukset on määritelty; moduulien toteutuksia tai testiajoja ei vielä väitetä tehdyiksi.
+Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapintaintegraation. Se ei vahvista kaikkien tuotantoyksiköiden samanaikaista käytettävyyttä eikä mallin ennustetarkkuutta.
