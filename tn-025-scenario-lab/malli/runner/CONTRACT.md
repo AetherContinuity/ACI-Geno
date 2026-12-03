@@ -1,4 +1,4 @@
-# Tuntitaseen koordinaattori — rajapinta v0.1
+# Tuntitaseen koordinaattori — rajapinta v0.2 (TN-025 vaihtoehtojen vertailun laajennus)
 
 **Rakentaja:** ChatGPT
 **Arkkitehti:** Claude
@@ -144,3 +144,158 @@ Kuorma Mustakorpi 500 MW. VE2 200 MW / 490 MW_LHV, hinta ≥ 100, LNG-varasto 25
 S1 v0.2 -vertailu ei ole rakentajan testi. Arkkitehti kirjoittaa sen (`malli/test_v02_vertailu.py`), kun
 `fuel` ja `runner` on yhdistetty. Odotus: lämpötoimitus, vaje, CHP- ja VE2-sähkö sekä LNG tunneittain
 samat kuin v0.2; lämpöpumpun sähkö ≤ v0.2 (ero = v0.2:n hylätyn lämmön virhe).
+
+
+---
+
+## 6. TN-025 v0.3:n mukainen normatiivinen laajennus
+
+**Tila:** rajapintasopimus; ei vielä toteutettu eikä validoitu.  
+**Tarkoitus:** mahdollistaa §5:n vaihtoehtojen vertailu saman toimitusvelvoitteen alla.  
+**Periaate:** nykyinen S1-lämpömalli ja sen rajapinnat säilyvät. Laajennus lisää sähkö-, polttoaine-, käyttövarmuus- ja kustannusrajat niiden ympärille. Tämä sopimus ei muuta historiallista vuoden 2024 baselinea.
+
+Tämän luvun vaatimukset ovat ensisijaisia ristiriitatilanteissa suhteessa v0.1:n seuraaviin oletuksiin:
+- §1:n rajoittamaton tuonti/vienti ja aina nollaksi asetettu toimitusvaje;
+- §2:n nimellistehon käsittely suoraan käytettävissä olevana tarjontana;
+- §4.6:n polttoaineen pyyntö ilman tuotantoyksikön käytettävyyden ja polttoainerajan yhteistä optimointia;
+- §4.7:n tuonnin ja viennin automaattinen tasaus.
+
+Edellä mainitut säilyvät vain vanhan v0.1-testin historiallisina oletuksina. Niitä ei saa käyttää TN-025:n toimitusvarmuus- tai vaihtoehtokustannustuloksina.
+
+### 6.1 Vertailun yhteinen toimitusvelvoite
+
+Uusi vertailukerros käsittelee toimitusvelvoitetta erillisenä syötteenä, ei vaihtoehdon ominaisuutena.
+
+Vähimmäiskäsitteet:
+- tarkastelujakso ja aikavälin kesto;
+- sähkökuorman toimituspiste ja vaadittu teho (MW);
+- lämpökuorman toimituspiste ja vaadittu teho (MWth), jos lämpö kuuluu velvoitteeseen;
+- sallittu keskeytys tai toimitusvaje, jos sellainen määritellään;
+- vaadittu kesto ja tarkasteltavat sää-/käyttövuodet;
+- verkon tila: verkkokytketty tai saarekeajo;
+- polttoaineen toimitusehdot ja mahdolliset saarron/katkon skenaariot.
+
+Vertailtavien vaihtoehtojen on saatava sama velvoite, sama aikajana, sama kysyntä ja samat ulkoiset olosuhteet. Vaihtoehto ei saa saada helpompaa kuormaa, lyhyempää kestoa tai suotuisampaa säävuotta kuin toinen.
+
+### 6.2 Aikajana, yksiköt ja puuttuva tieto
+
+- Sisäinen aikaleima on UTC-aikavälin alku; jokaisella rivillä on myös aikavälin loppu tai yksiselitteinen kesto.
+- Paikallinen aika Europe/Helsinki on esitystieto. Kesä-/talviajan toistuva tai puuttuva tunti ei saa muuttaa aikavälien määrää eikä aiheuttaa kaksoislaskentaa.
+- Teho ja energia erotetaan: MW ≠ MWh, MWth ≠ MWhth.
+- Polttoaine-energia ilmoitetaan eksplisiittisesti LHV- tai HHV-perusteella. Muunnosta ei saa tehdä ilman ilmoitettua perustetta.
+- Puuttuva havainto, nolla-arvo ja mallinnettu arvio ovat eri tiloja.
+- Puuttuvaa tietoa ei saa muuttaa nollaksi, interpoloida tai ekstrapoloida ilman aineistokohtaista, dokumentoitua sääntöä. Täydennys säilyttää alkuperäisen arvon, menetelmän ja epävarmuuden jäljitettävissä.
+- Jokaisella syötteellä on lähde, aineistotunniste tai tiedostopolku, aikajakso, resoluutio, yksikkö, provenienssiluokka ja validointitila.
+
+Vähimmäistason provenienssiluokat:
+- `observed`: lähteestä havaittu;
+- `derived`: havaituista tiedoista johdettu;
+- `estimated`: arvioitu tai kalibroitu;
+- `assumed`: skenaario-oletus;
+- `planned`: suunniteltu, ei käytössä;
+- `unknown`: ei riittävää näyttöä.
+
+### 6.3 Käytettävissä oleva kapasiteetti
+
+Nimellisteho ei ole sama kuin toimitushetkellä käytettävissä oleva teho.
+
+Jokaiselle tuotanto-, varasto- ja joustoresurssille on erotettava vähintään:
+- nimellisteho;
+- käytettävissä oleva teho kyseisellä aikavälillä;
+- tekninen käyttörajoite ja mahdollinen minimiteho;
+- käynnistys- ja vasteaika, jos merkityksellinen;
+- huolto-/vikatila tai muu poissaolo;
+- polttoaineen tai energialähteen saatavuus;
+- käytettävissä oleva energia ja sen kesto;
+- näyttöluokka ja lähde.
+
+Jos arvoa ei tunneta, se on tuntematon eikä oletusarvoisesti nimellistehon suuruinen. Suunniteltua kapasiteettia ei saa laskea nykyiseksi kapasiteetiksi. Käyttöönoton jälkeinen skenaario on erotettava historiallisesta baseline-ajosta.
+
+### 6.4 Sähkötase, lämpötase ja verkkorajat
+
+Sähkö ja lämpö ovat erilliset taseet, joilla on eksplisiittiset kytkennät:
+- CHP:n lämpö- ja sähkötuotanto on sidottava samaan käyttötilaan tai validoituun toimintakäyrään;
+- sähkökattila ja lämpöpumppu ovat sähkökuormia, eivät sähköntuotantoa;
+- lämpöpumpun sähkönkulutus riippuu COP:sta ja lämpötilasta, jos mallin tarkkuus sitä edellyttää;
+- lämpövaraston lataus ja purku vaikuttavat lämpötaseeseen, eivät automaattisesti sähköntuotantoon;
+- kaasumoottorin sähköteho, polttoaineenkulutus, hyötylämpö ja mahdollinen hukkalämpö on pidettävä erillisinä ja sidottava samaan käyttöön.
+
+Sähköjärjestelmän vähimmäistulos jokaiselle aikavälille:
+- tuotanto resurssikohtaisesti;
+- kuorma komponenttikohtaisesti;
+- tuonti ja vienti erikseen;
+- käytettävissä oleva siirtokapasiteetti tai sen puuttumisen tila;
+- toimittamatta jäänyt teho ja energia;
+- tasejäännös.
+
+Tuontia ei saa käyttää automaattisena tasapainottavana jäännöksenä ilman rajasiirron kapasiteetti- ja saatavuusrajoja. Kaupallista siirtoa, fyysistä rajavirtaa, siirtokapasiteettia ja aluehintaa ei saa käsitellä samana suureena. Jos rajasiirron rajoja ei ole aineistossa, tulos merkitään rajoittamattoman tuonnin oletukseksi eikä fyysiseksi toimitusvarmuustulokseksi.
+
+Lämpötase raportoi erikseen toimitetun lämmön, lämpövajeen, varaston tilan sekä lämpöresurssien rajoitteet. Sähkön toimitusvaje ei saa peittyä lämpötaseen onnistumisen alle eikä päinvastoin.
+
+### 6.5 Polttoaine, varastot ja yhteiskäyttö
+
+Polttoainevaraston tase jatkaa nykyisen `fuel`-moduulin tilasiirtoa. Laajennus edellyttää lisäksi:
+- resurssikohtainen polttoaineen kulutus ja muunnos hyötyenergiaksi;
+- varaston alku- ja lopputila;
+- toimitukset aikaväleineen ja toimitusrajoitteineen;
+- kulutusraja ja mahdollinen purkaus-/syöttötehon raja;
+- ensimmäinen tyhjenemishetki;
+- polttoaineen alkuperä ja sopimus-/käyttöoikeuden tila.
+
+Samaa polttoaine-erää tai biometaanimäärää ei saa allokoida samanaikaisesti usealle käyttökohteelle. Sopimuksella jo sidottu määrä erotetaan vapaasti käytettävissä olevasta määrästä. Saarto- tai toimituskatkoskenaariossa uusia toimituksia ei oleteta ilman erillistä oletusta.
+
+Hiilidioksidin talteenotto, käyttö ja polttoaineeksi muunto muodostavat oman massataseensa. Talteen otettua CO2:ta ei saa laskea kahteen käyttökohteeseen. E-metaanin poltossa vapautuva hiili ei ole pysyvää hiilenpoistoa. Sähköstä polttoaineeksi ja takaisin -ketjun sähkö-, lämpö-, polttoaine- ja hiilivirrat raportoidaan erillisinä muunnosvaiheina.
+
+### 6.6 Toimitusvarmuuden tulosmuuttujat
+
+Jokaisen vaihtoehdon on raportoitava vähintään:
+- toimitettu sähkö ja lämpö;
+- toimittamatta jäänyt sähköenergia (MWh) ja lämpöenergia (MWhth);
+- suurin ja ajallinen jakauma toimitusvajeesta;
+- vaaditun tehon ylläpidetty kesto;
+- ensimmäinen polttoaineen tai varaston tyhjenemishetki;
+- verkkoriippuvuus ja saarekeajon mahdollisuus;
+- vaste- ja käynnistysrajoitteet, jos ne tunnetaan;
+- tuloksen kattavuus ja epävarmuus.
+
+Kaksi erillistä tulosulottuvuutta on säilytettävä:
+1. **Endurance:** pystyykö järjestelmä ylläpitämään vaadittua toimitusta ja kuinka kauan?
+2. **Kotimainen omavaraisuus:** kuinka suuri osa energiasta ja polttoaineesta on kotimaista ja säilyykö toimitus ilman ulkoisia polttoainetoimituksia?
+
+Kotimainen polttoaine ei yksin todista saarekeajokykyä. Varastossa oleva tuontipolttoaine voi puolestaan tarjota rajatun keston, mutta ei kotimaista omavaraisuutta.
+
+### 6.7 Vaihtoehtojen vertailu
+
+Vertailukerros ei saa sisältää Satamaa oletusarvoisesti suosivaa päätössääntöä. Sen on voitava antaa voittajaksi myös CHP:n jatkaminen, öljyreservi, kysyntäjousto, tuonti/siirtoyhteydet, varastot, muu tuotantoratkaisu tai investoimatta jättäminen.
+
+Vertailun vähimmäisehdot:
+- sama toimitusvelvoite ja kuormaprofiili;
+- sama säävuosi ja häiriö-/saartoskenaario;
+- sama tarkastelujakso ja luotettavuuskriteeri;
+- sama kustannusrajaus ja hintavuosi;
+- investointi-, käyttö-, polttoaine-, verkko-, varallaolo- ja ylläpitokustannusten erittely;
+- kustannusten kohdentaminen maksajalle ja hyödynsaajalle;
+- epävarmuus- ja herkkyystarkastelu.
+
+Kustannusvertailussa on erotettava ainakin:
+- kokonaisjärjestelmän kustannus;
+- toimitusvelvoitteen täyttämisen kustannus;
+- julkinen tuki tai kapasiteettikorvaus;
+- kustannuksen maksaja;
+- hyödyn saaja.
+
+Jos kustannus- tai suorituskykytieto puuttuu, vaihtoehtoa ei saa sijoittaa paremmuusjärjestykseen keksityllä pistearvolla. Tulos voi olla `not_comparable` tai `insufficient_evidence`.
+
+### 6.8 Toteutusjärjestys ja yhteensopivuus
+
+Toteutus tehdään inkrementaalisesti:
+1. Säilytä nykyinen S1-lämpödispatch ja sen testit muuttumattomana vertailukohtana.
+2. Lisää aikaleima-, yksikkö-, provenienssi- ja puuttuvan tiedon validointi.
+3. Lisää resurssikohtainen käytettävissä oleva kapasiteetti ja polttoaineen kulutus.
+4. Lisää rajattu sähköverkkotase, jossa tuonti ei ole rajoittamaton jäännös.
+5. Lisää yhteinen toimitusvelvoite ja vaihtoehtojen vertailukerros.
+6. Lisää hiili- ja kustannustaseet vasta, kun niiden syötteet ja rajaukset ovat lähteistettyjä.
+
+Jokaisessa vaiheessa vanhat testit säilyvät. Uudet testit kattavat vähintään puuttuvan arvon, nollan, nimellistehon ja käytettävissä olevan tehon eron, polttoaineen loppumisen, rajasiirron rajoittumisen, kesä-/talviajan, resurssin suunnitellun käyttöönottopäivän sekä saman toimitusvelvoitteen vertailun.
+
+**Hyväksymiskriteeri:** runner ei saa tuottaa toimitusvarmuutta tai vaihtoehtojen paremmuusjärjestystä, jos tarvittavat fyysiset rajat, aikajaksot tai kustannussyötteet puuttuvat. Se saa ja sen pitää palauttaa puuttuvan näytön tila eksplisiittisesti.
