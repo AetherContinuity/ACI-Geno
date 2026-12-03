@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/tn025-market-2024.yml'
       - 'tn-025-scenario-lab/malli/run_market_2024.py'
+      - 'tn-025-scenario-lab/malli/s1_chp_units.py'
+      - 'tn-025-scenario-lab/malli/test_s1_chp_units.py'
 permissions:
   contents: read
   actions: read
