@@ -918,6 +918,30 @@ class JohdannainenTestit(Pohja):
         self.rakenna()
         self.hyvaksytty()
 
+    def test_johdannaisen_arkistorivin_tiivisteet_tarkistetaan(self):
+        import gzip
+        self.rakenna()
+        alkuperainen = {
+            "haku_id": "actions:123:1",
+            "tila": "tyhja",
+            "tulos": {"tyyppi": "ei-julkaistu"},
+            "ajotodiste": {"ehdokas_sha256": "b" * 64}
+        }
+        rivi = json.dumps(alkuperainen, separators=(",", ":")) + "\\n"
+        pakattu = gzip.compress(rivi.encode("utf-8"), mtime=0)
+        self.kirjoita("tieto/todisteet/source.jsonl.gz", pakattu, binaari=True)
+        with open(os.path.join(self.juuri, "tieto/loki/haut.jsonl"), encoding="utf-8") as f:
+            tapahtuma = json.loads(f.read())
+        tapahtuma["lahde_ajo"].update({
+            "arkisto_polku": "tieto/todisteet/source.jsonl.gz",
+            "arkisto_gzip_sha256": hashlib.sha256(pakattu).hexdigest(),
+            "alkuperainen_rivi_sha256": hashlib.sha256(rivi.encode("utf-8")).hexdigest()
+        })
+        self.loki([tapahtuma])
+        self.hyvaksytty()
+        self.kirjoita("tieto/todisteet/source.jsonl.gz", pakattu[:-1] + b"x", binaari=True)
+        self.hylatty("E-JOHDANNAINEN-SHA256")
+
     def test_johdannaisen_raaka_sha256_tarkistetaan(self):
         self.rakenna()
         self.kirjoita("fmi-diagnostiikka/raw.csv", "muutettu")
