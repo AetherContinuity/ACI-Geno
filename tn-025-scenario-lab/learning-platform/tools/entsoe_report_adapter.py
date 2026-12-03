@@ -15,7 +15,11 @@ def _fault(message: str | None) -> str | None:
     m = message.lower()
     if "429" in m or "rate limit" in m or "too many requests" in m:
         return "rate_limited"
-    if "entso-e http" in m or "entso-e ilmoitus" in m or "no matching data" in m:
+    # ENTSO-E code 999 / "No matching data found" is an empty-result condition,
+    # not proof that the upstream service is unavailable.
+    if "no matching data" in m or "koodi 999" in m:
+        return None
+    if "entso-e http" in m or "entso-e ilmoitus" in m:
         return "source_error"
     if "tuntematon vastausrakenne" in m or "odotettiin " in m:
         return "schema_changed"
@@ -115,7 +119,7 @@ def adapt_entsoe_report(
                 faults.append(fault)
             if err:
                 checks.append(make_check(
-                    f"a11_{direction}", "source" if fault in {"source_error", "rate_limited"} else "proxy",
+                    f"a11_{direction}", "source" if fault in {"source_error", "rate_limited"} or "no matching data" in err.lower() else "proxy",
                     "fail", ["cross_border_flow"], observed={"error": err},
                     expected={"error": None}, message=err,
                 ))
@@ -147,7 +151,7 @@ def adapt_entsoe_report(
         faults.append(fault)
     if gen_error:
         checks.append(make_check(
-            "a75_generation_by_type", "source" if fault in {"source_error", "rate_limited"} else "proxy",
+            "a75_generation_by_type", "source" if fault in {"source_error", "rate_limited"} or "no matching data" in gen_error.lower() else "proxy",
             "fail", ["generation_by_type"], observed={"error": gen_error},
             expected={"error": None}, message=gen_error,
         ))
