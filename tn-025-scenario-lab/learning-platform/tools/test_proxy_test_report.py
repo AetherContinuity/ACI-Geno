@@ -1,6 +1,7 @@
 import unittest
 
 from proxy_test_report import build_report, derive_result_state, make_check, summarize_checks
+from entsoe_report_adapter import adapt_entsoe_report
 
 
 class ProxyReportTests(unittest.TestCase):
@@ -79,6 +80,86 @@ class ProxyReportTests(unittest.TestCase):
         self.assertEqual(report["result_state"], "synthetic_pass")
         self.assertEqual(report["run_id"], "fixed-test-run")
         self.assertEqual(report["summary"]["passed"], 1)
+
+
+class EntsoeAdapterTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = {
+            "requests": {
+                "status": {
+                    "http_status": 200, "transport_error": None, "json_parsed": True,
+                    "retrieved_at": "2026-12-03T20:00:00Z", "body_bytes": 2,
+                    "body_sha256": "a" * 64, "body_file": "raw/status.body",
+                    "headers_file": "raw/status.headers.json", "response_content_type": "application/json",
+                },
+                "cross_border_flow": {
+                    "http_status": 200, "transport_error": None, "json_parsed": True,
+                    "retrieved_at": "2026-12-03T20:00:01Z", "body_bytes": 2,
+                    "body_sha256": "b" * 64, "body_file": "raw/flow.body",
+                    "headers_file": "raw/flow.headers.json", "response_content_type": "application/json",
+                },
+                "generation_by_type": {
+                    "http_status": 200, "transport_error": None, "json_parsed": True,
+                    "retrieved_at": "2026-12-03T20:00:02Z", "body_bytes": 2,
+                    "body_sha256": "c" * 64, "body_file": "raw/generation.body",
+                    "headers_file": "raw/generation.headers.json", "response_content_type": "application/json",
+                },
+            }
+        }
+        self.detail = {
+            "limitations": ["carry-forward provenance unavailable"],
+            "checks": {
+                "a11_directions": {
+                    "directions": {
+                        "FI_to_SE1": {"pass": True, "point_count": 96},
+                        "SE1_to_FI": {"pass": True, "point_count": 96},
+                    }
+                },
+                "a75_generation_by_type": {
+                    "series": [{"index": 0, "pass": True, "point_count": 24}]
+                },
+            },
+        }
+
+    def make(self, flow_payload=None, generation_payload=None):
+        parsed = {
+            "status": {"name": "aci-entsoe-proxy", "version": "0.2.0"},
+            "cross_border_flow": flow_payload or {
+                "FI_to_SE1": {"series": []}, "SE1_to_FI": {"series": []}
+            },
+            "generation_by_type": generation_payload or {"series": [{"psrType": "B19", "points": []}]},
+        }
+        return adapt_entsoe_report(
+            manifest=self.manifest, detail_report=self.detail, parsed=parsed,
+            started_at="2026-12-03T20:00:00Z",
+            requested_period={"periodStart": "2024-01-15T00:00:00Z", "periodEnd": "2024-01-16T00:00:00Z"},
+        )
+
+    def test_http_200_with_inner_entsoe_error_is_source_error(self):
+        report = self.make(flow_payload={
+            "FI_to_SE1": {"series": []},
+            "SE1_to_FI": {"error": "ENTSO-E ilmoitus: No matching data found (koodi 999)"},
+        })
+        self.assertEqual(report["result_state"], "source_error")
+
+    def test_http_200_with_unknown_inner_error_is_not_guessed_as_source_error(self):
+        report = self.make(flow_payload={
+            "FI_to_SE1": {"series": []},
+            "SE1_to_FI": {"error": "Unexpected internal failure"},
+        })
+        self.assertEqual(report["result_state"], "worker_error")
+
+    def test_a75_top_level_error_is_classified(self):
+        report = self.make(generation_payload={"error": "ENTSO-E HTTP 429: Too Many Requests"})
+        self.assertEqual(report["result_state"], "rate_limited")
+
+    def test_request_evidence_fields_are_mapped(self):
+        report = self.make()
+        request = report["requests"][0]
+        self.assertEqual(request["request_id"], "status")
+        self.assertEqual(request["route"], "/status")
+        self.assertEqual(request["raw_response_sha256"], "a" * 64)
+        self.assertEqual(request["response_content_type"], "application/json")
 
 
 if __name__ == "__main__":
