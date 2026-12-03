@@ -54,3 +54,7 @@ node acquisition-client.mjs \
 The client stops on the first failed slice. Re-running with the same plan and manifest resumes failed/pending slices and does not refetch slices already marked `stored_pending_validation`. Re-fetching a slice deliberately requires a new manifest or an explicit future re-acquisition workflow; the Worker always creates a new raw acquisition vintage.
 
 The client does not yet download R2 objects or parse Fingrid's response envelope. It cannot certify native-resolution coverage or detect an upstream page cap by itself. Do not use its summary as a completeness assertion.
+
+The client accepts either `--dataset=ID` or `--datasets=ID,ID,...`. A multi-dataset plan is still executed as individual Worker requests, strictly sequentially, with a default five-second client-side pause between requests. The delay cannot be lowered below the provider's documented two-second minimum. The Worker Durable Object also enforces a global two-second minimum, so parallel clients sharing this Worker cannot bypass that limiter.
+
+The batch manifest checkpoints each dataset/window separately. A failure stops the run; rerunning the same command resumes only pending/failed slices and retains prior receipts. This is intentionally conservative: it favors recoverability over throughput. A successful batch means raw responses were stored, not that every native interval was present or that Fingrid pagination was fully retrieved.
