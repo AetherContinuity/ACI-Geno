@@ -1,7 +1,7 @@
 {
  "skeema": "tn025-syote/1",
  "aineisto_id": "kuopio-savilahti-fmi-2024",
- "haku_id": "actions:47068419387:1",
+ "haku_id": "johdannainen:kuopio-savilahti-fmi-2024:v1",
  "data": "kuopio-savilahti-fmi-2024.csv",
  "sha256": "4a09cf5ebf4a556a4f36493db10c15eee1f7f357ea93507bc94017a991f802e6",
  "suure": "ulkolampotila",
@@ -17,7 +17,7 @@
   "aineistolaji": "laskettu",
   "kuvaus": "Sekasarja: 8776 FMI:n Kuopio Savilahden TA_PT1H_AVG-havaintoa (O) ja 8 lineaarisesti interpoloitua tuntiarvoa (A). Alkuperäinen 8776 rivin aineisto säilytetään erillisenä.",
   "lahde_url": "https://opendata.fmi.fi/wfs",
-  "paikannin": "FMI fmisid 101586; raw partial CSV SHA-256 71ae137ef85801e760e9c5c7afbb61b5e067ff51d1548d2c775a4e85a8359ca6; Actions run 47068419387; interpolation report fmi-savilahti-fmi-2024-taydennys.json",
+  "paikannin": "FMI fmisid 101586; raw partial CSV SHA-256 71ae137ef85801e760e9c5c7afbb61b5e067ff51d1548d2c775a4e85a8359ca6; source haku_id actions:47068419387:1; Actions run 47068419387; interpolation report fmi-savilahti-fmi-2024-taydennys.json",
   "epavarmuus": "Interpolointi olettaa lämpötilan muuttuvan lineaarisesti havaittujen tuntien välillä. 8.–9.7.2024 viisi peräkkäistä puuttuvaa tuntiarvoa (21:00–01:00 UTC) interpoloidaan kuuden tunnin havaintovälin (20:00–02:00 UTC) yli; tämä voi tasoittaa mahdolliset lyhytaikaiset muutokset. Täydennetyt arvot eivät ole FMI-havaintoja.",
   "korvaa_paikallisen_havainnon": false
  },
