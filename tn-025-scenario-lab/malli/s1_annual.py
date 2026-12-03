@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, replace
 import math
 from typing import Sequence
+from zoneinfo import ZoneInfo
 
 from core.types import ParameterValue, Provenance
 from demand.temperature_demand import DemandPoint
@@ -13,6 +14,9 @@ from s1_hourly import (
     balance_s1_hour,
     kuopio_storage_config,
 )
+
+
+KUOPIO_TIMEZONE = ZoneInfo("Europe/Helsinki")
 
 
 @dataclass(frozen=True)
@@ -51,6 +55,20 @@ def _nonnegative_finite(name: str, value: float | None) -> float | None:
     return number
 
 
+def _validate_local_charge_hours(
+    hours: Sequence[int] | None,
+) -> frozenset[int] | None:
+    if hours is None:
+        return None
+    selected = tuple(hours)
+    if any(
+        isinstance(hour, bool) or not isinstance(hour, int) or not 0 <= hour <= 23
+        for hour in selected
+    ):
+        raise ValueError("storage_charge_allowed_hours_local must contain integers 0..23")
+    return frozenset(selected)
+
+
 def run_annual_s1(
     demand_points: Sequence[DemandPoint],
     *,
@@ -59,12 +77,14 @@ def run_annual_s1(
     heat_centres_offer_mwth: float | None = None,
     storage_charge_power_mwth: float | None = None,
     storage_charge_energy_limit_mwhth: float | None = None,
+    storage_charge_allowed_hours_local: Sequence[int] | None = None,
 ) -> AnnualHeatBalanceSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
-    Surplus charging is an idealized opportunity. Optional charge-power and
-    cumulative-charge-energy limits are explicit hypothetical [A] constraints.
-    The energy limit is an annual cumulative input-energy budget, not SOC.
+    Surplus charging is an idealized opportunity. Optional charge-power,
+    cumulative-charge-energy and local-clock charging-window limits are
+    explicit hypothetical [A] constraints. The local-clock window uses
+    Europe/Helsinki, including daylight-saving transitions.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
@@ -79,6 +99,9 @@ def run_annual_s1(
     )
     storage_charge_energy_limit_mwhth = _nonnegative_finite(
         "storage_charge_energy_limit_mwhth", storage_charge_energy_limit_mwhth
+    )
+    allowed_charge_hours = _validate_local_charge_hours(
+        storage_charge_allowed_hours_local
     )
 
     storage = kuopio_storage_config()
@@ -123,6 +146,12 @@ def run_annual_s1(
         duration = point.step.duration_h
         interval_storage = storage
         interval_charge_priority = charge_priority
+        if allowed_charge_hours is not None:
+            local_hour = point.step.start_utc.astimezone(
+                KUOPIO_TIMEZONE
+            ).hour
+            if local_hour not in allowed_charge_hours:
+                interval_charge_priority = ()
         if remaining_charge_budget is not None:
             if remaining_charge_budget <= 1e-12:
                 interval_charge_priority = ()
