@@ -6,6 +6,7 @@ hourly availability forecast. Unknown unit availability is not inferred.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import replace
 
 from core.types import HeatOffer, Provenance
 from demand.temperature_demand import DemandPoint
@@ -157,6 +158,7 @@ def balance_s1_hour(
     opening_storage_mwhth: float = 0.0,
     storage: HeatStorageConfig | None = None,
     storage_charge_priority: Sequence[str] = (),
+    haapaniemi_offer_mwth: float | None = None,
 ) -> HeatBalanceResult:
     """Connect one demand-module point to the heat-balance module.
 
@@ -165,6 +167,28 @@ def balance_s1_hour(
     Initial storage state must always be supplied explicitly.
     """
     selected_offers = tuple(offers) if offers is not None else kuopio_upper_bound_offers()
+    if haapaniemi_offer_mwth is not None:
+        if haapaniemi_offer_mwth < 0:
+            raise ValueError("haapaniemi_offer_mwth must be non-negative")
+        adjusted = []
+        found = False
+        for offer in selected_offers:
+            if offer.source == HAAPANIEMI_SOURCE:
+                found = True
+                adjusted.append(replace(
+                    offer,
+                    available_mwth=haapaniemi_offer_mwth,
+                    provenance=Provenance(
+                        "A",
+                        f"Scenario override sets Haapaniemi heat offer to {haapaniemi_offer_mwth:g} MWth for sensitivity analysis. This is not a measured or verified hourly availability.",
+                        uncertainty="Hypothetical scenario value; unit availability and CHP operating envelope remain unknown.",
+                    ),
+                ))
+            else:
+                adjusted.append(offer)
+        if not found:
+            raise ValueError("Haapaniemi offer override requires the default Kuopio offer set")
+        selected_offers = tuple(adjusted)
     config = HeatBalanceConfig(
         storage=storage,
         network_acceptance_limit=None,
