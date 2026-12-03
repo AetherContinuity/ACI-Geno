@@ -78,6 +78,7 @@ def run_annual_s1(
     storage_charge_power_mwth: float | None = None,
     storage_charge_energy_limit_mwhth: float | None = None,
     storage_charge_allowed_hours_local: Sequence[int] | None = None,
+    haapaniemi_surplus_available_mwth: float | None = None,
 ) -> AnnualHeatBalanceSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -99,6 +100,9 @@ def run_annual_s1(
     )
     storage_charge_energy_limit_mwhth = _nonnegative_finite(
         "storage_charge_energy_limit_mwhth", storage_charge_energy_limit_mwhth
+    )
+    haapaniemi_surplus_available_mwth = _nonnegative_finite(
+        "haapaniemi_surplus_available_mwth", haapaniemi_surplus_available_mwth
     )
     allowed_charge_hours = _validate_local_charge_hours(
         storage_charge_allowed_hours_local
@@ -172,12 +176,25 @@ def run_annual_s1(
                         ),
                     ),
                 )
+        # Source-side surplus availability is independent of storage-side
+        # acceptance power. Cap the Haapaniemi offer at direct demand plus
+        # the explicitly assumed surplus available for charging.
+        interval_haapaniemi_offer = haapaniemi_offer_mwth
+        if haapaniemi_surplus_available_mwth is not None:
+            base_haapaniemi_offer = (
+                300.0 if haapaniemi_offer_mwth is None
+                else haapaniemi_offer_mwth
+            )
+            interval_haapaniemi_offer = min(
+                base_haapaniemi_offer,
+                point.heat_demand_mwth + haapaniemi_surplus_available_mwth,
+            )
         result = balance_s1_hour(
             point,
             opening_storage_mwhth=opening_soc,
             storage=interval_storage,
             storage_charge_priority=interval_charge_priority,
-            haapaniemi_offer_mwth=haapaniemi_offer_mwth,
+            haapaniemi_offer_mwth=interval_haapaniemi_offer,
             heat_centres_offer_mwth=heat_centres_offer_mwth,
         )
         totals["demand"] += point.heat_demand_mwth * duration
