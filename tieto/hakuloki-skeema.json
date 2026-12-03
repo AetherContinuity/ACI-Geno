@@ -112,7 +112,10 @@
    "artifact_sha256": "64 heksaa",
    "ehdokas_sha256": "64 heksaa",
    "lahde_tila": "tyhja",
-   "lahde_tulos_tyyppi": "ei-julkaistu"
+   "lahde_tulos_tyyppi": "ei-julkaistu",
+   "arkisto_polku": "repojuuren suhteellinen polku tai null",
+   "arkisto_gzip_sha256": "64 heksaa tai null",
+   "alkuperainen_rivi_sha256": "64 heksaa tai null"
   },
   "muunnos": {
    "menetelma": "ei-tyhjä",
