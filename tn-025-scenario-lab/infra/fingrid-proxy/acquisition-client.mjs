@@ -40,7 +40,7 @@ export function makeSlices({ datasetId, start, end, chunkHours = 24 }) {
     const sliceStart = new Date(cursor).toISOString();
     const sliceEnd = new Date(next).toISOString();
     slices.push({
-      slice_id: \`ds\${datasetId}-\${sliceStart.replace(/[-:.]/g, "")}-\${sliceEnd.replace(/[-:.]/g, "")}\`,
+      slice_id: `ds${datasetId}-${sliceStart.replace(/[-:.]/g, "")}-${sliceEnd.replace(/[-:.]/g, "")}`,
       dataset_id: datasetId,
       start: sliceStart,
       end: sliceEnd,
@@ -80,7 +80,7 @@ export async function runPlan({
   const datasetIds = normalizeDatasetIds(plan);
   const delayMs = plan.delayMs ?? DEFAULT_DELAY_MS;
   if (!Number.isInteger(delayMs) || delayMs < MIN_DELAY_MS || delayMs > 60000) {
-    throw new Error(\`delayMs must be an integer from \${MIN_DELAY_MS} to 60000\`);
+    throw new Error(`delayMs must be an integer from ${MIN_DELAY_MS} to 60000`);
   }
   const planned = datasetIds.length > 1 || Array.isArray(plan.datasetIds)
     ? makeBatchSlices({ datasetIds, start: plan.start, end: plan.end, chunkHours: plan.chunkHours ?? 24 })
@@ -123,7 +123,7 @@ export async function runPlan({
       });
       requestsMade++;
       const payload = await response.json();
-      if (!response.ok) throw new Error(\`Worker HTTP \${response.status}: \${payload.error || "unknown_error"}\`);
+      if (!response.ok) throw new Error(`Worker HTTP ${response.status}: ${payload.error || "unknown_error"}`);
       if (payload.result_status !== "stored" ||
           !payload.acquisition_id ||
           !payload.r2_object_key ||
