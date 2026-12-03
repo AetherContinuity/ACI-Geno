@@ -230,3 +230,7 @@ Vuoden 2024 rajasiirtojen raw-aineistot, Fingridin dataset-tunnukset 60, 31, 55 
 ## 16. Kuopion sähkömarkkinakytkentä
 
 Kuopion sähkökattilan ja kaukolämpöjärjestelmän tuntitason kytkentä on rajattu dokumentissa [Kuopion sähkömarkkinakytkentä v0.1](S1-Kuopio-sahkomarkkinakytkenta-v0.1.md). Sähkömarkkina tuodaan S1:een ulkoisina hintaa ja saatavuutta kuvaavina syötteinä; dokumentti ei laajenna mallia Nord Poolin tai Euroopan sähkömarkkinan simulointiin.
+
+## 17. Kuopion politiikka- ja talousskenaariot
+
+Kuopion CHP:n sähköntuotannon taloudellinen käyttö, polttoaine- ja päästökustannukset sekä EED/RED-sääntelyn vaikutus kaukolämpöjärjestelmän pitkän aikavälin rakenteeseen on eroteltu dokumentissa [Kuopion politiikka- ja talousskenaariot v0.1](S1-Kuopio-politiikka-ja-talouden-skenaariot-v0.1.md). Sääntely käsitellään ulkoisena reunaehtona; sitä ei tulkita suoraan tekniseksi käyttörajoitteeksi tai automaattiseksi CHP:n sulkemispäätökseksi.
