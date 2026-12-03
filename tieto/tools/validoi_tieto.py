@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -585,7 +586,8 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
     if not isinstance(lahde_id, str) or not re.fullmatch(r"actions:\d+:\d+", lahde_id):
         v.lisaa("E-JOHDANNAINEN", nimi, n, "lahde_haku_id")
     if not tarkista_objekti(la, ("actions_run_id", "actions_run_attempt", "artifact_id",
-                                 "artifact_sha256", "ehdokas_sha256", "lahde_tila", "lahde_tulos_tyyppi"),
+                                 "artifact_sha256", "ehdokas_sha256", "lahde_tila", "lahde_tulos_tyyppi",
+                                 "arkisto_polku", "arkisto_gzip_sha256", "alkuperainen_rivi_sha256"),
                             nimi, n, v, "lahde_ajo"):
         la = {}
     if la:
@@ -598,6 +600,32 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                 and isinstance(la.get("ehdokas_sha256"), str) and HEX64.fullmatch(la["ehdokas_sha256"])
                 and la.get("lahde_tila") == "tyhja" and la.get("lahde_tulos_tyyppi") == "ei-julkaistu"):
             v.lisaa("E-JOHDANNAINEN", nimi, n, "lähdeartefaktin tunniste, tila tai tiiviste")
+        arkisto_kentat = ("arkisto_polku", "arkisto_gzip_sha256", "alkuperainen_rivi_sha256")
+        arkisto_arvot = [la.get(k) for k in arkisto_kentat]
+        if any(x is not None for x in arkisto_arvot):
+            if not (isinstance(arkisto_arvot[0], str) and arkisto_arvot[0].strip()
+                    and all(isinstance(x, str) and HEX64.fullmatch(x) for x in arkisto_arvot[1:])):
+                v.lisaa("E-JOHDANNAINEN-ARKISTO", nimi, n, "arkistoviitteiden kentät")
+            else:
+                arkisto = turvallinen_polku(juuri, arkisto_arvot[0])
+                if arkisto is None or not os.path.isfile(arkisto):
+                    v.lisaa("E-JOHDANNAINEN-POLKU", nimi, n, "alkuperäisen hakurivin arkisto puuttuu")
+                elif sha256_tiedosto(arkisto) != arkisto_arvot[1]:
+                    v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, "arkiston gzip-tiiviste ei täsmää")
+                else:
+                    try:
+                        with gzip.open(arkisto, "rb") as f:
+                            alkuperainen = f.read()
+                        alkuperainen_rivi = lue_json(alkuperainen.decode("utf-8").rstrip("\n"))
+                        if hashlib.sha256(alkuperainen).hexdigest() != arkisto_arvot[2] \\
+                                or not alkuperainen.endswith(b"\n") \\
+                                or alkuperainen_rivi.get("haku_id") != lahde_id \\
+                                or alkuperainen_rivi.get("tila") != "tyhja" \\
+                                or alkuperainen_rivi.get("tulos", {}).get("tyyppi") != "ei-julkaistu" \\
+                                or alkuperainen_rivi.get("ajotodiste", {}).get("ehdokas_sha256") != la.get("ehdokas_sha256"):
+                            v.lisaa("E-JOHDANNAINEN-ARKISTO", nimi, n, "alkuperäisen hakurivin sisältö tai tiiviste ei täsmää")
+                    except (OSError, EOFError, UnicodeDecodeError, ValueError, AttributeError):
+                        v.lisaa("E-JOHDANNAINEN-ARKISTO", nimi, n, "alkuperäistä hakuriviä ei voi purkaa tai lukea")
     mu = r.get("muunnos")
     if not tarkista_objekti(mu, ("menetelma", "raportti_polku", "raportti_sha256", "raaka_polku", "raaka_sha256",
                                  "havaintoja", "interpoloituja"), nimi, n, v, "muunnos"):
