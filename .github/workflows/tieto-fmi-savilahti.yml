@@ -25,10 +25,10 @@ jobs:
         id: fmi
         continue-on-error: true
         env:
-          ALKU: \${{ inputs.alku }}
-          LOPPU: \${{ inputs.loppu }}
-          AID: \${{ inputs.aineisto_id }}
-          PRV: \${{ inputs.pr }}
+          ALKU: ${{ inputs.alku }}
+          LOPPU: ${{ inputs.loppu }}
+          AID: ${{ inputs.aineisto_id }}
+          PRV: ${{ inputs.pr }}
         run: |
           set -- --alku "$ALKU" --loppu "$LOPPU" --aineisto-id "$AID"
           if [ -n "$PRV" ]; then set -- "$@" --pr "$PRV"; fi
@@ -38,7 +38,7 @@ jobs:
         run: python3 tieto/tools/validoi_tieto.py --repo-juuri . --vaihe actions-ehdokas
       - name: Kokoa tarkastettava artefakti
         if: always()
-        env: {AID: \${{ inputs.aineisto_id }}}
+        env: {AID: ${{ inputs.aineisto_id }}}
         run: |
           mkdir -p tuotos/tieto/loki tuotos/tieto/syotteet tuotos/fmi-diagnostiikka
           [ ! -f tieto/loki/haut.jsonl ] || cp tieto/loki/haut.jsonl tuotos/tieto/loki/
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fmi-savilahti-\${{ github.run_id }}-\${{ github.run_attempt }}
+          name: fmi-savilahti-${{ github.run_id }}-${{ github.run_attempt }}
           path: tuotos/
           retention-days: 30
       - name: Hylkää keskeneräinen tai puutteellinen haku
