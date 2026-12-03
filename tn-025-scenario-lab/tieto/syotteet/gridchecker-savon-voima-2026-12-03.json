@@ -1,0 +1,375 @@
+{
+  "source": "https://gridchecker.com/operators/fi-savon-voima",
+  "source_file": "Savon Voima grid capacity and connection queue · GridChecker.pdf",
+  "observed_date": "2026-12-03",
+  "print_date": "2026-12-04",
+  "source_pages": "1–6",
+  "evidence": "secondary snapshot supplied by user",
+  "sites_tracked": 3853,
+  "reported_no_capacity_status_percent": 33,
+  "reported_sites_available": 91,
+  "queue_published": false,
+  "visible_rows": 44,
+  "limitations": [
+    "Only 44 visible rows; not full dataset",
+    "Direction (generation/demand/storage) not established",
+    "Geographic mapping and shared constraints unknown",
+    "Indicative, not binding; not operational import limits",
+    "Original PDF not stored in repository"
+  ],
+  "model_eligible": false,
+  "records": [
+    {
+      "id": "area-51",
+      "available_mw": 240,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "area-43",
+      "available_mw": 135,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "area-52",
+      "available_mw": 135,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "1398",
+      "available_mw": 130,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "4054",
+      "available_mw": 130,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "area-42",
+      "available_mw": 130,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "1165 Ism-Msm",
+      "available_mw": 125,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "4027",
+      "available_mw": 125,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "1032 · 53",
+      "available_mw": 120,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "1827",
+      "available_mw": 120,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "4738",
+      "available_mw": 120,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 2
+    },
+    {
+      "id": "1032 · 36",
+      "available_mw": 110,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "Leppävirta - Humalamäki · 2",
+      "available_mw": 90,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1050",
+      "available_mw": 90,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1813",
+      "available_mw": 90,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "4028",
+      "available_mw": 90,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1662",
+      "available_mw": 85,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "4782 · 37",
+      "available_mw": 80,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "4005",
+      "available_mw": 70,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "Iisalmi - Rajapuro · 35",
+      "available_mw": 70,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1275",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1339 · 7",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1339 · 38",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1388",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1413",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 3
+    },
+    {
+      "id": "1445",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "1578",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "4003",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "area-47",
+      "available_mw": 60,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "1444",
+      "available_mw": 50,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "1829",
+      "available_mw": 50,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "1681",
+      "available_mw": 30,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "area-40",
+      "available_mw": 30,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "area-45",
+      "available_mw": 20,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "1289",
+      "available_mw": 16,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "4505",
+      "available_mw": 7,
+      "status": "Available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "Hankamäki - Rautavaara",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "4002",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "4501",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 4
+    },
+    {
+      "id": "4506",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 5
+    },
+    {
+      "id": "4507",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 5
+    },
+    {
+      "id": "4508",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 5
+    },
+    {
+      "id": "4511",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 5
+    },
+    {
+      "id": "area-50",
+      "available_mw": 0,
+      "status": "None available",
+      "direction": null,
+      "location": null,
+      "source_page": 5
+    }
+  ]
+}
