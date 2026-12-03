@@ -15,7 +15,7 @@ class ChpUnitRatedPoint:
     unit: str
     chp_heat_mwth: float
     electric_power_mw: float
-    fuel_input_mw_lhv: float
+    fuel_input_mw: float
     supplementary_heat_recovery_mwth: float = 0.0
     source_date: str = "unspecified"
     source_url: str = ""
@@ -27,7 +27,7 @@ class ChpUnitRatedPoint:
         for name, value in (
             ("chp_heat_mwth", self.chp_heat_mwth),
             ("electric_power_mw", self.electric_power_mw),
-            ("fuel_input_mw_lhv", self.fuel_input_mw_lhv),
+            ("fuel_input_mw", self.fuel_input_mw),
             ("supplementary_heat_recovery_mwth", self.supplementary_heat_recovery_mwth),
         ):
             if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -46,7 +46,7 @@ class ChpScenarioPoint:
     recovered_heat_mwth: float
     total_heat_mwth: float
     electric_power_mw: float
-    fuel_input_mw_lhv: float
+    fuel_input_mw: float
 
 
 def evaluate_nominal_line(
@@ -72,7 +72,7 @@ def evaluate_nominal_line(
 
     chp_heat = unit.chp_heat_mwth * fraction
     electric = unit.electric_power_mw * fraction
-    fuel = unit.fuel_input_mw_lhv * fraction
+    fuel = unit.fuel_input_mw * fraction
     recovered = float(recovered_heat_mwth)
     return ChpScenarioPoint(
         unit=unit.unit,
@@ -81,7 +81,7 @@ def evaluate_nominal_line(
         recovered_heat_mwth=recovered,
         total_heat_mwth=chp_heat + recovered,
         electric_power_mw=electric,
-        fuel_input_mw_lhv=fuel,
+        fuel_input_mw=fuel,
     )
 
 
@@ -115,7 +115,7 @@ def evaluate_heat_only_bypass(
         "mode": "heat_only_turbine_bypass",
         "heat_mwth": float(heat_mwth),
         "electric_power_mw": 0.0,
-        "fuel_input_mw_lhv": None,
+        "fuel_input_mw": None,
         "scenario_heat_cap_mwth": float(scenario_heat_cap_mwth),
     }
 
@@ -127,7 +127,7 @@ HAAPANIEMI_2_2016_OCTOBER = ChpUnitRatedPoint(
     unit="Haapaniemi 2 (2016-10 source-card variant)",
     chp_heat_mwth=200.0,
     electric_power_mw=70.0,
-    fuel_input_mw_lhv=280.0,
+    fuel_input_mw=280.0,
     supplementary_heat_recovery_mwth=50.0,
     source_date="2016-10",
     source_url="https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf",
@@ -138,7 +138,7 @@ HAAPANIEMI_2_2016_JANUARY = ChpUnitRatedPoint(
     unit="Haapaniemi 2 (2016-01 source-card variant)",
     chp_heat_mwth=160.0,
     electric_power_mw=70.0,
-    fuel_input_mw_lhv=245.0,
+    fuel_input_mw=245.0,
     source_date="2016-01",
     source_url="https://www.kuopionenergia.fi/wp-content/uploads/2016/01/Haapaniemi-2.pdf",
     evidence_note="Published point differs from the October 2016 card: 160 MWth and 245 MW fuel input.",
@@ -152,7 +152,7 @@ HAAPANIEMI_3_2016_CARD = ChpUnitRatedPoint(
     unit="Haapaniemi 3 (2016 source-card variant)",
     chp_heat_mwth=100.0,
     electric_power_mw=50.0,
-    fuel_input_mw_lhv=159.0,
+    fuel_input_mw=159.0,
     source_date="2016",
     source_url="https://www.kuopionenergia.fi/wp-content/uploads/2016/01/Haapaniemi-3-tietokortti-003.pdf",
     evidence_note="Published source-card values; 2019 permit also lists 159 MW fuel input.",
@@ -162,7 +162,7 @@ HAAPANIEMI_3_HISTORICAL = ChpUnitRatedPoint(
     unit="Haapaniemi 3 (SaVE historical report variant)",
     chp_heat_mwth=100.0,
     electric_power_mw=50.0,
-    fuel_input_mw_lhv=180.0,
+    fuel_input_mw=180.0,
     source_date="2017 report",
     source_url="https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf",
     evidence_note="SaVE report reports 180 MW fuel input; differs from 159 MW source card and 2019 permit.",
