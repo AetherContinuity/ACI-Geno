@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -68,7 +69,7 @@ def safe_json(data: bytes) -> Any:
 
 
 def fetch(url: str, timeout: int) -> dict[str, Any]:
-    retrieved_at = datetime.now(timezone.utc)
+    requested_at = datetime.now(timezone.utc)
     request = urllib.request.Request(
         url,
         headers={
@@ -80,7 +81,9 @@ def fetch(url: str, timeout: int) -> dict[str, Any]:
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             body = response.read()
+            retrieved_at = datetime.now(timezone.utc)
             return {
+                "requested_at": iso_z(requested_at),
                 "retrieved_at": iso_z(retrieved_at),
                 "http_status": response.status,
                 "headers": dict(response.headers.items()),
@@ -89,7 +92,9 @@ def fetch(url: str, timeout: int) -> dict[str, Any]:
             }
     except urllib.error.HTTPError as exc:
         body = exc.read()
+        retrieved_at = datetime.now(timezone.utc)
         return {
+            "requested_at": iso_z(requested_at),
             "retrieved_at": iso_z(retrieved_at),
             "http_status": exc.code,
             "headers": dict(exc.headers.items()) if exc.headers else {},
@@ -97,7 +102,9 @@ def fetch(url: str, timeout: int) -> dict[str, Any]:
             "transport_error": None,
         }
     except Exception as exc:  # network/DNS/TLS/timeout errors are recorded, not hidden
+        retrieved_at = datetime.now(timezone.utc)
         return {
+            "requested_at": iso_z(requested_at),
             "retrieved_at": iso_z(retrieved_at),
             "http_status": None,
             "headers": {},
@@ -185,6 +192,7 @@ def save_response(name: str, response: dict[str, Any], raw_dir: Path) -> dict[st
     )
     parsed = safe_json(body)
     return {
+        "requested_at": response["requested_at"],
         "retrieved_at": response["retrieved_at"],
         "http_status": response["http_status"],
         "response_content_type": next((v for k, v in response["headers"].items() if k.lower() == "content-type"), None),
@@ -395,6 +403,13 @@ def main() -> int:
         from_zone=args.from_zone,
         to_zone=args.to_zone,
         bzn=args.bzn,
+        workflow_run_url=(
+            f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+            if all(os.environ.get(key) for key in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
+            else None
+        ),
+        environment="github-actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "local",
+        git_commit=os.environ.get("GITHUB_SHA"),
     )
 
     (out_dir / "manifest.json").write_text(
