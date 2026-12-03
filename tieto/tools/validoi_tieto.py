@@ -616,10 +616,17 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                 try:
                     with open(polku, encoding="utf-8") as f:
                         raportti = lue_json(f.read())
-                    if raportti.get("interpoloituja") != mu["interpoloituja"] \\
-                            or raportti.get("raaka_aineisto", {}).get("rivit") != mu["havaintoja"] \\
-                            or raportti.get("raaka_aineisto", {}).get("csv_sha256") != mu["raaka_sha256"]:
-                        v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raportin rivimäärät tai raaka-aineiston tiiviste")
+                    taydennetty = raportti.get("taydennetty_aineisto", {})
+                    with open(turvallinen_polku(juuri, mu["raaka_polku"]), encoding="utf-8", newline="") as raw_f:
+                        raaka_rivit = sum(1 for _ in csv.DictReader(raw_f))
+                    if raportti.get("interpoloituja") != mu["interpoloituja"] \
+                            or len(raportti.get("interpolaatiot", [])) != mu["interpoloituja"] \
+                            or raportti.get("raaka_aineisto", {}).get("rivit") != mu["havaintoja"] \
+                            or raaka_rivit != mu["havaintoja"] \
+                            or raportti.get("raaka_aineisto", {}).get("csv_sha256") != mu["raaka_sha256"] \
+                            or taydennetty.get("rivit") != mu["havaintoja"] + mu["interpoloituja"] \
+                            or taydennetty.get("csv_sha256") != tul.get("data_sha256"):
+                        v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raportin rivimäärät tai aineistotiivisteet")
                 except (OSError, ValueError, AttributeError):
                     v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raporttia ei voi tarkistaa")
     tu = r.get("tuonti")
