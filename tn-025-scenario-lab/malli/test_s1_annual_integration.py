@@ -52,6 +52,20 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             )
             for cap in (100.0, 75.0, 50.0)
         }
+        # Hypothetical charging constraints [A], tested at the 50 MWth
+        # heat-centre availability case where storage is actually dispatched.
+        charge_energy_limited = run_annual_s1(
+            points,
+            charge_surplus_from_haapaniemi=True,
+            heat_centres_offer_mwth=50.0,
+            storage_charge_energy_limit_mwhth=400.0,
+        )
+        charge_power_limited = run_annual_s1(
+            points,
+            charge_surplus_from_haapaniemi=True,
+            heat_centres_offer_mwth=50.0,
+            storage_charge_power_mwth=42.5,
+        )
 
         self.assertEqual(baseline.interval_count, 8784)
         self.assertAlmostEqual(baseline.annual_heat_demand_mwhth, 1_015_600.0, places=6)
@@ -101,6 +115,20 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             print(f"S1_2024_HAAPANIEMI_{cap:g}MW=" + json.dumps(
                 summary.to_dict(), ensure_ascii=False, sort_keys=True
             ))
+        self.assertLessEqual(charge_energy_limited.storage_charge_mwhth, 400.0 + 1e-8)
+        self.assertAlmostEqual(charge_energy_limited.storage_charge_mwhth, 400.0, places=6)
+        self.assertLessEqual(charge_energy_limited.storage_max_soc_mwhth, 800.0 + 1e-8)
+        self.assertLessEqual(charge_power_limited.storage_charge_peak_mwth, 42.5 + 1e-8)
+        self.assertLessEqual(charge_power_limited.storage_max_soc_mwhth, 800.0 + 1e-8)
+        self.assertEqual(charge_energy_limited.interval_count, 8784)
+        self.assertEqual(charge_power_limited.interval_count, 8784)
+        print("S1_2024_CHARGE_ENERGY_LIMIT_400MWH=" + json.dumps(
+            charge_energy_limited.to_dict(), ensure_ascii=False, sort_keys=True
+        ))
+        print("S1_2024_CHARGE_POWER_LIMIT_42_5MW=" + json.dumps(
+            charge_power_limited.to_dict(), ensure_ascii=False, sort_keys=True
+        ))
+
         for cap, summary in heat_centre_sensitivities.items():
             self.assertEqual(summary.interval_count, 8784)
             self.assertAlmostEqual(summary.annual_heat_demand_mwhth, 1_015_600.0, places=6)
