@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-LEARNING = ROOT / "learning"
+LEARNING = ROOT / "tn-025-scenario-lab" / "learning"
 RECORD_PATH = LEARNING / "TN025-S1-LEARN-001.json"
 SCHEMA_PATH = LEARNING / "learning-record-schema-v0.1.json"
 
