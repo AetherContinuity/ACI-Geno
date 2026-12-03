@@ -133,8 +133,9 @@ Varaston lataus perustuu oletukseen, että Haapaniemen käyttämätön tarjonta 
 
 Toteutettiin kaksi toisistaan erotettua [A]-rajoitetta:
 
-1. **Latausenergian kumulatiivinen katto 400 MWh.** Tämä on puolet luvun 8 idealisoidun skenaarion 800 MWh:n latausenergiasta. Katto rajoittaa vuoden aikana varastoon syötettävää energiaa; se ei muuta varaston 800 MWh:n nimellistä energiakapasiteettia.
-2. **Lataustehon katto 42,5 MWth.** Tämä on puolet varastolle ilmoitetusta 85 MWth:n lataustehon arvosta. Se rajoittaa lataustehoa jokaisella tunnilla.
+1. **Ei latausta.** Vertailu, jossa varaston lataus on pois päältä myös 50 MWth:n lämpökeskusskenaariossa.
+2. **Latausenergian kumulatiivinen katto 400 MWh.** Tämä on puolet luvun 8 idealisoidun skenaarion 800 MWh:n latausenergiasta. Katto rajoittaa vuoden aikana varastoon syötettävää energiaa; se ei muuta varaston 800 MWh:n nimellistä energiakapasiteettia.
+3. **Lataustehon katto 42,5 MWth.** Tämä on puolet varastolle ilmoitetusta 85 MWth:n lataustehon arvosta. Se rajoittaa lataustehoa jokaisella tunnilla.
 
 Rajoitteet ajetaan erikseen, ei samanaikaisesti, jotta energiarajan ja tehorajan vaikutukset voidaan erottaa. Testi tulostaa kummankin skenaarion vuosiyhteenvedon ja tarkistaa latausrajan, varaustilan kapasiteetin sekä lataustehon ylärajan.
 
