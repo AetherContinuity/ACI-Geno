@@ -597,7 +597,7 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                 and isinstance(la.get("ehdokas_sha256"), str) and HEX64.fullmatch(la["ehdokas_sha256"])):
             v.lisaa("E-JOHDANNAINEN", nimi, n, "lähdeartefaktin tunniste tai tiiviste")
     mu = r.get("muunnos")
-    if not tarkista_objekti(mu, ("menetelma", "raportti_polku", "raaka_polku", "raaka_sha256",
+    if not tarkista_objekti(mu, ("menetelma", "raportti_polku", "raportti_sha256", "raaka_polku", "raaka_sha256",
                                  "havaintoja", "interpoloituja"), nimi, n, v, "muunnos"):
         mu = {}
     if mu:
@@ -605,14 +605,23 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                 or not on_int(mu["havaintoja"]) or mu["havaintoja"] < 0 \\
                 or not on_int(mu["interpoloituja"]) or mu["interpoloituja"] < 0:
             v.lisaa("E-JOHDANNAINEN", nimi, n, "muunnoksen menetelmä tai rivimäärät")
-        if not isinstance(mu["raaka_sha256"], str) or not HEX64.fullmatch(mu["raaka_sha256"]):
-            v.lisaa("E-JOHDANNAINEN", nimi, n, "raaka-aineiston tiiviste")
-        for kentta in ("raportti_polku", "raaka_polku"):
+        for kentta, tiiviste in (("raportti_polku", "raportti_sha256"), ("raaka_polku", "raaka_sha256")):
             polku = turvallinen_polku(juuri, mu[kentta])
             if polku is None or not os.path.isfile(polku):
                 v.lisaa("E-JOHDANNAINEN-POLKU", nimi, n, f"{kentta} puuttuu")
-            elif kentta == "raaka_polku" and sha256_tiedosto(polku) != mu["raaka_sha256"]:
-                v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, "raaka-aineiston tiiviste ei täsmää")
+            elif not isinstance(mu[tiiviste], str) or not HEX64.fullmatch(mu[tiiviste]) \\
+                    or sha256_tiedosto(polku) != mu[tiiviste]:
+                v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, f"{tiiviste} ei täsmää")
+            elif kentta == "raportti_polku":
+                try:
+                    with open(polku, encoding="utf-8") as f:
+                        raportti = lue_json(f.read())
+                    if raportti.get("interpoloituja") != mu["interpoloituja"] \\
+                            or raportti.get("raaka_aineisto", {}).get("rivit") != mu["havaintoja"] \\
+                            or raportti.get("raaka_aineisto", {}).get("csv_sha256") != mu["raaka_sha256"]:
+                        v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raportin rivimäärät tai raaka-aineiston tiiviste")
+                except (OSError, ValueError, AttributeError):
+                    v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raporttia ei voi tarkistaa")
     tu = r.get("tuonti")
     if not tarkista_objekti(tu, ("actions_run_id", "actions_run_attempt"), nimi, n, v, "tuonti"):
         tu = {}
