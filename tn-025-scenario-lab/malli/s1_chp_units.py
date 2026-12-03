@@ -27,5 +27,5 @@ def unit_heat_cost(offer, *, fuel_eur_mwh, taxable_co2_t_per_mwh_fuel,
         fuel_mwh_per_mwhth=offer.fuel_mw_lhv/offer.available_mwth,
         taxable_co2_t_per_mwh_fuel=taxable_co2_t_per_mwh_fuel,
         ets_eur_t=ets_eur_t, other_eur_mwhth=other_eur_mwhth,
-        electricity_mwh_per_mwth=offer.coupled_electricity_mw/offer.available_mwth,
+        electricity_mwh_per_mwhth=offer.coupled_electricity_mw/offer.available_mwth,
         electricity_revenue_eur_mwh=electricity_revenue_eur_mwh)
