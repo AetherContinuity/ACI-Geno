@@ -55,3 +55,11 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - Parametrin oletusarvo `None` säilyttää rekisterin 300 MW:n ylärajaskenaarion. Herkkyysparametrin arvot kirjataan mallissa luokkaan A: ne ovat hypoteettisia, eivät mitattuja käytettävyysarvoja.
 - Koko vuoden integraatiotesti ajaa 250, 200 ja 150 MWth herkkyydet samalla 8 784 tunnin FMI-kysyntäsarjalla. Näissä ajoissa varaston lataus on pois päältä.
 - Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 7.
+
+
+### Lämpökeskusten samanaikaisen käytettävyyden herkkyys
+
+- `run_annual_s1(..., heat_centres_offer_mwth=...)` rajoittaa lämpökeskusten aggregoitua tarjontaa skenaariokohtaisesti muuttamatta lähderekisterin nimellisarvoa.
+- Integraatiotesti ajaa 100, 75 ja 50 MWth skenaariot Haapaniemen 300 MWth ylärajan kanssa. Ylijäämälataus varastoon on kytketty päälle ja SOC siirtyy tuntien välillä.
+- Rajat ovat hypoteettisia samanaikaisen käytettävyyden oletuksia, eivät yksikkökohtaisia saatavuusarvoja.
+- Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 8.
