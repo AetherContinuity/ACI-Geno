@@ -10,6 +10,7 @@ from s1_hourly import (kuopio_upper_bound_offers, kuopio_storage_config,
 from s1_market import MarketHour, chp_net_heat_cost
 from s1_market_run import MarketStep, run_market_steps
 from s1_chp_units import unit_offers, unit_heat_cost
+from s1_smr import SMRScenario
 
 def main():
     price_path = Path(sys.argv[1])
@@ -81,6 +82,34 @@ def main():
         summary["heat_centres_hours"] = sum(r["heat_balance"].base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]>0 for r in rows)
         report["unit_cases"][label] = summary
     report["unit_case_note"] = "Compare with C. Same price and cost assumptions, no storage charging. HP2 exit retains existing electric boiler and nominal heat-centre capacity. Boiler enabled only below cheapest active CHP cost. No heat-centre fuel model, recovery, bypass or actual unit availability."
+    report["smr_cases"] = {}
+    for hp2 in (0., 1.):
+        for count in (0, 1, 2, 3):
+            scenario = SMRScenario(count, 50, 2035, .95, "LDR-50 example")
+            smr = scenario.offer(scenario_year=2035, availability=1.)
+            units = tuple(o for o in unit_offers(hp2_availability=hp2) if o.available_mwth > 0)
+            selected = units + tuple(o for o in offers if o.source != HAAPANIEMI_SOURCE) + (smr,)
+            steps = []
+            for d, (_, p) in zip(points, prices):
+                costs = tuple((o.source, unit_heat_cost(o, fuel_eur_mwh=30,
+                    taxable_co2_t_per_mwh_fuel=.2, ets_eur_t=80, other_eur_mwhth=5,
+                    electricity_revenue_eur_mwh=p) if o in units else
+                    (20. if o.source == "smr" else 100.)) for o in selected)
+                steps.append(MarketStep(d, MarketHour(p, 5,
+                    min(c for n,c in costs if n in {u.source for u in units}),60,60),selected,costs))
+            rows = run_market_steps(steps, storage=kuopio_storage_config(),
+                opening_storage_mwhth=0, charge_boiler=False)
+            heat = {n:sum(r["heat_balance"].base.delivered_by_source_mwth[n] for r in rows)
+                for n in [o.source for o in selected]+[ELECTRIC_BOILER_SOURCE]}
+            available = smr.available_mwth * len(rows)
+            report["smr_cases"][f"HP2_{int(hp2)}_SMR_{count}"] = dict(
+                heat_by_source_mwhth=heat, smr_available_mwhth=available,
+                smr_unused_mwhth=available-heat["smr"],
+                smr_utilisation=heat["smr"]/available if available else None,
+                unmet_heat_mwhth=sum(r["heat_balance"].unmet_heat_mwth for r in rows),
+                heat_centres_peak_mwth=max(r["heat_balance"].base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE] for r in rows),
+                **{k:sum(r[k] for r in rows) for k in ("boiler_electricity_mwh","coupled_generation_mwh","coupled_fuel_mwh","net_heat_cost_eur")})
+    report["smr_case_note"] = "2035 counterfactual using 2024 weather and prices; 95% network delivery, 100% availability, assumed SMR marginal heat cost 20 EUR/MWh, no capital or auxiliary power costs. Unused offer is not evidence of feasible reactor turndown. Storage retained but no charging. CHP and boiler rules unchanged."
     output.write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
 if __name__=="__main__":
