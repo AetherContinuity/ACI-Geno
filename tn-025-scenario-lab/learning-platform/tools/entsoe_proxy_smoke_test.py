@@ -410,7 +410,7 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    print(f"\n{report['result']}")
+    print(f"\n{report['result_state']}")
     print(f"Manifest: {out_dir / 'manifest.json'}")
     print(f"Report:   {out_dir / 'report.json'}")
     print(f"Raw:      {raw_dir}")
