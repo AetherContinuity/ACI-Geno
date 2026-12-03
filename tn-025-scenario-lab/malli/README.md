@@ -81,3 +81,12 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - Kellonaikaikkunat ovat tarkoituksellisesti keinotekoisia falsifiointiskenaarioita. Ne eivät ole Kuopion Energian todellisia käyttöaikoja, sähkön hintaperusteisia ohjausikkunoita tai teknisiä rajoitteita.
 - Testi tarkistaa latauksen rajoittumisen sallittuihin tuntimääriin, varaston kapasiteetin ja lataustehon. Tulkinnassa verrataan erityisesti latausenergiaa, purkua, lämpövajeen energiaa ja vajetunteja.
 - Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 10. CI-ajo #47103373512 onnistui (68 mallin testiä, 78 tieto/FMI-testiä).
+
+
+### Lämmönlähteen ylijäämätarjonta vs. varaston vastaanottokyky
+
+- `run_annual_s1(..., haapaniemi_surplus_available_mwth=...)` rajaa Haapaniemen suoran lämpökysynnän ylittävän, varastointiin tarjolla olevan lämpöylijäämän määrää. Raja on lähdepuolen hypoteettinen [A]-oletus; se ei muuta suoran lämmöntoimituksen prioriteettia.
+- `run_annual_s1(..., storage_charge_power_mwth=...)` rajaa erikseen varaston vastaanottaman lataustehon. Se on varastopuolen hypoteettinen [A]-oletus.
+- Integraatiotesti ajaa 4 × 3 herkkyysmatriisin: lähdepuolen ylijäämärajat 0/25/50/85 MWth ja varaston vastaanottotehorajat 25/50/85 MWth. Lämpökeskusten saatavuus pidetään samassa 50 MWth:n hypoteettisessa skenaariossa.
+- Rajat ovat keinotekoisia falsifiointiparametreja, eivät mitattuja Haapaniemen tuotantoylijäämiä tai varaston todellisia latausrajoja.
+- Tulokset raportoidaan vuoden 2024 tuntiajoraportin luvussa 11 CI-ajon jälkeen.
