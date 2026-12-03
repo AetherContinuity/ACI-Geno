@@ -42,9 +42,9 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 ### Koko vuoden tuntiajo (Kuopio 2024)
 
 - `s1_annual.py` ajaa koko DemandPoint-sarjan tunti kerrallaan ja siirtää lämpövaraston sulkeutuvan varaustilan seuraavan tunnin alkutilaksi.
-- `test_s1_annual_integration.py` ajaa 8 784 FMI-tuntia kahdessa skenaariossa: perustase ilman ylijäämälatausta sekä idealisoitu ylijäämälataus, jossa Haapaniemen käyttämätön nimellisteho voidaan ohjata varastoon.
+- `test_s1_annual_integration.py` ajaa 8 784 FMI-tuntia perustaseessa, idealisoidussa ylijäämälatauksessa sekä erillisissä Haapaniemen, lämpökeskusten ja varaston latausrajoitteiden herkkyyksissä.
 - Perustaseessa varaston alkutila on 0 MWh eikä varastoa ladata. Ylijäämäskenaarion latausmahdollisuus on oletus, ei operaattorin ajotavan kuvaus.
-- Molemmat ajot käyttävät 300 MW Haapaniemen ja 362,1 MW lämpökeskusten nimellistehojen ylärajaskenaariota. Nämä eivät ole vahvistettuja tuntikäytettävyyksiä.
+- Kaikki nimellistehot ovat ylärajaskenaarioita, eivät vahvistettuja tuntikäytettävyyksiä.
 - Seisontahäviö on asetettu nollaksi vain laskennan yksinkertaistamiseksi. Varaston 800 MWh ja 85 MW arvot ovat toissijaisesta lähteestä.
 - Testitulokset raportoidaan tiedostossa `../S1-koko-vuoden-ajo-2024.md`. Tulokset ovat mallinnettuja, eivät mitattua tuotantoa tai käyttövarmuustodiste.
 
@@ -69,6 +69,15 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 
 - `run_annual_s1(..., storage_charge_energy_limit_mwhth=...)` rajoittaa vuoden aikana varastoon syötettävän kokonaisenergian kumulatiivista määrää. Raja koskee latausenergiaa, ei varaston varaustilan kapasiteettia.
 - `run_annual_s1(..., storage_charge_power_mwth=...)` rajoittaa latauksen hetkellistä enimmäistehoa.
-- Integraatiotesti ajaa molemmat rajoitteet erikseen 50 MWth:n lämpökeskusten saatavuusskenaariossa, jossa varaston lataus ja purku vaikuttavat lämpötaseeseen.
-- 400 MWh:n latausenergiabudjetti vastaa puolta aiemman idealisoidun 800 MWh:n latauksen määrästä. 42,5 MWth on puolet varaston toissijaisesta 85 MWth:n nimellisarvosta. Molemmat ovat hypoteettisia [A]-rajoitteita, eivät operaattorin käyttöarvoja.
-- Rajoitteet eivät kuvaa tuntikohtaista latausikkunaa tai todellista lämpövaraston ohjausta. Tulokset ovat herkkyyskokeita, eivät käyttöprofiilin ennusteita.
+- Integraatiotesti ajaa molemmat rajoitteet erikseen 50 MWth:n lämpökeskusten saatavuusskenaariossa.
+- 400 MWh:n latausenergiabudjetti ja 42,5 MWth:n tehoraja ovat hypoteettisia [A]-rajoitteita, eivät operaattorin käyttöarvoja.
+- Rajoitteet eivät kuvaa tuntikohtaista latausikkunaa tai todellista lämpövaraston ohjausta. Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 9.
+
+
+### Latausikkunan ajoituksen herkkyys
+
+- `run_annual_s1(..., storage_charge_allowed_hours_local=...)` rajoittaa varaston lataamisen sallittuihin paikallisen kellon tunteihin. Aikavyöhyke on `Europe/Helsinki`, joten kesä- ja talviajan vaihtelut käsitellään aikavyöhykkeen sääntöjen mukaan.
+- Integraatiotesti vertaa kahta synteettistä [A]-profiilia 50 MWth:n lämpökeskusten saatavuusskenaariossa: lataus sallitaan klo 00–06 tai klo 10–16 paikallista aikaa.
+- Kellonaikaikkunat ovat tarkoituksellisesti keinotekoisia falsifiointiskenaarioita. Ne eivät ole Kuopion Energian todellisia käyttöaikoja, sähkön hintaperusteisia ohjausikkunoita tai teknisiä rajoitteita.
+- Testi tarkistaa latauksen rajoittumisen sallittuihin tuntimääriin, varaston kapasiteetin ja lataustehon. Tulkinnassa verrataan erityisesti latausenergiaa, purkua, lämpövajeen energiaa ja vajetunteja.
+- Tulokset lisätään raportin lukuun 10 vasta CI-ajon jälkeen.
