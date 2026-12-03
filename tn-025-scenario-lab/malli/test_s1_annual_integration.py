@@ -106,6 +106,15 @@ class S1AnnualIntegrationTests(unittest.TestCase):
             self.assertAlmostEqual(summary.annual_heat_demand_mwhth, 1_015_600.0, places=6)
             self.assertLessEqual(summary.heat_centres_peak_mwth, cap + 1e-8)
             self.assertLessEqual(summary.storage_max_soc_mwhth, 800.0 + 1e-8)
+            if cap in (100.0, 75.0):
+                self.assertAlmostEqual(summary.unmet_heat_mwhth, 0.0, places=8)
+                self.assertEqual(summary.unmet_heat_hours, 0)
+                self.assertAlmostEqual(summary.storage_discharge_mwhth, 0.0, places=8)
+            if cap == 50.0:
+                self.assertGreater(summary.unmet_heat_mwhth, 0.0)
+                self.assertGreater(summary.unmet_heat_hours, 0)
+                self.assertGreater(summary.storage_discharge_mwhth, 0.0)
+                self.assertAlmostEqual(summary.storage_max_soc_mwhth, 800.0, places=6)
             print(f"S1_2024_HEAT_CENTRES_{cap:g}MW=" + json.dumps(
                 summary.to_dict(), ensure_ascii=False, sort_keys=True
             ))
