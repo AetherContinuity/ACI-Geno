@@ -99,7 +99,7 @@ Kaikki alla olevat muuttujat ovat aluksi avoimia syötteitä. Arvoja ei täytet�
 | EED-järjestelmäkriteerin tila | kriteeripolku + vuosi | selvitettävä | pitkän aikavälin tuotantorakenne |
 | CHP:n sähköntuotannon käyttöpäätös | käytettävissä / ei käytettävissä / taloudellisesti pois | laitoskohtainen | sähkö- ja lämpötuotanto erotetaan |
 | CHP:n lämpötuotannon käytettävyys | MWth ja saatavuus tunneittain | ? | lämpötase |
-| Sähkökattilan saatavuus | MWe ja käyttöikkuna | 2026+ konfiguraatio, varmennettava | sähköstä lämmöksi muunto |
+| Sähkökattilan käyttötila | tuotantovalmis; tuntikäyttö erillinen | luovutettu ja valmis tuotantoon käyttäjän vahvistuksen mukaan; käyttörajat täsmennettävä | sähköstä lämmöksi muunto |
 
 ## 5. Ensimmäiset falsifioitavat kokeet
 
@@ -129,11 +129,11 @@ Kaikki alla olevat muuttujat ovat aluksi avoimia syötteitä. Arvoja ei täytet�
 
 ### P4 — Sähkökattila voi olla halvan sähkön aikana kilpailukykyinen lämmönlähde
 
-**Hypoteesi:** sähkökattilan käyttö lisääntyy, kun sähkön kokonaishinta ja sähkökattilan muuttuva kustannus alittavat vaihtoehtoisen lämmöntuotannon kustannuksen.
+**Hypoteesi:** tuotantovalmis sähkökattila voidaan ajaa niillä tunneilla, joina sähkön kokonaishinta ja sähkökattilan muuttuva kustannus alittavat vaihtoehtoisen lämmöntuotannon kustannuksen ja käyttöehdot sallivat ajon.
 
 **Falsifioija:** tuntihinta, siirtomaksut, verot, sähkökattilan käyttörajoitteet tai vaihtoehtoisen tuotannon kustannus estävät oletetun kilpailukyvyn.
 
-**Raja:** 60 MW:n nimellisteho ei tarkoita 60 MW:n jatkuvaa tai kaikilla tunneilla mahdollista käyttöä.
+**Raja:** 60 MW on nimellisteho. Tuotantovalmius ei yksin osoita, että koko teho olisi käytettävissä kaikilla tunneilla; tämä riippuu sähköliittymän ja käytön ehdoista.
 
 ### P5 — Korkea sähkön hinta ei automaattisesti tarkoita CHP:n täyttä käyttöä
 
@@ -145,7 +145,7 @@ Kaikki alla olevat muuttujat ovat aluksi avoimia syötteitä. Arvoja ei täytet�
 
 1. Aja nykyinen S1 lämpötase muuttamatta vuoden 2024 vertailua.
 2. Lisää tuntikohtainen sähkön hinta ulkoisena sarjana.
-3. Lisää sähkökattilan 2026+ saatavuus ja sähkötehon raja erillisenä konfiguraationa.
+3. Lisää sähkökattila 2026+ konfiguraatioon tuotantovalmiina, luovutettuna 60 MW:n yksikkönä. Mallinna erikseen tuntikohtainen käyttö sähkömarkkinahinnan, sähköliittymän tehorajan, ohjauksen ja mahdollisten käyttörajoitteiden perusteella.
 4. Lisää CHP:n sähkö- ja lämpötuotannon erilliset käyttötilat vasta, kun laitoskohtainen tekninen rekisteri ja riittävä kustannusnäyttö ovat saatavilla.
 5. Lisää polttoaine- ja ETS-kustannukset vain soveltuvuus- ja päästölaskennan tarkistamisen jälkeen.
 6. Lisää EED/RED-politiikkaskenaariot erillisiksi vuosikohtaisiksi järjestelmäkriteereiksi; älä muuta niiden perusteella tuntitason teknistä kapasiteettia.
@@ -160,7 +160,7 @@ Vuoden 2024 baseline säilytetään muuttumattomana. Vuoden 2026+ konfiguraatio 
 - Polttoaineiden hankintahinnat, sopimusehdot ja saatavuus.
 - Laitoskohtainen EU ETS -soveltuminen, päästökerroin ja todellinen kustannusten kohdistuminen.
 - Käynnistys-, minimikuorma-, alasajo- ja kunnossapitokustannukset.
-- Sähkökattilan käyttöönoton jälkeinen todellinen tuntikohtainen saatavuus ja sähköliittymän tehoraja.
+- Sähkökattilan luovutus- ja tuotantovalmius käsitellään lähtötietona; vielä tarkistettavat käyttöparametrit ovat sähköliittymän käytettävissä oleva teho, ohjaus-/käyttörajat sekä toteutunut tuntikohtainen käyttö ja mahdolliset huoltokatkot.
 - Kuopion kaukolämpöjärjestelmän vuoden 2026 tuotanto-osuudet ja EED:n soveltuvan kriteeripolun mukainen laskenta.
 - RED III:n mukaiset polttoainekohtaiset kestävyys- ja uusiutuvan energian laskentasäännöt.
 
