@@ -63,3 +63,12 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - Integraatiotesti ajaa 100, 75 ja 50 MWth skenaariot Haapaniemen 300 MWth ylärajan kanssa. Ylijäämälataus varastoon on kytketty päälle ja SOC siirtyy tuntien välillä.
 - Rajat ovat hypoteettisia samanaikaisen käytettävyyden oletuksia, eivät yksikkökohtaisia saatavuusarvoja.
 - Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 8.
+
+
+### Varaston latausrajoitteiden herkkyys
+
+- `run_annual_s1(..., storage_charge_energy_limit_mwhth=...)` rajoittaa vuoden aikana varastoon syötettävän kokonaisenergian kumulatiivista määrää. Raja koskee latausenergiaa, ei varaston varaustilan kapasiteettia.
+- `run_annual_s1(..., storage_charge_power_mwth=...)` rajoittaa latauksen hetkellistä enimmäistehoa.
+- Integraatiotesti ajaa molemmat rajoitteet erikseen 50 MWth:n lämpökeskusten saatavuusskenaariossa, jossa varaston lataus ja purku vaikuttavat lämpötaseeseen.
+- 400 MWh:n latausenergiabudjetti vastaa puolta aiemman idealisoidun 800 MWh:n latauksen määrästä. 42,5 MWth on puolet varaston toissijaisesta 85 MWth:n nimellisarvosta. Molemmat ovat hypoteettisia [A]-rajoitteita, eivät operaattorin käyttöarvoja.
+- Rajoitteet eivät kuvaa tuntikohtaista latausikkunaa tai todellista lämpövaraston ohjausta. Tulokset ovat herkkyyskokeita, eivät käyttöprofiilin ennusteita.
