@@ -1,0 +1,24 @@
+name: Fingrid acquisition Worker tests
+
+on:
+  push:
+    branches: [learning-platform/tn025-s1-foundation]
+    paths:
+      - "tn-025-scenario-lab/infra/fingrid-proxy/**"
+      - ".github/workflows/fingrid-proxy-tests.yml"
+  pull_request:
+    paths:
+      - "tn-025-scenario-lab/infra/fingrid-proxy/**"
+      - ".github/workflows/fingrid-proxy-tests.yml"
+
+jobs:
+  worker-contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run mocked Worker contract tests
+        working-directory: tn-025-scenario-lab/infra/fingrid-proxy
+        run: node --test worker.test.mjs
