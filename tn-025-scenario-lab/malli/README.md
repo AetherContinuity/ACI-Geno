@@ -80,4 +80,4 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - Integraatiotesti vertaa kahta synteettistä [A]-profiilia 50 MWth:n lämpökeskusten saatavuusskenaariossa: lataus sallitaan klo 00–06 tai klo 10–16 paikallista aikaa.
 - Kellonaikaikkunat ovat tarkoituksellisesti keinotekoisia falsifiointiskenaarioita. Ne eivät ole Kuopion Energian todellisia käyttöaikoja, sähkön hintaperusteisia ohjausikkunoita tai teknisiä rajoitteita.
 - Testi tarkistaa latauksen rajoittumisen sallittuihin tuntimääriin, varaston kapasiteetin ja lataustehon. Tulkinnassa verrataan erityisesti latausenergiaa, purkua, lämpövajeen energiaa ja vajetunteja.
-- Tulokset lisätään raportin lukuun 10 vasta CI-ajon jälkeen.
+- Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 10. CI-ajo #47103373512 onnistui (68 mallin testiä, 78 tieto/FMI-testiä).
