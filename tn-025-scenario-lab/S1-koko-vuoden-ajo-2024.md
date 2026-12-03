@@ -273,3 +273,49 @@ Historiallisten yksikkötietojen yhteenlasku tuottaisi H2:n 200 + 50 MWth ja H3:
 Siksi uutta CHP-rakennetta ei vielä kytketä S1:n vuotuiseen lämpödispatchiin eikä sillä muuteta aiempia 2024 tuloksia. Seuraava tarvittava aineisto on yksikkökohtainen, ajantasainen käyttöalue: vähimmäiskuorma, sähkötehon ja lämpötehon riippuvuus kuormasta, turbiinin ohitustilan rajat, savukaasupesurin lämpöteho käyttötilanteittain sekä yksiköiden saatavuus. Ilman niitä voidaan tehdä vain nimellispisteisiin perustuvia skenaarioita, ei todellista tuntikohtaista CHP-dispatchia.
 
 Tämä vaihe on siis parametrirakenteen ja lähderajojen toteutus, ei Haapaniemen CHP:n käyttöalueen validointi.
+
+
+## 13. Haapaniemen lähdetietojen ristiriitojen tarkennus
+
+Lähdehaku osoitti, ettei Haapaniemi 2:lle tai 3:lle ole vielä perusteltua asettaa yhtä kanonista nimellispistettä CHP-skenaariomalliin.
+
+### Haapaniemi 2: ristiriitaiset lähdeversiot
+
+| Lähde | Polttoaineteho | Sähköteho | CHP-kaukolämpö | Erillinen savukaasulämpö |
+|---|---:|---:|---:|---:|
+| Kuopion Energia, 2016-01 tietokortti | 245 MW | 70 MW | 160 MW | ei ilmoitettu |
+| Kuopion Energia, 2016-10 tietokortti | 280 MW | 70 MW | 200 MW | ei ilmoitettu |
+| AVI:n ympäristölupapäätös 5.7.2019 | 245 MW | 70 MW taulukossa | 200 MW | 50 MW |
+
+2019 päätöksen samassa teknisessä kuvauksessa mainitaan lisäksi HP1-turbiini, jonka teho on 29 MW vastapainetuotannossa ja noin 34 MW lauhdekäytössä. Tämä ei sovi suoraan saman taulukon HP2:n 70 MW sähköteholukuun. HP1-kattila on päätöksen mukaan poistettu käytöstä, joten turbiinimerkinnän ja yksikkötunnusten suhde vaatii Kuopion Energian teknisen vahvistuksen.
+
+### Haapaniemi 3: polttoainetehon lähde-ero
+
+| Lähde | Polttoaineteho | Sähköteho | Kaukolämpö |
+|---|---:|---:|---:|
+| Kuopion Energia, 2016 tietokortti | 159 MW | 50 MW | 100 MW |
+| Kuopion kaupungin SaVE-raportti | 180 MW | 50 MW | 100 MW |
+| AVI:n ympäristölupapäätös 2019 | 159 MW | 50 MW | 100 MW |
+
+Lähteissä käytetään nimitystä polttoaineteho / MWpa. Polttoaineen lämpöarvoperustetta ei ole näissä lähdetiedoissa yksilöity, joten koodin kenttä on nimetty neutraalisti `fuel_input_mw`; sitä ei saa tulkita automaattisesti LHV-arvoksi.
+
+### Mitä 300 MW:n laitoshuipputeho tarkoittaa?
+
+Kuopion Energia ilmoittaa 2025 ja 2026 julkaisuissaan Haapaniemen voimalaitoksen nykyiseksi kaukolämmön huipputehoksi 300 MW. Vuoden 2019 AVI-taulukon komponenttilukujen summa olisi kuitenkin 200 MW CHP-lämpöä + 50 MW savukaasulämmön talteenottoa + 100 MW HP3-lämpöä = 350 MW. Näistä lähteistä ei voi päätellä, mikä komponentti tai käyttötilanne rajoittaa 300 MW:n laitoshuipun. 300 MW on siksi toistaiseksi erillinen operaattorin ilmoittama laitosraja, ei yksikkökohtaisten tehojen summasta johdettu arvo.
+
+### Malliin tehty korjaus
+
+- CHP-lähdearvot on nyt tallennettu erillisinä päivättyinä lähdevariantteina.
+- H2:n 2016 tammikuun ja lokakuun tiedot eivät ylikirjoita toisiaan.
+- H3:n 159 MW ja 180 MW polttoainetehot säilytetään eri lähdevariantteina.
+- AVI:n 2019 HP2-tiedot säilytetään erillisenä raaka-evidenssinä, ei sovitettuna nimellispisteenä.
+- Aiempi lineaarinen skenaarioviiva on edelleen vain yhden valitun lähdevariantin [A]-skaalaus. Sitä ei saa käyttää Haapaniemen validoituna käyttöalueena.
+- Uutta lähdetietoa ei vielä kytketä S1:n vuotuiseen dispatchiin.
+
+Lähteet:
+- Kuopion Energia, HP2 tammikuu 2016: https://www.kuopionenergia.fi/wp-content/uploads/2016/01/Haapaniemi-2.pdf
+- Kuopion Energia, HP2 lokakuu 2016: https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf
+- Kuopion Energia, HP3 tietokortti: https://www.kuopionenergia.fi/wp-content/uploads/2016/01/Haapaniemi-3-tietokortti-003.pdf
+- AVI päätös 39/2019, 5.7.2019: https://ylupa.avi.fi/api/v1/documents/attachment/6178458
+- Kuopion kaupungin SaVE-raportti: https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf
+- Kuopion Energia, 60 MW sähkökattila ja 300 MW Haapaniemen huipputeho, 10.6.2026: https://www.kuopionenergia.fi/ajankohtaista/sahkokattila-monipuolistaa-kaukolammon-tuotantoa-joustavuus-lisaantyy-polttoaineiden-kaytto-vahenee/
