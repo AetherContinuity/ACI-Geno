@@ -26,7 +26,7 @@
     "files": [
       {
         "path": "tn-025-scenario-lab/malli/s1_annual.py",
-        "git_blob_sha": "bebda4a75312d35664e8e023229531f16373cf3a"
+        "git_blob_sha": "0db08feff7d0d647d26855f61b47e1430d17367a"
       },
       {
         "path": "tn-025-scenario-lab/malli/s1_hourly.py",
@@ -54,7 +54,7 @@
       },
       {
         "path": "tn-025-scenario-lab/malli/run_s1_manifest.py",
-        "git_blob_sha": "ce71409ef3a6b08680ca2df9ce7bfa08aa674389"
+        "git_blob_sha": "719cc21fde466e404cccb3914879ae08d6ec4d55"
       }
     ]
   },
