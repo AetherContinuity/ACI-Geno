@@ -1,0 +1,35 @@
+name: TN025 adaptive cold-window stress
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s1-foundation]
+    paths:
+      - '.github/workflows/tn025-adaptive-stress-2024.yml'
+      - 'tn-025-scenario-lab/malli/s1_adaptive.py'
+      - 'tn-025-scenario-lab/malli/run_adaptive_stress_2024.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - name: Annual comparison
+        run: python tn-025-scenario-lab/malli/run_adaptive_stress_2024.py spot-2024/spot-fi-2024.csv stress-result.json stress-hourly.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kuopio-adaptive-stress-2024
+          if-no-files-found: error
+          path: |
+            stress-result.json
+            stress-hourly.csv
