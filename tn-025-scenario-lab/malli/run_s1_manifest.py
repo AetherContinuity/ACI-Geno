@@ -56,8 +56,9 @@ def execute_manifest(repo_root: Path, manifest_path: Path) -> dict[str, Any]:
 
     if scenario["opening_storage_mwhth"] != 0:
         raise ValueError("Current S1 annual adapter only supports an explicit zero opening storage state")
-    if scenario["charge_surplus_from_haapaniemi"] is not False:
-        raise ValueError("This manifest runner currently supports the no-surplus-charging baseline only")
+    charge_surplus = scenario.get("charge_surplus_from_haapaniemi", False)
+    if not isinstance(charge_surplus, bool):
+        raise ValueError("scenario.charge_surplus_from_haapaniemi must be boolean")
 
     data_entry = manifest["data"][0]
     inputs = _read_hourly_inputs(repo_root / data_entry["path"])
@@ -72,9 +73,16 @@ def execute_manifest(repo_root: Path, manifest_path: Path) -> dict[str, Any]:
     points = calculate_demand(inputs, calibration)
     summary = run_annual_s1(
         points,
-        charge_surplus_from_haapaniemi=False,
+        charge_surplus_from_haapaniemi=charge_surplus,
         haapaniemi_offer_mwth=scenario["haapaniemi_offer_mwth"],
         heat_centres_offer_mwth=scenario["heat_centres_offer_mwth"],
+        storage_charge_power_mwth=scenario.get("storage_charge_power_mwth"),
+        storage_charge_energy_limit_mwhth=scenario.get("storage_charge_energy_limit_mwhth"),
+        storage_charge_allowed_hours_local=scenario.get("storage_charge_allowed_hours_local"),
+        haapaniemi_surplus_available_mwth=scenario.get("haapaniemi_surplus_available_mwth"),
+        storage_energy_capacity_mwhth=scenario.get("storage_energy_capacity_mwhth"),
+        storage_discharge_power_mwth=scenario.get("storage_discharge_power_mwth"),
+        storage_standing_loss_per_h=scenario.get("storage_standing_loss_per_h"),
     ).to_dict()
 
     expected = manifest["reference_result"]["metrics"]
@@ -90,8 +98,14 @@ def execute_manifest(repo_root: Path, manifest_path: Path) -> dict[str, Any]:
         "heat_centres_active_hours": summary["heat_centres_active_hours"],
         "heat_centres_peak_mwth": summary["heat_centres_peak_mwth"],
         "unmet_heat_mwhth": summary["unmet_heat_mwhth"],
+        "unmet_heat_hours": summary["unmet_heat_hours"],
+        "peak_unmet_mwth": summary["peak_unmet_mwth"],
         "storage_charge_mwhth": summary["storage_charge_mwhth"],
+        "storage_charge_hours": summary["storage_charge_hours"],
+        "storage_charge_peak_mwth": summary["storage_charge_peak_mwth"],
         "storage_discharge_mwhth": summary["storage_discharge_mwhth"],
+        "storage_discharge_hours": summary["storage_discharge_hours"],
+        "storage_max_soc_mwhth": summary["storage_max_soc_mwhth"],
         "opening_storage_mwhth": 0.0,
         "final_storage_mwhth": summary["storage_final_soc_mwhth"],
     }
