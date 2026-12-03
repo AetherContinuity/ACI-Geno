@@ -40,6 +40,10 @@ class S1AnnualIntegrationTests(unittest.TestCase):
         points = calculate_demand(inputs, calibration)
         baseline = run_annual_s1(points, charge_surplus_from_haapaniemi=False)
         surplus = run_annual_s1(points, charge_surplus_from_haapaniemi=True)
+        sensitivities = {
+            cap: run_annual_s1(points, haapaniemi_offer_mwth=cap)
+            for cap in (250.0, 200.0, 150.0)
+        }
 
         self.assertEqual(baseline.interval_count, 8784)
         self.assertAlmostEqual(baseline.annual_heat_demand_mwhth, 1_015_600.0, places=6)
@@ -76,6 +80,19 @@ class S1AnnualIntegrationTests(unittest.TestCase):
         print("S1_2024_ANNUAL_SURPLUS_CHARGE=" + json.dumps(
             surplus.to_dict(), ensure_ascii=False, sort_keys=True
         ))
+        for cap, summary in sensitivities.items():
+            self.assertEqual(summary.interval_count, 8784)
+            self.assertAlmostEqual(summary.annual_heat_demand_mwhth, 1_015_600.0, places=6)
+            self.assertAlmostEqual(summary.unmet_heat_mwhth, 0.0, places=8)
+            self.assertEqual(summary.unmet_heat_hours, 0)
+            self.assertGreater(summary.heat_centres_heat_mwhth, baseline.heat_centres_heat_mwhth)
+            self.assertLessEqual(summary.heat_centres_peak_mwth, 362.1)
+            self.assertAlmostEqual(summary.storage_charge_mwhth, 0.0, places=8)
+            self.assertAlmostEqual(summary.storage_discharge_mwhth, 0.0, places=8)
+            self.assertAlmostEqual(summary.storage_final_soc_mwhth, 0.0, places=8)
+            print(f"S1_2024_HAAPANIEMI_{cap:g}MW=" + json.dumps(
+                summary.to_dict(), ensure_ascii=False, sort_keys=True
+            ))
 
 
 if __name__ == "__main__":
