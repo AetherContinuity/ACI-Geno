@@ -101,3 +101,12 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - Yksikkökohtaisia arvoja ei summata nykyiseksi Haapaniemen kapasiteetiksi: historiallisten nimellispisteiden summa ei täsmää myöhempään 300 MWth laitosalueen huipputehoilmoitukseen.
 - CHP-rakenne ei vielä vaikuta vuotuiseen S1-dispatchiin. Ajantasainen käyttöalue, minimikuorma, turbiinin ohitusraja ja yksikkökohtainen saatavuus puuttuvat.
 - Lähde- ja mallirajat on kirjattu raportin lukuun 12.
+
+
+### CHP-lähdevariantit ja epävarmuus
+
+Haapaniemi 2:n julkaistut arvot eroavat lähteittäin: tammikuun 2016 kortti 245 MW polttoaineteho / 70 MW sähkö / 160 MW lämpö; lokakuun 2016 kortti 280 / 70 / 200; AVI:n 2019 päätöksen taulukko 245 / 70 / 200 + 50 MW savukaasulämpö. Samassa 2019 päätöksessä kuvataan HP1-turbiinille 29 MW vastapaineteho ja 34 MW lauhdeteho. Tämä ristiriita vaatii operaattorin teknisen vahvistuksen.
+
+Haapaniemi 3:n polttoaineteho on 159 MW Kuopion Energian tietokortissa ja AVI:n 2019 päätöksessä, mutta 180 MW SaVE-raportissa. Nämä säilytetään eri lähdevariantteina.
+
+Koodin `fuel_input_mw` ei oleta lähteissä yksilöimätöntä LHV-perustetta. Operaattorin ilmoittama Haapaniemen 300 MWth laitoshuippu pidetään erillään yksikkökohtaisten komponenttien summasta. Katso raportin luku 13.
