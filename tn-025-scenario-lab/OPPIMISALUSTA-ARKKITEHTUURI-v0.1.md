@@ -168,6 +168,10 @@ Tämä dokumentti ei väitä, että oppimisalusta olisi jo toteutettu. Se määr
 
 Näitä päätöksiä ei tehdä ennen kuin S1:n MVP osoittaa, mitkä ominaisuudet ovat oikeasti tarpeen.
 
-## 10. Seuraava toteutusaskel
+## 10. Ensimmäinen toteutusaskel ja seuraava vaihe
 
-Toteutetaan S1:lle koneellisesti luettava kokeen manifesti ja validointitesti. Manifesti lukitsee FMI-aineiston, kysyntämallin, tuotantorekisterin, mallikoodin commitin, skenaario-oletukset ja tulosartefaktit. Tämä on ensimmäinen konkreettinen silta nykyisen S1-laskennan ja oppimisalustan välillä.
+Ensimmäinen koneellisesti luettava manifesti on lisätty hakemistoon experiments/S1-2024-baseline.json ja sen rakenne on määritelty tiedostossa experiments/manifest-schema-v0.1.json. Manifesti lukitsee FMI-aineiston ja viisi laskennan kannalta keskeistä mallikooditiedostoa Git blob SHA -tunnisteilla, ilmoittaa skenaarion oletukset sekä säilyttää aiemman ajon tulokset historiallisena vertailutietona.
+
+Kaikkien kuuden aineisto-/kooditiedoston blob-tunnisteet tarkistettiin GitHubin sisältörajapinnasta ja ne täsmäsivät manifestiin. Tämä tarkistus ei vielä ole manifestin JSON Schema -validointi eikä laskennan uudelleenajo. Manifestin tila on siksi historical_reference_not_reexecuted.
+
+Seuraava toteutusvaihe on kirjoittaa manifestin koneellinen validoija, kytkeä se S1:n testiajoon ja suorittaa sama koe lukituilla syötteillä. Vasta onnistunut uusinta-ajo voi nostaa manifestin tilan historiallisesta vertailusta toistetuksi kokeeksi.
