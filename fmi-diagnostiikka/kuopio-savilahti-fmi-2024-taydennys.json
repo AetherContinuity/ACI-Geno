@@ -14,7 +14,7 @@
   "taydennetty_aineisto": {
     "rivit": 8784,
     "csv_sha256": "4a09cf5ebf4a556a4f36493db10c15eee1f7f357ea93507bc94017a991f802e6",
-    "manifesti_sha256": "b15fdd7e50c43a693bb8a683392a114638034bb89b4ae386801318572c7d177b",
+    "manifesti_sha256": "5a09b6a64ca58355b08b38463b468abf845adf79d6fa8b4ad4a82161bece9bfd",
     "tiedosto": "kuopio-savilahti-fmi-2024.csv"
   },
   "menetelma": "lineaarinen interpolointi lähimmän vasemman ja oikean havaitun tunnin välillä; aikaleimojen tuntietäisyydellä painotettu",
