@@ -1,0 +1,81 @@
+{
+  "run_id": 47218467524,
+  "job_id": 144654083425,
+  "code_commit": "e9612ec93d142f3c3bf0db445dd1b234524f72ab",
+  "artifact_id": 15780331997,
+  "artifact_zip_sha256": "fd6b131a9645cc0020d36f6878984a77270f94d632968b16e6d5d33e2d261bc6",
+  "source": "GitHub Actions stdout",
+  "report": {
+    "cases": {
+      "A": {
+        "cost": 49146571.416691065,
+        "electricity": 0,
+        "generation": 360588.25498337665,
+        "fuel": 1432164.9515273643,
+        "charge": 0,
+        "discharge": 0,
+        "unmet": 0,
+        "charge_hours": 0,
+        "discharge_hours": 0,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 957480.239908667,
+          "haapaniemi_3": 50940.34203068866,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 7179.418060648424,
+          "haapaniemi_sahkokattila": 0
+        },
+        "closing_storage_mwh": 0
+      },
+      "B": {
+        "cost": 35874804.20204075,
+        "electricity": 302954.86727111804,
+        "generation": 260016.31896025967,
+        "fuel": 1023437.3896702792,
+        "charge": 0,
+        "discharge": 0,
+        "unmet": 0,
+        "charge_hours": 0,
+        "discharge_hours": 0,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 624133.1529524678,
+          "haapaniemi_3": 83139.43085379372,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 5372.548922623781,
+          "haapaniemi_sahkokattila": 302954.86727111804
+        },
+        "closing_storage_mwh": 0
+      },
+      "C": {
+        "cost": 34978042.373940624,
+        "electricity": 303890.84806652437,
+        "generation": 260307.36886096405,
+        "fuel": 1023520.8600340651,
+        "charge": 29815.223322201302,
+        "discharge": 29615.223322201327,
+        "unmet": 0,
+        "charge_hours": 726,
+        "discharge_hours": 726,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 617245.2295328302,
+          "haapaniemi_3": 88543.07704894867,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 6120.8453516999225,
+          "haapaniemi_sahkokattila": 303890.84806652437
+        },
+        "closing_storage_mwh": 200
+      }
+    },
+    "price_sha256": "71c57ef1011f11b8c41d6a4a1e7c814f7e6ad7b61330b54b97466633742477b1",
+    "notes": "2024 replay, hypothetical full availability and costs; C trailing 24h boiler-cost proxy, not forecast validation. No fuel constraints, local grid or capital costs. Zero storage losses; final stock reported, not equalized."
+  },
+  "interpretation": {
+    "saving_C_vs_B_eur": 896761.8281001225,
+    "limitations": [
+      "A uses fixed order, boiler last; zero boiler use is result, not disabled capacity.",
+      "C uses trailing boiler cost proxy, not demand forecast.",
+      "Terminal stock differs; zero standing losses; no measured dispatch or realized savings.",
+      "Dedicated control unit tests still needed; existing CI passed.",
+      "Biogas off, aggregate heat centres, hypothetical costs and full availability."
+    ]
+  }
+}
