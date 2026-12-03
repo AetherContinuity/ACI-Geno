@@ -159,6 +159,7 @@ def balance_s1_hour(
     storage: HeatStorageConfig | None = None,
     storage_charge_priority: Sequence[str] = (),
     haapaniemi_offer_mwth: float | None = None,
+    heat_centres_offer_mwth: float | None = None,
 ) -> HeatBalanceResult:
     """Connect one demand-module point to the heat-balance module.
 
@@ -188,6 +189,28 @@ def balance_s1_hour(
                 adjusted.append(offer)
         if not found:
             raise ValueError("Haapaniemi offer override requires the default Kuopio offer set")
+        selected_offers = tuple(adjusted)
+    if heat_centres_offer_mwth is not None:
+        if heat_centres_offer_mwth < 0:
+            raise ValueError("heat_centres_offer_mwth must be non-negative")
+        adjusted = []
+        found = False
+        for offer in selected_offers:
+            if offer.source == HEAT_CENTRES_SOURCE:
+                found = True
+                adjusted.append(replace(
+                    offer,
+                    available_mwth=heat_centres_offer_mwth,
+                    provenance=Provenance(
+                        "A",
+                        f"Scenario override sets aggregate heat-centre offer to {heat_centres_offer_mwth:g} MWth. This is a hypothetical simultaneous-availability cap, not unit-level operating data.",
+                        uncertainty="Hypothetical aggregate cap; individual unit availability, fuel, ramping and network limits remain unknown.",
+                    ),
+                ))
+            else:
+                adjusted.append(offer)
+        if not found:
+            raise ValueError("Heat-centre offer override requires the default Kuopio offer set")
         selected_offers = tuple(adjusted)
     config = HeatBalanceConfig(
         storage=storage,
