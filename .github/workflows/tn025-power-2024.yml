@@ -7,6 +7,7 @@ on:
       - '.github/workflows/tn025-power-2024.yml'
       - 'tn-025-scenario-lab/malli/s1_control.py'
       - 'tn-025-scenario-lab/malli/run_power_2024.py'
+      - 'tn-025-scenario-lab/malli/analyze_grid_2024.py'
 permissions:
   contents: read
   actions: read
@@ -26,6 +27,8 @@ jobs:
           path: spot-2024
       - name: Annual comparison
         run: python tn-025-scenario-lab/malli/run_power_2024.py spot-2024/spot-fi-2024.csv power-result.json power-hourly.csv
+      - name: Grid limit sweep
+        run: python tn-025-scenario-lab/malli/analyze_grid_2024.py power-hourly.csv grid-result.json
       - uses: actions/upload-artifact@v4
         with:
           name: kuopio-power-2024
@@ -33,3 +36,4 @@ jobs:
           path: |
             power-result.json
             power-hourly.csv
+            grid-result.json
