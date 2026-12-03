@@ -723,7 +723,7 @@ def tarkista_loki(juuri, lokipolku, lokinimi, katalogi, osiot, vaihe, v) -> dict
                 v.lisaa("E-PARALLELLI", lokinimi, s["n"], "saman proxyn haut päällekkäin")
             if proxy == FINGRID and (s["alku"] - e["loppu"]).total_seconds() < 1.8:
                 v.lisaa("E-FINGRID-VALI", lokinimi, s["n"], "alle 1,8 s edellisestä Fingrid-hausta")
-    tiedot = {hid: {} for hid in idt}
+    tiedot = {hid: dict(info) for hid, info in idt.items()}
     for t in julkiset:
         if isinstance(t.get("haku_id"), str):
             tiedot[t["haku_id"]] = t
