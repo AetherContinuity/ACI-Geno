@@ -1,9 +1,11 @@
 """Sequential full-period S1 heat balance with carried thermal-store state."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
+import math
 from typing import Sequence
 
+from core.types import ParameterValue, Provenance
 from demand.temperature_demand import DemandPoint
 from s1_hourly import (
     HAAPANIEMI_SOURCE,
@@ -37,30 +39,65 @@ class AnnualHeatBalanceSummary:
         return asdict(self)
 
 
+def _nonnegative_finite(name: str, value: float | None) -> float | None:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} must be a finite non-negative number")
+    number = float(value)
+    if not math.isfinite(number) or number < 0:
+        raise ValueError(f"{name} must be a finite non-negative number")
+    return number
+
+
 def run_annual_s1(
     demand_points: Sequence[DemandPoint],
     *,
     charge_surplus_from_haapaniemi: bool = False,
     haapaniemi_offer_mwth: float | None = None,
     heat_centres_offer_mwth: float | None = None,
+    storage_charge_power_mwth: float | None = None,
+    storage_charge_energy_limit_mwhth: float | None = None,
 ) -> AnnualHeatBalanceSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
-    When charge_surplus_from_haapaniemi is true, unused Haapaniemi
-    nameplate offer may charge the store. This is a deliberately idealized
-    surplus-opportunity scenario, not a claim about actual plant operation.
+    Surplus charging is an idealized opportunity. Optional charge-power and
+    cumulative-charge-energy limits are explicit hypothetical [A] constraints.
+    The energy limit is an annual cumulative input-energy budget, not SOC.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
-    if haapaniemi_offer_mwth is not None and haapaniemi_offer_mwth < 0:
-        raise ValueError("haapaniemi_offer_mwth must be non-negative")
-    if heat_centres_offer_mwth is not None and heat_centres_offer_mwth < 0:
-        raise ValueError("heat_centres_offer_mwth must be non-negative")
+    haapaniemi_offer_mwth = _nonnegative_finite(
+        "haapaniemi_offer_mwth", haapaniemi_offer_mwth
+    )
+    heat_centres_offer_mwth = _nonnegative_finite(
+        "heat_centres_offer_mwth", heat_centres_offer_mwth
+    )
+    storage_charge_power_mwth = _nonnegative_finite(
+        "storage_charge_power_mwth", storage_charge_power_mwth
+    )
+    storage_charge_energy_limit_mwhth = _nonnegative_finite(
+        "storage_charge_energy_limit_mwhth", storage_charge_energy_limit_mwhth
+    )
 
     storage = kuopio_storage_config()
+    if storage_charge_power_mwth is not None:
+        storage = replace(
+            storage,
+            max_charge_power=ParameterValue(
+                storage_charge_power_mwth,
+                "MWth",
+                Provenance(
+                    "A",
+                    f"Hypothetical annual scenario limits storage charge power to {storage_charge_power_mwth:g} MWth.",
+                    uncertainty="Scenario cap only; no verified operational charge-power profile.",
+                ),
+            ),
+        )
     charge_priority = (
         (HAAPANIEMI_SOURCE,) if charge_surplus_from_haapaniemi else ()
     )
+    remaining_charge_budget = storage_charge_energy_limit_mwhth
     opening_soc = 0.0
     totals = {
         "demand": 0.0,
@@ -82,11 +119,33 @@ def run_annual_s1(
 
     for point in demand_points:
         duration = point.step.duration_h
+        interval_storage = storage
+        interval_charge_priority = charge_priority
+        if remaining_charge_budget is not None:
+            if remaining_charge_budget <= 1e-12:
+                interval_charge_priority = ()
+            else:
+                budget_power = remaining_charge_budget / duration
+                effective_power = min(
+                    storage.max_charge_power.value, budget_power
+                )
+                interval_storage = replace(
+                    storage,
+                    max_charge_power=ParameterValue(
+                        effective_power,
+                        "MWth",
+                        Provenance(
+                            "A",
+                            "Per-interval charge power is capped by the remaining cumulative annual charging-energy budget.",
+                            uncertainty="Bookkeeping constraint for the hypothetical scenario.",
+                        ),
+                    ),
+                )
         result = balance_s1_hour(
             point,
             opening_storage_mwhth=opening_soc,
-            storage=storage,
-            storage_charge_priority=charge_priority,
+            storage=interval_storage,
+            storage_charge_priority=interval_charge_priority,
             haapaniemi_offer_mwth=haapaniemi_offer_mwth,
             heat_centres_offer_mwth=heat_centres_offer_mwth,
         )
@@ -106,9 +165,14 @@ def run_annual_s1(
         peak_unmet = max(peak_unmet, result.unmet_heat_mwth)
 
         charged_power = sum(result.charge_by_source_mwth.values())
-        totals["charge"] += charged_power * duration
+        charged_energy = charged_power * duration
+        totals["charge"] += charged_energy
         if charged_power > 1e-9:
             charge_hours += 1
+        if remaining_charge_budget is not None:
+            remaining_charge_budget = max(
+                0.0, remaining_charge_budget - charged_energy
+            )
         totals["discharge"] += result.storage_discharge_mwth * duration
         if result.storage_discharge_mwth > 1e-9:
             discharge_hours += 1
