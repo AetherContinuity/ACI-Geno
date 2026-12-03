@@ -58,3 +58,21 @@ The client does not yet download R2 objects or parse Fingrid's response envelope
 The client accepts either `--dataset=ID` or `--datasets=ID,ID,...`. A multi-dataset plan is still executed as individual Worker requests, strictly sequentially, with a default five-second client-side pause between requests. The delay cannot be lowered below the provider's documented two-second minimum. The Worker Durable Object also enforces a global two-second minimum, so parallel clients sharing this Worker cannot bypass that limiter.
 
 The batch manifest checkpoints each dataset/window separately. A failure stops the run; rerunning the same command resumes only pending/failed slices and retains prior receipts. This is intentionally conservative: it favors recoverability over throughput. A successful batch means raw responses were stored, not that every native interval was present or that Fingrid pagination was fully retrieved.
+
+## Multi-dataset batch example
+
+A single local command can orchestrate several datasets. The Worker still receives one dataset/window per request; requests are not parallelized.
+
+```sh
+node acquisition-client.mjs \
+  --datasets=33,34,327,328,332 \
+  --start=2024-01-01T00:00:00Z \
+  --end=2024-01-02T00:00:00Z \
+  --chunk-hours=24 \
+  --delay-ms=5000 \
+  --worker=https://YOUR-STAGING-WORKER \
+  --manifest=mfrr-2024-01-01.json \
+  --purpose=TN025-stage-A-multi-series-probe
+```
+
+The client defaults to a five-second pause between requests and rejects a configured delay below two seconds. For the one-minute dataset 342, start with a separate run using shorter slices, e.g. `--datasets=342 --chunk-hours=6`. A stored receipt is still pending validation; it does not prove complete coverage or rule out provider pagination.
