@@ -617,11 +617,11 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                         with gzip.open(arkisto, "rb") as f:
                             alkuperainen = f.read()
                         alkuperainen_rivi = lue_json(alkuperainen.decode("utf-8").rstrip("\n"))
-                        if hashlib.sha256(alkuperainen).hexdigest() != arkisto_arvot[2] \\
-                                or not alkuperainen.endswith(b"\n") \\
-                                or alkuperainen_rivi.get("haku_id") != lahde_id \\
-                                or alkuperainen_rivi.get("tila") != "tyhja" \\
-                                or alkuperainen_rivi.get("tulos", {}).get("tyyppi") != "ei-julkaistu" \\
+                        if hashlib.sha256(alkuperainen).hexdigest() != arkisto_arvot[2] \
+                                or not alkuperainen.endswith(b"\n") \
+                                or alkuperainen_rivi.get("haku_id") != lahde_id \
+                                or alkuperainen_rivi.get("tila") != "tyhja" \
+                                or alkuperainen_rivi.get("tulos", {}).get("tyyppi") != "ei-julkaistu" \
                                 or alkuperainen_rivi.get("ajotodiste", {}).get("ehdokas_sha256") != la.get("ehdokas_sha256"):
                             v.lisaa("E-JOHDANNAINEN-ARKISTO", nimi, n, "alkuperäisen hakurivin sisältö tai tiiviste ei täsmää")
                     except (OSError, EOFError, UnicodeDecodeError, ValueError, AttributeError):
