@@ -13,7 +13,7 @@ UA="ACI-Geno-TN025-FMI/1.0"
 AID=re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00","Z")
 
 def get(url):
     req=urllib.request.Request(url,headers={"User-Agent":UA})
