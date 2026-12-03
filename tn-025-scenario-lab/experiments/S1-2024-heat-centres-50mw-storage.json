@@ -155,7 +155,7 @@
   "reference_result": {
     "source_report": "tn-025-scenario-lab/S1-koko-vuoden-ajo-2024.md",
     "historical_ci_run": "https://github.com/AetherContinuity/ACI-Geno/actions/runs/47116412114",
-    "reproduction_status": "Manifest-driven replay passed in GitHub Actions run #145 as part of the 84-test model suite. The 8,784-hour annual calculation matched all stored reference metrics within the declared 0.0005 absolute tolerance. The workflow now also exports this experiment as a separate result artifact.",
+    "reproduction_status": "Manifest-driven replay passed in GitHub Actions run #146 (commit 767109e3081b2177b820543666ff081a74212027). The workflow executed the complete 8,784-hour annual model from this manifest, checked all pinned source/runtime blobs and matched every reference metric within the declared 0.0005 absolute tolerance. The combined baseline and storage-sensitivity result artifact is tn025-s1-manifest-run-47117598829 (artifact ID 15726127463).",
     "comparison_tolerance_absolute": 0.0005,
     "metrics": {
       "interval_count": 8784,
