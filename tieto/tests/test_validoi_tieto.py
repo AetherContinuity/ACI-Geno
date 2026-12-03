@@ -927,7 +927,7 @@ class JohdannainenTestit(Pohja):
             "tulos": {"tyyppi": "ei-julkaistu"},
             "ajotodiste": {"ehdokas_sha256": "b" * 64}
         }
-        rivi = json.dumps(alkuperainen, separators=(",", ":")) + "\\n"
+        rivi = json.dumps(alkuperainen, separators=(",", ":")) + "\n"
         pakattu = gzip.compress(rivi.encode("utf-8"), mtime=0)
         self.kirjoita("tieto/todisteet/source.jsonl.gz", pakattu, binaari=True)
         with open(os.path.join(self.juuri, "tieto/loki/haut.jsonl"), encoding="utf-8") as f:
