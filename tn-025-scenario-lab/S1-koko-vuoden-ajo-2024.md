@@ -187,3 +187,59 @@ Päiväikkuna toimi tässä aineistossa yöikkunaa paremmin, mutta ero ei ole n�
 ### Johtopäätös ja seuraava falsifiointi
 
 Koe osoittaa, ettei vuosittainen latausenergia tai latauksen nimellisteho yksin kuvaa varaston hyötyä. **Latauksen ajallinen sijoittuminen suhteessa myöhempiin vajetunteihin ratkaisee tässä mallissa olennaisesti.** Seuraava teknisesti perusteltu askel on tarkastella latausmahdollisuutta lähde- ja järjestelmärajoitteiden kautta: Haapaniemen lämpöylijäämän on oltava samanaikaisesti fyysisesti tuotettavissa, siirrettävissä ja varastoon hyväksyttävissä. Nykyinen malli ei vielä todista näistä mitään.
+
+
+## 11. Lämmönlähteen ylijäämätarjonta ja varaston vastaanottokyky erillisinä rajoitteina
+
+### Kokeen rakenne
+
+Edellinen malli yhdisti käytännössä Haapaniemen käyttämättömän tarjonnan ja varaston latausmahdollisuuden: jos lämpötehoa jäi suoran kysynnän jälkeen, varasto saattoi ottaa sitä vastaan nimellisen lataustehon rajoissa. Tämä oli liian optimistinen yksinkertaistus.
+
+Malliin lisättiin kaksi erillistä parametria:
+
+- `haapaniemi_surplus_available_mwth`: lähdepuolen raja sille, kuinka paljon Haapaniemen suoran lämpökysynnän ylittävää tehoa on kyseisen tunnin aikana tarjolla varastointiin.
+- `storage_charge_power_mwth`: varastopuolen raja sille, kuinka paljon lämpövarasto voi ottaa kyseisen tunnin aikana vastaan.
+
+Lähdepuolen raja lisätään suoran kysynnän päälle Haapaniemen kokonaislämpötarjoukseen. Se ei vähennä suoraan kaukolämpöön toimitettavaa lämpöä. Varastopuolen raja vaikuttaa vain latauksen vastaanottotehoon. Molemmat ovat hypoteettisia [A]-parametreja.
+
+Koe ajettiin 8 784 tunnin vuoden 2024 kysyntäsarjalla, Haapaniemen 300 MWth ylärajalla ja lämpökeskusten hypoteettisella 50 MWth saatavuusrajalla. Lähdepuolen ylijäämärajat olivat 0/25/50/85 MWth ja varaston vastaanottotehorajat 25/50/85 MWth.
+
+### Tulokset
+
+Taulukossa esitetään kunkin rajoiteyhdistelmän vuosittainen varastoon lataus, varastosta purku, lämpövaje ja vajetunnit.
+
+| Haapaniemen ylijäämätarjonta | Varaston vastaanottoteho | Lataus | Purku | Lämpövaje | Vajetunnit |
+|---:|---:|---:|---:|---:|---:|
+| 0 MWth | 25 MWth | 0 MWh | 0 MWh | 644,552 MWh | 51 h |
+| 0 MWth | 50 MWth | 0 MWh | 0 MWh | 644,552 MWh | 51 h |
+| 0 MWth | 85 MWth | 0 MWh | 0 MWh | 644,552 MWh | 51 h |
+| 25 MWth | 25 MWth | 1 098,555 MWh | 298,555 MWh | 345,997 MWh | 19 h |
+| 25 MWth | 50 MWth | 1 098,555 MWh | 298,555 MWh | 345,997 MWh | 19 h |
+| 25 MWth | 85 MWth | 1 098,555 MWh | 298,555 MWh | 345,997 MWh | 19 h |
+| 50 MWth | 25 MWth | 1 098,555 MWh | 298,555 MWh | 345,997 MWh | 19 h |
+| 50 MWth | 50 MWth | 1 103,189 MWh | 303,189 MWh | 341,362 MWh | 19 h |
+| 50 MWth | 85 MWth | 1 103,189 MWh | 303,189 MWh | 341,362 MWh | 19 h |
+| 85 MWth | 25 MWth | 1 098,555 MWh | 298,555 MWh | 345,997 MWh | 19 h |
+| 85 MWth | 50 MWth | 1 103,189 MWh | 303,189 MWh | 341,362 MWh | 19 h |
+| 85 MWth | 85 MWth | 1 103,189 MWh | 303,189 MWh | 341,362 MWh | 19 h |
+
+Varaston suurin ja vuoden lopun varaustila oli näissä lataavissa skenaarioissa 800 MWh. Lähdepuolen 0 MWth -skenaariossa latausta ei tapahtunut, joten vajaus palasi lataamattoman vertailun 644,552 MWh:iin ja 51 tuntiin.
+
+### Tulkinta
+
+1. **Nollan lähdeylijäämä tekee varaston vastaanottotehosta merkityksettömän.** Vaikka vastaanottoteho nostetaan 25 MWth:sta 85 MWth:iin, varasto ei lataudu ilman tarjolla olevaa ylijäämälämpöä.
+2. **25 MWth:n lähdeylijäämäraja on tässä ajossa käytännön pullonkaula.** Varaston vastaanottotehon nostaminen 25:stä 85 MWth:iin ei paranna tulosta.
+3. **Kun lähdepuolen raja on 50 MWth, 25 MWth:n varaston vastaanottoraja rajoittaa latausta.** Vastaanottotehon nostaminen 50 MWth:iin parantaa tulosta hieman.
+4. **85 MWth:n lähdepuolen raja ei paranna tulosta 50 MWth:n lähdeylijäämään verrattuna.** Tässä vuoden 2024 skenaariossa varaston vastaanotto, 800 MWh:n energiakapasiteetti ja latauksen ajoittuminen rajaavat lopputulosta ennen 50 MWth:n ylijäämärajaa.
+
+Tämä ei osoita, että Haapaniemessä olisi todellisuudessa 25, 50 tai 85 MWth varastoitavaa ylijäämää. Se osoittaa mallin sisäisen mekanismin: lähteen tuotantoylijäämä ja varaston vastaanottokyky ovat eri ehtoja, ja molempien täytyy toteutua samanaikaisesti.
+
+### Testinäyttö
+
+GitHub Actions [#47104972940](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47104972940) onnistui. Ajo testasi commitin `9a1b472cc15394e0980abf4bdb7abe72b7fcfad0`:
+- 68 mallin testiä läpäisi.
+- 78 tieto/FMI-validoinnin testiä läpäisi.
+- FMI-sarjassa oli 8 784 havaintoa eikä puuttuvia tunteja.
+- Uusi 4 × 3 matriisi suoritettiin osana koko vuoden integraatiotestiä.
+
+**Rajaus:** kaikki lähdeylijäämä- ja varaston vastaanottotehorajat ovat synteettisiä [A]-oletuksia. Malli ei vielä sisällä Haapaniemen CHP-yksiköiden sähkö-lämpö-käyttöaluetta, yksikkökohtaisia käytettävyys-/seisokkitietoja, käynnistys- ja rampitusrajoja, polttoaineen saatavuutta eikä kaukolämpöverkon hydraulisia siirtorajoja. Kyseessä on TN-025:n oppimisalustan herkkyyskoe, ei toteutuneen käyttötilanteen rekonstruktio.
