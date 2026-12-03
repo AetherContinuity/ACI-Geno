@@ -25,7 +25,7 @@ Proxyopas kertoo proxyjen dokumentaation olevan havaintopohjaista; päivämäär
 | Proxy / lähde | Julkinen sisältö ja käyttötarkoitus | Reitti / haku | Rajoitteet ja ansat | Dokumentoitu tila |
 |---|---|---|---|---|
 | `aci-fingrid-proxy` | Fingrid: kulutus, tuotanto, tuuli, CHP, rajavirrat, säätömarkkina | GET `?ds=&start=&end=&size=`; dataset-ID ratkaisee suureen | Enintään 400 riviä/kutsu; peräkkäiset haut, vähintään 1,8 s; 429 voi tulla HTTP 200 -rungossa; `page` ei välity; DS 105 palauttaa vakionollaa; monivuotiset haut eivät toimi proxyllä | Käytössä PROXYOPASin mukaan; parametrit testattu 29.8.2026, rajoitteet 21.9.2026. Proxyn oma README/repo ei ollut tässä tarkastuksessa saatavilla. |
-| `aci-entsoe-proxy` | ENTSO-E: day-ahead-hinnat, tuotanto, fyysiset rajavirrat, kapasiteetti, siirto- ja tuotantokeskeytykset, vesivarannot | `/day-ahead-price`, `/wind-generation`, `/generation-by-type`, `/cross-border-flow`, `/transmission-unavailability`, `/generation-unavailability`, `/balance` | API-token; FI-hinta 15 min 1.10.2025 alkaen, aiemmin 60 min; fyysinen rajavirta on eri asia kuin kaupallinen siirto; rajavirta tekee kaksi suuntapyyntöä; A78/A80 sivutus ja revisiot huomioitava | README kertoo /wind-generationin live-testatuksi; /generation-unavailability live-testattu 30.11.2026; /transmission-unavailability testattu live-aineistolla vain EE–LV-esimerkillä; /cross-border-flow ja /installed-capacity eivät olleet README:n mukaan live-testattuja. Uudemmat reitit lisätty 1.12.2026. |
+| `aci-entsoe-proxy` | ENTSO-E: day-ahead-hinnat, tuotanto, fyysiset rajavirrat, kapasiteetti, siirto- ja tuotantokeskeytykset, vesivarannot | `/day-ahead-price`, `/wind-generation`, `/generation-by-type`, `/cross-border-flow`, `/transmission-unavailability`, `/generation-unavailability`, `/balance` | API-token; FI-hinta 15 min 1.10.2025 alkaen, aiemmin 60 min; fyysinen rajavirta on eri asia kuin kaupallinen siirto; rajavirta tekee kaksi suuntapyyntöä; A78/A80 sivutus ja revisiot huomioitava; A11:n harvat Point-elementit täydennetään proxyn carry-forward-logiikalla | README on vanhentunut ja ristiriidassa integraatiosuunnitelman kanssa. `tools/entsoe-integration-plan.md` dokumentoi `/cross-border-flow`-reitin live-testin 24.7.2026: FI→SE1 ja SE1→FI kumpikin 96/96 pistettä 24 h ikkunassa korjauksen jälkeen. `/wind-generation` live-testattu 24.7.2026. `/generation-unavailability` live-testattu 30.11.2026; `/transmission-unavailability` live-testattu EE–LV-esimerkillä. Nykyistä deployta ei testattu tässä auditointiajossa. Uudemmat reitit lisätty 1.–2.12.2026. |
 | `aci-pxweb-proxy` | Tilastokeskus StatFin ja Verohallinto | `?up=statfin|vero&p=<tietokantapolku>`; GET metatietoihin, POST PxWeb-kyselyyn | json-stat2:n `category.index` on koodi→indeksi-sanakirja, ei lista; muuttujakoodit muuttuneet 8.6.2026; tyhjä query ei kelpaa; 300 000 solun raja | Käytössä PROXYOPASin mukaan; rajapinta todettu 31.8.2026. README:tä ei saatu tässä tarkastuksessa. |
 | `aci-policy-proxy` | Hankeikkuna, Eduskunta, Finlex ja Digitrafficin talvimerenkulun koosteet | `?hi=`, `?hi_since=`, `?asia=`, `?edk_search=`, `?fx=`, `?votes=`, `?meri=` | Hankeikkunan haku suodattaa vain `teksti`-kentällä; vastausobjektit sisäkkäisiä; Eduskunnan `search` järjestää eikä välttämättä suodata; MP-työhistoria itse ilmoitettua ja usein puuttuu; Digitrafficista julkaistaan vain aggregaatit | Käytössä. README dokumentoi reitit ja useita testattuja ansakohtia; Hankeikkunan kuukausikaappaus on olemassa. |
 | `aci-ecb-proxy` | ECB, Eurostat, Suomen Pankki, Valtiokonttori; korot, inflaatio, valtion velka ja budjettikirjanpito | `?ecb=`, `?series=`, `?bof=`, `?vk=`, `?vkdebt=`, `?vkapi=` | Valtiokonttorin aikaraja enintään 3 vuotta; momenttitunnuksen tarkka muoto `27.01.29.`; ECB:n vanha ICP-dataflow poistunut; Eurostatin desimaalitarkkuus muuttui 2025-01 | Käytössä. README kuvaa reitit ja havaitut hiljaiset tyhjät vastaukset. |
@@ -101,7 +101,7 @@ Ensimmäinen työ on käyttää olemassa olevia reittejä lähde kerrallaan, luk
 
 ## 6. Ehdotettu etenemisjärjestys
 
-1. **ENTSO-E:n reittikohtainen tarkistus:** tarkista olemassa olevien reittien nykyinen live-status ja vastausmuoto; aloita day-ahead-hinnasta ja FI–SE1/SE3/EE fyysisistä virroista. Älä oleta /cross-border-flow-reitin toimivan pelkän README-merkinnän perusteella.
+1. **ENTSO-E:n reittikohtainen tarkistus:** tarkista olemassa olevien reittien nykyinen live-status ja vastausmuoto; aloita A11:n FI–SE1-rajavirrasta ja rinnakkaisena A75:n FI-tuotannosta. Aiempi A11-live-testi on dokumentoitu 24.7.2026, joten kyse ei ole testaamattomasta reitistä. Uusi koe tarkistaa, toimiiko nykyinen deploy ja vastaako se odotettua rakennetta.
 2. **Fingridin rajasiirtoaineisto:** tarkista dataset-ID:t katalogista ja metatiedoista; käytä ensin jo käytössä olevaa polkua tai dokumentoitua data.fingrid.fi-latausta. Älä käynnistä koko vuoden raskasta hakua ennen pientä koetta.
 3. **ENTSO-E:n tuotanto- ja keskeytystiedot:** yhdistä saatavuus, toteutunut tuotanto ja rajavirrat vasta kun lähdekohtainen kattavuus on validoitu.
 4. **Baltian sähkö- ja kaasudata:** käytä aci-baltic-proxya, mutta tarkista Eleringin polut OpenAPI-kuvauksesta ja ENTSOGin sivutus/aikavyöhyke.
@@ -114,10 +114,29 @@ Jokainen vaihe on oma oppimiskokeensa. Haku voi päättyä myös siihen, että l
 - `aci-fingrid-proxy`-repositorion README ja nykyinen Worker-koodi eivät olleet tässä tarkastuksessa luettavissa GitHub-yhteyden kautta. PROXYOPASin dokumentaatio on siksi toissijainen suhteessa nykyiseen lähdekoodiin.
 - `aci-pxweb-proxy`-repositorion README ei ollut tässä tarkastuksessa saatavilla; PROXYOPASin reittikuvaus on käytettävissä.
 - `aci-nve-proxy`-README näyttää vanhempaa reittivalikoimaa kuin PROXYOPASin 2.12.2026 tarkistettu `worker.js)-kuvaus. Lähdekoodi ja deployed Worker on sovitettava yhteen ennen toistuvaa keruuta.
-- ENTSO-E:n /cross-border-flow-reitin README-status ja aiemmat lähdekoodikommentit ovat ristiriidassa; live-koe ratkaisee.
+- ENTSO-E:n README-status on vanhentunut: se väittää /cross-border-flow-reitin olevan testaamaton, mutta integraatiosuunnitelma dokumentoi onnistuneen live-testin 24.7.2026 (96/96 pistettä kumpaankin suuntaan). Nykyistä deployta ei voitu tässä ajossa kutsua, joten nykyhetken toimivuus jää avoimeksi.
 - Proxyopas ja `proxyt.json` eivät yksin kuvaa kaikkien reittien nykyisiä parametreja, sivutusta, lisenssejä tai testikattavuutta.
 - Live-testit, jotka eivät ole tämän auditoinnin aikana tehtyjä, on merkitty dokumentista peräisin oleviksi eikä tämän ajon todisteiksi.
 
 ---
 
 **Johtopäätös:** TN-025:llä on jo käyttökelpoinen joukko julkisen tiedon hakureittejä ja joitakin valmiita aineistoja. Keskeinen puute ei ole proxyjen määrä vaan reittikohtainen varmennus, aineistojen kattavuus ja niiden välinen jäljitettävyys. Seuraava järkevä askel on pieni, rajattu live-haku olemassa olevalla reitillä — ei uuden keruujärjestelmän rakentaminen.
+
+## 8. ENTSO-E-reitin tarkennus ja tämän ajon testiraja
+
+Aiempi auditointiteksti nojasi liikaa aci-entsoe-proxyn README:hen. README:n tilaosio on vanhentunut suhteessa saman projektin integraatiosuunnitelmaan ja nykyiseen lähdekoodiin.
+
+- Nykyinen src/index.js sisältää /cross-border-flow-reitityksen ja tekee kaksi A11-pyyntöä, yhden kumpaankin suuntaan.
+- tools/entsoe-integration-plan.md dokumentoi 24.7.2026 tehdyn live-testin: FI→SE1 ja SE1→FI palauttivat kumpikin 96/96 varttipistettä 24 tunnin ikkunassa harvan Point-koodauksen korjauksen jälkeen.
+- Sama suunnitelma dokumentoi /wind-generation-reitin live-testin. README:n yleinen tila ei siis ole luotettava nykyisen kyvykkyyden lähde.
+- Proxy muodostaa tiheän aikasarjan täyttämällä ENTSO-E:n pois jättämät muuttumattomat Point-positiot edellisellä tunnetulla arvolla (carry-forward). Tämä on lähteen harvan koodauksen tulkinta, ei itsenäinen havainto. Proxy-vastauksesta ei näe alkuperäistä XML:ää eikä sen alkuperäisiä Point-elementtejä. Johdannaisen tulee säilyttää tieto tästä muunnoksesta.
+- /cross-border-flow-vastauksen kaksi suuntaa ovat erillisiä sarjoja. Niitä ei saa summata tai käsitellä nettovirtana ilman erikseen määriteltyä suuntakonventiota. A11 kuvaa fyysisiä virtoja, ei kaupallisia siirtoja.
+
+**Tämän keskustelun live-koe:** nykyisen Cloudflare Worker -osoitteen ja testiparametrien löytäminen onnistui lähdekoodista. Tämän suoritusympäristön verkkoyhteys ei kuitenkaan päästänyt workers.dev-osoitteeseen (selaintyökalu ilmoitti osoitteen saavuttamattomaksi ja suora verkkoyhteys epäonnistui DNS-resoluutioon). Siksi tässä ajossa ei syntynyt uutta HTTP-vastausta eikä uutta live-testitulosta. Tätä ei merkitä proxyn virheeksi: kyse on testausympäristön rajoitteesta.
+
+Nykyisen deployn uudelleentarkistuksen URL:t:
+- Status: https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/status
+- FI–SE1, 24 h 15.1.2024 UTC: https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=FI&to=SE1&periodStart=2024-01-15T00%3A00%3A00Z&periodEnd=2024-01-16T00%3A00%3A00Z
+- FI:n tuotanto samalla aikavälillä: https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/generation-by-type?bzn=FI&periodStart=2024-01-15T00%3A00%3A00Z&periodEnd=2024-01-16T00%3A00%3A00Z
+
+Näitä kutsuja ei ole tässä ajossa suoritettu. URL:t ovat testipyyntöjä, eivät tulostodisteita.
