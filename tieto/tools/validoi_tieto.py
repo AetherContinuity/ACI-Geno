@@ -603,15 +603,15 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                                  "havaintoja", "interpoloituja"), nimi, n, v, "muunnos"):
         mu = {}
     if mu:
-        if not isinstance(mu["menetelma"], str) or not mu["menetelma"].strip() \\
-                or not on_int(mu["havaintoja"]) or mu["havaintoja"] < 0 \\
+        if not isinstance(mu["menetelma"], str) or not mu["menetelma"].strip() \
+                or not on_int(mu["havaintoja"]) or mu["havaintoja"] < 0 \
                 or not on_int(mu["interpoloituja"]) or mu["interpoloituja"] < 0:
             v.lisaa("E-JOHDANNAINEN", nimi, n, "muunnoksen menetelmä tai rivimäärät")
         for kentta, tiiviste in (("raportti_polku", "raportti_sha256"), ("raaka_polku", "raaka_sha256")):
             polku = turvallinen_polku(juuri, mu[kentta])
             if polku is None or not os.path.isfile(polku):
                 v.lisaa("E-JOHDANNAINEN-POLKU", nimi, n, f"{kentta} puuttuu")
-            elif not isinstance(mu[tiiviste], str) or not HEX64.fullmatch(mu[tiiviste]) \\
+            elif not isinstance(mu[tiiviste], str) or not HEX64.fullmatch(mu[tiiviste]) \
                     or sha256_tiedosto(polku) != mu[tiiviste]:
                 v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, f"{tiiviste} ei täsmää")
             elif kentta == "raportti_polku":
@@ -646,7 +646,7 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
             polku = turvallinen_polku(juuri, tul[kentta])
             if polku is None or not os.path.isfile(polku):
                 v.lisaa("E-JOHDANNAINEN-POLKU", nimi, n, f"{kentta} puuttuu")
-            elif not isinstance(tul[tiiviste], str) or not HEX64.fullmatch(tul[tiiviste]) \\
+            elif not isinstance(tul[tiiviste], str) or not HEX64.fullmatch(tul[tiiviste]) \
                     or sha256_tiedosto(polku) != tul[tiiviste]:
                 v.lisaa("E-JOHDANNAINEN-SHA256", nimi, n, f"{tiiviste} ei täsmää")
     return {"johdannainen": True, "tulos": tul if isinstance(tul, dict) else {},
