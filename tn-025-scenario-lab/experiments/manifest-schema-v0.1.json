@@ -17,7 +17,8 @@
     "model",
     "scenario",
     "reference_result",
-    "limitations"
+    "limitations",
+    "demand_calibration"
   ],
   "properties": {
     "schema_version": {
@@ -246,6 +247,44 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "demand_calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heat_annual_mwh",
+        "heat_base_mw",
+        "electricity_annual_mwh",
+        "electricity_temperature_share",
+        "balance_temperature_c",
+        "evidence_note"
+      ],
+      "properties": {
+        "heat_annual_mwh": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heat_base_mw": {
+          "type": "number",
+          "minimum": 0
+        },
+        "electricity_annual_mwh": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "electricity_temperature_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "balance_temperature_c": {
+          "type": "number"
+        },
+        "evidence_note": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }
