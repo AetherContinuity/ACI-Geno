@@ -114,7 +114,7 @@
     "The source PDFs contain chart summaries, not the underlying hourly time series."
   ],
   "next_evidence_step": {
-    "question": "Can the underlying Fingrid open-data series be retrieved for defined periods on both sides of the 2025 market and resolution changes, with each dataset's own definition, unit, interval, timestamp convention and retrieval time preserved?",
+    "question": "Retrieve the actual time-series records for dataset IDs 33, 34, 327, 328, 332, 342, 375 and 376 in explicitly bounded periods, then validate each dataset's coverage and revisions without merging unlike measures.",
     "required_separation": [
       "activated_balancing_energy",
       "procured_capacity",
@@ -126,7 +126,10 @@
       "Raw downloaded data and its checksum are preserved.",
       "Missing intervals and data revisions are reported rather than silently filled.",
       "A later retrieval is stored as a new vintage and does not overwrite this 2024 snapshot.",
-      "Known market-definition and time-resolution transitions are represented as explicit series-version boundaries; unlike series are not concatenated without a documented transformation."
+      "Known market-definition and time-resolution transitions are represented as explicit series-version boundaries; unlike series are not concatenated without a documented transformation.",
+      "Dataset IDs and metadata are checked against Fingrid catalogue pages before retrieval.",
+      "API credentials are supplied only through a local secret or environment variable and are never committed.",
+      "If an API key is unavailable, the retrieval is marked blocked; sample records on catalogue pages are not presented as downloaded historical data."
     ]
   },
   "methodology_and_resolution_changes": [
@@ -140,5 +143,95 @@
       "change": "Fingrid's current open-data catalogue states that some mFRR series changed from hourly to 15-minute resolution from this date; other series retain different resolutions or publication intervals.",
       "scope": "Record resolution and definition separately for each dataset; do not apply this transition indiscriminately to all mFRR series."
     }
-  ]
+  ],
+  "catalogue_mapping": [
+    {
+      "source_id": "FINGRID-ORDERED-UP-ENERGY",
+      "dataset_id": 34,
+      "title": "Tilattu ylössäätöenergia Suomen säätösähkömarkkinoilta",
+      "unit": "MWh/h",
+      "interval": "1 h",
+      "status": "active",
+      "valid_from": "2014-01-01",
+      "role": "Pre-2025 hourly balancing energy; do not assume semantic equivalence with post-2025 activation-power datasets."
+    },
+    {
+      "source_id": "FINGRID-ORDERED-DOWN-ENERGY",
+      "dataset_id": 33,
+      "title": "Tilattu alassäätöenergia Suomen säätösähkömarkkinoilta",
+      "unit": "MWh/h",
+      "interval": "1 h",
+      "status": "ended",
+      "valid_from": "2014-01-01",
+      "role": "Pre-2025 hourly balancing energy; negative sign convention."
+    },
+    {
+      "source_id": "FINGRID-ACTIVATED-MFRR-INSTANTANEOUS",
+      "dataset_id": 342,
+      "title": "Aktivoitu hetkellinen mFRR",
+      "unit": "MW",
+      "interval": "1 min",
+      "status": "active",
+      "valid_from": "2024-05-16",
+      "role": "Instantaneous net power of activated bids; not interchangeable with hourly ordered balancing energy."
+    },
+    {
+      "source_id": "FINGRID-ACTIVATED-MFRR-UP-2025",
+      "dataset_id": 375,
+      "title": "Activated mFRR balancing regulation upward sum",
+      "unit": "MW",
+      "interval": "15 min",
+      "status": "active",
+      "valid_from": "2025-03-04",
+      "role": "Post-market-transition activated upward power; quarter-hour maximum power."
+    },
+    {
+      "source_id": "FINGRID-ACTIVATED-MFRR-DOWN-2025",
+      "dataset_id": 376,
+      "title": "Activated mFRR balancing regulation downward sum",
+      "unit": "MW",
+      "interval": "15 min",
+      "status": "active",
+      "valid_from": "2025-03-04",
+      "role": "Post-market-transition activated downward power; quarter-hour maximum power."
+    },
+    {
+      "source_id": "FINGRID-MFRR-CAPACITY-UP-PROCURED",
+      "dataset_id": 327,
+      "title": "Säätökapasiteetti (mFRR), ylös, tuntimarkkina, toteutunut hankinta",
+      "unit": "MW",
+      "interval": "1 h",
+      "status": "active",
+      "valid_from": "2022-12-01",
+      "role": "Procured upward balancing capacity."
+    },
+    {
+      "source_id": "FINGRID-MFRR-CAPACITY-DOWN-PROCURED",
+      "dataset_id": 328,
+      "title": "Säätökapasiteetti (mFRR), alas, tuntimarkkina, toteutunut hankinta",
+      "unit": "MW/h",
+      "interval": "1 h",
+      "status": "active",
+      "valid_from": "2022-12-01",
+      "role": "Procured downward balancing capacity."
+    },
+    {
+      "source_id": "FINGRID-MFRR-CAPACITY-UP-OFFERS",
+      "dataset_id": 332,
+      "title": "Säätökapasiteetti (mFRR), ylös, tuntimarkkina, tarjoukset",
+      "unit": "MW",
+      "interval": "1 h",
+      "status": "active",
+      "valid_from": "2022-12-01",
+      "role": "Upward capacity offers; not procured capacity and not activated balancing energy."
+    }
+  ],
+  "acquisition_status": {
+    "status": "catalogue_mapped_raw_series_not_yet_downloaded",
+    "reason": "Fingrid REST API requires a registered API key in the x-api-key HTTP header. No API key is available in this execution context. The API key must not be pasted into the repository or ordinary chat.",
+    "api_base": "https://data.fingrid.fi/api",
+    "api_documentation": "https://data.fingrid.fi/en/instructions",
+    "next_action": "Use a user-controlled local environment variable for the API key, then download bounded time windows and preserve raw response, retrieval metadata and SHA-256 checksum. Alternatively use the Fingrid web download form if it permits the required historical export.",
+    "note": "Dataset IDs and metadata above were verified from Fingrid dataset catalogue pages; raw time-series values have not been fetched or independently validated."
+  }
 }
