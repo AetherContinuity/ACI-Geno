@@ -582,7 +582,7 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
         v.lisaa("E-JOHDANNAINEN", nimi, n, "johdannainen vain Actions-ympäristöstä")
     lahde_id = r.get("lahde_haku_id")
     la = r.get("lahde_ajo")
-    if not isinstance(lahde_id, str) or not re.fullmatch(r"actions:\\d+:\\d+", lahde_id):
+    if not isinstance(lahde_id, str) or not re.fullmatch(r"actions:\d+:\d+", lahde_id):
         v.lisaa("E-JOHDANNAINEN", nimi, n, "lahde_haku_id")
     if not tarkista_objekti(la, ("actions_run_id", "actions_run_attempt", "artifact_id",
                                  "artifact_sha256", "ehdokas_sha256"), nimi, n, v, "lahde_ajo"):
