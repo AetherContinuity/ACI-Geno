@@ -141,7 +141,8 @@
       "raaka_polku": "repojuuren suhteellinen polku",
       "raaka_sha256": "64 heksaa",
       "havaintoja": "kokonaisluku",
-      "interpoloituja": "kokonaisluku"
+      "interpoloituja": "kokonaisluku",
+      "raportti_sha256": "64 heksaa"
     },
     "tuonti": {
       "actions_run_id": "merkkijono",
