@@ -1,0 +1,59 @@
+name: tieto-fmi-savilahti
+on:
+  workflow_dispatch:
+    inputs:
+      alku: {description: "YYYY-MM-DD, ensimmäisessä ajossa 2024-01-01", required: true, default: "2024-01-01"}
+      loppu: {description: "YYYY-MM-DD, puoliavoin loppu; ensimmäisessä ajossa 2025-01-01", required: true, default: "2025-01-01"}
+      aineisto_id: {description: "syötteen tunniste", required: true, default: "kuopio-savilahti-fmi-2024"}
+      pr: {description: "PR-viite, jos tiedossa", required: false, default: ""}
+permissions:
+  contents: read
+concurrency:
+  group: tieto-fmi-savilahti
+  cancel-in-progress: false
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Synteettiset parseritestit
+        run: python3 -m unittest discover -s tieto/tests -p 'test_fmi_savilahti.py' -v
+      - name: Hae FMI-havainnot
+        id: fmi
+        continue-on-error: true
+        env:
+          ALKU: ${{ inputs.alku }}
+          LOPPU: ${{ inputs.loppu }}
+          AID: ${{ inputs.aineisto_id }}
+          PRV: ${{ inputs.pr }}
+        run: |
+          set -- --alku "$ALKU" --loppu "$LOPPU" --aineisto-id "$AID"
+          if [ -n "$PRV" ]; then set -- "$@" --pr "$PRV"; fi
+          python3 -u tieto/tools/fmi_savilahti.py "$@"
+      - name: Validoi ehdokas
+        if: always()
+        run: python3 tieto/tools/validoi_tieto.py --repo-juuri . --vaihe actions-ehdokas
+      - name: Kokoa tarkastettava artefakti
+        if: always()
+        env:
+          AID: ${{ inputs.aineisto_id }}
+        run: |
+          mkdir -p tuotos/tieto/loki tuotos/tieto/syotteet tuotos/fmi-diagnostiikka
+          [ ! -f tieto/loki/haut.jsonl ] || cp tieto/loki/haut.jsonl tuotos/tieto/loki/
+          for f in "tieto/syotteet/$AID.csv" "tieto/syotteet/$AID.json"; do [ ! -f "$f" ] || cp "$f" tuotos/tieto/syotteet/; done
+          [ ! -d fmi-diagnostiikka ] || cp -R fmi-diagnostiikka/. tuotos/fmi-diagnostiikka/
+          find tuotos -maxdepth 5 -type f -print
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fmi-savilahti-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tuotos/
+          retention-days: 30
+      - name: Hylkää keskeneräinen tai puutteellinen haku
+        if: always() && steps.fmi.outcome != 'success'
+        run: |
+          echo "FMI-haku ei tuottanut hyväksyttyä aukotonta kalibrointisarjaa. Tarkasta artefaktin raportti." >&2
+          exit 1
