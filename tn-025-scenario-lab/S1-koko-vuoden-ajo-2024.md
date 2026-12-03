@@ -157,3 +157,33 @@ Kaikissa skenaarioissa suurin yksittäinen tuntivaje oli 24,735 MWth.
 Nämä ovat vain vuoden 2024 kysynnän ja mallin oletusten mukaisia tuloksia. Ne eivät todista todellisen varaston latausmahdollisuuksia.
 
 **CI-todennus:** GitHub Actions [#47102000787](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47102000787) onnistui. Mallin 68 testiä ja tieto/FMI-validoinnin 78 testiä läpäisivät; FMI-aineistossa oli 8 784 havaintoa ja 0 puuttuvaa tuntia.
+
+
+## 10. Varaston latausikkunan ajoituksen herkkyys
+
+**Koodimuutos:** `malli/s1_annual.py` lisää parametrin `storage_charge_allowed_hours_local`. Latausikkuna tulkitaan Kuopion paikallisessa ajassa (`Europe/Helsinki`), joten kesä- ja talviajan siirtymät huomioidaan aikavyöhykesäännöillä. Purkamista ei rajata samalla ikkunalla: varasto voi purkautua aina, kun lämpötase sitä tarvitsee.
+
+**Kokeen rajaus:** Haapaniemen tarjontaraja 300 MWth, lämpökeskusten hypoteettinen saatavuusraja 50 MWth, varaston alkutila 0 MWh, energiaraja 800 MWh ja lataus-/purkutehon nimellisraja 85 MWth. Vain latauksen kellonaikaikkuna vaihtuu. Kaikki ikkunat ovat synteettisiä [A]-oletuksia, eivät Kuopion Energian käyttöaikoja tai todellisia ohjausrajoitteita.
+
+- **Yöikkuna:** lataus sallittu klo 00–06 paikallista aikaa.
+- **Päiväikkuna:** lataus sallittu klo 10–16 paikallista aikaa.
+- Vertailukohta: aiempi vapaa ylijäämälataus ilman kellonaikarajausta.
+
+**CI:** GitHub Actions [#47103373512](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47103373512), onnistui. Ajo suoritti 68 mallin testiä ja 78 tieto/FMI-validoinnin testiä. FMI-sarjassa oli 8 784 havaintoa ja 0 puuttuvaa tuntia.
+
+| Latausskenaario | Lataus | Purku | Lataustunnit | Vajelämpö | Vajetunnit | Suurin tuntivaje |
+|---|---:|---:|---:|---:|---:|---:|
+| Vapaa ylijäämälataus | 1 103,189 MWh | 303,189 MWh | 38 h | 341,362 MWh | 19 h | 24,735 MW |
+| Yö 00–06 | 859,694 MWh | 59,694 MWh | 15 h | 584,857 MWh | 41 h | 24,735 MW |
+| Päivä 10–16 | 887,000 MWh | 87,000 MWh | 21 h | 557,552 MWh | 36 h | 24,735 MW |
+
+Molemmat ikkunaskenaariot saavuttivat mallissa 800 MWh:n suurimman ja lopullisen varaustilan. Tämä ei tarkoita, että latausikkuna olisi ollut riittävä: vuosittainen ladattu energia ja varaston purku ajoittuivat eri tavoin suhteessa lämpövajeisiin. Rajoitetut ikkunat kasvattivat lämpövajeen määrää vapaaseen lataukseen verrattuna:
+
+- Yöikkuna: lämpövaje kasvoi 243,495 MWh ja vajetunteja tuli 22 lisää.
+- Päiväikkuna: lämpövaje kasvoi 216,190 MWh ja vajetunteja tuli 17 lisää.
+
+Päiväikkuna toimi tässä aineistossa yöikkunaa paremmin, mutta ero ei ole näyttö minkään todellisen latausstrategian paremmuudesta. Kokeen tulos riippuu valituista keinotekoisista aikaikkunoista, vuoden 2024 lämpötilapohjaisesta kysyntäprofiilista, 50 MWth:n lämpökeskusrajasta ja muista edellä kuvatuista yksinkertaistuksista.
+
+### Johtopäätös ja seuraava falsifiointi
+
+Koe osoittaa, ettei vuosittainen latausenergia tai latauksen nimellisteho yksin kuvaa varaston hyötyä. **Latauksen ajallinen sijoittuminen suhteessa myöhempiin vajetunteihin ratkaisee tässä mallissa olennaisesti.** Seuraava teknisesti perusteltu askel on tarkastella latausmahdollisuutta lähde- ja järjestelmärajoitteiden kautta: Haapaniemen lämpöylijäämän on oltava samanaikaisesti fyysisesti tuotettavissa, siirrettävissä ja varastoon hyväksyttävissä. Nykyinen malli ei vielä todista näistä mitään.
