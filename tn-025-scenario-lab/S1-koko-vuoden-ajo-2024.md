@@ -104,3 +104,23 @@ Varaston lataus ja purku olivat herkkyysajoissa 0 MWh, koska lataus oli rajattu 
 ### Tulkinnan raja
 
 Tulos kertoo, kuinka paljon mallin lämpökeskuskuorma kasvaa, kun Haapaniemen oletettua tarjontarajaa alennetaan. Se ei vielä kerro, riittävätkö lämpökeskukset todellisessa häiriö- tai pakkastilanteessa. Seuraava erottelukykyä parantava koe edellyttää erillistä, eksplisiittisesti hypoteettista lämpökeskusten käytettävissä olevan tehon rajoitusta tai yksikkökohtaista saatavuustietoa. Niitä ei ole tässä kokeessa oletettu.
+
+
+## 8. Lämpökeskusten samanaikaisen käytettävyyden herkkyys
+
+**Ajo:** https://github.com/AetherContinuity/ACI-Geno/actions/runs/47101230924  
+**Menettely:** Haapaniemen tarjontaraja pidettiin 300 MWth:ssa. Lämpökeskusten yhteenlaskettua tarjontaa rajoitettiin skenaarioissa 100, 75 ja 50 MWth. Varaston ylijäämälataus Haapaniemestä sallittiin, ja varaustila siirrettiin tuntien välillä. Lämpökeskusten rajat ovat hypoteettisia samanaikaisen käytettävyyden rajoja, eivät yksikkökohtaisia saatavuustietoja.
+
+| Lämpökeskusten skenaarioraja | Lämpökeskusten energia | Huipputeho | Varaston lataus | Varaston purku | Lämpövaje | Vajeen tunnit | Suurin tuntivaje |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100 MWth | 7 179 MWh | 74,735 MW | 800 MWh | 0 MWh | 0 MWh | 0 h | 0 MW |
+| 75 MWth | 7 179 MWh | 74,735 MW | 800 MWh | 0 MWh | 0 MWh | 0 h | 0 MW |
+| 50 MWth | 6 535 MWh | 50,000 MW | 1 103 MWh | 303 MWh | 341 MWh | 19 h | 24,735 MW |
+
+100 ja 75 MWth rajoissa tulos on sama kuin perusajossa, koska vuoden 2024 suurin mallinnettu lämpökeskustarve on 74,735 MW. 50 MWth rajalla tarjontaa ei enää riitä kaikilla tunneilla. Varasto lataa vuoden aikana 1 103 MWh ja purkaa 303 MWh; varaustila käy 800 MWh:ssa. Tästä huolimatta 19 tunnille jää yhteensä 341 MWh kattamatonta lämpöä. Suurin tuntikohtainen vaje on 24,735 MW.
+
+Tämä koe osoittaa mallissa olennaisen kynnyksen: 75 MWth:n hypoteettinen käytettävissä oleva lämpökeskuskapasiteetti riittää vuoden 2024 kysyntäprofiiliin Haapaniemen 300 MWth-oletuksen rinnalla, mutta 50 MWth ei riitä edes idealisoidun varaston lataus/purkauslogiikan kanssa.
+
+### Tulkinnan raja
+
+Varaston lataus perustuu oletukseen, että Haapaniemen käyttämätön tarjonta voidaan ohjata varastoon kaikilla mallin sallimilla tunneilla. Nollan seisontahäviö, 800 MWh kapasiteetti ja 85 MW lataus-/purkuteho ovat mallin nykyiset yksinkertaistukset / lähdearvot, eivät tämän kokeen yhteydessä varmennettuja operaattorin käyttöarvoja. Kokeessa ei ole yksikkökohtaisia seisokkeja, polttoainevarmuutta, käynnistys- ja rampitusrajoja, CHP:n sähkön ja lämmön yhteistuotannon käyttöaluetta eikä verkon hydraulisia rajoja. Tulos on oppimisalustan herkkyyskoe, ei käyttövarmuustodiste.
