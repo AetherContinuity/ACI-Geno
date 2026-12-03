@@ -1,12 +1,26 @@
 name: tn025-testit
-# TN-025-laboratorion yksikkötestit. Tuloste ajon yhteenvetoon ja lokiin; tarkastaja liittää sen pyyntöönsä.
+# TN-025-laboratorion yksikkötestit ja toistettavat raporttitarkistukset.
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["tn-025-scenario-lab/malli/**", "tn-025-scenario-lab/experiments/**", "tn-025-scenario-lab/learning/**", "tieto/**"]
+    paths:
+      - ".github/workflows/tn025-testit.yml"
+      - ".github/workflows/tn025-testit.yml"
+      - ".github/workflows/tn025-testit.yml"
+      - "tn-025-scenario-lab/malli/**"
+      - "tn-025-scenario-lab/experiments/**"
+      - "tn-025-scenario-lab/learning/**"
+      - "tn-025-scenario-lab/learning-platform/**"
+      - "tieto/**"
   push:
     branches: [main]
-    paths: ["tn-025-scenario-lab/malli/**", "tn-025-scenario-lab/experiments/**", "tn-025-scenario-lab/learning/**", "tieto/**"]
+    paths:
+      - ".github/workflows/tn025-testit.yml"
+      - "tn-025-scenario-lab/malli/**"
+      - "tn-025-scenario-lab/experiments/**"
+      - "tn-025-scenario-lab/learning/**"
+      - "tn-025-scenario-lab/learning-platform/**"
+      - "tieto/**"
 permissions:
   contents: read
 jobs:
@@ -15,7 +29,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: unittest
+      - name: Proxy report synthetic tests
+        working-directory: tn-025-scenario-lab/learning-platform/tools
+        run: |
+          python3 --version
+          set -o pipefail
+          python3 -m unittest -v test_proxy_test_report.py 2>&1 | tee /tmp/proxy-tests.txt
+      - name: Install JSON Schema validator
+        run: python3 -m pip install 'jsonschema>=4.22,<5'
+      - name: Generate and validate synthetic proxy report
+        run: python3 tn-025-scenario-lab/learning-platform/tools/validate_proxy_report_schema.py
+      - name: Existing TN-025 unit tests
         working-directory: tn-025-scenario-lab/malli
         run: |
           python3 --version
@@ -34,7 +58,9 @@ jobs:
           path: |
             artifacts/TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE.json
             artifacts/TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE.json
+            artifacts/proxy-test-report.synthetic.json
           if-no-files-found: error
       - if: always()
         run: |
-          { echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### Proxy report tests'; echo '```'; cat /tmp/proxy-tests.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### TN-025 unit tests'; echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
