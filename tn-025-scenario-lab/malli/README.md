@@ -89,4 +89,4 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - `run_annual_s1(..., storage_charge_power_mwth=...)` rajaa erikseen varaston vastaanottaman lataustehon. Se on varastopuolen hypoteettinen [A]-oletus.
 - Integraatiotesti ajaa 4 × 3 herkkyysmatriisin: lähdepuolen ylijäämärajat 0/25/50/85 MWth ja varaston vastaanottotehorajat 25/50/85 MWth. Lämpökeskusten saatavuus pidetään samassa 50 MWth:n hypoteettisessa skenaariossa.
 - Rajat ovat keinotekoisia falsifiointiparametreja, eivät mitattuja Haapaniemen tuotantoylijäämiä tai varaston todellisia latausrajoja.
-- Tulokset raportoidaan vuoden 2024 tuntiajoraportin luvussa 11 CI-ajon jälkeen.
+- Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 11. CI-ajo [#47104972940](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47104972940) onnistui (68 mallin testiä, 78 tieto/FMI-testiä). 0 MWth lähdeylijäämällä lataus jäi nollaan; 25 MWth lähderaja teki varaston 25–85 MWth vastaanottotehosta tuloksen kannalta sitomattoman; 50 MWth lähderajalla vastaanottotehon nosto 25:stä 50 MWth:iin paransi tulosta hieman.
