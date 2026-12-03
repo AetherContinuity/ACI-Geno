@@ -1,4 +1,4 @@
-# Tietomoduuli — rajapinta v0.1
+# Tietomoduuli — rajapinta v0.1.1
 
 **Tila:** normatiivinen rakennussopimus kierrokselle 3.  
 **Rakentaja:** Claude. **Tarkastaja:** ChatGPT. **Valvoja:** Marko.  
@@ -51,7 +51,7 @@ Jos hakutulos ja rekisteri ovat ristiriidassa, kumpaakaan ei muuteta automaattis
 
 ## 2. Tiedostorakenne
 
-Polut ovat suhteessa `tn-025-scenario-lab`-repon juureen. Olemassa olevaa `tieto/LAHTOAINEISTO.md`:tä ei kirjoiteta oppaaksi eikä hakulokiksi.
+Polut ovat suhteessa ACI-Geno-repon juureen. `tn-025-scenario-lab` on ACI-Genon alihakemisto, eikä sitä käsitellä omana repojuurenaan. `tieto/LAHTOAINEISTO.md` ja muut tässä kohdassa luetellut moduulitiedostot sijaitsevat ACI-Genon juuren alla. Validointityökalun `--repo-juuri` ja Actions-workflow’n työjuuri osoittavat tähän juureen. Olemassa olevaa `tieto/LAHTOAINEISTO.md`:tä ei kirjoiteta oppaaksi eikä hakulokiksi.
 
 ```text
 tieto/
@@ -119,15 +119,17 @@ Mallin käyttöön ottaminen on myöhempi, erikseen katselmoitava muutos, jossa 
 
 Workflow’n on:
 
-- ottanut haun alku ja loppu parametreina; kalibrointivuotta ei saa arvata;
-- tarkistanut ennen verkkokutsua, että jakso on enintään 400 vuorokautta;
+- ottanut haun `alku`- ja `loppu`-parametrit muodossa `YYYY-MM-DD`; ne tarkoittavat puoliavointa dataväliä `[alku,loppu)`, jonka loppupäivä ei sisälly hakuun. Kalibrointivuotta ei saa arvata;
+- muodostanut proxypyynnön niin, että `start=alku` ja `end=loppu−1 vrk`. Molemmat proxyparametrit ovat päivämääriä `YYYY-MM-DD`, ja proxyn `end` on sisältyvä;
+- tarkistanut ennen verkkokutsua, että `(loppu−alku).days` on välillä 1–400. Tämä vastaa proxyn päivämääräparametreista laskettua sisältyvää päivämäärää `end−start+1`;
 - estänyt saman workflow’n rinnakkaiset ajot GitHub Actions `concurrency`-ryhmällä;
 - käyttänyt vain Pythonin vakiokirjastoa haussa ja normalisoinnissa;
 - pitänyt API-vastauksen raakarungon poissa Actions-lokin tulosteista;
 - pysähtyneet virheeseen, jos odotettu aikaleima- tai lämpötilarakenne puuttuu;
 - olla täyttämättä aukkoja interpoloimalla;
 - tuottanut lokin, manifestin ja datan vain samana kokonaisuutena;
-- ajanut validoinnin ennen artefaktin muodostamista.
+- ajanut §8.1:n `actions-ehdokas`-vaiheen validoinnin ennen artefaktin muodostamista. Ehdokasvalidointi ei ole kanonisen lokin hyväksyntä;
+- kirjannut ajon yhteenvetoon CSV:n, manifestin ja ehdokasrivin SHA-256-tiivisteet (valvojan ehto 1, §4.5).
 
 Raakavastauksen kenttänimiä ei määrätä tässä sopimuksessa, koska niitä ei ole annettu. Rakentaja saa toteuttaa jäsennimen todellisen vastauksen perusteella, mutta sen on hylättävä tuntematon rakenne äänekkäästi. Synteettinen testivastaus ei ole todiste oikean rajapinnan rakenteesta.
 
@@ -151,7 +153,7 @@ Manifestin pakolliset kentät:
 | Kenttä | Tyyppi | Vaatimus |
 |---|---|---|
 | `skeema` | merkkijono | vakio `tn025-syote/1` |
-| `aineisto_id` | merkkijono | yksikäsitteinen; vastaa tiedostonimeä |
+| `aineisto_id` | merkkijono | Koko merkkijonon on täsmättävä muotoon `^[a-z0-9][a-z0-9_-]{0,63}$`; pituus on 1–64 merkkiä. Tunniste on yksikäsitteinen ja vastaa tiedostonimeä. |
 | `haku_id` | merkkijono | löytyy hakulokista |
 | `data` | merkkijono tai `null` | suhteellinen tiedostonimi; ei absoluuttista polkua eikä `..`:tä |
 | `sha256` | 64 heksamerkkiä tai `null` | pakollinen, jos `data` ei ole `null` |
@@ -164,7 +166,11 @@ Manifestin pakolliset kentät:
 | `kattavuus` | enum | `jatkuva-vali` tai `kalibrointivuosi` |
 | `provenienssi` | objekti | alla määritellyt kentät |
 | `rekisteri_viite` | merkkijono | viittaus olemassa olevaan rekisteriin, ei sen kopio |
-| `julkaisu` | objekti | julkaisuluokka, lähdeviite ja lisenssi-/käyttöoikeusselvitys |
+| `julkaisu` | objekti | Pakolliset kentät `luokka`, `lahdeviite` ja `lisenssi` alla kuvatulla tavalla. |
+
+Kerääjä tarkistaa tunnisteen ennen verkkopyyntöä. Jos joko `tieto/syotteet/<aineisto_id>.csv` tai `tieto/syotteet/<aineisto_id>.json` on jo olemassa, kerääjä pysähtyy tekemättä verkkopyyntöä eikä muuta kumpaakaan tiedostoa.
+
+`julkaisu.luokka` on jokin arvoista `julkinen`, `kooste` tai `ei-julkaistu`. `lahdeviite` on ei-tyhjä lähdeviite ja `lisenssi` ei-tyhjä lisenssi-/käyttöoikeusselvitys; pelkkä välilyöntien tai muun tyhjän merkkijonon kaltainen sisältö ei kelpaa. Jos `data` ei ole `null`, `luokka` ei saa olla `ei-julkaistu`. Ei-julkaistun aineiston selvitys voi kuvata lähteen ja sen, miksi julkaisua ei tehdä. Validaattori tarkistaa vain rakenteen ja ei-tyhjiyden, ei lisenssin, lähdeviitteen tai julkaisuoikeuden oikeellisuutta.
 
 `provenienssi` sisältää vähintään:
 
@@ -223,6 +229,21 @@ Lokiin ei kirjoiteta vastausriviä, vastausotosta, raaka-URL:ia salaisuuksineen,
 
 Totuusarvo `true` on ihmisen vakuutus. Validaattori ei voi todistaa, että runko todella luettiin tai että lisenssi todella tarkistettiin.
 
+Julkisella Actions-**ehdokasrivillä** saa olla seuraava odottava ihmistarkastus:
+
+```json
+{
+  "tarkistaja": null,
+  "aika_utc": null,
+  "runko_ja_ansat": null,
+  "julkaisu_ja_salaisuus": null
+}
+```
+
+Tämä ei ole ihmistarkastus eikä ihmisen vakuutus. Automaattista rungon tai parserin tulosta ei kirjoiteta näihin kenttiin. Odottava tila hyväksytään vain §8.1:n `actions-ehdokas`-vaiheessa ja vain riville, jolla `laji=julkinen-haku` ja `ymparisto=actions`. Oletusvaiheen validointi hylkää sen. Myös osittain täytetty odottava tila hylätään. UMM-tapahtumalla ei ole julkista ehdokasartefaktia eikä tämä poikkeus koske sitä.
+
+PR:ssä tuotoksen nähnyt ihminen täyttää lopulliset kentät. `tarkistaja` on todellisen tarkastajan julkinen alias ja `aika_utc` tarkastuksen päättymisaika, ei Actions-ajon päättymisaika. Onnistuneessa haussa `runko_ja_ansat=true` ja aina `julkaisu_ja_salaisuus=true` vasta, kun ihminen on tehnyt kyseiset tarkastukset. Jos tarkastus ei mene läpi, ehdokasta ei yhdistetä kanoniseen lokiin. Tyhjä (`null`) tarkastuskenttä tarkoittaa tarkastamatonta aineistoa, ei hyväksyntää (valvojan ehto 4).
+
 ### 4.3 `julkinen-haku`-rivin lisäkentät
 
 Kaikki seuraavat ovat pakollisia, vaikka arvo olisi `null`:
@@ -237,10 +258,10 @@ Kaikki seuraavat ovat pakollisia, vaikka arvo olisi `null`:
 | `raskas` | Totuusarvo. Luokittelu on ihmisen päätös, koska lähtöaineisto ei anna yleistä volyymikynnystä. |
 | `valmis_haku` | `{ "tarkistettu": true, "viitteet": [string], "perustelu": string }`. Viitteet voivat olla tyhjä vain, jos perustelu kertoo miksi valmista tulosta ei ole. |
 | `uudelleenhaku` | `null` tai `{ "edellinen_haku_id": string, "syy": string }`. |
-| `tulos` | `{ "tyyppi": "repo-polku"\|"actions-ajo"\|"ei-julkaistu", "paikannin": string\|null, "sha256": string\|null }`. |
+| `tulos` | `{ "tyyppi": "repo-polku"\|"actions-ajo"\|"ei-julkaistu", "paikannin": string\|null, "sha256": string\|null, "manifesti_sha256": string\|null }`. `manifesti_sha256` on syötemanifestin tiiviste, kun tulos on manifestin osoittama syöte (valvojan ehto 1); muuten `null`. |
 | `opas_viite` | Muotoa `PROXYOPAS.md#<ankkuri>@<tarkistusviite>`. Viite voi olla commit, PR tai muu tarkastettavissa oleva versio. |
 | `kuivaharjoitus` | Totuusarvo. Diagnoosi kirjataan myös tällä merkinnällä. |
-| `ajotodiste` | `{ "actions_run_id": string\|null, "actions_run_attempt": integer\|null, "pr": string\|null }`. |
+| `ajotodiste` | `{ "actions_run_id": string\|null, "actions_run_attempt": integer\|null, "pr": string\|null, "ehdokas_sha256": string\|null }`. `ehdokas_sha256` on Actions-rivillä pakollinen: SHA-256 rivin kanonisesta JSON-esityksestä (avaimet järjestettynä, erottimet `,` ja `:`, UTF-8) ilman kenttiä `ihmistarkastus`, `ajotodiste.pr` ja `ajotodiste.ehdokas_sha256`. Työtilarivillä `null`. |
 
 Yritysobjekti:
 
@@ -261,7 +282,8 @@ Ristiinsäännöt:
 2. `tila=ok` edellyttää, että viimeinen yritys on HTTP 2xx ja `runko=ok`.
 3. `runko=lahde_virhe` tai `runko=epailyttava` ei voi johtaa `tila=ok`-tilaan ilman myöhempää onnistunutta yritystä.
 4. HTTP 200 ei yksin osoita onnistumista.
-5. `tulos.tyyppi=repo-polku` edellyttää polun ja SHA-256-tiivisteen olemassaoloa. Validaattori tarkistaa ne julkiselle tiedostolle.
+5. `tulos.tyyppi=repo-polku` tarkoittaa samaan PR:ään ja lopullisesti repoon tulevaa repasuhteista tiedostoa. Se edellyttää ei-tyhjän polun ja SHA-256-tiivisteen. Validaattori tarkistaa tiedoston ja tiivisteen sekä ehdokas- että lopullisessa vaiheessa: ehdokasvaiheessa ne löytyvät ajon työtilasta, lopullisessa vaiheessa validoidusta PR-/repopuusta. Ehdokasrivi ei ole väite, että tiedosto olisi jo yhdistetty kanoniseen repoon. Jos tulos jää vain Actions-ajoon tai sen artefaktiin eikä sitä toimiteta repo-tiedostona, tyyppi on `actions-ajo`. Tyyppiä `actions-ajo` ei saa käyttää ohittamaan manifestin osoittaman repo-tiedoston polku- tai tiivistetarkistusta.
+10. Actions-rivin `ajotodiste.ehdokas_sha256` lasketaan uudelleen ja sen on täsmättävä (valvojan ehto 2). Näin PR:ssä havaitaan muutos mihin tahansa muuhun kenttään kuin ihmistarkastukseen ja PR-viitteeseen. Tiiviste kirjataan myös Actions-ajon yhteenvetoon, jotta rivin ja tiivisteen yhtäaikainen muokkaus näkyy vertailussa ajon tallenteeseen.
 6. `tulos.tyyppi=ei-julkaistu` edellyttää, että sekä `paikannin` että `sha256` ovat `null`.
 7. Actions-ympäristössä run ID ja attempt ovat pakollisia. Työtilassa ne ovat `null`.
 8. Kuivaharjoituksella ja diagnoosilla on oltava PR-viite. Actions-kuivaharjoituksella on lisäksi ajanumero ja attempt.
@@ -286,16 +308,25 @@ Työkalua ei voida pakottaa havaitsemaan sellaista työtilahakua, jota tekijä e
 
 Julkinen Actions-haku:
 
-1. muodostaa saman JSONL-skeeman mukaisen rivin;
+1. muodostaa saman JSONL-skeeman mukaisen **ehdokasrivin**;
 2. käyttää `haku_id`:na muotoa `actions:<run_id>:<run_attempt>`;
-3. kirjoittaa lokin ja mahdollisen syötteen ajon työtilaan;
-4. validoi ne;
-5. lataa vain julkisen haun validoidut tuotokset yhdeksi artefaktiksi;
-6. liittää artefaktin sisällön muuttamattomana PR:ään. Vasta PR:iin yhdistetty `haut.jsonl` on kanoninen loki.
+3. kirjoittaa ehdokaslokin ja mahdollisen syötteen ajon työtilaan;
+4. merkitsee ihmistarkastuksen §4.2:n odottavaan tilaan eikä anna ihmisen puolesta vakuutuksia;
+5. käyttää PR:ään tulevalle tiedostolle jo ajossa lopullista `repo-polku`-paikanninta ja SHA-256-tiivistettä, kirjaa manifestin tiivisteen kenttään `tulos.manifesti_sha256` ja rivin tiivisteen kenttään `ajotodiste.ehdokas_sha256`;
+6. ajaa `--vaihe actions-ehdokas` -validoinnin ennen artefaktin muodostamista;
+7. kirjaa CSV:n, manifestin ja ehdokasrivin tiivisteet ajon yhteenvetoon;
+8. lataa vain julkisen haun validoidut ja turvalliset ehdokastuotokset yhdeksi artefaktiksi;
+9. toimittaa artefaktin sisällön PR:ään ilman automaattista push-oikeutta tai PR-bottia.
 
-Myös epäonnistuneen haun turvallinen lokirivi on säilytettävä. Pelkkä Actions-ajonumero ei korvaa kanonista lokia.
+PR:ssä CSV- ja manifestitiedostot säilytetään tavu-identtisinä. Ehdokkaaksi muodostetusta uudesta lokirivistä saa täydentää vain `ihmistarkastus`-objektin §4.2:n mukaisesti ja `ajotodiste.pr`-kentän viittaamaan tarkastus-PR:ään. Muita koneen tuottamia arvoja ei muuteta samalla perusteella. Jos dataa, manifestia, pyyntöä, tulospolkua tai tiivistettä on muutettava, ehdokasta ei esitetä muuttumattomana ajon tuotoksena; tarvitaan uusi ajo tai erikseen perusteltu korjaus-PR.
 
-Tämä menettely ei väitä, että GitHub-artefaktit olisivat pysyvä tai täydellinen auditointivarasto. Se myös rajaa sopimuksen yhden kierroksen toteutukseksi ilman automaattista PR-bottia.
+Valvojan hyväksymisehdot (3.12.2026): (1) CSV:n ja manifestin alkuperäiset SHA-256-tiivisteet kirjataan ehdokasriviin ennen PR-vientiä; (2) validaattori hyväksyy PR-vaiheessa vain sallitut ihmistarkastuskentät ja PR-viitteen muutoksen, kaikki muut ehdokasrivin muutokset hylätään (`ehdokas_sha256`); (3) CSV:n ja manifestin PR:ssä olevat tiivisteet täsmäävät ehdokaslokin tiivisteisiin; (4) ihmistarkastuksen tekijä, aika, tulos ja PR-viite täytetään vasta ihmisen tekemän tarkastuksen jälkeen, eikä tyhjä arvo tarkoita hyväksyntää.
+
+Lopullisessa Actions-rivissä `ajotodiste.pr` on ei-tyhjä viite PR:ään, jossa ihmistarkastus tehtiin. Ennen yhdistämistä koko PR-puu on validoitava oletusvaiheessa. Vasta PR:iin yhdistetty `haut.jsonl` on kanoninen loki. Repossa oleva validaattori ei lataa artefaktia vertailua varten; vertailu ajon yhteenvedon tiivisteisiin on PR-tarkastajan menettelyllinen vastuu.
+
+Myös epäonnistuneen haun turvallinen ehdokaslokirivi on säilytettävä ja viimeisteltävä samalla menettelyllä. Pelkkä Actions-ajonumero ei korvaa kanonista lokia.
+
+Tämä menettely ei väitä, että GitHub-artefaktit olisivat pysyvä tai täydellinen auditointivarasto.
 
 ### 4.6 Nord Pool UMM ja off-record
 
@@ -346,8 +377,8 @@ Säännöt koskevat vain lokiin kirjattuja hakuja. Validaattori ei voi todistaa,
 | S-07 | Fingrid-kutsut ovat peräkkäisiä eikä niitä pommiteta. | S-03 lisäksi seuraavan Fingrid-haun alun on oltava vähintään 1,8 s edellisen lopun jälkeen. |
 | S-08 | Fingrid-virheen jälkeen käytetään backoffia eikä loputonta uudelleenyritystä. | Enintään kolme yritystä. Virheyrityksen lopusta seuraavaan alkuun vähintään 6 s; ohjeistettu kohdeväli oppaaseen on 6–8 s. |
 | S-09 | HTTP 200 + `Fingrid returned 429` on virhe. | `runko=lahde_virhe`, `virhe_luokka=fingrid-429`; tällainen yritys ei voi olla onnistunut. |
-| S-10 | DS 105:ää ei hyväksytä spot-hinnan lähteeksi. | Onnistunut julkinen haku, jonka `ds=105` ja tarkoitus on hintasarja, hylätään. Oppaaseen ohjataan ENTSO-E-day-ahead-hakuun. |
-| S-11 | ERA5-haun ikkuna on enintään 400 vrk. | Aikaleimoista laskettu kesto yli 400 vuorokautta hylätään ennen hakua ja lokin validoinnissa. |
+| S-10 | DS 105:ää ei hyväksytä spot-hinnan lähteeksi. [A] Moduuli hylkää konservatiivisesti jokaisen onnistuneen julkisen Fingrid-haun, jonka `ds=105`, riippumatta vapaasta tarkoitustekstistä. | `tila=ok` ja pyynnön `ds=105` johtavat virheeseen `E-FINGRID-DS105`. `tarkoitus`-kenttää ei tulkita koneellisesti hintasarjan tunnistamiseksi. Epäonnistuneen haun muutoin kelvollinen lokirivi sallitaan. Oppaaseen ohjataan ENTSO-E-day-ahead-hakuun. |
+| S-11 | ERA5-haun data-ikkuna on enintään 400 vrk. | Reitin `/era5/hourly` `start`- ja `end`-parametrit ovat päivämääriä `YYYY-MM-DD`, ja `end` on sisältyvä. Lasketaan `D=end−start+1`; `D<1` tai `D>400` hylätään ennen hakua ja lokin validoinnissa. Tasan 400 päivää hyväksytään. ERA5-manifestin puoliavoimesta välistä lasketaan lisäksi `loppu_utc−alku_utc`, ja yli 400 vuorokauden kesto hylätään. Lokirivin verkkohaun `alku_utc` ja `loppu_utc` eivät ole tämä data-ikkuna. |
 | S-12 | VTV:n haku on kevytä ja samaa tulosta uudelleenkäytetään 30 vrk. | `aci-avoimuus-proxy`-rivi ei saa olla `raskas=true`. Sama onnistunut pyyntö alle 30 vrk:n sisällä edellisestä on virhe, vaikka siihen liittyisi uudelleenhaun perustelu. |
 | S-13 | VTV:n 403 tai 429 tarkoittaa lopetusta. | Kyseisen yrityksen jälkeen samassa lokirivissä ei saa olla uutta yritystä. Jälkikäteen ei voida todistaa, ettei tekijä aloittanut erillistä kirjaa matonta hakua. |
 | S-14 | Yksi hakija tekee raskaan haun, muut käyttävät tulosta. | S-03 havaitsee lokitettujen hakujen päällekkäisyyden. Actions `concurrency` estää vain saman workflow’n omat rinnakkaisuudet. |
@@ -430,6 +461,16 @@ python3 tieto/tools/validoi_tieto.py \
 ```
 
 Jos `--loki` tai `--syotteet` jätetään pois, käytetään §2:n kanonisia polkuja.
+
+```bash
+python3 tieto/tools/validoi_tieto.py \
+  --repo-juuri <polku> \
+  --vaihe actions-ehdokas
+```
+
+`--vaihe` saa arvot `lopullinen` ja `actions-ehdokas`; oletus on `lopullinen`. Oletusvaihetta käytetään työtilan, PR:n ja kanonisen repon validointiin. `actions-ehdokas` hyväksyy ainoastaan §4.2:n kuvaaman julkisen Actions-rivin odottavan ihmistarkastuksen ja sallii `ajotodiste.pr`:n olla vielä `null`. Kaikki muut tarkistukset, mukaan lukien `repo-polku`-tiedoston olemassaolo, polun rajaus, SHA-256, manifestilinkit ja `ehdokas_sha256`, suoritetaan myös ehdokasvaiheessa. Ehdokasvaiheen paluuarvo 0 ei oikeuta yhdistämään riviä kanoniseen lokiin.
+
+Jos manifestin `data` ei ole `null`, sen `haku_id`:n osoittaman lokirivin `tulos.tyyppi` on `repo-polku`, `tulos.paikannin` vastaa tiedostoa `tieto/syotteet/<data>`, `tulos.sha256` on sama kuin manifestin `sha256` ja `tulos.manifesti_sha256` on manifestitiedoston tiiviste.
 
 Paluuarvot:
 
@@ -628,6 +669,18 @@ Kelvollinen UMM-perusrivi `U` on:
 | T-38 | Julkinen `repo-polku` osoittaa puuttuvaan tiedostoon tai hakemiston ulkopuolelle `..`:lla. | Paluuarvo 1; `E-TULOS-POLKU`; tiedoston avaamista ulkopuolelle ei tehdä. |
 | T-39 | T-08:n ja T-03:n virhetulosteet sekä onnistuneen ajan standardituloste tutkitaan merkkijonoina. | Missään ei toisteta syötteen parametriarvoja, UMM-kanaria tai rikkinäisen rivin sisältöä. |
 | T-40 | Testiajuri estää verkkokutsut korvaamalla `socket.socket`:n poikkeusta heittävällä testikaksoisella ja ajaa kaikki edelliset testit. | Verkkokutsuja ei tapahdu; tulokset ovat samat kuin ilman tätä suojausta. |
+| T-41 | Väliaikaishakemistoon rakennetaan ACI-Geno-juuri ja sen alihakemisto `tn-025-scenario-lab`; kelvollinen moduulifixture on ACI-Genon juuressa ja alihakemistossa on harhauttava erilainen rakenne. Ajo tehdään juuren `--repo-juuri`:lla. | Paluuarvo 0; käytetään ACI-Genon juuren `tieto/...`-polkuja eikä alihakemiston polkuja. |
+| T-42 | Kelvollisesta manifestista poistetaan vuorollaan `julkaisu.luokka`, `lahdeviite` tai `lisenssi`; testataan myös tyhjät/pelkän whitespacen sisältävät arvot, tuntematon luokka ja `data != null` yhdessä `luokka=ei-julkaistu` kanssa. | Jokainen alitapaus palauttaa 1 ja sisältää `E-SYOTE-JULKAISU`. Kelvolliset `julkinen`-, `kooste`- ja johdonmukainen `ei-julkaistu`-fixture hyväksytään rakenteen osalta. |
+| T-43 | Kerääjä ajetaan verkkokutsu korvattuna testikaksoisella: `alku=2024-12-31`, `loppu=2025-01-02`. Testikaksoiselta saadaan synteettinen 48 tunnin vastaus. | Pyynnössä `start=2024-12-31` ja `end=2025-01-01`; CSV:ssä on 48 tuntia ja manifestin väli on `[2024-12-31T00:00:00Z, 2025-01-02T00:00:00Z)`. Verkkoa ei käytetä. |
+| T-44 | ERA5-pyynnön päivämääräparametreilla testataan 400 ja 401 sisältyvää päivää sekä käänteinen väli. Manifestin aikaleimoilla testataan erikseen tasan 400 vuorokautta ja yli 400 vuorokautta. | Molemmat 400 vuorokauden rajatapaukset hyväksytään S-11:n osalta; 401 päivää, käänteinen parametriväli ja yli 400 vuorokauden manifestiväli tuottavat `E-ERA5-IKKUNA`. |
+| T-45 | Kaksi muutoin kelvollista onnistunutta `ds=105`-Fingrid-riviä, joissa `tarkoitus` on erilainen. | Molemmat palauttavat 1 ja `E-FINGRID-DS105`. Tulos ei muutu tarkoitustekstin mukaan. |
+| T-46 | Tunnisteet: tyhjä, iso kirjain, alkava `-`/`_`, `/`, `.`, 65 merkkiä ja `abc\n`; lisäksi kelvolliset yhden ja 64 merkin tunnisteet. | Kelvottomat hylätään kerääjässä ennen verkkokutsua ja validaattorissa `E-SYOTE-ID`-virheellä; myös lopun rivinvaihto hylätään. Kelvolliset hyväksytään tunnisteen osalta. |
+| T-47 | Ennen kerääjän ajoa on olemassa joko `<id>.csv` tai `<id>.json`. Verkkokutsu on testikaksoisella instrumentoitu. Kaksi alitapausta. | Paluuarvo 2; verkkokutsua ei tehdä, olemassa olevien tiedostojen tavut eivät muutu eikä uutta lokiriviä kirjoiteta. |
+| T-48 | Julkinen Actions-ehdokas, jonka kaikki neljä ihmistarkastuskenttää ovat `null`. Ajetaan molemmat validointivaiheet. Lisäksi osittain täytetty odottava tila sekä odottava UMM-/työtilarivi. | Julkinen Actions-ehdokas hyväksytään vain `actions-ehdokas`-vaiheessa. Oletusvaiheessa tulee `E-IHMISTARKASTUS-ODOTTAA`. Osittainen tila sekä UMM-/työtilapoikkeus hylätään molemmissa vaiheissa. |
+| T-49 | T-48:n ehdokas viimeistellään todellisen tarkastajan tiedoilla ja PR-viitteellä. Alitapauksina puuttuva tarkastaja/PR, tarkastusaika ennen `loppu_utc`:ta sekä onnistuneella haulla `runko_ja_ansat=false` tai `julkaisu_ja_salaisuus=false`. | Oikein viimeistelty rivi läpäisee oletusvaiheen. Virheet tuottavat `E-IHMISTARKASTUS`, `E-IHMISTARKASTUS-AIKA` tai `E-TODISTE`. |
+| T-50 | Ehdokas sisältää `repo-polku`-tuloksen, staged CSV:n ja manifestin. Testataan puuttuva CSV, väärä tiiviste, oikea ehdokas, ihmistarkastuksen jälkeinen lopullinen PR-puu sekä yritys korvata tyyppi `actions-ajo`:lla manifestin repo-datan säilyessä. | Oikea ehdokas hyväksytään ehdokasvaiheessa, mutta puuttuva tiedosto tai väärä tiiviste hylätään myös siinä. Lopullinen PR hyväksytään samalla polulla ja tiivisteellä. Manifestin repo-datan ja `actions-ajo`-tyypin yhdistelmä tuottaa `E-TULOS-TYYPPI`. |
+| T-51 | Valvojan ehto 2: T-49:n viimeistellystä rivistä muutetaan vuorollaan jokin muu kuin sallittu kenttä (pyyntöparametri, `tila`, `tulos.sha256`, `alku_utc`). | Paluuarvo 1 ja `E-EHDOKAS-TIIVISTE`. Pelkkä `ihmistarkastus`- ja `ajotodiste.pr`-täydennys ei muuta tiivistettä. |
+| T-52 | Valvojan ehdot 1 ja 3: manifestitiedostoa muutetaan yhdellä tavulla `tulos.manifesti_sha256`:n kirjaamisen jälkeen; erikseen `manifesti_sha256` puuttuu manifestin osoittamalta riviltä. | Paluuarvo 1 ja `E-TULOS-SHA256` tai `E-SYOTE-HAKULINKKI`. |
 
 Testi saa tuottaa useamman virheen samasta syötteestä, mutta taulukossa mainitun virhekoodin on oltava mukana. Hyväksymistesti ei saa vaatia virheiden epädeterminististä järjestystä.
 
@@ -702,3 +755,9 @@ Perustelu: yhteinen suure helpottaa syötekerrosta, mutta luokkarajapinnan säil
 2. **[?] ERA5:n julkaisu:** Vahvistatko ennen CSV:n commitia ERA5/Open-Meteo-aineiston julkaisu-, lisenssi- ja lähdeviitevaatimukset? Niitä ei ole annettu lähtöaineistossa, eikä sopimus oleta julkaisuoikeutta pelkän teknisen saatavuuden perusteella.
 3. **[?] Koordinointi ja PR-menettely:** Hyväksyykö valvoja, että tällä kierroksella rinnakkaisuus estetään vain lokitarkistuksin, ihmismenettelyllä ja saman workflow’n `concurrency`-asetuksella, ja että Actions-tuotokset viedään artefaktin kautta PR:ään ilman automaattista push-oikeutta? Samalla hyväksyttäisiin konservatiivinen koko kuun ensimmäisen UTC-vuorokauden raskaiden hakujen kielto.
 4. **[?] UMM-minimitiedot:** Hyväksyykö valvoja julkiseen repoon tasan §4.6:n UMM-tapahtumatiedot eli sen, että UMM-haku tehtiin, sen alku- ja loppuajan, Actions-ympäristön, julkisen tekijäaliaksen ja salaisuustarkastuksen? Jos jopa nämä ovat liikaa, UMM-loki on jätettävä kokonaan pois eikä sitä saa korvata vapaamuotoisella merkinnällä.
+
+## Muutokset v0.1.1 (3.12.2026)
+
+- Arkkitehdin ratkaisut P1–P7 (Kimi, ogas3 katselmointi-ajo 46976016792, ogas3 PR #129) viety sellaisinaan: §2, §3.2, §3.3, §4.2, §4.3 sääntö 5, §4.5, §5 S-10 ja S-11, §8.1, testit T-41…T-50.
+- Valvojan P6-päätös ehtoineen (ACI-Geno PR #26, kommentti 2.12.2026 23:02 UTC): kentät `tulos.manifesti_sha256` ja `ajotodiste.ehdokas_sha256`, §4.3 sääntö 10, §4.5:n ehdot 1–4, testit T-51 ja T-52. Kenttien nimet ja tiivisteen laskutapa ovat rakentajan toteutusehdotus valvojan ehtoihin; arkkitehti voi muuttaa.
+- Valvojan [?] 2 (kalibrointivuosi) on työpäätös 2024 (PR #25:n kommentti). [?] 3 (ERA5:n lähdeviite ja lisenssi) tarkistetaan ihmistarkastuksessa ennen CSV:n yhdistämistä.

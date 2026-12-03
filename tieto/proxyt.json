@@ -1,0 +1,107 @@
+{
+ "skeema": "tn025-proxyt/1",
+ "proxyt": [
+  {
+   "nimi": "aci-fingrid-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-fingrid-proxy"
+  },
+  {
+   "nimi": "aci-entsoe-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-entsoe-proxy"
+  },
+  {
+   "nimi": "aci-pxweb-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-pxweb-proxy"
+  },
+  {
+   "nimi": "aci-policy-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-policy-proxy"
+  },
+  {
+   "nimi": "aci-ecb-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-ecb-proxy"
+  },
+  {
+   "nimi": "aci-yva-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-yva-proxy"
+  },
+  {
+   "nimi": "aci-avoimuus-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-avoimuus-proxy"
+  },
+  {
+   "nimi": "aci-nve-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-nve-proxy"
+  },
+  {
+   "nimi": "aci-corine-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-corine-proxy"
+  },
+  {
+   "nimi": "aci-metsa-proxy",
+   "dokumentaatio": "kuvattu",
+   "ymparisto": [
+    "tyotila",
+    "actions"
+   ],
+   "repo": "AetherContinuity/aci-metsa-proxy"
+  },
+  {
+   "nimi": "aci-baltic-proxy",
+   "dokumentaatio": "puutteellinen",
+   "ymparisto": [],
+   "repo": "AetherContinuity/aci-baltic-proxy"
+  },
+  {
+   "nimi": "aci-transmission-proxy",
+   "dokumentaatio": "puutteellinen",
+   "ymparisto": [],
+   "repo": "AetherContinuity/aci-transmission-proxy"
+  }
+ ]
+}

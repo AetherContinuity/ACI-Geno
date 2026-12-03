@@ -1,0 +1,60 @@
+name: tieto-lampotila
+# Tietomoduulin ensimmäinen haku (tieto/CONTRACT.md §3.2, §4.5): Kuopion tuntilämpötila
+# aci-nve-proxyn /era5/hourly-reitiltä. Tuotokset artefaktina; PR:ään käsin. Ei pushia.
+# Vastausrunkoa ei tulosteta lokiin.
+on:
+  workflow_dispatch:
+    inputs:
+      alku: {description: "YYYY-MM-DD, sisältyy", required: true}
+      loppu: {description: "YYYY-MM-DD, ei sisälly", required: true}
+      aineisto_id: {description: "syötteen tunniste", required: true}
+      kattavuus: {description: "jatkuva-vali tai kalibrointivuosi", required: true, default: kalibrointivuosi}
+      pr: {description: "PR-viite, jos tiedossa", required: false, default: ""}
+permissions:
+  contents: read
+concurrency:
+  group: tieto-lampotila
+  cancel-in-progress: false
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testit
+        run: python3 -m unittest discover -s tieto/tests
+      - name: Haku
+        id: haku
+        continue-on-error: true
+        env:
+          ALKU: ${{ inputs.alku }}
+          LOPPU: ${{ inputs.loppu }}
+          AID: ${{ inputs.aineisto_id }}
+          KATT: ${{ inputs.kattavuus }}
+          PRV: ${{ inputs.pr }}
+        run: |
+          set -o pipefail
+          set -- --alku "$ALKU" --loppu "$LOPPU" --aineisto-id "$AID" --kattavuus "$KATT"
+          if [ -n "$PRV" ]; then set -- "$@" --pr "$PRV"; fi
+          python3 tieto/tools/era5_tuntisarja.py "$@" | tee /tmp/tiivisteet.txt
+          { echo '### Ehdokkaan tiivisteet (valvojan ehdot 1–3)'; echo '```'; cat /tmp/tiivisteet.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Validointi
+        run: python3 tieto/tools/validoi_tieto.py --repo-juuri . --vaihe actions-ehdokas
+      - name: Kokoa tuotokset
+        env:
+          AID: ${{ inputs.aineisto_id }}
+        run: |
+          mkdir -p tuotos/tieto/loki tuotos/tieto/syotteet
+          cp tieto/loki/haut.jsonl tuotos/tieto/loki/
+          for f in "tieto/syotteet/$AID.csv" "tieto/syotteet/$AID.json"; do [ -f "$f" ] && cp "$f" tuotos/tieto/syotteet/ || true; done
+          ls -l tuotos/tieto/syotteet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tieto-lampotila-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tuotos/
+          retention-days: 30
+      - name: Hakuportti
+        if: steps.haku.outcome != 'success'
+        run: |
+          echo "Haku epäonnistui; lokirivi säilytetty artefaktissa." >&2
+          exit 1
