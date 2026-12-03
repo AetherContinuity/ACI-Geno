@@ -878,7 +878,7 @@ class JohdannainenTestit(Pohja):
         import hashlib
         csv_data = "aika_utc,lampotila_c\n2024-01-01T00:00:00Z,1.0\n"
         raw_data = "aika_utc,lampotila_c\n2024-01-01T00:00:00Z,0.5\n"
-        report_data = json.dumps({"menetelma": "lineaarinen interpolointi", "interpoloituja": 1, "raaka_aineisto": {"rivit": 1, "csv_sha256": hashlib.sha256(raw_data.encode("utf-8")).hexdigest()}})
+        report_data = json.dumps({"menetelma": "lineaarinen interpolointi", "interpoloituja": 1, "interpolaatiot": [{}], "raaka_aineisto": {"rivit": 1, "csv_sha256": hashlib.sha256(raw_data.encode("utf-8")).hexdigest()}, "taydennetty_aineisto": {"rivit": 2, "csv_sha256": hashlib.sha256(csv_data.encode("utf-8")).hexdigest()}})
         self.kirjoita("fmi-diagnostiikka/raw.csv", raw_data)
         self.kirjoita("fmi-diagnostiikka/report.json", report_data)
         self.kirjoita("tieto/syotteet/derived.csv", csv_data)
