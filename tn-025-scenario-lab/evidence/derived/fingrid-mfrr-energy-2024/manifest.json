@@ -1,0 +1,134 @@
+{
+  "schema": "aci.fingrid-mfrr-hourly-paired.v1",
+  "created_utc": "2026-12-03",
+  "purpose": "Derived, chronologically aligned pair of Fingrid 2024 regulation-energy series.",
+  "coverage": {
+    "timezone": "Europe/Helsinki",
+    "start_local": "2024-01-01T00:00:00",
+    "end_local_exclusive": "2025-01-01T00:00:00",
+    "expected_intervals": 8784,
+    "observed_paired_intervals": 8783,
+    "missing_intervals": 1
+  },
+  "semantics": {
+    "dataset_33": "Ordered down-regulation energy; original sign retained (negative values).",
+    "dataset_34": "Ordered up-regulation energy; original sign retained (positive values).",
+    "transformation": "Timestamp alignment and ascending sort only. No interpolation, aggregation, sign conversion, or zero filling.",
+    "missing_value_representation": "null with status=missing; never interpreted as zero."
+  },
+  "sources": [
+    {
+      "dataset_id": 33,
+      "source_path": "tn-025-scenario-lab/evidence/raw/fingrid/2024/33_2024-01-01T0000_2024-12-31T2355.json",
+      "github_blob_sha": "107c573b0f7db1b1cd8526e8efefcef7fb24e1c3",
+      "sha256_utf8": "feead7f91088849064e32247267d8075b6aba64363fa419f0d1f98001e2eb6f4",
+      "record_count": 8783,
+      "ordering_in_source": "descending",
+      "unit": "MWh/h"
+    },
+    {
+      "dataset_id": 34,
+      "source_path": "tn-025-scenario-lab/evidence/raw/fingrid/2024/34_2024-01-01T0000_2024-12-31T2355.json",
+      "github_blob_sha": "4e139e5a84ad902f855840d7f44c03d0cd906143",
+      "sha256_utf8": "58a186bcc94b7a8524fff1f52f76d0640a9765e99c0ee0bd01bfc4d89cc40926",
+      "record_count": 8783,
+      "ordering_in_source": "descending",
+      "unit": "MWh/h"
+    }
+  ],
+  "shards": [
+    {
+      "month": "2024-01",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-01.json",
+      "record_count": 744,
+      "observed": 744,
+      "missing": 0
+    },
+    {
+      "month": "2024-02",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-02.json",
+      "record_count": 696,
+      "observed": 696,
+      "missing": 0
+    },
+    {
+      "month": "2024-03",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-03.json",
+      "record_count": 743,
+      "observed": 743,
+      "missing": 0
+    },
+    {
+      "month": "2024-04",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-04.json",
+      "record_count": 720,
+      "observed": 720,
+      "missing": 0
+    },
+    {
+      "month": "2024-05",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-05.json",
+      "record_count": 744,
+      "observed": 744,
+      "missing": 0
+    },
+    {
+      "month": "2024-06",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-06.json",
+      "record_count": 720,
+      "observed": 720,
+      "missing": 0
+    },
+    {
+      "month": "2024-07",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-07.json",
+      "record_count": 744,
+      "observed": 744,
+      "missing": 0
+    },
+    {
+      "month": "2024-08",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-08.json",
+      "record_count": 744,
+      "observed": 744,
+      "missing": 0
+    },
+    {
+      "month": "2024-09",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-09.json",
+      "record_count": 720,
+      "observed": 720,
+      "missing": 0
+    },
+    {
+      "month": "2024-10",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-10.json",
+      "record_count": 745,
+      "observed": 745,
+      "missing": 0
+    },
+    {
+      "month": "2024-11",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-11.json",
+      "record_count": 720,
+      "observed": 720,
+      "missing": 0
+    },
+    {
+      "month": "2024-12",
+      "path": "tn-025-scenario-lab/evidence/derived/fingrid-mfrr-energy-2024/part-2024-12.json",
+      "record_count": 744,
+      "observed": 743,
+      "missing": 1
+    }
+  ],
+  "missing_intervals": [
+    {
+      "start_time": "2024-12-31T21:00:00.000Z",
+      "end_time": "2024-12-31T22:00:00.000Z",
+      "dataset_33_down_regulation_mwh_per_h": null,
+      "dataset_34_up_regulation_mwh_per_h": null,
+      "status": "missing"
+    }
+  ]
+}
