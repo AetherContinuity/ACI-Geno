@@ -1,0 +1,9 @@
+# Lehtoniemi – lähderekisteri 2026-12-04
+## Julkiset lähteet tarkistettu 2026-12-04
+- Kuopion Vesi https://www.kuopionvesi.fi/tietoa-vedesta/jatevedenpuhdistus/ : lietteen mädätys, biokaasu omaan sähköön ja lämpöön; kaikki oma lämpö, noin 70 % prosessisähköstä, metaania noin 66 %. Jäännösliete Gasumille. Sivun prosenttien havaintovuosi ei ilmoitettu.
+- Kuopion kaupunki https://www.kuopio.fi/asuminen-ja-ymparisto/viksu-kuopio/kuopio-toimii-viksusti/energian-tuotanto-ja-kulutus/ : vuonna 2023 kaikki oma lämpö ja 50 % sähköstä biokaasulla.
+- https://kuopio.oncloudos.com/kokous/2023255-6-55742.PDF#page=37 : mitoitusvirtaama 24000 m3/d, AVL 137200, saneeraus 2013–2015.
+- https://www.kuopio.fi/uploads/2023/06/uekk_kuopio_2018.pdf#page=40 : vuoden 2018 selvitys viittaa vuoden 2007 lupaan; 1,2 milj. m3/a biokaasua, 2000 MWh/a sähköä, 3600 MWh/a lämpöä. Historiallinen, ei nykyinen mittaus.
+- Gasum https://www.gasum.com/fi/gasum/toimitusketju/biokaasulaitokset/kuopion-biokaasulaitos/ : 60000 t/a käsittelykapasiteetti, 35 GWh/a kaasuntuottokapasiteetti, käyttöön 2014, paikallinen kaasuputki energiayhtiölle, ravinteiden hyödyntäminen. Sivun CHP-kuvaus voi olla vanhentunut; Pitkälahden kattilamuutos tarkistettava erikseen.
+## Mallinnus
+Lehtoniemi erillinen toimija: jätevesi -> liete -> biokaasu -> oma CHP/lämpö -> jäännösliete Gasumille. Gasumin muut syötteet erillisiä. Ei kaksinkertaista kaasun tai energian laskentaa. Gasumin kapasiteetti ei ole toteutunut tuotanto. Lehtoniemen omaa lämpöä ei lasketa kaukolämpötarjoukseksi ilman varmennettua siirtoyhteyttä. Oma sähkö vähentää ostotarvetta, ei automaattinen vienti. CO2 talteenotto, kaasun varastointi ja ulkoinen hyödyntäminen mahdollisia skenaarioita, eivät todettuja nykytoimintoja. Kaatopaikkakaasu erillinen lähde. Ei vielä aktiivista mallisyötettä.
