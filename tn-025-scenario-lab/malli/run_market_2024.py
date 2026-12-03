@@ -9,6 +9,7 @@ from s1_hourly import (kuopio_upper_bound_offers, kuopio_storage_config,
     balance_s1_hour, HAAPANIEMI_SOURCE, HEAT_CENTRES_SOURCE, ELECTRIC_BOILER_SOURCE)
 from s1_market import MarketHour, chp_net_heat_cost
 from s1_market_run import MarketStep, run_market_steps
+from s1_chp_units import unit_offers, unit_heat_cost
 
 def main():
     price_path = Path(sys.argv[1])
@@ -63,6 +64,23 @@ def main():
         heat_centres_cost=100, fuel_price=30, ets=80, taxable_factor=.2, other_chp_cost=5,
         boiler_adders=5, boiler_efficiency=1, boiler_grid_mw=60, chp_electric_ratio=.4,
         chp_fuel_ratio=1.5, note="All costs and coupling coefficients hypothetical. B boiler-first regardless of price. C storage only discharges on shortage. No local grid or actual unit availability model. Heat-centre fuel not quantified. A heat replay only; electricity and costs illustrative."))
+    report["unit_cases"] = {}
+    for label, availability, variant in (("HP2_HP3",1.,"historical"),("HP2_exit",0.,"historical"),("HP2_HP3_card",1.,"card")):
+        units = tuple(o for o in unit_offers(hp2_availability=availability,hp3_variant=variant) if o.available_mwth>0)
+        selected = units+tuple(o for o in offers if o.source != HAAPANIEMI_SOURCE)
+        steps = []
+        for d,(_,p) in zip(points,prices):
+            costs = tuple((o.source,unit_heat_cost(o,fuel_eur_mwh=30,taxable_co2_t_per_mwh_fuel=.2,
+                ets_eur_t=80,other_eur_mwhth=5,electricity_revenue_eur_mwh=p) if o in units else 100.) for o in selected)
+            steps.append(MarketStep(d,MarketHour(p,5,min(c for n,c in costs if n in {u.source for u in units}),60,60),selected,costs))
+        rows = run_market_steps(steps,storage=kuopio_storage_config(),opening_storage_mwhth=0,charge_boiler=False)
+        summary = {k:sum(r[k] for r in rows) for k in ("boiler_electricity_mwh","coupled_generation_mwh","coupled_fuel_mwh","net_heat_cost_eur")}
+        summary["heat_by_source_mwhth"] = {n:sum(r["heat_balance"].base.delivered_by_source_mwth[n] for r in rows) for n in [o.source for o in selected]+[ELECTRIC_BOILER_SOURCE]}
+        summary["unmet_heat_mwhth"] = sum(r["heat_balance"].unmet_heat_mwth for r in rows)
+        summary["heat_centres_peak_mwth"] = max(r["heat_balance"].base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE] for r in rows)
+        summary["heat_centres_hours"] = sum(r["heat_balance"].base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]>0 for r in rows)
+        report["unit_cases"][label] = summary
+    report["unit_case_note"] = "Compare with C. Same price and cost assumptions, no storage charging. HP2 exit retains existing electric boiler and nominal heat-centre capacity. Boiler enabled only below cheapest active CHP cost. No heat-centre fuel model, recovery, bypass or actual unit availability."
     output.write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
 if __name__=="__main__":
