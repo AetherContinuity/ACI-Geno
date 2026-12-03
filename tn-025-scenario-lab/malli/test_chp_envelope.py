@@ -3,6 +3,9 @@ import unittest
 
 from chp_envelope import (
     HAAPANIEMI_2_2016,
+    HAAPANIEMI_2_2016_JANUARY,
+    HAAPANIEMI_2_2019_PERMIT_EVIDENCE,
+    HAAPANIEMI_3_2016_CARD,
     HAAPANIEMI_3_HISTORICAL,
     evaluate_heat_only_bypass,
     evaluate_nominal_line,
@@ -27,6 +30,20 @@ class ChpEnvelopeTests(unittest.TestCase):
         self.assertEqual(point.chp_heat_mwth, 100.0)
         self.assertEqual(point.electric_power_mw, 35.0)
         self.assertEqual(point.fuel_input_mw_lhv, 140.0)
+
+    def test_conflicting_h2_2016_source_variants_remain_distinct(self):
+        self.assertEqual(HAAPANIEMI_2_2016_JANUARY.fuel_input_mw_lhv, 245.0)
+        self.assertEqual(HAAPANIEMI_2_2016_JANUARY.chp_heat_mwth, 160.0)
+        self.assertEqual(HAAPANIEMI_2_2016.fuel_input_mw_lhv, 280.0)
+        self.assertEqual(HAAPANIEMI_2_2016.chp_heat_mwth, 200.0)
+
+    def test_2019_permit_turbine_rating_conflict_is_preserved(self):
+        self.assertEqual(HAAPANIEMI_2_2019_PERMIT_EVIDENCE["turbine_prose_backpressure_mw"], 29.0)
+        self.assertEqual(HAAPANIEMI_2_2019_PERMIT_EVIDENCE["electric_power_table_mw"], 70.0)
+
+    def test_h3_source_variants_remain_distinct(self):
+        self.assertEqual(HAAPANIEMI_3_2016_CARD.fuel_input_mw_lhv, 159.0)
+        self.assertEqual(HAAPANIEMI_3_HISTORICAL.fuel_input_mw_lhv, 180.0)
 
     def test_h3_published_nominal_point(self):
         point = evaluate_nominal_line(HAAPANIEMI_3_HISTORICAL, 1.0)
