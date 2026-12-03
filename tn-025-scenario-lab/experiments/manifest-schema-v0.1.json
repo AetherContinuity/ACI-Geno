@@ -226,7 +226,8 @@
         "source_report",
         "historical_ci_run",
         "reproduction_status",
-        "metrics"
+        "metrics",
+        "comparison_tolerance_absolute"
       ],
       "properties": {
         "source_report": {
@@ -240,6 +241,10 @@
         },
         "metrics": {
           "type": "object"
+        },
+        "comparison_tolerance_absolute": {
+          "type": "number",
+          "minimum": 0
         }
       }
     },
