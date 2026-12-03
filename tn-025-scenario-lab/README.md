@@ -225,3 +225,8 @@ Rajasiirtojen kapasiteettilaskenta, kaupallinen markkinatulos, sopimusjärjestel
 ## 15. Rajasiirtojen ensimmäinen aineistokeruu
 
 Vuoden 2024 rajasiirtojen raw-aineistot, Fingridin dataset-tunnukset 60, 31, 55 ja 140, suuntakonventiot, resoluutioerot, normalisointisäännöt ja ENTSO-E-ristivarmistuksen rajat on määritelty dokumentissa [Rajasiirtojen aineistonkeruun suunnitelma v0.1](cross-border-acquisition-plan-v0.1.md). Suunnitelma ei ole aineiston lataus eikä analyysitulos.
+
+
+## 16. Kuopion sähkömarkkinakytkentä
+
+Kuopion sähkökattilan ja kaukolämpöjärjestelmän tuntitason kytkentä on rajattu dokumentissa [Kuopion sähkömarkkinakytkentä v0.1](S1-Kuopio-sahkomarkkinakytkenta-v0.1.md). Sähkömarkkina tuodaan S1:een ulkoisina hintaa ja saatavuutta kuvaavina syötteinä; dokumentti ei laajenna mallia Nord Poolin tai Euroopan sähkömarkkinan simulointiin.
