@@ -162,5 +162,26 @@ class EntsoeAdapterTests(unittest.TestCase):
         self.assertEqual(request["response_content_type"], "application/json")
 
 
+
+class ResolutionTests(unittest.TestCase):
+    def test_resolution_grid(self):
+        from datetime import datetime, timedelta, timezone
+        from entsoe_proxy_smoke_test import point_summary
+        start = datetime(2024, 1, 15, tzinfo=timezone.utc)
+        end = start + timedelta(days=1)
+        for minutes in (15, 60):
+            with self.subTest(minutes=minutes):
+                points = [{"timestamp": (start + timedelta(minutes=i*minutes)).isoformat(),
+                           "resolution": f"PT{minutes}M", "quantity": 1}
+                          for i in range(1440//minutes)]
+                self.assertTrue(point_summary(points, start, end, None)["grid_ok"])
+                self.assertEqual(point_summary(points, start, end, None)["expected_point_count"], len(points))
+                self.assertFalse(point_summary(points, start, end, 30)["grid_ok"])
+                points[0]["resolution"] = "PT30M"
+                self.assertFalse(point_summary(points, start, end, None)["grid_ok"])
+                del points[0]["resolution"]
+                self.assertFalse(point_summary(points, start, end, None)["grid_ok"])
+
+
 if __name__ == "__main__":
     unittest.main()
