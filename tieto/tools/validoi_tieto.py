@@ -625,7 +625,7 @@ def tarkista_johdannainen(r, n, nimi, juuri, v) -> dict | None:
                             or raaka_rivit != mu["havaintoja"] \
                             or raportti.get("raaka_aineisto", {}).get("csv_sha256") != mu["raaka_sha256"] \
                             or taydennetty.get("rivit") != mu["havaintoja"] + mu["interpoloituja"] \
-                            or taydennetty.get("csv_sha256") != tul.get("data_sha256"):
+                            or taydennetty.get("csv_sha256") != r.get("tulos", {}).get("data_sha256"):
                         v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raportin rivimäärät tai aineistotiivisteet")
                 except (OSError, ValueError, AttributeError):
                     v.lisaa("E-JOHDANNAINEN-RAPORTTI", nimi, n, "raporttia ei voi tarkistaa")
