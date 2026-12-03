@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aethercontinuity.org/schemas/tn025-experiment-manifest-v0.1.json",
+  "title": "TN-025 experiment manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "title",
+    "status",
+    "question",
+    "hypothesis",
+    "falsifier",
+    "repository",
+    "data",
+    "model",
+    "scenario",
+    "reference_result",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "executed",
+        "historical_reference_not_reexecuted",
+        "validated"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "falsifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "code_commit"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "code_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "data": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "git_blob_sha",
+          "format",
+          "coverage",
+          "record_count",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "git_blob_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "format": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entrypoint",
+        "files"
+      ],
+      "properties": {
+        "entrypoint": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "git_blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "git_blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "id",
+        "time_step",
+        "opening_storage_mwhth",
+        "haapaniemi_offer_mwth",
+        "heat_centres_offer_mwth",
+        "charge_surplus_from_haapaniemi",
+        "assumptions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "time_step": {
+          "type": "string"
+        },
+        "opening_storage_mwhth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "haapaniemi_offer_mwth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "heat_centres_offer_mwth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "charge_surplus_from_haapaniemi": {
+          "type": "boolean"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "value",
+              "unit",
+              "evidence_class",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "value": {},
+              "unit": {
+                "type": "string"
+              },
+              "evidence_class": {
+                "enum": [
+                  "O",
+                  "S",
+                  "A",
+                  "?",
+                  "C"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "reference_result": {
+      "type": "object",
+      "required": [
+        "source_report",
+        "historical_ci_run",
+        "reproduction_status",
+        "metrics"
+      ],
+      "properties": {
+        "source_report": {
+          "type": "string"
+        },
+        "historical_ci_run": {
+          "type": "string"
+        },
+        "reproduction_status": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "object"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
