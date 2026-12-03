@@ -148,14 +148,24 @@ HAAPANIEMI_2_2016_JANUARY = ChpUnitRatedPoint(
 # specifically to the October 2016 variant, not a validated canonical point.
 HAAPANIEMI_2_2016 = HAAPANIEMI_2_2016_OCTOBER
 
-HAAPANIEMI_3_HISTORICAL = ChpUnitRatedPoint(
-    unit="Haapaniemi 3 (2016 source-card values)",
+HAAPANIEMI_3_2016_CARD = ChpUnitRatedPoint(
+    unit="Haapaniemi 3 (2016 source-card variant)",
     chp_heat_mwth=100.0,
     electric_power_mw=50.0,
     fuel_input_mw_lhv=159.0,
     source_date="2016",
     source_url="https://www.kuopionenergia.fi/wp-content/uploads/2016/01/Haapaniemi-3-tietokortti-003.pdf",
     evidence_note="Published source-card values; 2019 permit also lists 159 MW fuel input.",
+)
+
+HAAPANIEMI_3_HISTORICAL = ChpUnitRatedPoint(
+    unit="Haapaniemi 3 (SaVE historical report variant)",
+    chp_heat_mwth=100.0,
+    electric_power_mw=50.0,
+    fuel_input_mw_lhv=180.0,
+    source_date="2017 report",
+    source_url="https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf",
+    evidence_note="SaVE report reports 180 MW fuel input; differs from 159 MW source card and 2019 permit.",
 )
 
 # Raw 2019 permit evidence is intentionally not promoted to a single
