@@ -8,7 +8,7 @@ const MIN_DELAY_MS = 2000;
 
 function parseInstant(value, name) {
   if (typeof value !== "string" ||
-      !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$/.test(value) ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(value) ||
       !Number.isFinite(Date.parse(value))) {
     throw new Error(name + " must be a valid UTC ISO-8601 timestamp ending in Z");
   }
@@ -35,12 +35,12 @@ export function makeSlices({ datasetId, start, end, chunkHours = 24 }) {
     throw new Error("chunkHours must be an integer from 1 to 24");
   }
   const slices = [];
-  for (let cursor = from, index = 0; cursor < until; index++) {
+  for (let cursor = from; cursor < until;) {
     const next = Math.min(cursor + chunkHours * HOUR_MS, until);
     const sliceStart = new Date(cursor).toISOString();
     const sliceEnd = new Date(next).toISOString();
     slices.push({
-      slice_id: `ds${datasetId}-${sliceStart.replace(/[-:.]/g, "")}-${sliceEnd.replace(/[-:.]/g, "")}`,
+      slice_id: \`ds\${datasetId}-\${sliceStart.replace(/[-:.]/g, "")}-\${sliceEnd.replace(/[-:.]/g, "")}\`,
       dataset_id: datasetId,
       start: sliceStart,
       end: sliceEnd,
@@ -80,7 +80,7 @@ export async function runPlan({
   const datasetIds = normalizeDatasetIds(plan);
   const delayMs = plan.delayMs ?? DEFAULT_DELAY_MS;
   if (!Number.isInteger(delayMs) || delayMs < MIN_DELAY_MS || delayMs > 60000) {
-    throw new Error(`delayMs must be an integer from ${MIN_DELAY_MS} to 60000`);
+    throw new Error(\`delayMs must be an integer from \${MIN_DELAY_MS} to 60000\`);
   }
   const planned = datasetIds.length > 1 || Array.isArray(plan.datasetIds)
     ? makeBatchSlices({ datasetIds, start: plan.start, end: plan.end, chunkHours: plan.chunkHours ?? 24 })
@@ -107,7 +107,7 @@ export async function runPlan({
     state.updated_at = new Date().toISOString();
     await saveManifest(state);
     try {
-      const response = await fetchImpl(plan.workerUrl.replace(/\\/$/, "") + "/v1/acquisitions", {
+      const response = await fetchImpl(plan.workerUrl.replace(/\/$/, "") + "/v1/acquisitions", {
         method: "POST",
         headers: {
           "content-type": "application/json",
@@ -123,7 +123,7 @@ export async function runPlan({
       });
       requestsMade++;
       const payload = await response.json();
-      if (!response.ok) throw new Error(`Worker HTTP ${response.status}: ${payload.error || "unknown_error"}`);
+      if (!response.ok) throw new Error(\`Worker HTTP \${response.status}: \${payload.error || "unknown_error"}\`);
       if (payload.result_status !== "stored" ||
           !payload.acquisition_id ||
           !payload.r2_object_key ||
@@ -185,7 +185,7 @@ async function main() {
   });
   const saveManifest = async (value) => {
     const temp = plan.manifestPath + ".tmp";
-    await writeFile(temp, JSON.stringify(value, null, 2) + "\\n", { mode: 0o600 });
+    await writeFile(temp, JSON.stringify(value, null, 2) + "\n", { mode: 0o600 });
     await rename(temp, plan.manifestPath);
   };
   const result = await runPlan({ plan, manifest: existing, saveManifest });
