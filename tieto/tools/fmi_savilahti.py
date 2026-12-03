@@ -53,6 +53,7 @@ def parse_observations(raw):
         if lname(root.tag)=="FeatureCollection": return {}
         raise ValueError("havaintovastauksesta puuttuvat BsWfsElement-rivit")
     out={}
+    seen=set()
     for el in elems:
         f={lname(x.tag):(x.text or "").strip() for x in el}
         if f.get("ParameterName") and f["ParameterName"]!=PARAM: raise ValueError("vastauksessa väärä suure")
@@ -61,13 +62,16 @@ def parse_observations(raw):
         try: t=datetime.strptime(stamp,"%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         except ValueError: raise ValueError("havaintorivin aikaleima ei ole UTC-tuntileima") from None
         if t.minute or t.second or t.microsecond: raise ValueError("havaintorivin aikaleima ei ole tasatunti")
+        # A timestamp identifies a source row even when its value is missing.
+        # Reject duplicates before interpreting the value, including NaN/empty rows.
+        if t in seen: raise ValueError("havaintovastauksessa kaksoisaikaleima")
+        seen.add(t)
         value=f.get("ParameterValue")
         if value in (None,"","NaN","nan","NULL"): continue
         try: v=float(value)
         except ValueError: raise ValueError("havaintorivin lämpötila ei ole numero") from None
         if not math.isfinite(v): continue
         t-=timedelta(hours=1)
-        if t in out: raise ValueError("havaintovastauksessa kaksoisaikaleima")
         out[t]=v
     return out
 
@@ -77,7 +81,11 @@ def hours(a,b):
     return out
 
 class AcquisitionError(RuntimeError):
-    def __init__(self,msg,attempts): super().__init__(msg); self.attempts=attempts
+    def __init__(self,msg,attempts,data=None,station=None):
+        super().__init__(msg)
+        self.attempts=attempts
+        self.data=data or {}
+        self.station=station
 
 def fetch_series(start,end,fetch=get,pause=.5):
     a=datetime.combine(start,datetime.min.time(),timezone.utc)
@@ -104,10 +112,13 @@ def fetch_series(start,end,fetch=get,pause=.5):
     cur=a
     while cur<b:
         end=min(cur+timedelta(days=7),b)
-        try: part=parse_observations(request(observation_url(cur,end),"havainto",cur,end))
+        try:
+            part=parse_observations(request(observation_url(cur,end),"havainto",cur,end))
+        except AcquisitionError as e:
+            raise AcquisitionError(str(e),attempts,data.copy(),station) from None
         except ValueError as e:
             if attempts: attempts[-1]["runko"]="epailyttava"
-            raise AcquisitionError(str(e),attempts) from None
+            raise AcquisitionError(str(e),attempts,data.copy(),station) from None
         for t,v in part.items():
             if not cur<=t<end or t in data:
                 attempts[-1]["runko"]="epailyttava"
@@ -215,8 +226,11 @@ def main(argv=None):
         return 0
     except AcquisitionError as exc:
         attempts=exc.attempts or [{"http_tila":None,"alku":now(),"loppu":now(),"luokka":"havainto","runko":"lahde_virhe"}]
-        missing=hours(datetime(2024,1,1,tzinfo=timezone.utc),datetime(2025,1,1,tzinfo=timezone.utc))
-        try: write_outputs(os.path.abspath(a.repo_juuri),a.aineisto_id,start,end,{"fmisid":SID,"nimi":"ei vahvistettu"},{},missing,attempts,rid,att,a.pr)
+        partial=exc.data
+        expected=hours(datetime(2024,1,1,tzinfo=timezone.utc),datetime(2025,1,1,tzinfo=timezone.utc))
+        missing=[t for t in expected if t not in partial]
+        station=exc.station or {"fmisid":SID,"nimi":"ei vahvistettu"}
+        try: write_outputs(os.path.abspath(a.repo_juuri),a.aineisto_id,start,end,station,partial,missing,attempts,rid,att,a.pr)
         except Exception: pass
         print(f"VIRHE: FMI-keruu keskeytyi ({type(exc).__name__})",file=sys.stderr); return 1
     except Exception as exc:
