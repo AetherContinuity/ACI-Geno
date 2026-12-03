@@ -1,4 +1,4 @@
-"""Generate and validate a synthetic proxy report against the v0.1 JSON Schema."""
+"""Validate proxy test reports against the shared v0.1 JSON Schema."""
 from __future__ import annotations
 
 import argparse
@@ -11,10 +11,11 @@ from proxy_test_report import build_report, make_check
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--input", help="Validate an existing report.json instead of generating a fixture.")
     parser.add_argument(
         "--output",
         default="artifacts/proxy-test-report.synthetic.json",
-        help="Path for the generated synthetic report.",
+        help="Path for the generated synthetic report (fixture mode only).",
     )
     args = parser.parse_args()
 
@@ -23,6 +24,19 @@ def main() -> int:
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
+
+    if args.input:
+        report_path = Path(args.input)
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        errors = sorted(validator.iter_errors(report), key=lambda error: list(error.path))
+        if errors:
+            for error in errors:
+                location = ".".join(str(part) for part in error.path) or "<root>"
+                print(f"SCHEMA ERROR at {location}: {error.message}")
+            return 1
+        print(f"Schema valid: {schema_path}")
+        print(f"Report valid: {report_path}")
+        return 0
 
     report = build_report(
         test_id="proxy-report-schema-selftest",
@@ -43,7 +57,6 @@ def main() -> int:
         run_id="schema-validation-fixture",
         environment="github-actions",
     )
-
     errors = sorted(validator.iter_errors(report), key=lambda error: list(error.path))
     if errors:
         for error in errors:
