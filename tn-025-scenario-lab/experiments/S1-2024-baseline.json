@@ -43,6 +43,18 @@
       {
         "path": "tn-025-scenario-lab/malli/heat_balance/balance.py",
         "git_blob_sha": "3168b67d90144f3e5534a0776267db9b20ebfc28"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/heat_balance/types.py",
+        "git_blob_sha": "5bc4b79ec3f8f45065d03298c5a187775e4ab4dc"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/experiment_manifest.py",
+        "git_blob_sha": "9b191b3feb7dcbd83fdf814919995287bdff1349"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/run_s1_manifest.py",
+        "git_blob_sha": "db1c30818b949e3c957348d8e8fc10bf0ba26650"
       }
     ]
   },
