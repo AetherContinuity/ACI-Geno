@@ -319,3 +319,8 @@ Lähteet:
 - AVI päätös 39/2019, 5.7.2019: https://ylupa.avi.fi/api/v1/documents/attachment/6178458
 - Kuopion kaupungin SaVE-raportti: https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf
 - Kuopion Energia, 60 MW sähkökattila ja 300 MW Haapaniemen huipputeho, 10.6.2026: https://www.kuopionenergia.fi/ajankohtaista/sahkokattila-monipuolistaa-kaukolammon-tuotantoa-joustavuus-lisaantyy-polttoaineiden-kaytto-vahenee/
+
+
+### Käyttöaika-arviot ympäristölupapäätöksessä
+
+AVI:n vuoden 2019 päätöksen tekninen taulukko antaa HP2:lle arvioiduksi vuotuiseksi käyttöajaksi 7 500 h/a ja HP3:lle 2 500–3 000 h/a. Päätöksen tekstissä HP2:n kuvataan olevan toiminnassa noin 10 kuukautta vuodessa. Nämä ovat lähteen käyttöaika-arvioita, eivät tuntikohtaisia vuoden 2024 toteumatietoja. Ne kuitenkin estävät käsittelemästä HP2:ta ja HP3:a automaattisesti yhtä aikaa täydellä teholla koko vuoden ajan. Lähde ei kerro, miten HP3:n käyttöajat jakautuvat vuoden sisällä eikä sitä, ovatko nämä tunnit päällekkäisiä HP2:n käyttöjaksojen kanssa.
