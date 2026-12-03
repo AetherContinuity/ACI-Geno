@@ -1,0 +1,126 @@
+{
+  "evidence_package_id": "TN025-EVIDENCE-FINGRID-MFRR-2024-001",
+  "record_version": "0.1",
+  "status": "historical_snapshot",
+  "created_at": "2026-12-03",
+  "observation_period": {
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "timezone": "Europe/Helsinki",
+    "period_is_source_selected_range": true
+  },
+  "purpose": "Preserve two Fingrid mFRR chart snapshots as historical system-level evidence for later comparison. This package is not a representation of the current market situation.",
+  "sources": [
+    {
+      "source_id": "FINGRID-MFRR-ACTIVATED-ENERGY-2024",
+      "title": "Säätösähkön määrä ja hinta (mFRR)",
+      "source_url": "https://www.fingrid.fi/sahkomarkkinainformaatio/reservimarkkinat/",
+      "uploaded_source_file": "Säätösähkön määrä ja hinta (mFRR) - Fingrid.pdf",
+      "source_pages": [3],
+      "chart_period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "chart_metric": "Tunnin aikana Fingridin Suomessa tasehallintaa varten tilaama säätöenergia",
+      "unit": "MWh/h",
+      "observations": [
+        {
+          "direction": "up",
+          "minimum": 0,
+          "maximum": 691,
+          "average": 20
+        },
+        {
+          "direction": "down",
+          "minimum": -1042,
+          "maximum": 0,
+          "average": -47
+        }
+      ],
+      "source_notes": [
+        "The chart page states that the displayed säätösähkömäärä information was valid until 2025-03-04 14:00 EET.",
+        "Values are chart-level annual minimum, maximum and average; the PDF does not provide the underlying hourly series."
+      ]
+    },
+    {
+      "source_id": "FINGRID-MFRR-CAPACITY-PROCUREMENT-2024",
+      "title": "Säätökapasiteettimarkkinat, toteutunut tuntihankinta (mFRR)",
+      "source_url": "https://www.fingrid.fi/sahkomarkkinainformaatio/reservimarkkinat/",
+      "uploaded_source_file": "Säätökapasiteettimarkkinat, toteutunut tuntihankinta (mFRR) - Fingrid.pdf",
+      "source_pages": [2, 3],
+      "chart_period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "chart_metrics": [
+        {
+          "metric": "procured_capacity",
+          "unit": "MW",
+          "direction": "up",
+          "minimum": 41,
+          "maximum": 511,
+          "average": 265
+        },
+        {
+          "metric": "procured_capacity",
+          "unit": "MW",
+          "direction": "down",
+          "minimum": 250,
+          "maximum": 540,
+          "average": 405
+        },
+        {
+          "metric": "offers",
+          "unit": "MW",
+          "direction": "up",
+          "minimum": 327,
+          "maximum": 910,
+          "average": 593
+        },
+        {
+          "metric": "offers",
+          "unit": "MW",
+          "direction": "down",
+          "minimum": 265,
+          "maximum": 1484,
+          "average": 678
+        }
+      ],
+      "source_notes": [
+        "Fingrid describes capacity procurement as securing sufficient frequency restoration reserve and states that an accepted capacity provider commits to submit corresponding balancing-energy offers.",
+        "Procured capacity and offers are not activated balancing energy.",
+        "The PDF page 4 onward contains other date selections; only pages 2-3 are included because they show the 2024-01-01 to 2024-12-31 range."
+      ]
+    }
+  ],
+  "evidence_classification": {
+    "scope": "Finnish system-level mFRR market and balancing information",
+    "temporal_resolution_in_this_package": "annual chart summaries only",
+    "spatial_resolution": "Finland-wide; not Kuopio-specific",
+    "plant_resolution": "none",
+    "raw_hourly_data_included": false
+  },
+  "interpretation_constraints": [
+    "Treat all values as historical 2024 observations, not current values or forecasts.",
+    "Do not infer current market conditions from this snapshot; obtain a new time-bounded source extract for each later analysis period.",
+    "Do not combine MW capacity procurement with MWh/h activated balancing energy as if they were the same quantity.",
+    "Do not infer the available balancing capability of Haapaniemi, Kuopio heat centres, or district-heating storage from these national aggregates.",
+    "Do not use these records to recalibrate S1 heat demand or plant availability.",
+    "The source PDFs contain chart summaries, not the underlying hourly time series."
+  ],
+  "next_evidence_step": {
+    "question": "Can the underlying hourly Fingrid open-data series for activated mFRR energy, procured mFRR capacity and offers be retrieved for a defined period and preserved as separate versioned datasets?",
+    "required_separation": [
+      "activated_balancing_energy",
+      "procured_capacity",
+      "capacity_offers"
+    ],
+    "acceptance_criteria": [
+      "Each series has its own source identifier, unit, direction, timestamp convention and retrieval timestamp.",
+      "The selected time interval is explicit.",
+      "Raw downloaded data and its checksum are preserved.",
+      "Missing intervals and data revisions are reported rather than silently filled.",
+      "A later retrieval is stored as a new vintage and does not overwrite this 2024 snapshot."
+    ]
+  }
+}
