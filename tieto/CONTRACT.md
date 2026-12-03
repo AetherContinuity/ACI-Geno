@@ -370,7 +370,7 @@ Rivillä on yhteiset kentät §4.2:n mukaisesti sekä täsmälleen seuraavat lis
 
 - lahde_haku_id: alkuperäisen Actions-haun tunniste muodossa actions:<run_id>:<attempt>.
 - lahde_ajo: actions_run_id, actions_run_attempt, artifact_id, artifact_sha256 ja ehdokas_sha256. Nämä yksilöivät alkuperäisen FMI-keruun Actions-artefaktin ja sen muuttumattoman ehdokasrivin.
-- muunnos: menetelma, raportti_polku, raaka_polku, raaka_sha256, havaintoja ja interpoloituja. Polut ovat repojuuren suhteellisia polkuja. Raaka-aineiston tiiviste tarkistetaan.
+- muunnos: menetelma, raportti_polku, raportti_sha256, raaka_polku, raaka_sha256, havaintoja ja interpoloituja. Molemmat lähdetiedostot ja niiden tiivisteet tarkistetaan; raportin rivimäärät ja raaka-aineiston tiiviste ristiintarkistetaan.
 - tuonti: actions_run_id ja actions_run_attempt yksilöivät erillisen tuontiajon.
 - tulos: data_polku, data_sha256, manifesti_polku ja manifesti_sha256. Molemmat tiedostot ja niiden SHA-256-tiivisteet tarkistetaan.
 
