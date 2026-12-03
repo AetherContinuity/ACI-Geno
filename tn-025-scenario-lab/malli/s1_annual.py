@@ -1,0 +1,135 @@
+"""Sequential full-period S1 heat balance with carried thermal-store state."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from typing import Sequence
+
+from demand.temperature_demand import DemandPoint
+from s1_hourly import (
+    HAAPANIEMI_SOURCE,
+    HEAT_CENTRES_SOURCE,
+    balance_s1_hour,
+    kuopio_storage_config,
+)
+
+
+@dataclass(frozen=True)
+class AnnualHeatBalanceSummary:
+    interval_count: int
+    annual_heat_demand_mwhth: float
+    peak_demand_mwth: float
+    peak_timestamp_utc: str
+    haapaniemi_heat_mwhth: float
+    heat_centres_heat_mwhth: float
+    heat_centres_active_hours: int
+    heat_centres_peak_mwth: float
+    unmet_heat_mwhth: float
+    unmet_heat_hours: int
+    peak_unmet_mwth: float
+    storage_charge_mwhth: float
+    storage_discharge_mwhth: float
+    storage_charge_hours: int
+    storage_discharge_hours: int
+    storage_max_soc_mwhth: float
+    storage_final_soc_mwhth: float
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+
+def run_annual_s1(
+    demand_points: Sequence[DemandPoint],
+    *,
+    charge_surplus_from_haapaniemi: bool = False,
+) -> AnnualHeatBalanceSummary:
+    """Run sequential intervals; carry each closing store state into the next.
+
+    When charge_surplus_from_haapaniemi is true, unused Haapaniemi
+    nameplate offer may charge the store. This is a deliberately idealized
+    surplus-opportunity scenario, not a claim about actual plant operation.
+    """
+    if not demand_points:
+        raise ValueError("demand_points must not be empty")
+
+    storage = kuopio_storage_config()
+    charge_priority = (
+        (HAAPANIEMI_SOURCE,) if charge_surplus_from_haapaniemi else ()
+    )
+    opening_soc = 0.0
+    totals = {
+        "demand": 0.0,
+        "haapaniemi": 0.0,
+        "heat_centres": 0.0,
+        "unmet": 0.0,
+        "charge": 0.0,
+        "discharge": 0.0,
+    }
+    active_heat_centre_hours = 0
+    unmet_hours = 0
+    charge_hours = 0
+    discharge_hours = 0
+    peak_demand = -1.0
+    peak_timestamp = ""
+    peak_unmet = 0.0
+    peak_heat_centres = 0.0
+    max_soc = opening_soc
+
+    for point in demand_points:
+        duration = point.step.duration_h
+        result = balance_s1_hour(
+            point,
+            opening_storage_mwhth=opening_soc,
+            storage=storage,
+            storage_charge_priority=charge_priority,
+        )
+        totals["demand"] += point.heat_demand_mwth * duration
+        totals["haapaniemi"] += (
+            result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE] * duration
+        )
+        centre_power = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
+        totals["heat_centres"] += centre_power * duration
+        if centre_power > 1e-9:
+            active_heat_centre_hours += 1
+        peak_heat_centres = max(peak_heat_centres, centre_power)
+
+        totals["unmet"] += result.unmet_heat_mwth * duration
+        if result.unmet_heat_mwth > 1e-9:
+            unmet_hours += 1
+        peak_unmet = max(peak_unmet, result.unmet_heat_mwth)
+
+        charged_power = sum(result.charge_by_source_mwth.values())
+        totals["charge"] += charged_power * duration
+        if charged_power > 1e-9:
+            charge_hours += 1
+        totals["discharge"] += result.storage_discharge_mwth * duration
+        if result.storage_discharge_mwth > 1e-9:
+            discharge_hours += 1
+
+        if result.storage is None:
+            raise AssertionError("S1 annual run requires an enabled storage ledger")
+        opening_soc = result.storage.closing_mwhth
+        max_soc = max(max_soc, opening_soc)
+
+        if point.heat_demand_mwth > peak_demand:
+            peak_demand = point.heat_demand_mwth
+            peak_timestamp = point.step.start_utc.isoformat()
+
+    return AnnualHeatBalanceSummary(
+        interval_count=len(demand_points),
+        annual_heat_demand_mwhth=totals["demand"],
+        peak_demand_mwth=peak_demand,
+        peak_timestamp_utc=peak_timestamp,
+        haapaniemi_heat_mwhth=totals["haapaniemi"],
+        heat_centres_heat_mwhth=totals["heat_centres"],
+        heat_centres_active_hours=active_heat_centre_hours,
+        heat_centres_peak_mwth=peak_heat_centres,
+        unmet_heat_mwhth=totals["unmet"],
+        unmet_heat_hours=unmet_hours,
+        peak_unmet_mwth=peak_unmet,
+        storage_charge_mwhth=totals["charge"],
+        storage_discharge_mwhth=totals["discharge"],
+        storage_charge_hours=charge_hours,
+        storage_discharge_hours=discharge_hours,
+        storage_max_soc_mwhth=max_soc,
+        storage_final_soc_mwhth=opening_soc,
+    )
