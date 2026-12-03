@@ -75,7 +75,7 @@ Run-level states:
 | schema_changed | A response was received, but its structure no longer satisfies the adapter's documented contract. |
 | not_tested | No test execution was performed. |
 
-The registry's blocked_by_missing_documentation is an inventory/readiness state, not a test result. It must not be used as a run-level result.
+The registry's blocked_by_missing_documentation is an inventory/readiness state, not a test result. It must not be used as a run-level result.\n\nResult-state precedence is conservative: a transport_error yields test_environment_error; an adapter-classified rate limit yields rate_limited; otherwise an explicitly classified source/Worker/schema fault is used. If the adapter cannot positively identify the fault domain, failed or incomplete checks yield partial. HTTP status alone must not be used to guess whether an upstream source or Worker failed.
 
 Do not collapse source_error, worker_error and test_environment_error into a generic failure. They identify different fault domains.
 
@@ -90,7 +90,7 @@ Each check must include:
 - observed and expected: structured values when applicable;
 - message: concise explanation.
 
-A skipped check is not a pass. An indeterminate check cannot be silently counted as success. Adapter-specific checks remain free to inspect domain details.
+A skipped check is not a pass. An indeterminate check cannot be silently counted as success. Adapter-specific checks remain free to inspect domain details.\n\nA run may be live_pass or synthetic_pass only when it has at least one check and every check is pass. live_pass is forbidden for test_level=synthetic; synthetic_pass is reserved for test_level=synthetic. The JSON Schema enforces these constraints.
 
 ## 7. Interpretation rules
 
@@ -117,7 +117,7 @@ The first adapter update should add only the missing common metadata and map exi
 
 The report must continue to state that A11 is physical flow, not commercial scheduled exchange. It must preserve the carry-forward limitation: original ENTSO-E Point positions/count are not available in the current proxy JSON response, so observed vs carried-forward values cannot be independently validated by this client.
 
-One issue to resolve during implementation: the current report's *_http_json check verifies HTTP 200 and JSON object shape, but route-specific checks must also classify any inner error field or source-level error payload. A JSON object containing an error is not a successful source response.
+An HTTP/JSON check establishes only that an HTTP response was received and parsed. It does not establish source success. Route-specific adapter logic must inspect known inner error fields and classify them only when their semantics are documented. Unknown error-shaped payloads must be reported as indeterminate/partial, not guessed to be a source or Worker fault.
 
 ## 9. Acceptance criteria
 
@@ -132,4 +132,4 @@ The contract is ready for implementation when:
 - route-specific validation and source rate limits remain in their adapters;
 - no repository write or automatic publication is performed.
 
-**Current status:** contract drafted; no adapter or workflow has been modified and no test has been executed.
+**Current status (2026-12-03):** contract and schema refined; shared source-neutral report helpers and synthetic unit tests added. The ENTSO-E smoke-test acquisition logic and Actions workflows have not yet been modified. Synthetic tests have not yet been executed in this environment.
