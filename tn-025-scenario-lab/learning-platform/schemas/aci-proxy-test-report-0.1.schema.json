@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aethercontinuity.org/schemas/aci-proxy-test-report-0.1.schema.json",
+  "title": "ACI Proxy Test Report v0.1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "contract_version",
+    "test_id",
+    "run_id",
+    "proxy_id",
+    "test_level",
+    "started_at",
+    "finished_at",
+    "result_state",
+    "requests",
+    "checks",
+    "limitations",
+    "known_transformations",
+    "summary",
+    "workflow_run_url"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "aci-proxy-test-report/0.1"
+    },
+    "test_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proxy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_level": {
+      "enum": [
+        "synthetic",
+        "live_smoke",
+        "live_data",
+        "provenance",
+        "cross_source"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "result_state": {
+      "enum": [
+        "synthetic_pass",
+        "live_pass",
+        "partial",
+        "source_error",
+        "worker_error",
+        "test_environment_error",
+        "rate_limited",
+        "schema_changed",
+        "not_tested"
+      ]
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "request_id",
+          "method",
+          "route",
+          "request_parameters_redacted",
+          "requested_at",
+          "retrieved_at",
+          "http_status",
+          "transport_error",
+          "source_status_or_inner_error",
+          "response_content_type",
+          "response_bytes",
+          "raw_response_sha256",
+          "body_file",
+          "headers_file"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "route": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_parameters_redacted": {
+            "type": "object"
+          },
+          "requested_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "http_status": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 100,
+            "maximum": 599
+          },
+          "transport_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_status_or_inner_error": {
+            "type": [
+              "object",
+              "array",
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "response_content_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "response_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "raw_response_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "body_file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headers_file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "check_id",
+          "scope",
+          "status",
+          "request_ids",
+          "observed",
+          "expected",
+          "message"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "transport",
+              "proxy",
+              "source",
+              "schema",
+              "time",
+              "units",
+              "coverage",
+              "provenance",
+              "cross_source"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "skipped",
+              "indeterminate"
+            ]
+          },
+          "request_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observed": {},
+          "expected": {},
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_transformations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "passed",
+        "failed",
+        "skipped",
+        "indeterminate"
+      ],
+      "properties": {
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "indeterminate": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "workflow_run_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "git_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "adapter_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "worker_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_period": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "environment": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifact_root": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
