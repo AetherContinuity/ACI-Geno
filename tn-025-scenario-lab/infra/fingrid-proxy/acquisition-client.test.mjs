@@ -50,6 +50,7 @@ test("stores each slice receipt and explicitly leaves completeness pending", asy
   assert.equal(result.acquisition_status, "all_raw_responses_stored_pending_validation");
   assert.ok(result.slices.every((s) => s.status === "stored_pending_validation"));
   assert.match(JSON.stringify(result), /does not mean native-resolution completeness/);
+  assert.equal(JSON.stringify(result).includes("test-token"), false, "manifest must never persist the ingest token");
   assert.equal(calls[0].body.start, "2024-01-01T00:00:00.000Z");
   assert.equal(calls[0].body.end, "2024-01-02T00:00:00.000Z");
   assert.ok(saved.length >= 7);
