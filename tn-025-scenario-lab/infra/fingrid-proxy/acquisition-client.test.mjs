@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { makeSlices, runPlan } from "./acquisition-client.mjs";
+import { makeSlices, makeBatchSlices, runPlan } from "./acquisition-client.mjs";
 
 const plan = {
   datasetId: 34,
@@ -35,25 +35,46 @@ test("rejects local timestamps and chunk sizes over one day", () => {
   assert.throws(() => makeSlices({ ...plan, chunkHours: 25 }), /chunkHours/);
 });
 
-test("stores each slice receipt and explicitly leaves completeness pending", async () => {
+test("builds a single ordered plan across multiple datasets", () => {
+  const slices = makeBatchSlices({
+    datasetIds: [34, 33, 342],
+    start: "2024-01-01T00:00:00Z",
+    end: "2024-01-03T00:00:00Z",
+    chunkHours: 24,
+  });
+  assert.deepEqual(slices.map((s) => s.dataset_id), [34, 34, 33, 33, 342, 342]);
+  assert.equal(slices[0].end, slices[1].start);
+  assert.throws(() => makeBatchSlices({ datasetIds: [34, 34], start: plan.start, end: plan.end }), /duplicates/);
+  assert.throws(() => makeBatchSlices({ datasetIds: [999], start: plan.start, end: plan.end }), /allowlisted/);
+});
+
+test("stores multi-dataset receipts sequentially with five-second pacing and no token in manifest", async () => {
   const calls = [];
-  const saved = [];
+  const delays = [];
+  let state;
+  const batchPlan = { ...plan, datasetIds: [34, 33, 327], delayMs: 5000 };
   const result = await runPlan({
-    plan,
+    plan: batchPlan,
     fetchImpl: async (url, init) => {
       calls.push({ url, init, body: JSON.parse(init.body) });
       return new Response(JSON.stringify(receipt(calls.length)), { status: 201 });
     },
-    saveManifest: async (m) => saved.push(structuredClone(m)),
+    sleep: async (ms) => delays.push(ms),
+    saveManifest: async (m) => { state = structuredClone(m); },
   });
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 9);
+  assert.deepEqual(calls.map((c) => c.body.dataset_id), [34,34,34,33,33,33,327,327,327]);
+  assert.deepEqual(delays, Array(8).fill(5000));
   assert.equal(result.acquisition_status, "all_raw_responses_stored_pending_validation");
   assert.ok(result.slices.every((s) => s.status === "stored_pending_validation"));
-  assert.match(JSON.stringify(result), /does not mean native-resolution completeness/);
-  assert.equal(JSON.stringify(result).includes("test-token"), false, "manifest must never persist the ingest token");
-  assert.equal(calls[0].body.start, "2024-01-01T00:00:00.000Z");
-  assert.equal(calls[0].body.end, "2024-01-02T00:00:00.000Z");
-  assert.ok(saved.length >= 7);
+  assert.equal(JSON.stringify(state).includes("test-token"), false, "manifest must never persist the ingest token");
+});
+
+test("enforces the documented minimum delay", async () => {
+  await assert.rejects(() => runPlan({
+    plan: { ...plan, delayMs: 1000 },
+    fetchImpl: async () => new Response(JSON.stringify(receipt(1)), { status: 201 }),
+  }), /delayMs/);
 });
 
 test("stops at failed slice and resumes without re-fetching already stored slices", async () => {
@@ -66,6 +87,7 @@ test("stops at failed slice and resumes without re-fetching already stored slice
       if (n === 2) return new Response(JSON.stringify({ error: "upstream_timeout" }), { status: 504 });
       return new Response(JSON.stringify(receipt(n)), { status: 201 });
     },
+    sleep: async () => {},
     saveManifest: async (m) => { state = structuredClone(m); },
   });
   assert.equal(first.acquisition_status, "incomplete");
@@ -80,6 +102,7 @@ test("stops at failed slice and resumes without re-fetching already stored slice
       n++;
       return new Response(JSON.stringify(receipt(n)), { status: 201 });
     },
+    sleep: async () => {},
   });
   assert.equal(n, 4);
   assert.equal(second.acquisition_status, "all_raw_responses_stored_pending_validation");
@@ -87,7 +110,11 @@ test("stops at failed slice and resumes without re-fetching already stored slice
 });
 
 test("refuses to resume a manifest for a different plan", async () => {
-  const result = await runPlan({ plan, fetchImpl: async () => new Response(JSON.stringify(receipt(1)), { status: 201 }) });
+  const result = await runPlan({
+    plan,
+    fetchImpl: async () => new Response(JSON.stringify(receipt(1)), { status: 201 }),
+    sleep: async () => {},
+  });
   await assert.rejects(() => runPlan({
     plan: { ...plan, end: "2024-01-05T00:00:00Z" },
     manifest: result,
