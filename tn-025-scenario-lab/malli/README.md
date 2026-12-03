@@ -90,3 +90,14 @@ Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapin
 - Integraatiotesti ajaa 4 × 3 herkkyysmatriisin: lähdepuolen ylijäämärajat 0/25/50/85 MWth ja varaston vastaanottotehorajat 25/50/85 MWth. Lämpökeskusten saatavuus pidetään samassa 50 MWth:n hypoteettisessa skenaariossa.
 - Rajat ovat keinotekoisia falsifiointiparametreja, eivät mitattuja Haapaniemen tuotantoylijäämiä tai varaston todellisia latausrajoja.
 - Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 11. CI-ajo [#47104972940](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47104972940) onnistui (68 mallin testiä, 78 tieto/FMI-testiä). 0 MWth lähdeylijäämällä lataus jäi nollaan; 25 MWth lähderaja teki varaston 25–85 MWth vastaanottotehosta tuloksen kannalta sitomattoman; 50 MWth lähderajalla vastaanottotehon nosto 25:stä 50 MWth:iin paransi tulosta hieman.
+
+
+### Haapaniemen CHP:n lämpö–sähkö-kytkennän alustava rakenne
+
+- `chp_envelope.py` erottaa Haapaniemi 2:n ja 3:n päivätyt nimellispisteet.
+- Haapaniemi 2:n 200 MWth / 70 MWe vastapaineturbiinin piste erotetaan 50 MWth savukaasulämmön talteenotosta.
+- Lineaarinen osakuormaskaalaus on vain [A]-skenaarioviiva, ei mitattu CHP-käyttöalue.
+- Turbiinin ohitustila on mallinnettu vain sähkötehon nollana ja erikseen annetun hypoteettisen lämpötehorajan puitteissa. Polttoainekäyrää ei keksitä.
+- Yksikkökohtaisia arvoja ei summata nykyiseksi Haapaniemen kapasiteetiksi: historiallisten nimellispisteiden summa ei täsmää myöhempään 300 MWth laitosalueen huipputehoilmoitukseen.
+- CHP-rakenne ei vielä vaikuta vuotuiseen S1-dispatchiin. Ajantasainen käyttöalue, minimikuorma, turbiinin ohitusraja ja yksikkökohtainen saatavuus puuttuvat.
+- Lähde- ja mallirajat on kirjattu raportin lukuun 12.
