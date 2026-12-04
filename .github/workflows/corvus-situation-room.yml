@@ -1,0 +1,19 @@
+name: CORVUS Situation Room
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: ["tn-025-scenario-lab/CORVUS/situation_room.py", "tn-025-scenario-lab/CORVUS/pilot002-context.json", ".github/workflows/corvus-situation-room.yml"]
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tn-025-scenario-lab/CORVUS/situation_room.py
+      - run: cat situation-room/snapshot.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corvus-situation-room
+          path: situation-room/
