@@ -17,7 +17,7 @@ on:
       - "tn-025-scenario-lab/learning-platform/**"
       - "tieto/**"
   push:
-    branches: [main]
+    branches: [main, learning-platform/tn025-s1-foundation]
     paths:
       - ".github/workflows/tn025-testit.yml"
       - "tn-025-scenario-lab/malli/**"
