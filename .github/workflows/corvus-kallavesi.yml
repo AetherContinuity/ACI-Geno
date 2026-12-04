@@ -1,0 +1,19 @@
+name: CORVUS Kallavesi discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: [".github/workflows/corvus-kallavesi.yml", "tn-025-scenario-lab/CORVUS/kallavesi_discovery.py"]
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tn-025-scenario-lab/CORVUS/kallavesi_discovery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kallavesi-evidence
+          path: kallavesi-evidence/
