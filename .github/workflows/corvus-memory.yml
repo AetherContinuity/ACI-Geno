@@ -1,0 +1,36 @@
+name: CORVUS memory replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: [".github/workflows/corvus-memory.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: corvus-sentinel-kuopio
+          run-id: 47355544762
+          github-token: ${{ github.token }}
+          path: archive
+      - run: |
+          PYTHONPATH=tn-025-scenario-lab/CORVUS python3 - <<'PY'
+          from memory import recall_catalogue
+          from geo import BBox
+          from situation import situation
+          from datetime import datetime,timedelta
+          from pathlib import Path
+          t=datetime.fromisoformat(Path("archive/retrieved.txt").read_text().strip().replace("Z","+00:00"))
+          a=BBox(27.62,62.86,27.72,62.92)
+          o=recall_catalogue("archive",a,t)
+          assert len(o)==1 and o[0].value==2
+          assert not recall_catalogue("archive",a,t-timedelta(seconds=1))
+          assert situation(o,t)["current"]==o
+          assert situation(o,t+timedelta(hours=1))["stale"]==o
+          print("PASS: verified archive, two scenes, no future leakage, expiry")
+          PY
