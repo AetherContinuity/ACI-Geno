@@ -1,0 +1,17 @@
+name: CORVUS tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths:
+      - "tn-025-scenario-lab/CORVUS/**"
+      - ".github/workflows/corvus-tests.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v test_situation
+        working-directory: tn-025-scenario-lab/CORVUS
