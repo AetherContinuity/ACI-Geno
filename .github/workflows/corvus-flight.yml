@@ -1,0 +1,20 @@
+name: CORVUS integrated flight
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: [".github/workflows/corvus-flight.yml"]
+permissions:
+  contents: read
+jobs:
+  flight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tn-025-scenario-lab/CORVUS/flight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corvus-flight-cycle
+          path: evidence/
