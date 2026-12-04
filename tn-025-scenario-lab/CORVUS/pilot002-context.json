@@ -1,0 +1,200 @@
+{
+  "mission": "kuopio-002",
+  "evidence": {
+    "wem": {
+      "source_repo": "AetherContinuity/ogas3",
+      "path": "data/wem-tallenne/talvi-2026-2027.json",
+      "git_blob_sha": "d6a93761fb704943c557282241ce75d94a74cd73",
+      "kind": "derived_archive",
+      "data": {
+        "date": "2026-12-03",
+        "record": {
+          "vrk": {
+            "n_h": 24,
+            "kulutus_ka": 11337,
+            "tuotanto_ka": 9731,
+            "gap_ka": 1606,
+            "sp": 1,
+            "sp_depth": 0.1417,
+            "pisin_stressi_h": 24,
+            "fs": 0.3902,
+            "n_h_fs": 24,
+            "n_h_lampotila": 24,
+            "n_h_lampotila_asema_puuttui": 0,
+            "lampotila_ka": 2.3783,
+            "dp_t": 0.6078,
+            "dp_t_raw": 0.6078,
+            "fs_wem": 0.3902,
+            "wr": 0.3734,
+            "epp_v3": 0.7992,
+            "ydinvoima_ka": 2565,
+            "vesivoima_ka": 1859,
+            "tuulivoima_ka": 3633,
+            "chp_kaukolampo_ka": 482,
+            "chp_teollisuus_ka": 1017
+          },
+          "w168": {
+            "n_h": 168,
+            "kulutus_ka": 11460,
+            "tuotanto_ka": 10480,
+            "gap_ka": 980,
+            "sp": 0.5893,
+            "sp_depth": 0.0862,
+            "pisin_stressi_h": 30,
+            "fs": 0.3839,
+            "n_h_fs": 168,
+            "n_h_lampotila": 168,
+            "n_h_lampotila_asema_puuttui": 0,
+            "lampotila_ka": -0.1453,
+            "dp_t": 0.134,
+            "dp_t_raw": 0.134,
+            "fs_wem": 0.3839,
+            "wr": 0.3827,
+            "epp_v3": 0.585,
+            "ydinvoima_ka": 2603,
+            "vesivoima_ka": 1797,
+            "tuulivoima_ka": 4011,
+            "chp_kaukolampo_ka": 805,
+            "chp_teollisuus_ka": 1080
+          },
+          "haettu": "2026-12-04T06:07:19Z"
+        }
+      }
+    },
+    "institution": {
+      "source_repo": "AetherContinuity/ogas3",
+      "path": "snapshots/index.json",
+      "git_blob_sha": "9d9cdc049b04b5036e024cabd6b570666924ef20",
+      "kind": "derived_archive",
+      "data": {
+        "generated_at": "2026-12-02T03:19:05+00:00",
+        "months": [
+          {
+            "month": "2026-09",
+            "snapshot": "2026-09.json",
+            "summary": "2026-09.summary.json",
+            "events": 1116,
+            "anomalies": 3,
+            "sources": [
+              "Eduskunta",
+              "Hankeikkuna"
+            ],
+            "chains_outcome": {
+              "eduskunta päättänyt": 23,
+              "eduskunnassa": 17,
+              "määrittämätön": 41
+            },
+            "summary_matches_snapshot": true
+          },
+          {
+            "month": "2026-10",
+            "snapshot": "2026-10.json",
+            "summary": "2026-10.summary.json",
+            "events": 12745,
+            "anomalies": 32,
+            "sources": [
+              "Avoimuusrekisteri",
+              "Eduskunta",
+              "Eduskunta äänestys",
+              "Finlex",
+              "Hankeikkuna",
+              "YVA"
+            ],
+            "chains_outcome": {
+              "säädös vahvistettu": 5,
+              "eduskunta päättänyt": 204,
+              "äänestetty": 5,
+              "eduskunnassa": 68
+            },
+            "summary_matches_snapshot": true
+          },
+          {
+            "month": "2026-11",
+            "snapshot": "2026-11.json",
+            "summary": "2026-11.summary.json",
+            "events": 18234,
+            "anomalies": 268,
+            "sources": [
+              "Avoimuusrekisteri",
+              "Eduskunta",
+              "Eduskunta äänestys",
+              "Finlex",
+              "Hankeikkuna"
+            ],
+            "chains_outcome": {
+              "säädös vahvistettu": 10,
+              "eduskunta päättänyt": 353,
+              "äänestetty": 8,
+              "eduskunnassa": 107,
+              "määrittämätön": 1
+            },
+            "summary_matches_snapshot": true
+          },
+          {
+            "month": "2026-12",
+            "snapshot": "2026-12.json",
+            "summary": "2026-12.summary.json",
+            "events": 11511,
+            "anomalies": 31,
+            "sources": [
+              "Avoimuusrekisteri",
+              "Eduskunta",
+              "Finlex",
+              "Hankeikkuna"
+            ],
+            "chains_outcome": {
+              "säädös vahvistettu": 16,
+              "eduskunta päättänyt": 184,
+              "eduskunnassa": 98,
+              "määrittämätön": 72
+            },
+            "summary_matches_snapshot": true
+          }
+        ],
+        "trace": [
+          {
+            "file": "TEM04000-2026-trace-2026-12-02.json",
+            "tunnus": "TEM040:00/2026",
+            "subject": "Hallituksen esitys eduskunnalle laiksi datakeskusrekisteristä",
+            "domain": null,
+            "locked_at": "2026-12-02",
+            "revision": 1,
+            "content_hash": "5c2c00a66d6f",
+            "hash_matches": true,
+            "observed": 60,
+            "expected": 8,
+            "known_at_missing": 0,
+            "state": {
+              "tila": "KAYNNISSA",
+              "asiakirjat_yhteensa": 60,
+              "asiakirjat_tyypeittain": {
+                "LAUSUNTOPYYNTO": 2,
+                "KIRJE": 2,
+                "LAUSUNTO": 55,
+                "YHTEENVETO": 1
+              },
+              "lausuntoja_hankeikkunassa": 55,
+              "lausuntokierros_tila": "päättynyt",
+              "lausuntokierros_kesto_vrk": 29,
+              "lausuntokierros_auki_vrk": null,
+              "lausuntokierros_jaljella_vrk": null,
+              "lausuntokierroksia": 1,
+              "_lausuntoja_note": "Luku on Hankeikkunan asiakirjoista. TEM: Lausuntopalvelussa annetut nakyvat automaattisesti, kirjaamoon toimitettuja EI julkaista. Havaittu maara on siis ALARAJA, ei kokonaismaara.",
+              "uptake": null,
+              "_uptake_note": "MAARITTAMATON, ei nolla. Mitattavissa vasta taysistunnon aanestyksesta, ja aanestystyyppi on luokiteltava erikseen."
+            },
+            "supersedes": "TEM04000-2026-trace-2026-11-01.json",
+            "latest": true
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "national context only",
+    "selected excerpts, not raw source",
+    "not contemporaneous with 2024 simulation",
+    "no causal attribution",
+    "hydrology and local observations pending"
+  ]
+}
