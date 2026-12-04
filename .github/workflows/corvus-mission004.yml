@@ -1,0 +1,26 @@
+name: CORVUS Mission 004
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: [".github/workflows/corvus-mission004.yml", "tn-025-scenario-lab/CORVUS/mission004.py"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: kuopio-structure-stress-2035
+          run-id: 47232032979
+          github-token: ${{ github.token }}
+          path: stress
+      - run: python3 tn-025-scenario-lab/CORVUS/mission004.py stress > mission004.json
+      - run: python3 -c 'import json; d=json.load(open("mission004.json")); print(json.dumps({k:v["maximum_tested_growth_mw"] for k,v in d["cases"].items()},indent=2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corvus-mission004
+          path: mission004.json
