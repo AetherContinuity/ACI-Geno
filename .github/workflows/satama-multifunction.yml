@@ -1,0 +1,35 @@
+name: Satama multifunction 2024
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths:
+      - ".github/workflows/satama-multifunction.yml"
+      - "tn-025-scenario-lab/malli/run_satama_multifunction_2024.py"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: /tmp/spot
+      - name: Find verified price file and run
+        run: |
+          set -euo pipefail
+          price=$(find /tmp/spot -type f -exec sha256sum {} + | awk '$1=="71c57ef1011f11b8c41d6a4a1e7c814f7e6ad7b61330b54b97466633742477b1"{print $2}')
+          test -f "$price"
+          python3 tn-025-scenario-lab/malli/run_satama_multifunction_2024.py "$price" /tmp/satama-result.json
+          cat /tmp/satama-result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: satama-multifunction-result
+          path: /tmp/satama-result.json
+          if-no-files-found: error
