@@ -4,39 +4,111 @@
 **Liaison ja tarkistus:** Claude-istunto. Koodi on Kimin raakatulos sellaisenaan.
 
 - Pyynnöt, raakavastaukset ja käsittelyt: ogas3 `katselmoinnit/tn025-s1-malli-*` (PR #123).
-- Testit: `python3 -m unittest test_s1_tase` (10 testiä, joista 3 käsin laskettua tuntia).
-- Ajo: `python3 s1_tase.py sarja.csv --skenaario S0|S1a|S1b|S1c [--saarto]`
+- Vertailumallin testit: `python3 -m unittest test_s1_tase`.
+- Vertailumallin ajo: `python3 s1_tase.py sarja.csv --skenaario S0|S1a|S1b|S1c [--saarto]`.
   CSV: `aika_utc, lampotila_c, hinta_eur_mwh`, tunti- tai 15 min resoluutio, koko vuosi.
 
-## Tunnetut rajat (käsittely v0.2)
-1. Datakeskuksen lämpöpumput ja pienydinvoimala eivät leikkaudu kysynnän mukaan; hylätty lämpö voi kuluttaa sähköä. Korjataan v0.3:ssa.
-2. Ajettu vain synteettisellä säällä. Tulokset eivät ole TN-025:n lukuja ennen ajoa Kuopion toteutuneella säällä ja ENTSO-E-hinnoilla.
-3. Parametrien luokat (O/S/A/H) ovat `Parametrit`-luokan docstringissä; syötteet vastaavat tiedostoa `../S1-syotteet.md`.
+## Modulaarinen toteutus (TN-025 Modular Core)
+
+S1 v0.2:n tiedostot ja tulokset säilytetään vertailupohjana. Modulaariset toteutukset ovat erillisiä, eikä vanhaa monoliittia korvata hiljaisesti.
+
+### Moduulien vastuut
+
+| Moduuli | Tehtävä |
+|---|---|
+| `demand/temperature_demand.py` | Ulkolämpötilasta kalibroidut Kuopion kaukolämpö- ja sähkökuorman tuntiprofiilit |
+| `heat/dispatch.py` | Lämpölähteiden prioriteettiperusteinen dispatch |
+| `heat_balance/balance.py` | Lämpötase, varaston lataus/purkaus ja lähdekohtainen sähkönkulutus |
+| `s1_hourly.py` | Kysyntäpisteen, Kuopion tuotantorekisterin skenaariotarjousten ja lämpötaseen yhdistävä yhden tunnin sovitin |
+
+### Ensimmäinen rekisteri-integraatio
+
+- `s1_hourly.py` sisältää eksplisiittisen nimellistehojen ylärajaskenaarion: Haapaniemi 300 MW ja lämpökeskusten 362,1 MW.
+- Lämpökeskusten summa ei ole tuntikohtainen käytettävyys. Haapaniemen 300 MW on laitosalueen ilmoitettu huipputeho, ei CHP-yksikön dispatch-raja.
+- Pitkälahden uusi biokaasukattila ja Haapaniemen sähkökattila ovat integraation perustilassa pois käytöstä, koska niiden toteutunutta käyttöönottoa/tuntikäytettävyyttä ei ole tässä rekisterissä vahvistettu.
+- Lämpövarasto käyttää ilmoitettuja 800 MWh / 85 MW rajoja. Alkutila annetaan aina eksplisiittisesti. Nollan seisontahäviö on yhden tunnin demonstraation oletus, ei fyysinen väite.
+- Yhden keskusverkon tuntitase ei sisällä hydraulisia siirtorajoja eikä paikallisverkkoja.
+
+### Testaus
+
+- `python3 -m unittest discover -v` suorittaa kaikki moduulitestit.
+- `test_s1_hourly_integration.py` käyttää repossa olevaa Kuopion Savilahden FMI:n vuoden 2024 tuntisarjaa, kalibroi kysyntäprofiilin koko vuodelle ja laskee suurimman mallinnetun kysyntätunnin taseen.
+- Integraatiotesti tulostaa tunnin ajan, lämpötilan, mallinnetun kysynnän, lähteittäin toimitetun lämmön ja varaston tilan.
+- Tulos on mallinnettu tuntitase nimellistehojen ylärajaskenaariossa, ei mitattu kulutus eikä todellisen käytettävyyden osoitus.
+
+Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapintaintegraation. Se ei vahvista kaikkien tuotantoyksiköiden samanaikaista käytettävyyttä eikä mallin ennustetarkkuutta.
 
 
----
+### Koko vuoden tuntiajo (Kuopio 2024)
 
-# Modulaarinen toteutus (TN-025 Modular Core)
+- `s1_annual.py` ajaa koko DemandPoint-sarjan tunti kerrallaan ja siirtää lämpövaraston sulkeutuvan varaustilan seuraavan tunnin alkutilaksi.
+- `test_s1_annual_integration.py` ajaa 8 784 FMI-tuntia perustaseessa, idealisoidussa ylijäämälatauksessa sekä erillisissä Haapaniemen, lämpökeskusten ja varaston latausrajoitteiden herkkyyksissä.
+- Perustaseessa varaston alkutila on 0 MWh eikä varastoa ladata. Ylijäämäskenaarion latausmahdollisuus on oletus, ei operaattorin ajotavan kuvaus.
+- Kaikki nimellistehot ovat ylärajaskenaarioita, eivät vahvistettuja tuntikäytettävyyksiä.
+- Seisontahäviö on asetettu nollaksi vain laskennan yksinkertaistamiseksi. Varaston 800 MWh ja 85 MW arvot ovat toissijaisesta lähteestä.
+- Testitulokset raportoidaan tiedostossa `../S1-koko-vuoden-ajo-2024.md`. Tulokset ovat mallinnettuja, eivät mitattua tuotantoa tai käyttövarmuustodiste.
 
-S1 v0.2:n tiedostot ja tulokset säilytetään vertailupohjana. Modulaariset toteutukset tehdään erillisissä moduuleissa; samaa moduulia ei rakenneta kahdesti.
 
-## Kierros 1 — arkkitehdin määrittelyt
+### Haapaniemen tehon herkkyys
 
-- [Yhteinen rajapintasopimus](../INTERFACE-CONTRACT.md)
-- [DeepSeek: kysyntämoduulin sopimus ja testit](demand/CONTRACT.md)
-- [Kimi: lämpömoduulin sopimus ja testit](heat/CONTRACT.md)
+- `run_annual_s1(..., haapaniemi_offer_mwth=...)` sallii skenaariokohtaisen Haapaniemen tarjontarajan ilman tuotantorekisterin nimellisarvon muuttamista.
+- Parametrin oletusarvo `None` säilyttää rekisterin 300 MW:n ylärajaskenaarion. Herkkyysparametrin arvot kirjataan mallissa luokkaan A: ne ovat hypoteettisia, eivät mitattuja käytettävyysarvoja.
+- Koko vuoden integraatiotesti ajaa 250, 200 ja 150 MWth herkkyydet samalla 8 784 tunnin FMI-kysyntäsarjalla. Näissä ajoissa varaston lataus on pois päältä.
+- Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 7.
 
-## Moduulien vastuut
 
-| Moduuli | Rakentaja | Tehtävä |
-|---|---|---|
-| kysyntä | DeepSeek | Kaukolämmön ja Kuopion nykyisen sähkökuorman lämpötilapohjaiset tuntiprofiilit |
-| lämpö | Kimi | Lämpölähteiden tuntikohtainen dispatch, hylätty lämpö ja toteutunut lämpöpumppujen sähkönkulutus |
+### Lämpökeskusten samanaikaisen käytettävyyden herkkyys
 
-Kysyntämoduuli ei kutsu lämpömoduulia. Lämpömoduuli käyttää kysyntämoduulin palauttamaa lämpökysyntää ydintyyppien kautta. Moduulit eivät saa toteuttaa toistensa laskentaa.
+- `run_annual_s1(..., heat_centres_offer_mwth=...)` rajoittaa lämpökeskusten aggregoitua tarjontaa skenaariokohtaisesti muuttamatta lähderekisterin nimellisarvoa.
+- Integraatiotesti ajaa 100, 75 ja 50 MWth skenaariot Haapaniemen 300 MWth ylärajan kanssa. Ylijäämälataus varastoon on kytketty päälle ja SOC siirtyy tuntien välillä.
+- Rajat ovat hypoteettisia samanaikaisen käytettävyyden oletuksia, eivät yksikkökohtaisia saatavuusarvoja.
+- Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 8.
 
-## Testausmenettely
 
-Rakentaja toimittaa moduulin ja omat testinsä. Tarkastaja tallentaa ensin rakentajan raakavastauksen muuttamattomana, ajaa testit ja laskee käsin määritellyt vertailutapaukset uudelleen. Testien läpäisy ei ole epäluottamuslause vaan rajapinnan hyväksymisehto.
+### Varaston latausrajoitteiden herkkyys
 
-Tässä vaiheessa sopimukset on määritelty; moduulien toteutuksia tai testiajoja ei vielä väitetä tehdyiksi.
+- `run_annual_s1(..., storage_charge_energy_limit_mwhth=...)` rajoittaa vuoden aikana varastoon syötettävän kokonaisenergian kumulatiivista määrää. Raja koskee latausenergiaa, ei varaston varaustilan kapasiteettia.
+- `run_annual_s1(..., storage_charge_power_mwth=...)` rajoittaa latauksen hetkellistä enimmäistehoa.
+- Integraatiotesti ajaa molemmat rajoitteet erikseen 50 MWth:n lämpökeskusten saatavuusskenaariossa.
+- 400 MWh:n latausenergiabudjetti ja 42,5 MWth:n tehoraja ovat hypoteettisia [A]-rajoitteita, eivät operaattorin käyttöarvoja.
+- Rajoitteet eivät kuvaa tuntikohtaista latausikkunaa tai todellista lämpövaraston ohjausta. Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 9.
+
+
+### Latausikkunan ajoituksen herkkyys
+
+- `run_annual_s1(..., storage_charge_allowed_hours_local=...)` rajoittaa varaston lataamisen sallittuihin paikallisen kellon tunteihin. Aikavyöhyke on `Europe/Helsinki`, joten kesä- ja talviajan vaihtelut käsitellään aikavyöhykkeen sääntöjen mukaan.
+- Integraatiotesti vertaa kahta synteettistä [A]-profiilia 50 MWth:n lämpökeskusten saatavuusskenaariossa: lataus sallitaan klo 00–06 tai klo 10–16 paikallista aikaa.
+- Kellonaikaikkunat ovat tarkoituksellisesti keinotekoisia falsifiointiskenaarioita. Ne eivät ole Kuopion Energian todellisia käyttöaikoja, sähkön hintaperusteisia ohjausikkunoita tai teknisiä rajoitteita.
+- Testi tarkistaa latauksen rajoittumisen sallittuihin tuntimääriin, varaston kapasiteetin ja lataustehon. Tulkinnassa verrataan erityisesti latausenergiaa, purkua, lämpövajeen energiaa ja vajetunteja.
+- Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 10. CI-ajo #47103373512 onnistui (68 mallin testiä, 78 tieto/FMI-testiä).
+
+
+### Lämmönlähteen ylijäämätarjonta vs. varaston vastaanottokyky
+
+- `run_annual_s1(..., haapaniemi_surplus_available_mwth=...)` rajaa Haapaniemen suoran lämpökysynnän ylittävän, varastointiin tarjolla olevan lämpöylijäämän määrää. Raja on lähdepuolen hypoteettinen [A]-oletus; se ei muuta suoran lämmöntoimituksen prioriteettia.
+- `run_annual_s1(..., storage_charge_power_mwth=...)` rajaa erikseen varaston vastaanottaman lataustehon. Se on varastopuolen hypoteettinen [A]-oletus.
+- Integraatiotesti ajaa 4 × 3 herkkyysmatriisin: lähdepuolen ylijäämärajat 0/25/50/85 MWth ja varaston vastaanottotehorajat 25/50/85 MWth. Lämpökeskusten saatavuus pidetään samassa 50 MWth:n hypoteettisessa skenaariossa.
+- Rajat ovat keinotekoisia falsifiointiparametreja, eivät mitattuja Haapaniemen tuotantoylijäämiä tai varaston todellisia latausrajoja.
+- Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 11. CI-ajo [#47104972940](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47104972940) onnistui (68 mallin testiä, 78 tieto/FMI-testiä). 0 MWth lähdeylijäämällä lataus jäi nollaan; 25 MWth lähderaja teki varaston 25–85 MWth vastaanottotehosta tuloksen kannalta sitomattoman; 50 MWth lähderajalla vastaanottotehon nosto 25:stä 50 MWth:iin paransi tulosta hieman.
+
+
+### Haapaniemen CHP:n lämpö–sähkö-kytkennän alustava rakenne
+
+- `chp_envelope.py` erottaa Haapaniemi 2:n ja 3:n päivätyt nimellispisteet.
+- Haapaniemi 2:n 200 MWth / 70 MWe vastapaineturbiinin piste erotetaan 50 MWth savukaasulämmön talteenotosta.
+- Lineaarinen osakuormaskaalaus on vain [A]-skenaarioviiva, ei mitattu CHP-käyttöalue.
+- Turbiinin ohitustila on mallinnettu vain sähkötehon nollana ja erikseen annetun hypoteettisen lämpötehorajan puitteissa. Polttoainekäyrää ei keksitä.
+- Yksikkökohtaisia arvoja ei summata nykyiseksi Haapaniemen kapasiteetiksi: historiallisten nimellispisteiden summa ei täsmää myöhempään 300 MWth laitosalueen huipputehoilmoitukseen.
+- CHP-rakenne ei vielä vaikuta vuotuiseen S1-dispatchiin. Ajantasainen käyttöalue, minimikuorma, turbiinin ohitusraja ja yksikkökohtainen saatavuus puuttuvat.
+- Lähde- ja mallirajat on kirjattu raportin lukuun 12.
+
+
+### CHP-lähdevariantit ja epävarmuus
+
+Haapaniemi 2:n julkaistut arvot eroavat lähteittäin: tammikuun 2016 kortti 245 MW polttoaineteho / 70 MW sähkö / 160 MW lämpö; lokakuun 2016 kortti 280 / 70 / 200; AVI:n 2019 päätöksen taulukko 245 / 70 / 200 + 50 MW savukaasulämpö. Samassa 2019 päätöksessä kuvataan HP1-turbiinille 29 MW vastapaineteho ja 34 MW lauhdeteho. Tämä ristiriita vaatii operaattorin teknisen vahvistuksen.
+
+Haapaniemi 3:n polttoaineteho on 159 MW Kuopion Energian tietokortissa ja AVI:n 2019 päätöksessä, mutta 180 MW SaVE-raportissa. Nämä säilytetään eri lähdevariantteina.
+
+Koodin `fuel_input_mw` ei oleta lähteissä yksilöimätöntä LHV-perustetta. Operaattorin ilmoittama Haapaniemen 300 MWth laitoshuippu pidetään erillään yksikkökohtaisten komponenttien summasta. Katso raportin luku 13.
+
+AVI:n vuoden 2019 päätöksen käyttöaika-arviot: HP2 7 500 h/a, HP3 2 500–3 000 h/a. Nämä eivät ole vuoden 2024 tuntikohtaisia toteumia eivätkä osoita yksiköiden samanaikaista käytettävyyttä.
