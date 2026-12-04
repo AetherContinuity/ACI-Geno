@@ -215,3 +215,22 @@ Julkiset sähkö-, sää- ja hintasarjat sekä Kuopion paikallisten lämpö- ja 
 ## 13. Paikalliset aineistot
 
 Tietopyyntöjä ei lähetetä. Puuttuvat paikalliset sarjat mallinnetaan julkisista lähteistä ja merkitään luokalla A tai ? (ks. aineistorekisterin § 5).
+
+
+## 14. Rajasiirtojen markkina- ja verkkomekanismit
+
+Rajasiirtojen kapasiteettilaskenta, kaupallinen markkinatulos, sopimusjärjestelyt, fyysinen virta ja tasapainotus erotetaan omiksi kerroksikseen. Tietomalli, yhteyskohtainen menetelmäinventaario ja ensimmäiset falsifioitavat testit on kuvattu dokumentissa [Rajasiirtojen markkina- ja verkkomekanismimatriisi v0.1](cross-border-market-mechanism-matrix-v0.1.md). Dokumentti on tutkimus- ja aineistorakenne, ei vielä empiirinen tulos.
+
+
+## 15. Rajasiirtojen ensimmäinen aineistokeruu
+
+Vuoden 2024 rajasiirtojen raw-aineistot, Fingridin dataset-tunnukset 60, 31, 55 ja 140, suuntakonventiot, resoluutioerot, normalisointisäännöt ja ENTSO-E-ristivarmistuksen rajat on määritelty dokumentissa [Rajasiirtojen aineistonkeruun suunnitelma v0.1](cross-border-acquisition-plan-v0.1.md). Suunnitelma ei ole aineiston lataus eikä analyysitulos.
+
+
+## 16. Kuopion sähkömarkkinakytkentä
+
+Kuopion sähkökattilan ja kaukolämpöjärjestelmän tuntitason kytkentä on rajattu dokumentissa [Kuopion sähkömarkkinakytkentä v0.1](S1-Kuopio-sahkomarkkinakytkenta-v0.1.md). Sähkömarkkina tuodaan S1:een ulkoisina hintaa ja saatavuutta kuvaavina syötteinä; dokumentti ei laajenna mallia Nord Poolin tai Euroopan sähkömarkkinan simulointiin.
+
+## 17. Kuopion politiikka- ja talousskenaariot
+
+Kuopion CHP:n sähköntuotannon taloudellinen käyttö, polttoaine- ja päästökustannukset sekä EED/RED-sääntelyn vaikutus kaukolämpöjärjestelmän pitkän aikavälin rakenteeseen on eroteltu dokumentissa [Kuopion politiikka- ja talousskenaariot v0.1](S1-Kuopio-politiikka-ja-talouden-skenaariot-v0.1.md). Sääntely käsitellään ulkoisena reunaehtona; sitä ei tulkita suoraan tekniseksi käyttörajoitteeksi tai automaattiseksi CHP:n sulkemispäätökseksi.

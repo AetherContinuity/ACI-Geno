@@ -1,21 +1,59 @@
 name: tn025-testit
-# TN-025-laboratorion yksikkötestit. Tuloste ajon yhteenvetoon ja lokiin; tarkastaja liittää sen pyyntöönsä.
+# TN-025-laboratorion yksikkötestit, raporttivalidointi ja valinnainen live-smoke.
 on:
   workflow_dispatch:
+    inputs:
+      run_entsoe_live:
+        description: "Suorita rajattu live-smoke olemassa olevalle ENTSO-E Workerille (3 GET-kutsua)"
+        required: false
+        default: false
+        type: boolean
   pull_request:
-    paths: ["tn-025-scenario-lab/malli/**", "tieto/**"]
+    paths:
+      - ".github/workflows/tn025-testit.yml"
+      - "tn-025-scenario-lab/malli/**"
+      - "tn-025-scenario-lab/experiments/**"
+      - "tn-025-scenario-lab/learning/**"
+      - "tn-025-scenario-lab/learning-platform/**"
+      - "tieto/**"
   push:
-    branches: [main]
-    paths: ["tn-025-scenario-lab/malli/**", "tieto/**"]
+    branches: [main, learning-platform/tn025-s1-foundation]
+    paths:
+      - ".github/workflows/tn025-testit.yml"
+      - "tn-025-scenario-lab/malli/**"
+      - "tn-025-scenario-lab/experiments/**"
+      - "tn-025-scenario-lab/learning/**"
+      - "tn-025-scenario-lab/learning-platform/**"
+      - "tieto/**"
 permissions:
   contents: read
 jobs:
   testit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: unittest
+      - name: Proxy report synthetic tests
+        working-directory: tn-025-scenario-lab/learning-platform/tools
+        run: |
+          python3 --version
+          set -o pipefail
+          python3 -m unittest -v test_proxy_test_report.py 2>&1 | tee /tmp/proxy-tests.txt
+      - name: Install JSON Schema validator
+        run: python3 -m pip install 'jsonschema>=4.22,<5'
+      - name: Generate and validate synthetic proxy report
+        run: python3 tn-025-scenario-lab/learning-platform/tools/validate_proxy_report_schema.py
+      - name: ENTSO-E proxy live smoke test (manual opt-in only)
+        id: entsoe_live
+        if: github.event_name == 'workflow_dispatch' && inputs.run_entsoe_live
+        continue-on-error: true
+        run: |
+          python3 tn-025-scenario-lab/learning-platform/tools/entsoe_proxy_smoke_test.py --out artifacts/entsoe-live
+      - name: Validate ENTSO-E live report against shared schema
+        if: github.event_name == 'workflow_dispatch' && inputs.run_entsoe_live
+        run: |
+          python3 tn-025-scenario-lab/learning-platform/tools/validate_proxy_report_schema.py --input artifacts/entsoe-live/report.json
+      - name: Existing TN-025 unit tests
         working-directory: tn-025-scenario-lab/malli
         run: |
           python3 --version
@@ -23,6 +61,27 @@ jobs:
           python3 -m unittest discover -v 2>&1 | tee /tmp/testit.txt
       - name: tieto
         run: python3 -m unittest discover -s tieto/tests -v && python3 tieto/tools/validoi_tieto.py --repo-juuri .
+      - name: manifest-driven S1 annual replays
+        run: |
+          python3 tn-025-scenario-lab/malli/run_s1_manifest.py --repo-root . --manifest tn-025-scenario-lab/experiments/S1-2024-baseline.json --output artifacts/TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE.json
+          python3 tn-025-scenario-lab/malli/run_s1_manifest.py --repo-root . --manifest tn-025-scenario-lab/experiments/S1-2024-heat-centres-50mw-storage.json --output artifacts/TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE.json
+      - name: upload reproducible experiment result
+        uses: actions/upload-artifact@v4
+        with:
+          name: tn025-s1-manifest-run-${{ github.run_id }}
+          path: |
+            artifacts/TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE.json
+            artifacts/TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE.json
+            artifacts/proxy-test-report.synthetic.json
+          if-no-files-found: error
+      - name: Upload ENTSO-E live evidence
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.run_entsoe_live
+        uses: actions/upload-artifact@v4
+        with:
+          name: tn025-entsoe-live-${{ github.run_id }}
+          path: artifacts/entsoe-live/
+          if-no-files-found: error
       - if: always()
         run: |
-          { echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### Proxy report tests'; echo '```'; cat /tmp/proxy-tests.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### TN-025 unit tests'; echo '```'; cat /tmp/testit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

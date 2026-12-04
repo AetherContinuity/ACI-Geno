@@ -1,0 +1,85 @@
+{
+  "title": "Fingrid 2024 paired regulation-energy validation",
+  "result": "PASS_WITH_ONE_MISSING_INTERVAL",
+  "checks": [
+    {
+      "name": "JSON parsing",
+      "result": "PASS",
+      "detail": "Both source files parsed as JSON arrays."
+    },
+    {
+      "name": "Dataset identity",
+      "result": "PASS",
+      "detail": "Dataset IDs match requested IDs 33 and 34."
+    },
+    {
+      "name": "Record shape",
+      "result": "PASS",
+      "detail": "Each record has datasetId, startTime, endTime, value."
+    },
+    {
+      "name": "Value types",
+      "result": "PASS",
+      "detail": "All 17,566 source values are numeric; no null or non-numeric values."
+    },
+    {
+      "name": "Duplicate timestamps",
+      "result": "PASS",
+      "detail": "No duplicate startTime values in either source."
+    },
+    {
+      "name": "Timestamp alignment",
+      "result": "PASS",
+      "detail": "Both source datasets have identical timestamp sets."
+    },
+    {
+      "name": "Paired annual coverage",
+      "result": "WARNING",
+      "detail": "8,783 of 8,784 expected Finnish-local-year hourly intervals are present. Missing: 2024-12-31 21:00–22:00 UTC (2024-12-31 23:00–2025-01-01 00:00 Europe/Helsinki)."
+    },
+    {
+      "name": "Source ordering",
+      "result": "INFO",
+      "detail": "Both original arrays are newest-first; derived shards are oldest-first."
+    },
+    {
+      "name": "Value semantics",
+      "result": "INFO",
+      "detail": "ID 33 retains negative down-regulation values; ID 34 retains positive up-regulation values. No sign normalization."
+    }
+  ],
+  "statistics": {
+    "id33": {
+      "count": 8783,
+      "min": -1042,
+      "max": 0,
+      "mean": -47.35641989752933
+    },
+    "id34": {
+      "count": 8783,
+      "min": 0,
+      "max": 691,
+      "mean": 20.167145153136744
+    }
+  },
+  "source_integrity": [
+    {
+      "dataset_id": 33,
+      "source_path": "tn-025-scenario-lab/evidence/raw/fingrid/2024/33_2024-01-01T0000_2024-12-31T2355.json",
+      "github_blob_sha": "107c573b0f7db1b1cd8526e8efefcef7fb24e1c3",
+      "sha256_utf8": "feead7f91088849064e32247267d8075b6aba64363fa419f0d1f98001e2eb6f4",
+      "record_count": 8783,
+      "ordering_in_source": "descending",
+      "unit": "MWh/h"
+    },
+    {
+      "dataset_id": 34,
+      "source_path": "tn-025-scenario-lab/evidence/raw/fingrid/2024/34_2024-01-01T0000_2024-12-31T2355.json",
+      "github_blob_sha": "4e139e5a84ad902f855840d7f44c03d0cd906143",
+      "sha256_utf8": "58a186bcc94b7a8524fff1f52f76d0640a9765e99c0ee0bd01bfc4d89cc40926",
+      "record_count": 8783,
+      "ordering_in_source": "descending",
+      "unit": "MWh/h"
+    }
+  ]
+}

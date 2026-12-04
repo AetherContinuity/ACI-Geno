@@ -1,0 +1,147 @@
+{
+  "schema_version": "0.1",
+  "experiment_id": "TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE",
+  "title": "Kuopio 2024 annual heat balance — nominal upper-bound baseline, no storage charging",
+  "status": "validated",
+  "question": "What does the 2024 temperature-calibrated hourly heat balance produce when the Haapaniemi site-level 300 MWth upper-bound offer and 362.1 MWth aggregate heat-centre nameplate offer are used, with storage charging disabled?",
+  "hypothesis": "Under this explicitly optimistic nameplate-offer scenario, the model covers all 8,784 demand intervals without unmet heat.",
+  "falsifier": "A rerun from the pinned inputs and code that produces any unmet heat, fails the energy balance, or differs materially from the reference metrics falsifies reproduction of this baseline.",
+  "repository": {
+    "name": "AetherContinuity/ACI-Geno",
+    "code_commit": "f5124eefef3c16369794e7d2025fd9f8d2438016"
+  },
+  "data": [
+    {
+      "id": "FMI-KUOPIO-SAVILAHTI-2024",
+      "path": "tieto/syotteet/kuopio-savilahti-fmi-2024.csv",
+      "git_blob_sha": "f43269a9f3c8caa0dfd0e69b6ca1d2b8436dff45",
+      "format": "CSV",
+      "coverage": "2024-01-01 through 2024-12-31; hourly UTC series",
+      "record_count": 8784,
+      "role": "Temperature input for the calibrated demand profile"
+    }
+  ],
+  "model": {
+    "entrypoint": "tn-025-scenario-lab/malli/s1_annual.py::run_annual_s1",
+    "files": [
+      {
+        "path": "tn-025-scenario-lab/malli/s1_annual.py",
+        "git_blob_sha": "0db08feff7d0d647d26855f61b47e1430d17367a"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/s1_hourly.py",
+        "git_blob_sha": "54dbca71d08916bd4d57f707089e90f054a1221e"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/demand/temperature_demand.py",
+        "git_blob_sha": "a53575b69d9cebd941f9a6ed0be4562ba31efe65"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/core/types.py",
+        "git_blob_sha": "7efcd339ccaed8000b872357135963c2bd7d3a53"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/heat_balance/balance.py",
+        "git_blob_sha": "3168b67d90144f3e5534a0776267db9b20ebfc28"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/heat_balance/types.py",
+        "git_blob_sha": "5bc4b79ec3f8f45065d03298c5a187775e4ab4dc"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/experiment_manifest.py",
+        "git_blob_sha": "9b191b3feb7dcbd83fdf814919995287bdff1349"
+      },
+      {
+        "path": "tn-025-scenario-lab/malli/run_s1_manifest.py",
+        "git_blob_sha": "719cc21fde466e404cccb3914879ae08d6ec4d55"
+      }
+    ]
+  },
+  "scenario": {
+    "id": "S1-BASELINE-NO-STORAGE-CHARGE",
+    "time_step": "1 hour; continuous 8,784 interval year",
+    "opening_storage_mwhth": 0,
+    "haapaniemi_offer_mwth": 300,
+    "heat_centres_offer_mwth": 362.1,
+    "charge_surplus_from_haapaniemi": false,
+    "assumptions": [
+      {
+        "id": "A-HAAPANIEMI-OFFER",
+        "value": 300,
+        "unit": "MWth",
+        "evidence_class": "A",
+        "description": "Operator-reported Haapaniemi site heat peak is treated as available in every interval for this upper-bound scenario; not verified hourly availability or CHP unit dispatch capacity.",
+        "source": "https://www.kuopionenergia.fi/ajankohtaista/kaukolampoa-sahkolla-ensi-vuonna-joustavasti-polttoaineita-saastaen/"
+      },
+      {
+        "id": "A-HEAT-CENTRES-OFFER",
+        "value": 362.1,
+        "unit": "MWth",
+        "evidence_class": "A",
+        "description": "Arithmetic sum of listed heat-centre nameplates treated as available in every interval; not verified simultaneous availability.",
+        "source": "tn-025-scenario-lab/S1-tuotantorekisteri.md"
+      },
+      {
+        "id": "A-STORAGE-OPENING-SOC",
+        "value": 0,
+        "unit": "MWhth",
+        "evidence_class": "A",
+        "description": "Explicit zero opening state for this experiment; not a claim about actual 2024 state of charge.",
+        "source": null
+      },
+      {
+        "id": "A-STORAGE-STANDING-LOSS",
+        "value": 0,
+        "unit": "1/h",
+        "evidence_class": "A",
+        "description": "Zero standing loss is a simplifying model assumption; not a measured physical property.",
+        "source": "tn-025-scenario-lab/malli/s1_hourly.py"
+      },
+      {
+        "id": "O-ANNUAL-HEAT-ENERGY-TARGET",
+        "value": 1015600,
+        "unit": "MWhth",
+        "evidence_class": "O",
+        "description": "Annual heat-energy calibration target recorded in the S1 input basis; the hourly profile remains temperature-modelled rather than measured.",
+        "source": "tn-025-scenario-lab/S1-syotteet.md"
+      }
+    ]
+  },
+  "reference_result": {
+    "source_report": "tn-025-scenario-lab/S1-koko-vuoden-ajo-2024.md",
+    "historical_ci_run": "https://github.com/AetherContinuity/ACI-Geno/actions/runs/47100111156",
+    "reproduction_status": "Manifest-driven replay passed in GitHub Actions run #146 (commit 767109e3081b2177b820543666ff081a74212027). The workflow executed the complete 8,784-hour annual model from this manifest, checked all pinned source/runtime blobs and matched every reference metric within the declared 0.0005 absolute tolerance. The combined baseline and storage-sensitivity result artifact is tn025-s1-manifest-run-47117598829 (artifact ID 15726127463).",
+    "metrics": {
+      "interval_count": 8784,
+      "annual_heat_demand_mwhth": 1015600,
+      "peak_demand_mwth": 374.734765,
+      "haapaniemi_heat_mwhth": 1008420.582,
+      "heat_centres_heat_mwhth": 7179.418,
+      "heat_centres_active_hours": 244,
+      "heat_centres_peak_mwth": 74.734765,
+      "unmet_heat_mwhth": 0,
+      "storage_charge_mwhth": 0,
+      "storage_discharge_mwhth": 0,
+      "opening_storage_mwhth": 0,
+      "final_storage_mwhth": 0
+    },
+    "comparison_tolerance_absolute": 0.0005
+  },
+  "limitations": [
+    "The demand profile is calibrated from temperature and annual energy; it is not measured hourly heat consumption.",
+    "Haapaniemi 300 MWth is a site-level operator-reported peak, not verified hourly availability or a unit-level CHP operating limit.",
+    "The 362.1 MWth heat-centre offer is an arithmetic nameplate sum, not simultaneous availability.",
+    "This baseline does not charge or discharge storage.",
+    "Hydraulic network limits, unit outages, fuel availability, ramp/start times and CHP heat-electric operating maps are outside this model.",
+    "Reference metrics are historical report values and have not yet been reproduced from this manifest."
+  ],
+  "demand_calibration": {
+    "heat_annual_mwh": 1015600,
+    "heat_base_mw": 35,
+    "electricity_annual_mwh": 606700,
+    "electricity_temperature_share": 0.3,
+    "balance_temperature_c": 17,
+    "evidence_note": "Current S1 temperature-demand calibration values. Annual energy targets are source-reported/calibration targets; base load, temperature share and balance temperature are explicit modelling assumptions. The hourly demand profile is modelled, not measured."
+  }
+}

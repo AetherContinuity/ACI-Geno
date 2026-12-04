@@ -1,0 +1,47 @@
+{
+  "source": {
+    "url": "https://kuopionenergia.kehittamissuunnitelma.fi/",
+    "document": "Kehittämissuunnitelman kuulemisalusta.pdf",
+    "snapshot": "2026-12-04 00:43",
+    "basis": "Vanguard Consulting Oy",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "verification": "user supplied PDF; live site not independently checked"
+  },
+  "scope": "Kuopion Sähköverkko Oy distribution area",
+  "values": [
+    {
+      "year": 2025,
+      "connection_points": 64683,
+      "delivered_gwh": 608,
+      "electric_vehicles": 6900,
+      "distributed_generation_mw": 12,
+      "peak_consumption_mw": 125
+    },
+    {
+      "year": 2035,
+      "connection_points": 72574,
+      "delivered_gwh": 1148,
+      "electric_vehicles": 35300,
+      "distributed_generation_mw": 66.4,
+      "peak_consumption_mw": 320
+    }
+  ],
+  "provenance": "P: published scenario, not independently verified actual measurements",
+  "model_eligible": false,
+  "limitations": [
+    "Peak consumption is not import capacity.",
+    "Inclusion of electric boiler, industrial projects and other loads unknown; avoid double counting.",
+    "Distribution area is not entire municipality.",
+    "Distributed generation capacity is not firm power.",
+    "Hourly profiles and project decomposition absent.",
+    "Original PDF not uploaded to repository."
+  ],
+  "derived": {
+    "peak_utilization_hours_2025": 4864,
+    "peak_utilization_hours_2035": 3587.5
+  }
+}

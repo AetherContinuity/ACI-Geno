@@ -1,0 +1,40 @@
+name: TN025 spot 2024 acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s1-foundation]
+    paths:
+      - '.github/workflows/tn025-spot-2024.yml'
+      - 'tn-025-scenario-lab/learning-platform/tools/fetch_spot_2024.py'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire historical prices
+        run: python tn-025-scenario-lab/learning-platform/tools/fetch_spot_2024.py --out spot-2024
+      - name: Verify exact alignment with existing Kuopio inputs
+        run: |
+          python - <<'PY'
+          import csv, json
+          from datetime import datetime
+          def stamps(path, key):
+              with open(path, encoding='utf-8-sig') as f:
+                  return [datetime.fromisoformat(r[key].replace('Z','+00:00')) for r in csv.DictReader(f)]
+          a = stamps('tieto/syotteet/kuopio-savilahti-fmi-2024.csv','aika_utc')
+          b = stamps('spot-2024/spot-fi-2024.csv','timestamp_utc')
+          assert len(a) == len(b) == 8784 and a == b
+          with open('spot-2024/alignment.json','w') as f:
+              json.dump({'matched': True, 'hours': len(a)}, f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tn025-spot-2024-${{ github.run_id }}
+          path: spot-2024/

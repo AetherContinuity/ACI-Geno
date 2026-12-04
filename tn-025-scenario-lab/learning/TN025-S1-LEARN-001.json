@@ -1,0 +1,104 @@
+{
+  "schema_version": "0.1",
+  "learning_record_id": "TN025-S1-LEARN-001",
+  "created_at": "2026-12-03T15:46:00+02:00",
+  "experiment_refs": [
+    {
+      "experiment_id": "TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE",
+      "manifest_path": "tn-025-scenario-lab/experiments/S1-2024-baseline.json",
+      "manifest_git_blob_sha": "e637a7ce5b7842915ef0624429af2604a078f0fc",
+      "workflow_run_url": "https://github.com/AetherContinuity/ACI-Geno/actions/runs/47117834267",
+      "result_artifact_id": 15724978087
+    },
+    {
+      "experiment_id": "TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE",
+      "manifest_path": "tn-025-scenario-lab/experiments/S1-2024-heat-centres-50mw-storage.json",
+      "manifest_git_blob_sha": "5883aaf432cca577dac27abb0fa3269666ff9981",
+      "workflow_run_url": "https://github.com/AetherContinuity/ACI-Geno/actions/runs/47117834267",
+      "result_artifact_id": 15724978087
+    }
+  ],
+  "question": "Voidaanko S1:n vuoden 2024 perustase ja 50 MWth lämpökeskusrajoitteen varastoskenaario toistaa lukituista aineisto- ja koodiversioista?",
+  "evidence": [
+    {
+      "kind": "O",
+      "statement": "FMI Kuopio-Savilahti 2024 -syöte sisälsi 8 784 tuntihavaintoa eikä tuntisarjassa ollut aukkoja.",
+      "source": "GitHub Actions run #47117834267, tieto/FMI-testivaihe"
+    },
+    {
+      "kind": "O",
+      "statement": "Molempien manifestien lähde- ja mallikooditiedostojen Git blob -tunnisteet tarkistettiin onnistuneesti.",
+      "source": "GitHub Actions run #47117834267, manifest-integrity output"
+    },
+    {
+      "kind": "O",
+      "statement": "Molempien kokeiden lasketut vertailumittarit täsmäsivät manifestien vertailuarvoihin 0,0005 absoluuttisella toleranssilla.",
+      "source": "GitHub Actions run #47117834267, manifest-driven S1 annual replays step"
+    },
+    {
+      "kind": "A",
+      "statement": "Haapaniemen 300 MWth käsitellään kokeissa jokaisella tunnilla tarjolla olevana yläraja-arvona; tämä ei ole tuntikohtainen käytettävyysmittaus.",
+      "source": "S1-2024-baseline.json ja S1-2024-heat-centres-50mw-storage.json"
+    },
+    {
+      "kind": "A",
+      "statement": "Lämpökeskusten 50 MWth yhteistarjonta, varaston 800 MWhth kapasiteetti, 85 MWth lataus- ja purkuteho sekä nollahäviö ovat herkkyyskokeen oletuksia.",
+      "source": "S1-2024-heat-centres-50mw-storage.json"
+    }
+  ],
+  "observations": [
+    {
+      "metric": "interval_count",
+      "value": 8784,
+      "unit": "h",
+      "experiment_id": "TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE"
+    },
+    {
+      "metric": "unmet_heat_mwhth",
+      "value": 0,
+      "unit": "MWhth",
+      "experiment_id": "TN025-S1-KUOPIO-2024-BASELINE-NO-CHARGE"
+    },
+    {
+      "metric": "unmet_heat_mwhth",
+      "value": 341.36209807582014,
+      "unit": "MWhth",
+      "experiment_id": "TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE"
+    },
+    {
+      "metric": "unmet_heat_hours",
+      "value": 19,
+      "unit": "h",
+      "experiment_id": "TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE"
+    },
+    {
+      "metric": "storage_charge_mwhth",
+      "value": 1103.1894724315162,
+      "unit": "MWhth",
+      "experiment_id": "TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE"
+    },
+    {
+      "metric": "storage_discharge_mwhth",
+      "value": 303.18947243151615,
+      "unit": "MWhth",
+      "experiment_id": "TN025-S1-KUOPIO-2024-HEAT-CENTRES-50MW-STORAGE"
+    }
+  ],
+  "interpretation": "Oppimisalustan ensimmäinen toistettavuusketju toimii: manifesti lukitsee syötteet ja mallikoodin, ajo suoritetaan manifestista ja tulokset verrataan ennalta kirjattuihin vertailuarvoihin. Tämä osoittaa laskennan toistettavuuden, ei mallin fysikaalista oikeellisuutta eikä sitä, että skenaarioiden oletukset vastaisivat vuoden 2024 todellista käyttöä.",
+  "limitations": [
+    "Lämpökysynnän tuntiprofiili on lämpötilasta ja vuosienergiasta kalibroitu malli, ei mitattu tuntikulutus.",
+    "Haapaniemen 300 MWth ei ole todennettu tuntikohtainen käytettävyys.",
+    "Lämpökeskusten 50 MWth rajoite ja varaston parametrit ovat herkkyyskokeen oletuksia.",
+    "Mallissa ei ole vielä hydraulisia verkkorajoitteita, yksikkökohtaisia seisokkeja, polttoainerajoitteita, käynnistys- ja rampitusaikoja eikä CHP:n lämpö-sähkö-käyttökarttoja."
+  ],
+  "decision": {
+    "type": "retain_model",
+    "model_changed": false,
+    "reason": "Ensimmäinen oppimistulos on toistettavuuden vahvistuminen. Mallin parametreja tai lähdeväitteitä ei muuteta pelkän onnistuneen uusinta-ajon perusteella."
+  },
+  "next_test": {
+    "question": "Kuinka herkkä S1:n lämpövaje ja varaston käyttö ovat lämpökysynnän kalibroinnin perusoletuksille?",
+    "hypothesis": "Peruskuorman, taselämpötilan ja lämpötilariippuvan osuuden vaihtelu voi muuttaa lämpövajeen määrää ja ajoittumista olennaisesti, vaikka vuosienergian tavoite pidetään samana.",
+    "falsifier": "Jos ennalta määritellyt kalibrointivaihtelut eivät muuta keskeisiä tuloksia ennalta määritellyn toleranssin yli, hypoteesi vaikutuksen olennaisuudesta ei saa tukea."
+  }
+}
