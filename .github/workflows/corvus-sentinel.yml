@@ -1,0 +1,42 @@
+name: CORVUS Sentinel catalogue
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: [".github/workflows/corvus-sentinel.yml"]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire and validate
+        run: |
+          mkdir -p evidence
+          date -u +%FT%TZ > evidence/started.txt
+          curl --silent --show-error --max-time 60 --dump-header evidence/headers.txt --output evidence/raw.json --write-out '%{http_code}' 'https://aci-metsa-proxy.ruotsalainen-marko.workers.dev/?s2search&bbox=27.62,62.86,27.72,62.92&datetime=2026-06-01/2026-06-15&cloud=30&limit=10' > evidence/status.txt
+          date -u +%FT%TZ > evidence/retrieved.txt
+          sha256sum evidence/raw.json > evidence/sha256.txt
+          test "$(cat evidence/status.txt)" = 200
+          PYTHONPATH=tn-025-scenario-lab/CORVUS python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import datetime
+          from geo import BBox, sentinel_catalogue
+          p=Path("evidence")
+          raw=json.loads((p/"raw.json").read_text())
+          result=sentinel_catalogue(raw,BBox(27.62,62.86,27.72,62.92),datetime.fromisoformat((p/"retrieved.txt").read_text().strip().replace("Z","+00:00")))
+          assert result["scenes"], "empty catalogue"
+          for s in result["scenes"]:
+              assert s["acquired_at"].date().isoformat() >= "2026-06-01"
+              assert s["acquired_at"].date().isoformat() <= "2026-06-15"
+              assert s["cloud_pct_scene"] < 30
+          print(json.dumps(result,default=str,indent=2))
+          (p/"derived.json").write_text(json.dumps(result,default=str,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corvus-sentinel-kuopio
+          path: evidence/
