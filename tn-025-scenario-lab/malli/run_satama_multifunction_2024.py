@@ -5,6 +5,7 @@ from datetime import datetime
 from run_s1_manifest import _read_hourly_inputs
 from demand.temperature_demand import calibrate_demand, calculate_demand
 from s1_synthesis import REACTIONS
+from s1_satama_control import charging_fraction
 
 path=Path(sys.argv[1])
 digest=hashlib.sha256(path.read_bytes()).hexdigest()
@@ -23,7 +24,7 @@ for product,lhv in (("CH4",13.89),("CH3OH",5.53)):
     for capacity in (10,15,20,30):
         rate=capacity*1000/52*p/h
         hours=target/rate
-        for mode in ("flat","price","price_heat"):
+        for mode in ("flat","price","price_heat","causal_20","causal_40","causal_60"):
             for heat_value in (0,20,40):
                 if mode!="price_heat" and heat_value!=0: continue
                 schedule=[0.]*n
@@ -31,6 +32,11 @@ for product,lhv in (("CH4",13.89),("CH3OH",5.53)):
                     schedule=[1.]*n
                 elif mode=="flat":
                     schedule=[hours/n]*n
+                elif mode.startswith("causal_"):
+                    accumulated=0.
+                    for i in range(n):
+                        schedule[i]=charging_fraction(price=prices[i][1],threshold=float(mode.split("_")[1]),remaining_hours=n-i,stock_kg=accumulated,target_kg=target,rate_kg_h=rate,capacity_kg=target)
+                        accumulated=min(target,accumulated+rate*schedule[i])
                 else:
                     order=sorted(range(n),key=lambda i:(capacity+rate*.0005)*prices[i][1]-(min(capacity*.15,points[i].heat_demand_mwth)*heat_value if mode=="price_heat" else 0))
                     left=hours
@@ -54,4 +60,4 @@ for product,lhv in (("CH4",13.89),("CH3OH",5.53)):
                     delivered+=burn*lhv*.5/1000
                     heat+=min(burn*lhv*.35/1000,points[i].heat_demand_mwth)
                 results.append(dict(product=product,capacity_mw=capacity,mode=mode,heat_value=heat_value,electricity_mwh=energy,electricity_cost_eur=cost,heat_potential_mwh=heat,co2_t=peak_stock*c/p/1000,peak_stock_t=peak_stock/1000,closing_t=stock/1000,delivered_mwh=delivered,unmet_mwh=max(0,16800-delivered),heat_credit_eur=heat*heat_value))
-Path(sys.argv[2]).write_text(json.dumps(dict(price_sha256=digest,results=results,limitations="Perfect foresight; modeled demand calibrated to annual totals, not measured hourly heat. Heat demand cap is upper bound, not dispatch displacement. No minimum load, thermal dynamics, capture/compression, storage loss, grid constraints, actual reserve or subsidies. Equal target stock, zero terminal target; infeasible cases reported."),indent=2))
+Path(sys.argv[2]).write_text(json.dumps(dict(price_sha256=digest,results=results,limitations="Price and price_heat use perfect foresight; causal modes use current price and known deadline, fixed illustrative thresholds, no forecast; modeled demand calibrated to annual totals, not measured hourly heat. Heat demand cap is upper bound, not dispatch displacement. No minimum load, thermal dynamics, capture/compression, storage loss, grid constraints, actual reserve or subsidies. Equal target stock, zero terminal target; infeasible cases reported."),indent=2))
