@@ -13,5 +13,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest -v test_situation
+      - run: python3 -m unittest -v test_situation test_ontology
         working-directory: tn-025-scenario-lab/CORVUS
