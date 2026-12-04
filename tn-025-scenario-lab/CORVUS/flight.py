@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.request import urlopen
+import subprocess
 from situation import Observation, situation
 from planner import Capability, plan
 from executor import Handler, execute
@@ -16,11 +16,12 @@ def main():
     c=Capability("sentinel_catalogue",KEY,"metsa",1,1)
     proposed=plan(picture,[c],1,enabled_sources=("metsa",))
     def acquire():
-        with urlopen(URL,timeout=30) as r:
-            if r.status!=200: raise ValueError("HTTP status")
-            raw=r.read(1000001)
-            if len(raw)>1000000: raise ValueError("response too large")
-            return raw
+        p=subprocess.run(["curl","--silent","--show-error","--max-time","30","--max-filesize","1000000","--dump-header",str(directory/"headers.txt"),"--output",str(directory/"raw.json"),"--write-out","%{http_code}",URL],capture_output=True,check=True)
+        status=p.stdout.decode("ascii")
+        (directory/"status.txt").write_text(status)
+        print("HTTP status:",status)
+        if status!="200": raise ValueError("HTTP status "+status)
+        return (directory/"raw.json").read_bytes()
     def validate(raw):
         t=datetime.now(timezone.utc)
         d=sentinel_catalogue(json.loads(raw),BBox(27.62,62.86,27.72,62.92),t)
