@@ -32,7 +32,7 @@ for product,lhv in (("CH4",13.89),("CH3OH",5.53)):
                 elif mode=="flat":
                     schedule=[hours/n]*n
                 else:
-                    order=sorted(range(n),key=lambda i:(capacity+rate*.0005)*prices[i][1]-(min(capacity*.15,points[i].heat_demand_mw)*heat_value if mode=="price_heat" else 0))
+                    order=sorted(range(n),key=lambda i:(capacity+rate*.0005)*prices[i][1]-(min(capacity*.15,points[i].heat_demand_mwth)*heat_value if mode=="price_heat" else 0))
                     left=hours
                     for i in order:
                         schedule[i]=min(1.,left)
@@ -45,13 +45,13 @@ for product,lhv in (("CH4",13.89),("CH3OH",5.53)):
                     e=capacity*fraction+kg*.0005
                     energy+=e
                     cost+=e*prices[i][1]
-                    heat+=min(capacity*.15*fraction,points[i].heat_demand_mw)
+                    heat+=min(capacity*.15*fraction,points[i].heat_demand_mwth)
                 peak_stock=stock
                 delivered=0.
                 for i in range(n,len(prices)):
                     burn=min(stock,target/336)
                     stock-=burn
                     delivered+=burn*lhv*.5/1000
-                    heat+=min(burn*lhv*.35/1000,points[i].heat_demand_mw)
+                    heat+=min(burn*lhv*.35/1000,points[i].heat_demand_mwth)
                 results.append(dict(product=product,capacity_mw=capacity,mode=mode,heat_value=heat_value,electricity_mwh=energy,electricity_cost_eur=cost,heat_potential_mwh=heat,co2_t=peak_stock*c/p/1000,peak_stock_t=peak_stock/1000,closing_t=stock/1000,delivered_mwh=delivered,unmet_mwh=max(0,16800-delivered),heat_credit_eur=heat*heat_value))
 Path(sys.argv[2]).write_text(json.dumps(dict(price_sha256=digest,results=results,limitations="Perfect foresight; modeled demand calibrated to annual totals, not measured hourly heat. Heat demand cap is upper bound, not dispatch displacement. No minimum load, thermal dynamics, capture/compression, storage loss, grid constraints, actual reserve or subsidies. Equal target stock, zero terminal target; infeasible cases reported."),indent=2))
