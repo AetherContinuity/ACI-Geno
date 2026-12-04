@@ -21,9 +21,26 @@ def build():
     for stamp in (w["record"]["haettu"],i["generated_at"]):
         if datetime.fromisoformat(stamp.replace("Z","+00:00"))>now:
             raise ValueError("future archive")
+    eco_raw=(ROOT/"mission005-ecological-baseline.json").read_bytes()
+    eco=json.loads(eco_raw)
+    hem=eco["hem"]
+    rows=hem["monthly"]["rows"]
+    if len(rows)!=791 or len({r["month"] for r in rows})!=len(rows):
+        raise ValueError("HEM archive coverage")
+    if not all(isfinite(r["hepp"]) and 0<=r["hepp"]<=1 for r in rows):
+        raise ValueError("HEM values")
+    latest=max(rows,key=lambda r:r["month"])
+    obs=hem["current"]["data"]["observed"]
     return {"schema":"corvus/situation-room/0.1","generated_at":now.isoformat(),
             "context_sha256":hashlib.sha256(raw).hexdigest(),
+            "ecological_archive_sha256":hashlib.sha256(eco_raw).hexdigest(),
             "layers":[
+              {"name":"HEM","scope":"Iisvesi (not Kallavesi)","kind":"derived_archive","date":latest["month"],
+               "metrics":{"Monthly HEPP":latest["hepp"],"Archive months":len(rows)},
+               "source":hem["monthly"]["blob"]},
+              {"name":"HEM water level","scope":"Iisvesi","kind":"provisional_observation","date":obs["observed_date"],
+               "metrics":{"Water level m":obs["observed_m"],"Daily normal m":obs["doy_avg_m"],"Flow m3/s":obs["flow_m3s"]},
+               "source":{"blob":hem["current"]["blob"],"quality":obs["observed_provisional"]}},
               {"name":"WEM","scope":"Finland","kind":"derived_archive","date":w["date"],
                "metrics":{"Consumption MW":day["kulutus_ka"],"Generation MW":day["tuotanto_ka"],
                           "Gap MW":day["gap_ka"],"EPP W168":w["record"]["w168"]["epp_v3"]},
@@ -35,9 +52,9 @@ def build():
                "metrics":{"Reference residual MWh":sim["stress_residual_mwh"]["reference"],
                           "CHP exit residual MWh":sim["stress_residual_mwh"]["exit"]},
                "source":sim["sources"]}],
-            "missing":["local weather","local hydrology","satellite pixel analysis","verified local grid",
+            "missing":["local weather","Kallavesi hydrology","BEM regional observation archive","satellite pixel analysis","verified local grid",
                        "fuel stocks","plant availability","Kuopio-specific institutional evidence"],
-            "limitations":ctx["limitations"]+sim["limitations"]+["static archive, not live posture"]}
+            "limitations":ctx["limitations"]+sim["limitations"]+eco["limitations"]+["static archive, not live posture"]}
 
 def render(report):
     e=lambda x:html.escape(str(x))
