@@ -1,0 +1,19 @@
+name: CORVUS Kuopio Pilot 001
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: [".github/workflows/corvus-pilot001.yml", "tn-025-scenario-lab/CORVUS/pilot001.py"]
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tn-025-scenario-lab/CORVUS/pilot001.py > pilot001.json
+      - run: cat pilot001.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corvus-pilot001
+          path: pilot001.json
