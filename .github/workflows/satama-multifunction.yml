@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/satama-multifunction.yml"
       - "tn-025-scenario-lab/malli/run_satama_multifunction_2024.py"
+      - "tn-025-scenario-lab/malli/s1_satama_control.py"
+      - "tn-025-scenario-lab/malli/test_s1_satama_control.py"
 permissions:
   contents: read
   actions: read
@@ -15,6 +17,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Test charging controller
+        working-directory: tn-025-scenario-lab/malli
+        run: python3 -m unittest -v test_s1_satama_control
       - uses: actions/download-artifact@v4
         with:
           name: tn025-spot-2024-47202350271
