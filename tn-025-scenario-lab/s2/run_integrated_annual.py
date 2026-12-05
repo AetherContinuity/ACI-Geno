@@ -68,7 +68,7 @@ def main():
                 offers=offers,heat_priority=priority,heat_config=config,
                 storage=ChemicalStorage("methane",capacity,0,0,100,145),
                 reactor=Synthesis("CH4",1000,.3,.5,1),
-                engine_limits=Limits(1.8434,18.434*args.engine_units,18.434*args.engine_units,1,1,1) if fleet else Limits(13,65,65,1,1,1),fleet=fleet,unavailable_engines=args.unavailable_engines,hp_steam_limit_t_h=args.hp_steam_limit,
+                engine_limits=Limits(fleet.unit_mw*fleet.minimum_fraction,fleet.unit_mw*args.engine_units,fleet.unit_mw*args.engine_units,1,1,1) if fleet else Limits(13,65,65,1,1,1),fleet=fleet,unavailable_engines=args.unavailable_engines,hp_steam_limit_t_h=args.hp_steam_limit,
                 hydrogen_capacity=p["hydrogen_kg_h"]*24 if capacity else 0,
                 co2_capacity=args.co2_buffer_tonnes*1000 if capacity else 0,hydrogen_rate=p["hydrogen_kg_h"],
                 electrolyser_mw=(30. if args.technology and capacity else p["ac_mw"] if not args.technology else 0.),technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,co2_in=3000 if capacity and times[i].hour<16 else 0,
