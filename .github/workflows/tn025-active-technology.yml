@@ -7,6 +7,7 @@ on:
       - '.github/workflows/tn025-active-technology.yml'
       - 'tn-025-scenario-lab/s2/integrated_hour.py'
       - 'tn-025-scenario-lab/s2/engine_fleet.py'
+      - 'tn-025-scenario-lab/s2/run_integrated_annual.py'
 permissions:
   contents: read
   actions: read
@@ -35,7 +36,9 @@ jobs:
           python - <<'PY'
           import json,glob,math
           for p in glob.glob('*-168.json'):
-              for case in json.load(open(p)):
+              cases=json.load(open(p))
+              assert any(c['summary']['engine_mwh']>0 for c in cases), p+' never activated engine'
+              for case in cases:
                   steam=0
                   for r in case['ledger']:
                       assert abs(r['steam']-(steam-r['steam_used']+r['steam_charge']+r['exhaust_steam']+r['hp_steam']))<1e-6
