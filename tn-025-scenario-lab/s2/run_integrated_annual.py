@@ -1,0 +1,63 @@
+"""Historical chronological screening; not calibrated or optimized dispatch.
+Input is the existing annual baseline JSON (verified weather/price alignment upstream).
+Run with --hours 168 for a smoke test, omit for all 8784 hours.
+"""
+import argparse,json
+from pathlib import Path
+from datetime import datetime,timedelta
+from dataclasses import replace
+from integrated_hour import Snapshot,hour
+from commitment import Limits
+from s1_chemical_storage import ChemicalStorage
+from s1_synthesis import Synthesis
+from s1_electrochemistry import Cell,plant_point
+from s1_chp_units import unit_offers
+from s1_hourly import kuopio_upper_bound_offers,kuopio_storage_config,HAAPANIEMI_SOURCE,ELECTRIC_BOILER_SOURCE
+from heat_balance.types import HeatBalanceConfig
+
+def main():
+    a=argparse.ArgumentParser()
+    a.add_argument("baseline");a.add_argument("output")
+    a.add_argument("--hours",type=int,default=8784)
+    args=a.parse_args()
+    rows=json.loads(Path(args.baseline).read_text())["rows"]
+    series=[r for r in rows if r["mode"]=="D0_B_exit"]
+    if len(series)!=8784 or not 1<=args.hours<=8784: raise ValueError("coverage")
+    times=[datetime.fromisoformat(r["timestamp"]) for r in series]
+    if any(b-a!=timedelta(hours=1) for a,b in zip(times,times[1:])): raise ValueError("chronology")
+    # Recover service demand from baseline net import, excluding heat-production effects.
+    units=unit_offers()
+    base=tuple(o for o in kuopio_upper_bound_offers() if o.source!=HAAPANIEMI_SOURCE)
+    nominal=units+base
+    by_name={o.source:o for o in nominal}
+    def demand(r):
+        q=r["heat"]
+        return r["net_import_requirement"]-q.get(ELECTRIC_BOILER_SOURCE,0)+sum(q.get(o.source,0)*o.coupled_electricity_mw/o.available_mwth for o in units)
+    cell=Cell("PEM",12000,1,333,1.23,1.48,.00012,.08,.001,.98,500,2000)
+    p=plant_point(cell,2000,temperature_k=333,rectifier_efficiency=.96,auxiliary_mw=.5,heat_available_mw=0)
+    results=[]
+    for retain,capacity,fill in [(True,0,0)]+[(retain,capacity,fill) for retain,capacity in [(True,10400),(False,10400),(False,24266.6667),(False,48533.3333)] for fill in (0.,.5)]:
+        state=Snapshot(methane_mwh=capacity*fill)
+        ledger=[]
+        for i,r in enumerate(series[:args.hours]):
+            offers=tuple(o for o in units if times[i].month not in (6,7,8) and (retain or o.source!="haapaniemi_2"))+tuple(replace(o,available_mwth=60.) if o.source==ELECTRIC_BOILER_SOURCE else o for o in base)
+            priority=[o.source for o in offers]
+            # Fixed priority is a physical screening policy, not cost optimization.
+            config=HeatBalanceConfig(kuopio_storage_config(),None,("satama_recovered",))
+            x=hour(state,spot=r["spot"],heat_demand=r["heat_demand"],electric_demand=demand(r),
+                offers=offers,heat_priority=priority,heat_config=config,
+                storage=ChemicalStorage("methane",capacity,0,0,100,145),
+                reactor=Synthesis("CH4",1000,.3,.5,1),
+                engine_limits=Limits(13,65,65,1,1,1),
+                hydrogen_capacity=p["hydrogen_kg_h"]*24 if capacity else 0,
+                co2_capacity=36000 if capacity else 0,hydrogen_rate=p["hydrogen_kg_h"],
+                electrolyser_mw=p["ac_mw"],co2_in=3000 if capacity and times[i].hour<16 else 0,
+                biomethane_in=0,price_threshold=100,engine_price=200 if capacity else 1e99,
+                import_limit=1e6,export_limit=1e6)
+            h=x["heat"]; power=x["power"]
+            state=Snapshot(x["hydrogen_kg"],x["co2_kg"],x["methane_mwh"],h.storage.closing_mwhth if h.storage else 0.,x["engine"])
+            ledger.append(dict(timestamp=r["timestamp"],spot=r["spot"],heat_demand=r["heat_demand"],electric_demand=demand(r),h2=state.hydrogen_kg,co2=state.co2_kg,ch4=state.methane_mwh,thermal=state.heat_mwh,engine_mode=state.engine.mode,engine_mwh=x["engine_output"]["electricity_mwh"],engine_trip=x["engine_trip"],ptx=x["ptx_mwh"],import_mwh=power.imported_mw,unmet_heat=h.unmet_heat_mwth,unmet_electric=power.unmet_mw))
+        summary=dict(retain_hp2=retain,capacity_mwh=capacity,initial_fill=fill,opening_ch4=capacity*fill,net_ch4_change=state.methane_mwh-capacity*fill,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip")})
+        print(json.dumps(summary));results.append(dict(summary=summary,ledger=ledger))
+    Path(args.output).write_text(json.dumps(results))
+if __name__=="__main__":main()
