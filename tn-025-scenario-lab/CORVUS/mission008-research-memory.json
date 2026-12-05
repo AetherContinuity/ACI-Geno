@@ -1,0 +1,211 @@
+{
+  "mission": "008",
+  "source": {
+    "run": 47460908872,
+    "job": 145485939080,
+    "artifact": 15905574429,
+    "extracted_from": "job log",
+    "artifact_sha256": "cafae0173707d6377b67ace165b8fd1c8fc352f23355661f10aa9ddd3a2c64ae"
+  },
+  "result": {
+    "period": "2024-01-01/2024-04-01 UTC",
+    "hours": 2184,
+    "heat_demand_mwh": 420447.7859677047,
+    "electricity_demand_mwh": 194008.58020484314,
+    "cases": {
+      "0": {
+        "cost": 16707641.254314475,
+        "electricity": 2.9816581998853735,
+        "generation": 152493.0459846635,
+        "fuel": 599706.9375367266,
+        "charge": 1154.3829910671113,
+        "discharge": 354.3829910671115,
+        "unmet": 0,
+        "charge_hours": 29,
+        "discharge_hours": 26,
+        "excess_mwh": 41899.9316742514,
+        "exceedance_hours": 2019,
+        "longest_exceedance_h": 1087,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 362371.2285138388,
+          "haapaniemi_3": 51326.23200963946,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 7547.3437860272015,
+          "haapaniemi_sahkokattila": 2.9816581998853735
+        },
+        "closing_storage_mwh": 800,
+        "import_required_mwh": 41899.9316742514,
+        "export_required_mwh": 381.4157958713368,
+        "peak_import_mw": 31.50668615356085,
+        "peak_export_mw": 19.087045949052083,
+        "import_hours": 2019
+      },
+      "50": {
+        "cost": 16247181.341487912,
+        "electricity": 15466.757495518677,
+        "generation": 147211.33009475886,
+        "fuel": 578962.9744360237,
+        "charge": 1914.1305867739704,
+        "discharge": 1114.1305867739702,
+        "unmet": 0,
+        "charge_hours": 42,
+        "discharge_hours": 36,
+        "excess_mwh": 0,
+        "exceedance_hours": 0,
+        "longest_exceedance_h": 0,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 350015.61496351764,
+          "haapaniemi_3": 49411.72971505498,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 6353.68379361384,
+          "haapaniemi_sahkokattila": 15466.757495518677
+        },
+        "closing_storage_mwh": 800,
+        "import_required_mwh": 62688.516682212256,
+        "export_required_mwh": 424.5090766090706,
+        "peak_import_mw": 49.931117342058926,
+        "peak_export_mw": 19.087045949052083,
+        "import_hours": 2048
+      },
+      "75": {
+        "cost": 15729370.762021229,
+        "electricity": 28719.968128704997,
+        "generation": 142493.60869710767,
+        "fuel": 560029.2946216731,
+        "charge": 6233.995254635656,
+        "discharge": 6033.995254635655,
+        "unmet": 0,
+        "charge_hours": 114,
+        "discharge_hours": 94,
+        "excess_mwh": 0,
+        "exceedance_hours": 0,
+        "longest_exceedance_h": 0,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 336087.8808006131,
+          "haapaniemi_3": 49725.70083378581,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 6114.236204601066,
+          "haapaniemi_sahkokattila": 28719.968128704997
+        },
+        "closing_storage_mwh": 200,
+        "import_required_mwh": 81357.43603706603,
+        "export_required_mwh": 1122.4964006255914,
+        "peak_import_mw": 74.89985967175016,
+        "peak_export_mw": 23.423894298215686,
+        "import_hours": 2003
+      },
+      "100": {
+        "cost": 15292387.604454285,
+        "electricity": 43594.83008174224,
+        "generation": 137122.02720774736,
+        "fuel": 538763.4750719616,
+        "charge": 5979.86392407417,
+        "discharge": 5779.86392407417,
+        "unmet": 0,
+        "charge_hours": 108,
+        "discharge_hours": 87,
+        "excess_mwh": 0,
+        "exceedance_hours": 0,
+        "longest_exceedance_h": 0,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 322315.550886223,
+          "haapaniemi_3": 48623.16879513861,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 6114.236204601066,
+          "haapaniemi_sahkokattila": 43594.83008174224
+        },
+        "closing_storage_mwh": 200,
+        "import_required_mwh": 101562.68170537092,
+        "export_required_mwh": 1081.2986265330164,
+        "peak_import_mw": 99.95673152459926,
+        "peak_export_mw": 23.423894298215686,
+        "import_hours": 2005
+      },
+      "125": {
+        "cost": 14898518.623336397,
+        "electricity": 56584.83008174224,
+        "generation": 132569.54521484303,
+        "fuel": 520561.52309088304,
+        "charge": 5939.983971379057,
+        "discharge": 5739.983971379054,
+        "unmet": 0,
+        "charge_hours": 108,
+        "discharge_hours": 85,
+        "excess_mwh": 0,
+        "exceedance_hours": 0,
+        "longest_exceedance_h": 0,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 309365.4308389179,
+          "haapaniemi_3": 48583.2888424435,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 6114.236204601066,
+          "haapaniemi_sahkokattila": 56584.83008174224
+        },
+        "closing_storage_mwh": 200,
+        "import_required_mwh": 119090.54014909448,
+        "export_required_mwh": 1066.6750773522076,
+        "peak_import_mw": 123.38553060527789,
+        "peak_export_mw": 23.423894298215686,
+        "import_hours": 2006
+      },
+      "150": {
+        "cost": 14865277.583853457,
+        "electricity": 57589.83008174224,
+        "generation": 132217.79521484306,
+        "fuel": 519154.5230908832,
+        "charge": 5939.983971379057,
+        "discharge": 5739.983971379057,
+        "unmet": 0,
+        "charge_hours": 108,
+        "discharge_hours": 89,
+        "excess_mwh": 0,
+        "exceedance_hours": 0,
+        "longest_exceedance_h": 0,
+        "heat_by_source_mwh": {
+          "haapaniemi_2": 308360.43083891796,
+          "haapaniemi_3": 48583.2888424435,
+          "pitkalahti_biokaasu": 0,
+          "lampokeskukset": 6114.236204601066,
+          "haapaniemi_sahkokattila": 57589.83008174224
+        },
+        "closing_storage_mwh": 200,
+        "import_required_mwh": 120447.29014909451,
+        "export_required_mwh": 1066.6750773522076,
+        "peak_import_mw": 136.37963422975443,
+        "peak_export_mw": 23.423894298215686,
+        "import_hours": 2006
+      }
+    },
+    "price_sha256": "71c57ef1011f11b8c41d6a4a1e7c814f7e6ad7b61330b54b97466633742477b1",
+    "notes": "2024 replay, hypothetical full availability and costs; C trailing 24h boiler-cost proxy, not forecast validation. Discrete adaptive dispatch with hypothetical import limits; residual excess is unresolved adjustment, not delivered power. No fuel constraints, physical grid or capital costs. Zero storage losses; final stock reported, not equalized.",
+    "power_boundary": "Hypothetical common boundary: base excludes modeled heating electricity; inclusion and physical grid topology unverified. Import/export requirements, not measured flows or adequacy."
+  },
+  "lessons": [
+    {
+      "id": "L008-1",
+      "kind": "simulation_observation",
+      "finding": "50 MW versus 150 MW import limit costs 1.382 M EUR more in Q1 versus 12.093 M EUR annually",
+      "condition": "same annual calibration and initial storage; unequal final storage",
+      "next_test": "hourly seasonal price and dispatch decomposition"
+    },
+    {
+      "id": "L008-2",
+      "kind": "conditional_hypothesis",
+      "finding": "50 MW backup exceeds Q1 zero-import peak residual 31.507 MW; energy requirement 83.800 GWh LHV at 50% efficiency",
+      "condition": "fixed dispatch replay, full availability, no auxiliary loads or heat redispatch",
+      "next_test": "replay hourly residual with finite fuel stock 33.6, 67.2, 100.8 GWh and compare unmet energy"
+    },
+    {
+      "id": "L008-3",
+      "kind": "simulation_observation",
+      "finding": "all six cases have zero modeled heat unmet, but zero import has 41.900 GWh unresolved electric requirement",
+      "next_test": "repeat with HP2 exit and heat-only SMR"
+    }
+  ],
+  "limitations": [
+    "not independent validation; hourly artifact not inspected",
+    "no physical grid or islanding validation",
+    "research memory not yet consumed automatically by planner",
+    "costs not total system cost"
+  ]
+}
