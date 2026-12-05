@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: S2 independent unit tests
+        run: python3 -m unittest discover -s tn-025-scenario-lab/s2 -v
       - name: Replay baseline
         run: |
           mkdir -p artifacts
