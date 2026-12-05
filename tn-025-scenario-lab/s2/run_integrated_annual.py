@@ -19,6 +19,8 @@ def main():
     a=argparse.ArgumentParser()
     a.add_argument("baseline");a.add_argument("output")
     a.add_argument("--hours",type=int,default=8784)
+    a.add_argument("--engine-prices",type=float,nargs="+",default=[70,100,150,200])
+    a.add_argument("--import-limit",type=float,default=150.)
     args=a.parse_args()
     rows=json.loads(Path(args.baseline).read_text())["rows"]
     series=[r for r in rows if r["mode"]=="D0_B_exit"]
@@ -36,7 +38,7 @@ def main():
     cell=Cell("PEM",12000,1,333,1.23,1.48,.00012,.08,.001,.98,500,2000)
     p=plant_point(cell,2000,temperature_k=333,rectifier_efficiency=.96,auxiliary_mw=.5,heat_available_mw=0)
     results=[]
-    for retain,capacity,fill in [(True,0,0)]+[(retain,capacity,fill) for retain,capacity in [(True,10400),(False,10400),(False,24266.6667),(False,48533.3333)] for fill in (0.,.5)]:
+    for retain,capacity,fill,engine_price in [(True,0,0,1e99),(False,0,0,1e99)]+[(retain,capacity,fill,price) for retain,capacity in [(True,10400),(False,10400),(False,24266.6667),(False,48533.3333)] for fill in (0.,.5) for price in args.engine_prices]:
         state=Snapshot(methane_mwh=capacity*fill)
         ledger=[]
         for i,r in enumerate(series[:args.hours]):
@@ -52,12 +54,12 @@ def main():
                 hydrogen_capacity=p["hydrogen_kg_h"]*24 if capacity else 0,
                 co2_capacity=36000 if capacity else 0,hydrogen_rate=p["hydrogen_kg_h"],
                 electrolyser_mw=p["ac_mw"],co2_in=3000 if capacity and times[i].hour<16 else 0,
-                biomethane_in=0,price_threshold=100,engine_price=200 if capacity else 1e99,
-                import_limit=1e6,export_limit=1e6)
+                biomethane_in=0,price_threshold=100,engine_price=engine_price,
+                electrolyser_heat_mw=p["heat_rejection_mw"],import_limit=args.import_limit,export_limit=1e6)
             h=x["heat"]; power=x["power"]
             state=Snapshot(x["hydrogen_kg"],x["co2_kg"],x["methane_mwh"],h.storage.closing_mwhth if h.storage else 0.,x["engine"])
-            ledger.append(dict(timestamp=r["timestamp"],spot=r["spot"],heat_demand=r["heat_demand"],electric_demand=demand(r),h2=state.hydrogen_kg,co2=state.co2_kg,ch4=state.methane_mwh,thermal=state.heat_mwh,engine_mode=state.engine.mode,engine_mwh=x["engine_output"]["electricity_mwh"],engine_trip=x["engine_trip"],ptx=x["ptx_mwh"],import_mwh=power.imported_mw,unmet_heat=h.unmet_heat_mwth,unmet_electric=power.unmet_mw))
-        summary=dict(retain_hp2=retain,capacity_mwh=capacity,initial_fill=fill,opening_ch4=capacity*fill,net_ch4_change=state.methane_mwh-capacity*fill,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip")})
+            ledger.append(dict(timestamp=r["timestamp"],spot=r["spot"],heat_demand=r["heat_demand"],electric_demand=demand(r),h2=state.hydrogen_kg,co2=state.co2_kg,ch4=state.methane_mwh,thermal=state.heat_mwh,engine_mode=state.engine.mode,engine_mwh=x["engine_output"]["electricity_mwh"],engine_trip=x["engine_trip"],ptx=x["ptx_mwh"],electrolyser_heat=x["electrolyser_heat_mwh"],recovered_heat=x["recovered_heat_mwh"],rejected_heat=h.rejected_by_source_mwth.get("satama_recovered",0.),import_mwh=power.imported_mw,unmet_heat=h.unmet_heat_mwth,unmet_electric=power.unmet_mw))
+        summary=dict(engine_price=engine_price if capacity else None,import_limit_mw=args.import_limit,retain_hp2=retain,capacity_mwh=capacity,initial_fill=fill,opening_ch4=capacity*fill,net_ch4_change=state.methane_mwh-capacity*fill,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip","electrolyser_heat","recovered_heat","rejected_heat")})
         print(json.dumps(summary));results.append(dict(summary=summary,ledger=ledger))
     Path(args.output).write_text(json.dumps(results))
 if __name__=="__main__":main()
