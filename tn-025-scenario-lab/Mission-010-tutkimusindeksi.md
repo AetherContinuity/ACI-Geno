@@ -116,3 +116,6 @@ Run https://github.com/AetherContinuity/ACI-Geno/actions/runs/47502746569 succes
 
 ## M010-021I — SJ attribute acquisition
 Run https://github.com/AetherContinuity/ACI-Geno/actions/runs/47503620138 success. Artifact 15925228096, 48813 bytes, SHA256 85eadc9db9a657c1c18d2677d3681375448feec77a677ec12d4200ced30e44a4. 51 records validated against count, unique OBJECTID, no transfer-limit flag. CONS null6 zero8 non-null45; PROD null6 zero9 non-null45; BATT null6 zero27 non-null45. Nulls not zero; overlap of null rows not verified. Attributes only, no geometry. No inference of binding capacity, no model changes. Raw artifact not independently inspected or permanently archived. Next compare public attributes with existing GridChecker snapshot; preserve source and date distinctions.
+
+## M010-021J — SJ screening
+Downloaded artifact 15925228096 and parsed sj-records.json directly. 51 records. Threshold counts: CAPACITY_CONS >=50 MW:16; CAPACITY_PROD >=65 MW:20; CAPACITY_BATT >=50 MW:0; CONS >=110 and PROD >=65 on same record:2. Nulls do not qualify. These are regional screening counts, not site suitability, simultaneous capacity guarantees or binding offers. No geometry or GridChecker row matching yet. No active model parameters. Raw archive downloaded but not permanently committed.
