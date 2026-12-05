@@ -22,14 +22,14 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0.):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
     CO2 capture and gas conditioning costs/energy are not yet represented.
     """
     for enable in (True, False):
-        h_in=min(hydrogen_rate,max(0.,hydrogen_capacity-opening.hydrogen_kg)) if enable and spot<=price_threshold else 0.
+        h_in=min(hydrogen_rate,max(0.,hydrogen_capacity-opening.hydrogen_kg)) if enable and spot<=price_threshold and spot<engine_price else 0.
         c_in=min(co2_in,max(0.,co2_capacity-opening.co2_kg))
         headroom=max(0.,min(storage.capacity_mwh-opening.methane_mwh,storage.charge_limit_mw)-biomethane_in)
         s=reactor.step(hydrogen_kg=opening.hydrogen_kg+h_in if enable else 0.,
@@ -37,15 +37,22 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
                        requested_kg=reactor.capacity_kg_h,duration_h=1.)
         fuel=s["produced_kg"]*.0139
         target=engine_limits.maximum_mw if emergency or spot>=engine_price else 0.
+        # Conservative start gate: opening stock alone must cover minimum run.
+        available=max(0.,opening.methane_mwh*(1-storage.loss_fraction_per_hour)-(0. if emergency else storage.reserve_mwh))
+        if opening.engine.mode=="off" and available < engine_limits.maximum_mw/.45*max(1.,engine_limits.minimum_up_h):
+            target=0.
         e=commit(engine_limits,opening.engine,target,1.)
         m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,
                        delivery_mwh=biomethane_in,requested_fuel_mwh=e.power_mw/.45,
                        duration_h=1.,emergency=emergency)
-        out=engine_output(m["used_mwh"],.45,.40)
         trip=m["unmet_fuel_mwh"]>1e-8
         if trip:
             e=State("off",0.,1.)
+            m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,delivery_mwh=biomethane_in,requested_fuel_mwh=0.,duration_h=1.,emergency=emergency)
+        out=engine_output(m["used_mwh"],.45,.40)
         ptx=(electrolyser_mw*h_in/hydrogen_rate if hydrogen_rate else 0.)+s["auxiliary_mwh"]
+        # Electrolyser heat is tracked separately: no direct credit without temperature/HP model.
+        low_grade_heat=electrolyser_heat_mw*h_in/hydrogen_rate if hydrogen_rate else 0.
         recovered=(out["recoverable_heat_mwh"]+s["reaction_heat_mwh"])*heat_recovery_fraction
         # Heat recovery is a bounded offer, never counted twice as generation.
         seed=offers[0]
@@ -72,6 +79,6 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         return dict(hydrogen_kg=hs,co2_kg=cs,methane_mwh=m["closing_mwh"],
                     engine=e,engine_trip=trip,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
-                    ptx_mwh=ptx,recovered_heat_mwh=recovered,
+                    ptx_mwh=ptx,recovered_heat_mwh=recovered,electrolyser_heat_mwh=low_grade_heat,
                     rejected_co2_kg=co2_in-c_in,engine_output=out)
     raise RuntimeError("No feasible dispatch even with PtX disabled")
