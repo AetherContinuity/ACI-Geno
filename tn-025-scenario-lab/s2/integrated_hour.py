@@ -8,6 +8,7 @@ from s1_chemical_storage import ChemicalStorage, engine_output
 from s1_synthesis import Synthesis
 from coupled import coupled_step
 from loads import Load
+from technology_cases import CASES, ElectrolysisState, step as electrolysis_step
 from commitment import Limits, State, step as commit
 
 @dataclass(frozen=True)
@@ -17,12 +18,14 @@ class Snapshot:
     methane_mwh: float = 0.
     heat_mwh: float = 0.
     engine: State = State("off", 0., 24.)
+    electrolysis: ElectrolysisState = ElectrolysisState()
+    steam_mwh: float = 0.
 
 def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0.):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
@@ -34,6 +37,18 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         raise ValueError("capture envelope")
     for enable in (True, False):
         h_in=min(hydrogen_rate,max(0.,hydrogen_capacity-opening.hydrogen_kg)) if enable and spot<=price_threshold and spot<engine_price else 0.
+        el_state=opening.electrolysis
+        steam_used=0.
+        el_power=electrolyser_mw*h_in/hydrogen_rate if hydrogen_rate else 0.
+        if technology is not None:
+            request=electrolyser_mw if enable and spot<=price_threshold and spot<engine_price else 0.
+            el_state, el=electrolysis_step(CASES[technology],opening.electrolysis,
+                rated_mw=electrolyser_mw,request_mw=request,
+                steam_heat_mwh=opening.steam_mwh,headroom_kg=max(0.,hydrogen_capacity-opening.hydrogen_kg),
+                keep_hot=enable)
+            h_in=el["h2_kg"]
+            el_power=el["electric_mwh"]
+            steam_used=el["external_heat_mwh"]
         c_in=min(co2_in,max(0.,co2_capacity-opening.co2_kg))
         headroom=max(0.,min(storage.capacity_mwh-opening.methane_mwh,storage.charge_limit_mw)-biomethane_in)
         s=reactor.step(hydrogen_kg=opening.hydrogen_kg+h_in if enable else 0.,
@@ -60,11 +75,14 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         captured=min(emitted*capture_fraction,max(0.,co2_capacity-remaining_co2),out["recoverable_heat_mwh"]*capture_heat_fraction*1000.) if enable else 0.
         capture_heat=captured/1000.
         capture_power=captured/1000.*.15
-        ptx=(electrolyser_mw*h_in/hydrogen_rate if hydrogen_rate else 0.)+s["auxiliary_mwh"]+capture_power
+        ptx=el_power+s["auxiliary_mwh"]+capture_power
         # Direct return-water preheat; ideal exchanger bound, no heat pump.
         low_grade_heat=electrolyser_heat_mw*h_in/hydrogen_rate if hydrogen_rate else 0.
         direct=min(low_grade_heat*heat_recovery_fraction,heat_demand*max(0.,min(1.,(source_c-approach_c-return_c)/(supply_c-return_c))))
-        recovered=(out["recoverable_heat_mwh"]-capture_heat+s["reaction_heat_mwh"])*heat_recovery_fraction+direct
+        steam_remaining=opening.steam_mwh-steam_used
+        steam_charge=min(max(0.,steam_capacity_mwh-steam_remaining),s["reaction_heat_mwh"]*heat_recovery_fraction) if technology=="soec" else 0.
+        steam_closing=steam_remaining+steam_charge
+        recovered=(out["recoverable_heat_mwh"]-capture_heat+s["reaction_heat_mwh"])*heat_recovery_fraction+direct-steam_charge
         # Heat recovery is a bounded offer, never counted twice as generation.
         seed=offers[0]
         waste=replace(seed,source="satama_recovered",available_mwth=recovered,
@@ -88,7 +106,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         hs=min(hydrogen_capacity,max(0.,hs))
         cs=min(co2_capacity,max(0.,cs))
         return dict(hydrogen_kg=hs,co2_kg=cs,methane_mwh=m["closing_mwh"],
-                    engine=e,engine_trip=trip,heat=r["heat"],power=r["power"],
+                    engine=e,engine_trip=trip,electrolysis=el_state,steam_mwh=steam_closing,steam_used_mwh=steam_used,steam_charge_mwh=steam_charge,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
                     ptx_mwh=ptx,recovered_heat_mwh=recovered,electrolyser_heat_mwh=low_grade_heat,direct_preheat_mwh=direct,
                     captured_co2_kg=captured,emitted_co2_kg=emitted-captured,capture_heat_mwh=capture_heat,capture_power_mwh=capture_power,rejected_co2_kg=co2_in-c_in,engine_output=out)
