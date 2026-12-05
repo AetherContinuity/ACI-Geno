@@ -97,6 +97,35 @@ jobs:
           rm -f evidence/SHA256SUMS
           sha256sum evidence/* > SHA256SUMS
           mv SHA256SUMS evidence/
+      - name: Acquire published SJ capacity attributes
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, urllib.parse, collections
+          base='https://services-eu1.arcgis.com/7uXw6Ob4dbw63j7D/arcgis/rest/services/'+urllib.parse.quote('SJ_kapasiteetti_näkymä')+'/FeatureServer/0/query'
+          params={'where':'1=1','outFields':'OBJECTID,IDENTIFICATION,NAME,CAPACITY_CONS,CAPACITY_PROD,CAPACITY_BATT,NOTES','returnGeometry':'false','orderByFields':'OBJECTID','f':'json'}
+          url=base+'?'+urllib.parse.urlencode(params)
+          p=pathlib.Path('evidence')
+          (p/'sj-records.url').write_text(url)
+          with urllib.request.urlopen(url,timeout=45) as r:
+              raw=r.read(10000001)
+              if len(raw)>10000000: raise ValueError('response too large')
+              (p/'sj-records.json').write_bytes(raw)
+              (p/'sj-records.headers').write_text(str(r.headers))
+              (p/'sj-records.status').write_text(str(r.status))
+          d=json.loads(raw)
+          if 'error' in d: raise ValueError(d['error'])
+          rows=[x['attributes'] for x in d['features']]
+          expected=json.loads((p/'sj-count.json').read_text())['count']
+          ids=[x['OBJECTID'] for x in rows]
+          assert len(rows)==expected and len(set(ids))==expected and not d.get('exceededTransferLimit'), 'Incomplete or duplicate records'
+          print('SJ validated count',len(rows))
+          for field in ('CAPACITY_CONS','CAPACITY_PROD','CAPACITY_BATT'):
+              values=[x.get(field) for x in rows]
+              print(field,'null',sum(v is None for v in values),'zero',sum(v==0 for v in values),'non-null',sum(v is not None for v in values))
+          PY
+          rm -f evidence/SHA256SUMS
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
