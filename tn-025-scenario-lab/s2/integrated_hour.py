@@ -64,8 +64,9 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         efficiency=fleet.efficiency if fleet is not None else .45
         target=engine_limits.maximum_mw if emergency or spot>=engine_price else 0.
         if engine_policy in ("deficit","reserve"):
-            reference=coupled_step(heat_demand_mwth=heat_demand,offers=offers,
-                heat_priority=heat_priority,config=heat_config,
+            zero_recovery=replace(offers[0],source="satama_recovered",available_mwth=0.,coupled_electricity_mw=0.,electricity_mw_per_mwth=0.,fuel_mw_lhv=0.)
+            reference=coupled_step(heat_demand_mwth=heat_demand,offers=tuple(offers)+(zero_recovery,),
+                heat_priority=["satama_recovered"]+list(heat_priority),config=heat_config,
                 opening_storage_mwhth=opening.heat_mwh,duration_h=1.,
                 loads=[Load("service",electric_demand,0)],
                 heat_load_priorities={o.source:1 for o in offers if o.electricity_mw_per_mwth>0},
