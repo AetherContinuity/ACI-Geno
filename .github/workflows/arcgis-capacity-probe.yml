@@ -37,6 +37,36 @@ jobs:
               except Exception as e:
                   print(kind,'parse failure:',str(e))
           PY
+      - name: Fetch two public web map configurations
+        run: |
+          for pair in capacity:490a1981e29c47b8bacc77119f6bd921 development2026:ee33bb1eb33a46e7bc2c020ec4d0cbbf; do
+            name=${pair%%:*}
+            id=${pair#*:}
+            for kind in metadata data; do
+              url="https://www.arcgis.com/sharing/rest/content/items/$id"
+              if [ "$kind" = data ]; then url="$url/data"; fi
+              prefix="evidence/$name-$kind"
+              printf '%s\n' "$url?f=pjson" > "$prefix.url"
+              curl -L --max-time 45 --max-filesize 10000000 -sS -D "$prefix.headers" -o "$prefix.json" -w '%{http_code}\n' "$url?f=pjson" > "$prefix.status" || true
+            done
+          done
+          python - <<'PY'
+          import json, pathlib
+          def layers(items):
+              for item in items:
+                  print(json.dumps({k:item.get(k) for k in ('id','title','layerType','url','itemId')},ensure_ascii=False))
+                  layers(item.get('layers',[]))
+          for name in ('capacity','development2026'):
+              try:
+                  d=json.loads(pathlib.Path(f'evidence/{name}-data.json').read_text())
+                  print(name, 'error:',d.get('error'))
+                  layers(d.get('operationalLayers',[]))
+              except Exception as e:
+                  print(name,'parse failure:',e)
+          PY
+          rm -f evidence/SHA256SUMS
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
