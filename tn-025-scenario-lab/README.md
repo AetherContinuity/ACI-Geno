@@ -234,3 +234,7 @@ Kuopion sähkökattilan ja kaukolämpöjärjestelmän tuntitason kytkentä on ra
 ## 17. Kuopion politiikka- ja talousskenaariot
 
 Kuopion CHP:n sähköntuotannon taloudellinen käyttö, polttoaine- ja päästökustannukset sekä EED/RED-sääntelyn vaikutus kaukolämpöjärjestelmän pitkän aikavälin rakenteeseen on eroteltu dokumentissa [Kuopion politiikka- ja talousskenaariot v0.1](S1-Kuopio-politiikka-ja-talouden-skenaariot-v0.1.md). Sääntely käsitellään ulkoisena reunaehtona; sitä ei tulkita suoraan tekniseksi käyttörajoitteeksi tai automaattiseksi CHP:n sulkemispäätökseksi.
+
+## 18. Mission 010 — taloudellinen tutkimus
+
+Aloita taloudellinen tiedonhaku [Mission 010 -tutkimusindeksistä](Mission-010-tutkimusindeksi.md). Tarkista olemassa oleva aineisto ennen hakua ja päivitä indeksi työn päättyessä. Keskustelutiedot eivät ole automaattisesti hyväksyttyjä mallisyötteitä.

@@ -1,0 +1,134 @@
+name: ArcGIS capacity probe
+on:
+  push:
+    branches: [learning-platform/mission010-evidence]
+    paths: [.github/workflows/arcgis-capacity-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public item metadata and configuration
+        run: |
+          mkdir -p evidence
+          base=https://www.arcgis.com/sharing/rest/content/items/faa1920d810a4adf8e702087a2817a7e
+          date -u +%FT%TZ > evidence/retrieved-at.txt
+          for kind in metadata data; do
+            url="$base"
+            if [ "$kind" = data ]; then url="$base/data"; fi
+            printf '%s\n' "$url?f=pjson" > "evidence/$kind.url"
+            curl --location --max-time 45 --max-filesize 10000000 --silent --show-error --dump-header "evidence/$kind.headers" --output "evidence/$kind.json" --write-out '%{http_code}\n' "$url?f=pjson" > "evidence/$kind.status" || true
+          done
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
+          python - <<'PY'
+          import json, pathlib
+          for kind in ('metadata','data'):
+              p=pathlib.Path('evidence')/f'{kind}.json'
+              try:
+                  d=json.loads(p.read_text())
+                  print(kind, 'keys:', list(d) if isinstance(d,dict) else type(d).__name__)
+                  if isinstance(d,dict) and 'error' in d: print(kind,'API error:',d['error'])
+                  if kind=='data' and isinstance(d,dict):
+                      print('dataSources:',json.dumps(d.get('dataSources',{}))[:16000])
+              except Exception as e:
+                  print(kind,'parse failure:',str(e))
+          PY
+      - name: Fetch two public web map configurations
+        run: |
+          for pair in capacity:490a1981e29c47b8bacc77119f6bd921 development2026:ee33bb1eb33a46e7bc2c020ec4d0cbbf; do
+            name=${pair%%:*}
+            id=${pair#*:}
+            for kind in metadata data; do
+              url="https://www.arcgis.com/sharing/rest/content/items/$id"
+              if [ "$kind" = data ]; then url="$url/data"; fi
+              prefix="evidence/$name-$kind"
+              printf '%s\n' "$url?f=pjson" > "$prefix.url"
+              curl -L --max-time 45 --max-filesize 10000000 -sS -D "$prefix.headers" -o "$prefix.json" -w '%{http_code}\n' "$url?f=pjson" > "$prefix.status" || true
+            done
+          done
+          python - <<'PY'
+          import json, pathlib
+          def layers(items):
+              for item in items:
+                  print(json.dumps({k:item.get(k) for k in ('id','title','layerType','url','itemId')},ensure_ascii=False))
+                  layers(item.get('layers',[]))
+          for name in ('capacity','development2026'):
+              try:
+                  d=json.loads(pathlib.Path(f'evidence/{name}-data.json').read_text())
+                  print(name, 'error:',d.get('error'))
+                  layers(d.get('operationalLayers',[]))
+              except Exception as e:
+                  print(name,'parse failure:',e)
+          PY
+          rm -f evidence/SHA256SUMS
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
+      - name: Inspect public layer schemas and counts
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, urllib.parse
+          root='https://services-eu1.arcgis.com/7uXw6Ob4dbw63j7D/arcgis/rest/services/'
+          for name, service in [('kj','Kapasiteettikartta_KJ_julkaisu'),('sj','SJ_kapasiteetti_näkymä'),('reliability','Toimitusvarmuusalueet2026')]:
+              base=root+urllib.parse.quote(service)+'/FeatureServer/0'
+              for kind, suffix in [('schema','?f=pjson'),('count','/query?where=1%3D1&returnCountOnly=true&f=json')]:
+                  p=pathlib.Path('evidence')/f'{name}-{kind}'
+                  url=base+suffix
+                  p.with_suffix('.url').write_text(url)
+                  try:
+                      with urllib.request.urlopen(url,timeout=30) as r:
+                          raw=r.read(10000001)
+                          if len(raw)>10000000: raise ValueError('response too large')
+                          p.with_suffix('.json').write_bytes(raw)
+                          p.with_suffix('.headers').write_text(str(r.headers))
+                          p.with_suffix('.status').write_text(str(r.status))
+                      d=json.loads(raw)
+                      if 'error' in d: print(name,kind,'API error',d['error']); continue
+                      if kind=='schema':
+                          print(name, json.dumps({k:d.get(k) for k in ('name','geometryType','objectIdField','maxRecordCount','capabilities','fields','editingInfo')},ensure_ascii=False))
+                      else: print(name,'count',d.get('count'))
+                  except Exception as e:
+                      print(name,kind,'failure',str(e))
+                      p.with_suffix('.error').write_text(str(e))
+          PY
+          rm -f evidence/SHA256SUMS
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
+      - name: Acquire published SJ capacity attributes
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, urllib.parse, collections
+          base='https://services-eu1.arcgis.com/7uXw6Ob4dbw63j7D/arcgis/rest/services/'+urllib.parse.quote('SJ_kapasiteetti_näkymä')+'/FeatureServer/0/query'
+          params={'where':'1=1','outFields':'OBJECTID,IDENTIFICATION,NAME,CAPACITY_CONS,CAPACITY_PROD,CAPACITY_BATT,NOTES','returnGeometry':'false','orderByFields':'OBJECTID','f':'json'}
+          url=base+'?'+urllib.parse.urlencode(params)
+          p=pathlib.Path('evidence')
+          (p/'sj-records.url').write_text(url)
+          with urllib.request.urlopen(url,timeout=45) as r:
+              raw=r.read(10000001)
+              if len(raw)>10000000: raise ValueError('response too large')
+              (p/'sj-records.json').write_bytes(raw)
+              (p/'sj-records.headers').write_text(str(r.headers))
+              (p/'sj-records.status').write_text(str(r.status))
+          d=json.loads(raw)
+          if 'error' in d: raise ValueError(d['error'])
+          rows=[x['attributes'] for x in d['features']]
+          expected=json.loads((p/'sj-count.json').read_text())['count']
+          ids=[x['OBJECTID'] for x in rows]
+          assert len(rows)==expected and len(set(ids))==expected and not d.get('exceededTransferLimit'), 'Incomplete or duplicate records'
+          print('SJ validated count',len(rows))
+          for field in ('CAPACITY_CONS','CAPACITY_PROD','CAPACITY_BATT'):
+              values=[x.get(field) for x in rows]
+              print(field,'null',sum(v is None for v in values),'zero',sum(v==0 for v in values),'non-null',sum(v is not None for v in values))
+          PY
+          rm -f evidence/SHA256SUMS
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arcgis-capacity-probe
+          path: evidence/
+          retention-days: 30
