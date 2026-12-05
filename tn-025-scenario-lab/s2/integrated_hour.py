@@ -27,7 +27,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0.):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0, engine_policy="price"):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
@@ -63,6 +63,18 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         fuel=s["produced_kg"]*.0139
         efficiency=fleet.efficiency if fleet is not None else .45
         target=engine_limits.maximum_mw if emergency or spot>=engine_price else 0.
+        if engine_policy in ("deficit","reserve"):
+            reference=coupled_step(heat_demand_mwth=heat_demand,offers=offers,
+                heat_priority=heat_priority,config=heat_config,
+                opening_storage_mwhth=opening.heat_mwh,duration_h=1.,
+                loads=[Load("service",electric_demand,0)],
+                heat_load_priorities={o.source:1 for o in offers if o.electricity_mw_per_mwth>0},
+                independent_generation_mw=0.,import_limit_mw=import_limit,
+                export_limit_mw=export_limit,heat_first=True)
+            deficit=reference["power"].unmet_mw
+            target=min(engine_limits.maximum_mw,max(engine_limits.minimum_mw,deficit)) if deficit>1e-8 else 0.
+            if engine_policy=="reserve" and not emergency and spot>=engine_price and opening.methane_mwh>storage.reserve_mwh:
+                target=engine_limits.maximum_mw
         # Conservative start gate: opening stock alone must cover minimum run.
         available=max(0.,opening.methane_mwh*(1-storage.loss_fraction_per_hour)-(0. if emergency else storage.reserve_mwh))
         if opening.engine.mode=="off" and available < engine_limits.maximum_mw/efficiency*max(1.,engine_limits.minimum_up_h):
