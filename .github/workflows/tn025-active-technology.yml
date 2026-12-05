@@ -38,6 +38,8 @@ jobs:
           for p in glob.glob('*-168.json'):
               cases=json.load(open(p))
               assert any(c['summary']['engine_mwh']>0 for c in cases), p+' never activated engine'
+              if p.startswith('soec'):
+                  assert any(c['summary']['hp_steam']>0 for c in cases), p+' never activated CHP steam'
               for case in cases:
                   steam=0
                   for r in case['ledger']:
@@ -48,8 +50,15 @@ jobs:
                       assert all(0<=x<=18.434+1e-6 for x in r['unit_powers'])
                       steam=r['steam']
           PY
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          for tech in pem alk pa soec; do
+            python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "$tech-annual.json" --engine-prices 100 --engine-units 4 --technology "$tech" --hp-steam-limit 10
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: active-technology-168
-          path: '*-168.json'
+          path: |
+            *-168.json
+            *-annual.json
           if-no-files-found: error
