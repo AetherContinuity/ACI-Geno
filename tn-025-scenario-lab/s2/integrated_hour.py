@@ -8,6 +8,7 @@ from s1_chemical_storage import ChemicalStorage, engine_output
 from s1_synthesis import Synthesis
 from coupled import coupled_step
 from loads import Load
+from engine_fleet import dispatch as fleet_dispatch
 from chp_steam import divert, UNITS
 from technology_cases import CASES, ElectrolysisState, step as electrolysis_step
 from commitment import Limits, State, step as commit
@@ -26,7 +27,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0.):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0.):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
@@ -60,24 +61,30 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
                        co2_kg=opening.co2_kg+c_in,product_headroom_kg=headroom/.0139,
                        requested_kg=reactor.capacity_kg_h,duration_h=1.)
         fuel=s["produced_kg"]*.0139
+        efficiency=fleet.efficiency if fleet is not None else .45
         target=engine_limits.maximum_mw if emergency or spot>=engine_price else 0.
         # Conservative start gate: opening stock alone must cover minimum run.
         available=max(0.,opening.methane_mwh*(1-storage.loss_fraction_per_hour)-(0. if emergency else storage.reserve_mwh))
-        if opening.engine.mode=="off" and available < engine_limits.maximum_mw/.45*max(1.,engine_limits.minimum_up_h):
+        if opening.engine.mode=="off" and available < engine_limits.maximum_mw/efficiency*max(1.,engine_limits.minimum_up_h):
             target=0.
         e=commit(engine_limits,opening.engine,target,1.)
+        fleet_out=None
+        if fleet is not None:
+            fleet_out=fleet_dispatch(fleet,requested_mw=e.power_mw,fuel_available_mwh=min(available,storage.discharge_limit_mw),unavailable=unavailable_engines)
+            e=replace(e,power_mw=fleet_out['electricity_mwh'])
         m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,
-                       delivery_mwh=biomethane_in,requested_fuel_mwh=e.power_mw/.45,
+                       delivery_mwh=biomethane_in,requested_fuel_mwh=e.power_mw/efficiency,
                        duration_h=1.,emergency=emergency)
         trip=m["unmet_fuel_mwh"]>1e-8
         if trip:
             e=State("off",0.,1.)
             m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,delivery_mwh=biomethane_in,requested_fuel_mwh=0.,duration_h=1.,emergency=emergency)
-        out=engine_output(m["used_mwh"],.45,.40)
+        out=engine_output(m["used_mwh"],efficiency,fleet.heat_fraction if fleet is not None else .40)
+        exhaust=m["used_mwh"]*fleet.exhaust_fraction if fleet is not None else 0.
         # Capture limited by assumed high-grade heat and remaining CO2 buffer.
         emitted=m["used_mwh"]/.0139*44.009/16.043
         remaining_co2=opening.co2_kg+c_in-s["co2_used_kg"]
-        captured=min(emitted*capture_fraction,max(0.,co2_capacity-remaining_co2),out["recoverable_heat_mwh"]*capture_heat_fraction*1000.) if enable else 0.
+        captured=min(emitted*capture_fraction,max(0.,co2_capacity-remaining_co2),(exhaust if fleet is not None else out["recoverable_heat_mwh"]*capture_heat_fraction)*1000.) if enable else 0.
         capture_heat=captured/1000.
         capture_power=captured/1000.*.15
         ptx=el_power+s["auxiliary_mwh"]+capture_power
@@ -101,8 +108,9 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
                     adjusted.append(o)
             trial_offers=tuple(adjusted)
         steam_charge=min(max(0.,steam_capacity_mwh-steam_remaining),s["reaction_heat_mwh"]*heat_recovery_fraction) if technology=="soec" else 0.
-        steam_closing=steam_remaining+steam_charge
-        recovered=(out["recoverable_heat_mwh"]-capture_heat+s["reaction_heat_mwh"])*heat_recovery_fraction+direct-steam_charge
+        exhaust_steam=min(max(0.,steam_capacity_mwh-steam_remaining-steam_charge),max(0.,exhaust-capture_heat)*heat_recovery_fraction) if technology=="soec" else 0.
+        steam_closing=steam_remaining+steam_charge+exhaust_steam
+        recovered=(out["recoverable_heat_mwh"]-capture_heat+s["reaction_heat_mwh"])*heat_recovery_fraction+direct-steam_charge-exhaust_steam
         # Heat recovery is a bounded offer, never counted twice as generation.
         seed=offers[0]
         waste=replace(seed,source="satama_recovered",available_mwth=recovered,
@@ -136,7 +144,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         hs=min(hydrogen_capacity,max(0.,hs))
         cs=min(co2_capacity,max(0.,cs))
         return dict(hydrogen_kg=hs,co2_kg=cs,methane_mwh=m["closing_mwh"],
-                    engine=e,engine_trip=trip,electrolysis=el_state,steam_mwh=steam_closing,steam_used_mwh=steam_used,steam_charge_mwh=steam_charge,hp_steam_mwh=hp_steam,hp_e_loss_mwh=hp_e_loss,hp_q_loss_mwh=hp_q_loss,heat=r["heat"],power=r["power"],
+                    engine=e,engine_trip=trip,electrolysis=el_state,steam_mwh=steam_closing,steam_used_mwh=steam_used,steam_charge_mwh=steam_charge,exhaust_steam_mwh=exhaust_steam,engine_exhaust_mwh=exhaust,unit_powers_mw=fleet_out["unit_powers_mw"] if fleet_out is not None and not trip else [],hp_steam_mwh=hp_steam,hp_e_loss_mwh=hp_e_loss,hp_q_loss_mwh=hp_q_loss,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
                     ptx_mwh=ptx,recovered_heat_mwh=recovered,electrolyser_heat_mwh=low_grade_heat,direct_preheat_mwh=direct,
                     captured_co2_kg=captured,emitted_co2_kg=emitted-captured,capture_heat_mwh=capture_heat,capture_power_mwh=capture_power,rejected_co2_kg=co2_in-c_in,engine_output=out)
