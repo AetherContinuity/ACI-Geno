@@ -71,7 +71,11 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         fleet_out=None
         if fleet is not None:
             fleet_out=fleet_dispatch(fleet,requested_mw=e.power_mw,fuel_available_mwh=min(available,storage.discharge_limit_mw),unavailable=unavailable_engines)
-            e=replace(e,power_mw=fleet_out['electricity_mwh'])
+            if e.mode=='running' and fleet_out['electricity_mwh']<engine_limits.minimum_mw:
+                e=State('off',0.,1.)
+                fleet_out=fleet_dispatch(fleet,requested_mw=0.,fuel_available_mwh=0.,unavailable=unavailable_engines)
+            else:
+                e=replace(e,power_mw=fleet_out['electricity_mwh'])
         m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,
                        delivery_mwh=biomethane_in,requested_fuel_mwh=e.power_mw/efficiency,
                        duration_h=1.,emergency=emergency)
