@@ -30,7 +30,7 @@ jobs:
           import json, statistics
           from collections import Counter
           rows=json.load(open('e01.json'))['rows']
-          for mode in ('B','C'):
+          for mode in ('B','C','B_exit','C_exit'):
               r=[x for x in rows if x['mode']==mode]
               heat=Counter()
               for x in r: heat.update(x['heat'])
