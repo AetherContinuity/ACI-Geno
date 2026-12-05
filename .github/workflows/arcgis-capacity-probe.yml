@@ -67,6 +67,36 @@ jobs:
           rm -f evidence/SHA256SUMS
           sha256sum evidence/* > SHA256SUMS
           mv SHA256SUMS evidence/
+      - name: Inspect public layer schemas and counts
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, urllib.parse
+          root='https://services-eu1.arcgis.com/7uXw6Ob4dbw63j7D/arcgis/rest/services/'
+          for name, service in [('kj','Kapasiteettikartta_KJ_julkaisu'),('sj','SJ_kapasiteetti_näkymä'),('reliability','Toimitusvarmuusalueet2026')]:
+              base=root+urllib.parse.quote(service)+'/FeatureServer/0'
+              for kind, suffix in [('schema','?f=pjson'),('count','/query?where=1%3D1&returnCountOnly=true&f=json')]:
+                  p=pathlib.Path('evidence')/f'{name}-{kind}'
+                  url=base+suffix
+                  p.with_suffix('.url').write_text(url)
+                  try:
+                      with urllib.request.urlopen(url,timeout=30) as r:
+                          raw=r.read(10000001)
+                          if len(raw)>10000000: raise ValueError('response too large')
+                          p.with_suffix('.json').write_bytes(raw)
+                          p.with_suffix('.headers').write_text(str(r.headers))
+                          p.with_suffix('.status').write_text(str(r.status))
+                      d=json.loads(raw)
+                      if 'error' in d: print(name,kind,'API error',d['error']); continue
+                      if kind=='schema':
+                          print(name, json.dumps({k:d.get(k) for k in ('name','geometryType','objectIdField','maxRecordCount','capabilities','fields','editingInfo')},ensure_ascii=False))
+                      else: print(name,'count',d.get('count'))
+                  except Exception as e:
+                      print(name,kind,'failure',str(e))
+                      p.with_suffix('.error').write_text(str(e))
+          PY
+          rm -f evidence/SHA256SUMS
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
