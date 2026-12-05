@@ -1,0 +1,22 @@
+name: CORVUS Fingrid flight
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025/satama-seasonal-cycle]
+    paths: [".github/workflows/corvus-fingrid-flight.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: corvus-fingrid-flight
+  cancel-in-progress: false
+jobs:
+  flight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tn-025-scenario-lab/CORVUS/mission007_fingrid.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fingrid-flight
+          path: fingrid-flight/
