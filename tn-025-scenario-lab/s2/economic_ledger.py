@@ -15,7 +15,19 @@ def compare(case,base,stock_price):
     if s["retain_hp2"]!=base["summary"]["retain_hp2"]: raise ValueError("unmatched CHP")
     delta=fsum((x["import_mwh"]-y["import_mwh"])*x["spot"] for x,y in zip(a,b))
     inventory=s["closing_ch4"]-s["opening_ch4"]
-    return dict(technology=s["technology"],retain_hp2=s["retain_hp2"],capacity_mwh=s["capacity_mwh"],
+    # Diagnostic gross opportunity values, not additive to net import settlement.
+    has_heat=all("hp_e_loss" in x and "heat_by_source" in x for x in a+b)
+    def heat(row,source):
+        return row["heat_by_source"].get(source,0.)+row["heat_charge_by_source"].get(source,0.)
+    diagnostics={}
+    if has_heat:
+        sources=sorted({k for x in a+b for k in x["heat_by_source"]})
+        diagnostics=dict(hp_e_loss_mwh=fsum(x["hp_e_loss"] for x in a),
+            hp_e_loss_spot_eur=fsum(x["hp_e_loss"]*x["spot"] for x in a),
+            hp_q_loss_mwh=fsum(x["hp_q_loss"] for x in a),
+            heat_delta_by_source_mwh={k:fsum(heat(x,k)-heat(y,k) for x,y in zip(a,b)) for k in sources},
+            heat_loss_value_sensitivity_eur={str(v):fsum(x["hp_q_loss"] for x in a)*v for v in (20,40,60)})
+    return dict(steam_diagnostics_available=has_heat,**diagnostics,technology=s["technology"],retain_hp2=s["retain_hp2"],capacity_mwh=s["capacity_mwh"],
         initial_fill=s["initial_fill"],engine_price=s["engine_price"],hours=len(a),
         incremental_import_mwh=fsum(x["import_mwh"]-y["import_mwh"] for x,y in zip(a,b)),
         incremental_import_eur=delta,ptx_spot_value_eur=fsum(x["ptx"]*x["spot"] for x in a),
