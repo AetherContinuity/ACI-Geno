@@ -1,0 +1,383 @@
+{
+  "mission": "006",
+  "source": "AetherContinuity/ogas3/snapshots/yva-rekisteri.json",
+  "blob": "a09c64fe1a5f70275277a8cd798388217a9e8764",
+  "total": 785,
+  "selection": "Exact city token in slug or name; candidate only, not verified municipality; groups overlap",
+  "groups": {
+    "kuopio": [
+      {
+        "id": "finnpulp-oyn-biotuotetehdas-uusi-havusellutehdaskokonaisuus-kuopio",
+        "name": "Finnpulp Oy:n biotuotetehdas (uusi havusellutehdaskokonaisuus), Kuopio",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Metsäteollisuus",
+        "paivitetty": "2019-02-27",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "fortum-waste-solutions-oyn-sorsasalon-teollisuusjatekeskuksen-laajentaminen-kuopio-ja-siilinjarvi",
+        "name": "Fortum Waste Solutions Oy:n Sorsasalon teollisuusjätekeskuksen laajentaminen, Kuopio ja Siilinjärvi",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Jätehuolto, Vaarallisen jätteen käsittelylaitokset, Muiden jätteiden poltto- tai käsittelylaitokset",
+        "paivitetty": "2023-04-27",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "jarvilinjan-vahvistaminen-vaalasta-joroisille-400110-kilovoltin-voimajohtohanke-vaala-kajaani",
+        "name": "Järvilinjan vahvistaminen Vaalasta Joroisille: 400+110 kilovoltin voimajohtohanke (Vaala, Kajaani, Vieremä, Sonkajärvi, Iisalmi, Lapinlahti, Siilinjärvi, Kuopio, Suonenjoki, Leppävirta, Pieksämäki, Joroinen)",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energian ja aineiden siirto sekä varastointi, Voimajohdot",
+        "paivitetty": "2023-06-05",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "junnunmaen-tuuli-ja-aurinkovoimahanke-kuopio-ja-tervo",
+        "name": "Junnunmäen tuuli- ja aurinkovoimahanke, Kuopio ja Tervo",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energiantuotanto, Tuulivoimalahankkeet",
+        "paivitetty": "2025-09-05",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "kuopion-kaupungin-heinjoen-ylijaamamaiden-lajitysalue-kuopio",
+        "name": "Kuopion kaupungin Heinjoen ylijäämämaiden läjitysalue, Kuopio",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Muiden jätteiden poltto- tai käsittelylaitokset",
+        "paivitetty": "2019-06-18",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "vornankorven-tuulivoimahanke-pielavesi-ja-kuopio",
+        "name": "Vornankorven tuulivoimahanke, Pielavesi ja Kuopio",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+        "paivitetty": "2025-08-29",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      }
+    ],
+    "oulu": [
+      {
+        "id": "aittovaara-pyhanselka-400110-kv-voimajohtohanke-muhos-oulu-pudasjarvi-utajarvi",
+        "name": "Aittovaara-Pyhänselkä 400+110 kV voimajohtohanke, Muhos, Oulu, Pudasjärvi, Utajärvi",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Voimajohdot",
+        "paivitetty": "2025-04-04",
+        "vaiheita": 2,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "gasum-biotehdas-oyn-oulun-biokaasulaitoksen-laajennushanke-oulu",
+        "name": "Gasum Biotehdas Oy:n Oulun biokaasulaitoksen laajennushanke, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Muiden jätteiden poltto- tai käsittelylaitokset",
+        "paivitetty": "2017-05-03",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "hallan-merituulivoimapuisto-hailuoto-oulu-raahe-siikajoki",
+        "name": "Hallan merituulivoimapuisto, Hailuoto, Oulu, Raahe, Siikajoki",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energiantuotanto, Tuulivoimalahankkeet",
+        "paivitetty": "2025-10-08",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "iso-pihlajasuon-tuulivoimahanke-yli-ii-oulu",
+        "name": "Iso Pihlajasuon tuulivoimahanke, Yli-Ii (Oulu)",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energiantuotanto, Tuulivoimalahankkeet",
+        "paivitetty": "2023-12-18",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "iso-rytisuon-tuulivoimahanke-oulu",
+        "name": "Iso Rytisuon tuulivoimahanke, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energiantuotanto, Tuulivoimalahankkeet",
+        "paivitetty": "2025-07-01",
+        "vaiheita": 1,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "kinttaisviidan-tuulivoimahanke-ii-oulu-pudasjarvi",
+        "name": "Kinttaisviidan tuulivoimahanke, Ii, Oulu, Pudasjärvi",
+        "tila": "Vireillä",
+        "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+        "paivitetty": "2025-11-10",
+        "vaiheita": 2,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "kotaselan-tuulivoimahanke-oulu",
+        "name": "Kotaselän tuulivoimahanke, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Tuulivoimalahankkeet",
+        "paivitetty": "2026-05-11",
+        "vaiheita": 3,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "koutuanjarven-tuuli-ja-aurinkovoimahanke-oulu",
+        "name": "Koutuanjärven tuuli- ja aurinkovoimahanke, Oulu",
+        "tila": "Vireillä",
+        "aihealue": "Tuulivoima",
+        "paivitetty": "2025-11-10",
+        "vaiheita": 2,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "kuikkasuon-tuulivoimahanke-ii-oulu-pudasjarvi",
+        "name": "Kuikkasuon tuulivoimahanke, Ii, Oulu, Pudasjärvi",
+        "tila": "Vireillä",
+        "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+        "paivitetty": "2025-11-07",
+        "vaiheita": 2,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "kynkaansuon-tuuli-ja-aurinkovoimahanke-oulu",
+        "name": "Kynkäänsuon tuuli- ja aurinkovoimahanke, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Tuulivoimalahankkeet",
+        "paivitetty": "2025-07-29",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "latvaselan-tuulivoimahanke-oulu",
+        "name": "Latvaselän tuulivoimahanke, Oulu",
+        "tila": "Vireillä",
+        "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+        "paivitetty": "2026-08-13",
+        "vaiheita": 3,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "lavakorven-tuulivoimahanke-oulu",
+        "name": "Lavakorven tuulivoimahanke, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energiantuotanto, Tuulivoimalahankkeet",
+        "paivitetty": "2016-10-13",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "mustasuo-tynnyrikorven-tuuli-ja-aurinkovoimahanke-oulu-utajarvi",
+        "name": "Mustasuo-Tynnyrikorven tuuli- ja aurinkovoimahanke, Oulu, Utajärvi",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Tuulivoimalahankkeet",
+        "paivitetty": "2026-07-03",
+        "vaiheita": 4,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "navettakankaan-tuulivoimahanke-oulu",
+        "name": "Navettakankaan tuulivoimahanke, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Tuulivoimalahankkeet",
+        "paivitetty": "2025-07-18",
+        "vaiheita": 2,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "oulun-energia-oyn-jatteen-lajittelulaitos-ja-biojatteen-kasittelylaitos-oulu",
+        "name": "Oulun Energia Oy:n jätteen lajittelulaitos ja biojätteen käsittelylaitos, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Muiden jätteiden poltto- tai käsittelylaitokset",
+        "paivitetty": "2018-09-12",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "oulun-energian-uuden-voimalaitoksen-hanke-oulu",
+        "name": "Oulun Energian uuden voimalaitoksen hanke, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energiantuotanto, Voimalaitokset",
+        "paivitetty": "2015-12-18",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "oulun-merivaylan-syventaminen-oulu",
+        "name": "Oulun meriväylän syventäminen, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Väylät, satamat, lastaus- tai purkulaiturit, kanavat",
+        "paivitetty": "2017-02-21",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "pookin-merituulihanke-ii-kemi-oulu-simo",
+        "name": "Pookin merituulihanke, Ii, Kemi, Oulu, Simo",
+        "tila": null,
+        "aihealue": "Tuulivoimalahankkeet",
+        "paivitetty": "2024-09-09",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "puka-ahon-ja-kaartosuon-tuuli-ja-aurinkovoimahanke-ii-oulu-pudasjarvi",
+        "name": "Puka-ahon ja Kaartosuon tuuli- ja aurinkovoimahanke, Ii, Oulu, Pudasjärvi",
+        "tila": "Vireillä",
+        "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+        "paivitetty": "2025-11-10",
+        "vaiheita": 3,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "pukasuon-tuulivoimahanke-ii-oulu-pudasjarvi",
+        "name": "Pukasuon tuulivoimahanke, Ii, Oulu, Pudasjärvi",
+        "tila": "Vireillä",
+        "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+        "paivitetty": "2025-11-10",
+        "vaiheita": 2,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "stora-enso-oulu-oy-oulun-tehtaan-tuotantosuunnan-muutos-vaihe-2-oulu",
+        "name": "Stora Enso Oulu Oy, Oulun tehtaan tuotantosuunnan muutos, vaihe 2, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Paperitehtaat, kartonkitehtaat",
+        "paivitetty": "2022-10-24",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "stora-enso-oyjn-tehtaan-tuotantosuunnan-muutos-oulu",
+        "name": "Stora Enso Oyj:n tehtaan tuotantosuunnan muutos, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Paperitehtaat, kartonkitehtaat",
+        "paivitetty": "2024-05-24",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "tannilan-tuuli-ja-aurinkovoimahanke-oulu-yli-ii",
+        "name": "Tannilan tuuli- ja aurinkovoimahanke, Oulu (Yli-Ii)",
+        "tila": "Vireillä",
+        "aihealue": "Tuulivoimalahankkeet, Tuulivoima",
+        "paivitetty": "2023-08-30",
+        "vaiheita": 1,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "vihrean-vedyn-ja-sahkopolttoaineiden-tuotantolaitos-oulu",
+        "name": "Vihreän vedyn ja sähköpolttoaineiden tuotantolaitos, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Kemianteollisuus, Muu kemianteollisuus",
+        "paivitetty": "2025-12-16",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "vt-20-korvenkyla-kiiminki-valtatien-parantaminen-oulu",
+        "name": "Vt 20 Korvenkylä-Kiiminki, valtatien parantaminen, Oulu",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Tiet",
+        "paivitetty": "2025-05-14",
+        "vaiheita": 3,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      }
+    ],
+    "varkaus": [
+      {
+        "id": "huruslahden-pohjasedimentin-haitta-aineiden-kulkeutumisen-vahentaminen-varkaus",
+        "name": "Huruslahden pohjasedimentin haitta-aineiden kulkeutumisen vähentäminen, Varkaus",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Yksittäistapaukset",
+        "paivitetty": "2015-11-04",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "stora-enso-oyjn-varkauden-tehtaan-kierratyskuitulaitoksen-kapasiteetin-nostaminen-varkaus",
+        "name": "Stora Enso Oyj:n Varkauden tehtaan kierrätyskuitulaitoksen kapasiteetin nostaminen (Varkaus)",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Muiden jätteiden poltto- tai käsittelylaitokset",
+        "paivitetty": "2023-03-31",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      }
+    ],
+    "tampere": [
+      {
+        "id": "lielahti-lakiala-kaksoisraide-tampere-ja-ylojarvi",
+        "name": "Lielahti-Lakiala -kaksoisraide, Tampere ja Ylöjärvi",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Liikenne, Rautatiet",
+        "paivitetty": "2024-07-10",
+        "vaiheita": 4,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "puhtaiden-p2x-kaasupolttoaineiden-ja-co2-vapaan-kaukolammon-yhteistuotantolaitos-tampere",
+        "name": "Puhtaiden P2X-kaasupolttoaineiden ja CO2-vapaan kaukolämmön yhteistuotantolaitos, Tampere",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Kemianteollisuus, Peruskemianteollisuuden laitokset",
+        "paivitetty": "2023-11-03",
+        "vaiheita": 4,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      },
+      {
+        "id": "tampereen-kolmenkulman-kiertotaloushanke-ja-nokian-myllypuron-kiviainesotto-ja-kiertotaloushanke",
+        "name": "Tampereen Kolmenkulman kiertotaloushanke ja Nokian Myllypuron kiviainesotto- ja kiertotaloushanke, Tampere ja Nokia",
+        "tila": "Päättynyt / perusteltu päätelmä annettu",
+        "aihealue": "Energian ja aineiden siirto sekä varastointi, Kiven, soran tai hiekan otto, Muu jätehuolto",
+        "paivitetty": "2025-04-25",
+        "vaiheita": 0,
+        "checked_at": "2026-10-01T12:35:24+00:00",
+        "hakemistossa": true
+      }
+    ]
+  },
+  "limitations": [
+    "YVA status is not investment completion",
+    "not exhaustive geographic coverage",
+    "updated date is not construction date",
+    "no new proxy calls"
+  ]
+}
