@@ -22,7 +22,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5.):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
@@ -30,6 +30,8 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
     """
     if not supply_c>return_c or approach_c<=0:
         raise ValueError("invalid heat exchanger temperatures")
+    if not 0<=capture_fraction<=1 or not 0<=capture_heat_fraction<=1:
+        raise ValueError("capture envelope")
     for enable in (True, False):
         h_in=min(hydrogen_rate,max(0.,hydrogen_capacity-opening.hydrogen_kg)) if enable and spot<=price_threshold and spot<engine_price else 0.
         c_in=min(co2_in,max(0.,co2_capacity-opening.co2_kg))
@@ -52,11 +54,17 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
             e=State("off",0.,1.)
             m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,delivery_mwh=biomethane_in,requested_fuel_mwh=0.,duration_h=1.,emergency=emergency)
         out=engine_output(m["used_mwh"],.45,.40)
-        ptx=(electrolyser_mw*h_in/hydrogen_rate if hydrogen_rate else 0.)+s["auxiliary_mwh"]
+        # Capture limited by assumed high-grade heat and remaining CO2 buffer.
+        emitted=m["used_mwh"]/.0139*44.009/16.043
+        remaining_co2=opening.co2_kg+c_in-s["co2_used_kg"]
+        captured=min(emitted*capture_fraction,max(0.,co2_capacity-remaining_co2),out["recoverable_heat_mwh"]*capture_heat_fraction*1000.) if enable else 0.
+        capture_heat=captured/1000.
+        capture_power=captured/1000.*.15
+        ptx=(electrolyser_mw*h_in/hydrogen_rate if hydrogen_rate else 0.)+s["auxiliary_mwh"]+capture_power
         # Direct return-water preheat; ideal exchanger bound, no heat pump.
         low_grade_heat=electrolyser_heat_mw*h_in/hydrogen_rate if hydrogen_rate else 0.
         direct=min(low_grade_heat*heat_recovery_fraction,heat_demand*max(0.,min(1.,(source_c-approach_c-return_c)/(supply_c-return_c))))
-        recovered=(out["recoverable_heat_mwh"]+s["reaction_heat_mwh"])*heat_recovery_fraction+direct
+        recovered=(out["recoverable_heat_mwh"]-capture_heat+s["reaction_heat_mwh"])*heat_recovery_fraction+direct
         # Heat recovery is a bounded offer, never counted twice as generation.
         seed=offers[0]
         waste=replace(seed,source="satama_recovered",available_mwth=recovered,
@@ -71,7 +79,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         if r["allocation"]["ptx"]["unmet_mw"]>1e-8:
             continue
         hs=opening.hydrogen_kg+h_in-s["hydrogen_used_kg"]
-        cs=opening.co2_kg+c_in-s["co2_used_kg"]
+        cs=opening.co2_kg+c_in-s["co2_used_kg"]+captured
         # Existing heat-balance closing state is extracted by caller adapter.
         assert isclose(opening.methane_mwh-m["loss_mwh"]+m["accepted_mwh"]-m["used_mwh"],m["closing_mwh"],abs_tol=1e-7)
         if not (-1e-7 <= hs <= hydrogen_capacity+1e-7 and -1e-7 <= cs <= co2_capacity+1e-7):
@@ -83,5 +91,5 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
                     engine=e,engine_trip=trip,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
                     ptx_mwh=ptx,recovered_heat_mwh=recovered,electrolyser_heat_mwh=low_grade_heat,direct_preheat_mwh=direct,
-                    rejected_co2_kg=co2_in-c_in,engine_output=out)
+                    captured_co2_kg=captured,emitted_co2_kg=emitted-captured,capture_heat_mwh=capture_heat,capture_power_mwh=capture_power,rejected_co2_kg=co2_in-c_in,engine_output=out)
     raise RuntimeError("No feasible dispatch even with PtX disabled")
