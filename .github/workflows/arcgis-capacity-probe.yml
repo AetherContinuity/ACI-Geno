@@ -1,0 +1,45 @@
+name: ArcGIS capacity probe
+on:
+  push:
+    branches: [learning-platform/mission010-evidence]
+    paths: [.github/workflows/arcgis-capacity-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public item metadata and configuration
+        run: |
+          mkdir -p evidence
+          base=https://www.arcgis.com/sharing/rest/content/items/faa1920d810a4adf8e702087a2817a7e
+          date -u +%FT%TZ > evidence/retrieved-at.txt
+          for kind in metadata data; do
+            url="$base"
+            if [ "$kind" = data ]; then url="$base/data"; fi
+            printf '%s\n' "$url?f=pjson" > "evidence/$kind.url"
+            curl --location --max-time 45 --max-filesize 10000000 --silent --show-error --dump-header "evidence/$kind.headers" --output "evidence/$kind.json" --write-out '%{http_code}\n' "$url?f=pjson" > "evidence/$kind.status" || true
+          done
+          sha256sum evidence/* > SHA256SUMS
+          mv SHA256SUMS evidence/
+          python - <<'PY'
+          import json, pathlib
+          for kind in ('metadata','data'):
+              p=pathlib.Path('evidence')/f'{kind}.json'
+              try:
+                  d=json.loads(p.read_text())
+                  print(kind, 'keys:', list(d) if isinstance(d,dict) else type(d).__name__)
+                  if isinstance(d,dict) and 'error' in d: print(kind,'API error:',d['error'])
+                  if kind=='data' and isinstance(d,dict):
+                      print('dataSources:',json.dumps(d.get('dataSources',{}))[:16000])
+              except Exception as e:
+                  print(kind,'parse failure:',str(e))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arcgis-capacity-probe
+          path: evidence/
+          retention-days: 30
