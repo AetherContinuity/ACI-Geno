@@ -64,7 +64,11 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         cs=opening.co2_kg+c_in-s["co2_used_kg"]
         # Existing heat-balance closing state is extracted by caller adapter.
         assert isclose(opening.methane_mwh-m["loss_mwh"]+m["accepted_mwh"]-m["used_mwh"],m["closing_mwh"],abs_tol=1e-7)
-        assert hs>=-1e-7 and cs>=-1e-7
+        if not (-1e-7 <= hs <= hydrogen_capacity+1e-7 and -1e-7 <= cs <= co2_capacity+1e-7):
+            raise ValueError("material inventory balance outside tolerance")
+        # Only round floating-point residuals after checking the physical bounds.
+        hs=min(hydrogen_capacity,max(0.,hs))
+        cs=min(co2_capacity,max(0.,cs))
         return dict(hydrogen_kg=hs,co2_kg=cs,methane_mwh=m["closing_mwh"],
                     engine=e,engine_trip=trip,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
