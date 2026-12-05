@@ -22,12 +22,14 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0.):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5.):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
     CO2 capture and gas conditioning costs/energy are not yet represented.
     """
+    if not supply_c>return_c or approach_c<=0:
+        raise ValueError("invalid heat exchanger temperatures")
     for enable in (True, False):
         h_in=min(hydrogen_rate,max(0.,hydrogen_capacity-opening.hydrogen_kg)) if enable and spot<=price_threshold and spot<engine_price else 0.
         c_in=min(co2_in,max(0.,co2_capacity-opening.co2_kg))
@@ -51,9 +53,10 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
             m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,delivery_mwh=biomethane_in,requested_fuel_mwh=0.,duration_h=1.,emergency=emergency)
         out=engine_output(m["used_mwh"],.45,.40)
         ptx=(electrolyser_mw*h_in/hydrogen_rate if hydrogen_rate else 0.)+s["auxiliary_mwh"]
-        # Electrolyser heat is tracked separately: no direct credit without temperature/HP model.
+        # Direct return-water preheat; ideal exchanger bound, no heat pump.
         low_grade_heat=electrolyser_heat_mw*h_in/hydrogen_rate if hydrogen_rate else 0.
-        recovered=(out["recoverable_heat_mwh"]+s["reaction_heat_mwh"])*heat_recovery_fraction
+        direct=min(low_grade_heat*heat_recovery_fraction,heat_demand*max(0.,min(1.,(source_c-approach_c-return_c)/(supply_c-return_c))))
+        recovered=(out["recoverable_heat_mwh"]+s["reaction_heat_mwh"])*heat_recovery_fraction+direct
         # Heat recovery is a bounded offer, never counted twice as generation.
         seed=offers[0]
         waste=replace(seed,source="satama_recovered",available_mwth=recovered,
@@ -79,6 +82,6 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         return dict(hydrogen_kg=hs,co2_kg=cs,methane_mwh=m["closing_mwh"],
                     engine=e,engine_trip=trip,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
-                    ptx_mwh=ptx,recovered_heat_mwh=recovered,electrolyser_heat_mwh=low_grade_heat,
+                    ptx_mwh=ptx,recovered_heat_mwh=recovered,electrolyser_heat_mwh=low_grade_heat,direct_preheat_mwh=direct,
                     rejected_co2_kg=co2_in-c_in,engine_output=out)
     raise RuntimeError("No feasible dispatch even with PtX disabled")
