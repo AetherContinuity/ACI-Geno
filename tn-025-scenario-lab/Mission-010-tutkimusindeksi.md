@@ -1,0 +1,32 @@
+# Mission 010 — Economic & Structural Intelligence
+2026-12-05 | tutkimusindeksi ja siirtoloki | ei hyväksyttyjä uusia mallisyötteitä
+
+Aloita tästä sekä [SMR-lähderekisteristä](S1-SMR-lahteet.md), [omistusaineistosta](S1-energiaomistus-2026-12-04.md) ja [aineistorekisteristä](S0-S1-aineistorekisteri.md). Käytä README:n O/P/S/A/H/?-luokkia. Ennen hakua tarkista tunnisteet; hae vain puuttuva tai vanhentunut tieto. Päivitä sama tietue, säilytä vanha arvo ja muutossyy Git-historiassa. Kirjaa URL, julkaisupäivä, sivu, yksikkö, kustannusrajaus, hintavuosi, epävarmuus ja tarkistustila. Tallenna sallittu alkuperäisaineisto ja SHA-256, kun saatavilla. Pelkkä keskusteluväite ei ole varmennus.
+
+## Siirretyt havainnot
+Alla aiemman keskustelun löydökset; alkuperäisiä PDF:iä ei tässä tallennusvaiheessa avattu eikä arkistoitu. Älä käytä aktiivisina syötteinä ennen lähdetarkistusta. Tarkista erityisesti kustannusrajaukset ja hintavuodet.
+
+| ID | Kohde | Arvo | Luokka | Lähde / tarkistustila |
+|---|---|---|---|---|
+| M010-001 | LDR-50 sarjamoduuli | 75–150 M€/50 MWth | A | [Steady 18.9.2026](https://investors.steadyenergy.com/files/documents/3North%20Partners%20Plc%20-%20Company%20Description%2018%20September%202026.pdf), s.98; aiempi keskustelu raportoi tarkistetuksi, tässä ei toistettu |
+| M010-002 | Steady ensimmäinen laitos | 200–360 M€/laitos | A | sama, s.35, 105–107; moduulimäärä ja rajaus avoin |
+| M010-003 | Calogena Cadarache | 35 MWth; 104 M€; +40–100 % epävarmuus | A | CNDP/hankeyhtiö, tarkka dokumentti ja URL vielä puuttuvat |
+| M010-004 | Darlington BWRX-300 | 7,7 mrd CAD ensimmäinen 300 MWe; 20,9 mrd CAD neljä | A | alkuperäinen budjettilähde haettava; ei toteutunut CAPEX |
+| M010-005 | NuScale UAMPS | 5,3 → 9,3 mrd USD (2021–2023), hanke peruttu 2023 | A | alkuperäiset budjetit ja kapasiteettirajaus tarkistettava |
+| M010-006 | JRC SMR-vertailu | kansainvälinen kustannusaineisto | ? | [JRC147810](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC147810/JRC147810_01.pdf#page=40), liite A8 tarkistettava |
+| M010-007 | Kuopion Energia 2025 | emoyhtiön oma pääoma 102,1 M€; konserni 156,7 M€; pitkäaikainen vieras pääoma 213,9/242,8 M€; liikevaihto 91,4 M€; liikevoitto 5,27 M€ | ? | keskustelussa ilmoitetut luvut, alkuperäinen tilinpäätös ja tunnuslukujen rajaukset puuttuvat |
+| M010-008 | Omistajaohjaus | 7,5 % tuottotavoite; 35 % omavaraisuus; kasvava tuloutus | S | [olemassa oleva lähderekisteri](S1-energiaomistus-2026-12-04.md); soveltamisala tarkistettava |
+| M010-009 | Teknologiakatalogit | moottorit, PtX, varastot | ? | https://ens.dk/technologydata |
+| M010-010 | WEM 2.16.6 | 29.11.2026 raportti; markkinaniukkuus ja CHP/sähkökattila | ? | alkuperäinen raportti ja aikasarjat paikannettava |
+
+## Laskennallinen havainto (H/A, ei ennuste)
+150 MWth, 4500 h/v, 40 v, 5 % laskentakorko, 35 % uutta omaa pääomaa. CAPEX 225/450/675/900/1125 M€; uusi oma pääoma 78,75/157,5/236,25/315/393,75 M€. Pääomakustannus = CAPEX * r/(1-(1+r)^(-n))/(MWth*h). Ei OPEXia, rakentamisaikaisia korkoja eikä toteutunutta tasetta. 225 M€ on kolmen sarjamoduulin alarajan aritmeettinen summa, ei kokonaislaitoksen tarjous. FOAK-kertoimet ovat stressitestejä, eivät todennäköisyysarvioita.
+
+## Seuraavat tehtävät
+1. Arkistoi ja tarkista M010-001–006 alkuperäislähteet; älä tee uutta yleishakua jo tunnistetuille lähteille.
+2. Kuopion Energia ja kaupungin tilinpäätökset 2015–2025; emoyhtiö ja konserni erikseen.
+3. CAPEX/OPEX, rakentamisaika, rahoitus, HaaS, takaukset, velanhoito, tuloutus ja keskeytysriski; sama toimitusvelvoite kaikille teknologioille.
+4. OGAS3/Intel/Corvus-inventaario ja yhteys WEM:iin; vältä rinnakkaisia rekistereitä.
+5. Vasta tämän jälkeen aktivoi lähteistetyt malliparametrit. Ei tietopyyntöjä.
+
+Tallennuksen tila: keskustelutiedot siirretty, alkuperäistiedostot ja koneelliset syötteet vielä puuttuvat. Ei uusia koeajoja.
