@@ -36,8 +36,8 @@ def main():
     cell=Cell("PEM",12000,1,333,1.23,1.48,.00012,.08,.001,.98,500,2000)
     p=plant_point(cell,2000,temperature_k=333,rectifier_efficiency=.96,auxiliary_mw=.5,heat_available_mw=0)
     results=[]
-    for retain,capacity in [(True,0),(True,10400),(False,10400),(False,24266.6667),(False,48533.3333)]:
-        state=Snapshot()
+    for retain,capacity,fill in [(True,0,0)]+[(retain,capacity,fill) for retain,capacity in [(True,10400),(False,10400),(False,24266.6667),(False,48533.3333)] for fill in (0.,.5)]:
+        state=Snapshot(methane_mwh=capacity*fill)
         ledger=[]
         for i,r in enumerate(series[:args.hours]):
             offers=tuple(o for o in units if times[i].month not in (6,7,8) and (retain or o.source!="haapaniemi_2"))+tuple(replace(o,available_mwth=60.) if o.source==ELECTRIC_BOILER_SOURCE else o for o in base)
@@ -57,7 +57,7 @@ def main():
             h=x["heat"]; power=x["power"]
             state=Snapshot(x["hydrogen_kg"],x["co2_kg"],x["methane_mwh"],h.storage.closing_mwhth if h.storage else 0.,x["engine"])
             ledger.append(dict(timestamp=r["timestamp"],spot=r["spot"],heat_demand=r["heat_demand"],electric_demand=demand(r),h2=state.hydrogen_kg,co2=state.co2_kg,ch4=state.methane_mwh,thermal=state.heat_mwh,engine_mode=state.engine.mode,engine_mwh=x["engine_output"]["electricity_mwh"],engine_trip=x["engine_trip"],ptx=x["ptx_mwh"],import_mwh=power.imported_mw,unmet_heat=h.unmet_heat_mwth,unmet_electric=power.unmet_mw))
-        summary=dict(retain_hp2=retain,capacity_mwh=capacity,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip")})
+        summary=dict(retain_hp2=retain,capacity_mwh=capacity,initial_fill=fill,opening_ch4=capacity*fill,net_ch4_change=state.methane_mwh-capacity*fill,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip")})
         print(json.dumps(summary));results.append(dict(summary=summary,ledger=ledger))
     Path(args.output).write_text(json.dumps(results))
 if __name__=="__main__":main()
