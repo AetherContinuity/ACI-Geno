@@ -131,7 +131,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         # Reconcile bypass with dispatched heat, not installed capacity.
         for original, adjusted in zip(offers,trial_offers):
             if adjusted.available_mwth<original.available_mwth and adjusted.available_mwth>0:
-                delivered=r["heat"].network_accepted_mwth.get(adjusted.source,0.) if isinstance(r["heat"].network_accepted_mwth,dict) else 0.
+                delivered=r["heat"].base.delivered_by_source_mwth.get(adjusted.source,0.)
                 delivered+=r["heat"].charge_by_source_mwth.get(adjusted.source,0.)
                 firing=min(1.,delivered/adjusted.available_mwth)
                 hp_e_loss+=(original.coupled_electricity_mw-adjusted.coupled_electricity_mw)*firing
