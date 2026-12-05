@@ -1,0 +1,32 @@
+name: TN025 S2 reference
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['tn-025-scenario-lab/s2/**', '.github/workflows/tn025-s2-reference.yml']
+  pull_request:
+    paths: ['tn-025-scenario-lab/s2/**', '.github/workflows/tn025-s2-reference.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay baseline
+        run: |
+          mkdir -p artifacts
+          PYTHONPATH=tn-025-scenario-lab/s2 python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from reference import run_reference
+          result=run_reference(Path.cwd(),Path('tn-025-scenario-lab/experiments/S1-2024-baseline.json'))
+          Path('artifacts/s2-reference.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          assert result['reference']['status']=='reproduced'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s2-reference
+          path: artifacts/
