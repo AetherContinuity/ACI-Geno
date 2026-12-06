@@ -41,11 +41,14 @@ jobs:
                   if not s["capacity_mwh"]: continue
                   assert len(l)==8784
                   assert all(-1e-7<=r["ch4"]<=s["capacity_mwh"]+1e-7 for r in l)
+                  assert all(0<=r["reserve_up_response_mwh"]<=r["reserve_request_mw"]+1e-8 and 0<=r["reserve_down_response_mwh"]<=r["reserve_down_request_mw"]+1e-8 for r in l)
+                  s["reserve_up_response_value_proxy_eur"]=sum(r["reserve_up_response_mwh"]*(r["reserve_market_price"] or 0) for r in l)
+                  s["reserve_down_response_cost_proxy_eur"]=sum(r["reserve_down_response_mwh"]*(r["reserve_down_market_price"] or 0) for r in l)
                   s["import_cost_eur"]=sum(r["import_mwh"]*r["spot"] for r in l)
                   rows.append(s)
                   print("REPLAY_RESULT "+json.dumps(s))
           assert len(rows)==12
-          Path("reserve-combo.json").write_text(json.dumps({"limitations":["Hypothetical requested share, not actual awards","Total dispatch changes, not isolated reserve delivery or settlement"],"rows":rows},indent=2))
+          Path("reserve-combo.json").write_text(json.dumps({"limitations":["Hypothetical requested share, not actual awards","Same-opening-state Satama net response proxy, not metered grid delivery or settlement"],"rows":rows},indent=2))
           PY
       - uses: actions/upload-artifact@v4
         with:
