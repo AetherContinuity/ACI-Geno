@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "active": false,
+  "source": "External Satama S2 review and user-supplied supplementary assessment, 2026-12-07",
+  "parameters": [
+    {
+      "id": "electric_boiler_capex",
+      "unit": "EUR/MWth",
+      "low": 70000,
+      "high": 150000,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "gas_engine_capex",
+      "unit": "EUR/MWe",
+      "low": 940000,
+      "high": 940000,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "thermal_tank_capex",
+      "unit": "EUR/GWhth",
+      "low": 2000000,
+      "high": 3000000,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "pit_storage_capex",
+      "unit": "EUR/GWhth",
+      "low": 500000,
+      "high": 500000,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "gas_storage_capex",
+      "unit": "EUR/GWh",
+      "low": 60000,
+      "high": 60000,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Storage technology unknown; not applicable to pressurized tanks without verification"
+    },
+    {
+      "id": "external_heat_price",
+      "unit": "EUR/MWhth",
+      "low": 35,
+      "high": 45,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "woodchip_2026_q2",
+      "unit": "EUR/MWh_fuel",
+      "low": 37.6,
+      "high": 37.6,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "alk_capex",
+      "unit": "EUR/kWe",
+      "low": 500,
+      "high": 1500,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "pem_capex",
+      "unit": "EUR/kWe",
+      "low": 1100,
+      "high": 1800,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "ets_price",
+      "unit": "EUR/tCO2",
+      "low": 60,
+      "high": 80,
+      "base": null,
+      "status": "unverified",
+      "original_source": null,
+      "applicability": "Requires original source and scope verification"
+    }
+  ]
+}
