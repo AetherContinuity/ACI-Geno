@@ -1,4 +1,4 @@
-name: TN025 observed two years
+name: TN025 observed two years (calendar validation)
 on:
   push:
     branches: [learning-platform/tn025-s2]
