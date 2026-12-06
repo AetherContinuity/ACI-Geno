@@ -5,6 +5,7 @@ on:
     paths:
       - 'tn-025-scenario-lab/s2/verified-*.json'
       - 'tn-025-scenario-lab/s2/build_report.py'
+      - 'tn-025-scenario-lab/s2/annual_report.py'
       - '.github/workflows/tn025-report.yml'
 permissions:
   contents: read
@@ -17,6 +18,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tn-025-scenario-lab/s2/build_report.py --out report
+      - run: |
+          for source in tn-025-scenario-lab/s2/verified-k00-annual-results-*.json; do
+            test -f "$source" || continue
+            python tn-025-scenario-lab/s2/annual_report.py "$source" "report/$(basename "$source" .json).html"
+          done
+          test -s report/verified-k00-annual-results-2026-12-07.html
       - uses: actions/upload-artifact@v4
         with:
           name: tn025-research-report
