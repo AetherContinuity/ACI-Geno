@@ -27,7 +27,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0, engine_policy="price", reserve_request_mw=0.):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0, engine_policy="price", reserve_request_mw=0., reserve_down_request_mw=0.):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
@@ -48,6 +48,8 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         el_power=electrolyser_mw*h_in/hydrogen_rate if hydrogen_rate else 0.
         if technology is not None:
             request=electrolyser_mw if enable and spot<=price_threshold and spot<engine_price else 0.
+            if enable and not emergency:
+                request=min(electrolyser_mw,request+max(0.,reserve_down_request_mw))
             el_state, el=electrolysis_step(CASES[technology],opening.electrolysis,
                 rated_mw=electrolyser_mw,request_mw=request,
                 steam_heat_mwh=opening.steam_mwh,headroom_kg=max(0.,hydrogen_capacity-opening.hydrogen_kg),
