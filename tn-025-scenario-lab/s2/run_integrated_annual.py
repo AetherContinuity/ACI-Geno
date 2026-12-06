@@ -155,8 +155,8 @@ def main():
             x=hour(state,reserve_down_request_mw=down_request,reserve_request_mw=reserve_request,**kwargs)
             up_response=down_response=net_response=0.
             if reserve_request or down_request:
-                base=hour(state,**kwargs)
-                net_response=(x["engine_output"]["electricity_mwh"]-x["ptx_mwh"]-x["capture_power_mwh"])-(base["engine_output"]["electricity_mwh"]-base["ptx_mwh"]-base["capture_power_mwh"])
+                counterfactual=hour(state,**kwargs)
+                net_response=(x["engine_output"]["electricity_mwh"]-x["ptx_mwh"]-x["capture_power_mwh"])-(counterfactual["engine_output"]["electricity_mwh"]-counterfactual["ptx_mwh"]-counterfactual["capture_power_mwh"])
                 up_response=min(reserve_request,max(0.,net_response))
                 down_response=min(down_request,max(0.,-net_response))
 
