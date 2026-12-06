@@ -135,12 +135,12 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         steam_charge=min(max(0.,steam_capacity_mwh-steam_remaining),s["reaction_heat_mwh"]*heat_recovery_fraction) if technology=="soec" else 0.
         exhaust_steam=min(max(0.,steam_capacity_mwh-steam_remaining-steam_charge),max(0.,exhaust-capture_heat)*heat_recovery_fraction) if technology=="soec" else 0.
         steam_closing=steam_remaining+steam_charge+exhaust_steam
-        recovered=(out["recoverable_heat_mwh"]-capture_heat+s["reaction_heat_mwh"])*heat_recovery_fraction+direct-steam_charge-exhaust_steam
+        recovered=(out["recoverable_heat_mwh"]-capture_heat+s["reaction_heat_mwh"])*heat_recovery_fraction-steam_charge-exhaust_steam
         # Heat recovery is a bounded offer, never counted twice as generation.
         seed=offers[0]
         waste=replace(seed,source="satama_recovered",available_mwth=recovered,
                       coupled_electricity_mw=0.,electricity_mw_per_mwth=0.,fuel_mw_lhv=0.)
-        r=coupled_step(heat_demand_mwth=heat_demand,offers=trial_offers+(waste,),
+        r=coupled_step(heat_demand_mwth=heat_demand-direct,offers=trial_offers+(waste,),
             heat_priority=["satama_recovered"]+list(heat_priority),config=heat_config,
             opening_storage_mwhth=opening.heat_mwh,duration_h=1.,
             loads=[Load("service",electric_demand,0),Load("ptx",ptx,2)],
@@ -171,6 +171,6 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         return dict(hydrogen_kg=hs,co2_kg=cs,methane_mwh=m["closing_mwh"],
                     engine=e,engine_trip=trip,electrolysis=el_state,steam_mwh=steam_closing,steam_used_mwh=steam_used,steam_charge_mwh=steam_charge,exhaust_steam_mwh=exhaust_steam,engine_exhaust_mwh=exhaust,unit_powers_mw=fleet_out["unit_powers_mw"] if fleet_out is not None and not trip else [],hp_steam_mwh=hp_steam,hp_e_loss_mwh=hp_e_loss,hp_q_loss_mwh=hp_q_loss,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
-                    ptx_mwh=ptx,recovered_heat_mwh=recovered,electrolyser_heat_mwh=low_grade_heat,direct_preheat_mwh=direct,
+                    ptx_mwh=ptx,recovered_heat_mwh=recovered+direct,electrolyser_heat_mwh=low_grade_heat,direct_preheat_mwh=direct,unrecovered_electrolyser_heat_mwh=low_grade_heat-direct,
                     captured_co2_kg=captured,emitted_co2_kg=emitted-captured,capture_heat_mwh=capture_heat,capture_power_mwh=capture_power,rejected_co2_kg=co2_in-c_in,engine_output=out)
     raise RuntimeError("No feasible dispatch even with PtX disabled")
