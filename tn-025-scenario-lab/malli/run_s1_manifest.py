@@ -15,7 +15,7 @@ from experiment_manifest import validate_manifest
 from s1_annual import run_annual_s1
 
 
-def _read_hourly_inputs(path: Path) -> list[HourlyInput]:
+def _read_hourly_inputs(path: Path, year: int = 2024) -> list[HourlyInput]:
     rows: list[HourlyInput] = []
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -30,15 +30,17 @@ def _read_hourly_inputs(path: Path) -> list[HourlyInput]:
                 temperature_c=float(row["lampotila_c"]),
                 electricity_price_eur_mwh=None,
             ))
-    if len(rows) != 8784:
-        raise ValueError(f"Expected 8,784 hourly inputs, got {len(rows)}")
-    expected = datetime(2024, 1, 1, tzinfo=timezone.utc)
+    expected = datetime(year, 1, 1, tzinfo=timezone.utc)
+    end = datetime(year+1, 1, 1, tzinfo=timezone.utc)
+    count = int((end-expected).total_seconds()/3600)
+    if len(rows) != count:
+        raise ValueError(f"Expected {count} hourly inputs, got {len(rows)}")
     for index, row in enumerate(rows):
         if row.step.start_utc != expected:
             raise ValueError(f"Non-contiguous or unexpected timestamp at row {index}: {row.step.start_utc}")
         expected = expected + timedelta(hours=1)
-    if expected != datetime(2025, 1, 1, tzinfo=timezone.utc):
-        raise ValueError("FMI data does not cover the full 2024 UTC calendar year")
+    if expected != end:
+        raise ValueError(f"FMI data does not cover the full {year} UTC calendar year")
     return rows
 
 
