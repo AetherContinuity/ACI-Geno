@@ -7,6 +7,8 @@ from pathlib import Path
 from datetime import datetime,timedelta
 from dataclasses import replace
 from integrated_hour import Snapshot,hour
+from diagnostic_ledger import source_rows, storage_row, electricity_row
+from diagnostic_validation import validate_source, validate_storage
 from predictive import reserve_target
 from commitment import Limits
 from engine_fleet import Fleet
@@ -58,6 +60,7 @@ def main():
     a.add_argument("--network-buffer-mwh",type=float,default=0.)
     a.add_argument("--network-buffer-mw",type=float,default=10.)
     a.add_argument("--heat-control",choices=("price","recovery","predictive"),default="price")
+    a.add_argument("--diagnostics",action="store_true")
     args=a.parse_args()
     if args.stress_hours and args.stress_import_mw is None:
         a.error("--stress-hours requires explicit --stress-import-mw")
@@ -198,9 +201,18 @@ def main():
                 down_response=min(down_request,max(0.,-net_response))
 
             h=x["heat"]; power=x["power"]
+            diagnostic=None
+            if args.diagnostics:
+                sources=source_rows(x["diagnostic_offers"],x["diagnostic_selected"],h,1.)
+                stores={"methane":storage_row(state.methane_mwh,x["storage"]["accepted_mwh"],x["storage"]["used_mwh"],x["storage"]["loss_mwh"],x["methane_mwh"]),
+                        "network":storage_row(network_open+network_loss,max(0.,network_flow),max(0.,-network_flow),network_loss,network_stock)}
+                for v in sources.values(): validate_source(v)
+                for v in stores.values(): validate_storage(v)
+                diagnostic=dict(schema_version="K00.1",timestamp_utc=times[i].isoformat(),duration_h=1.,sources=sources,storage=stores,economics=electricity_row(power,spot,1.),generation_mwh=x["diagnostic_generation_mw"],rule_triggered=None,rule_effective=None,binding_constraint=None)
             observed.append(max(0.,power.unmet_mw+x["engine_output"]["electricity_mwh"] if stressed else power.unmet_mw))
             state=Snapshot(x["hydrogen_kg"],x["co2_kg"],x["methane_mwh"],h.storage.closing_mwhth if h.storage else 0.,x["engine"],x["electrolysis"],x["steam_mwh"])
             ledger.append(dict(network_stock_mwh=network_stock,network_flow_mwh=network_flow,network_loss_mwh=network_loss,active_up_bid=up_bid,active_down_bid=down_bid,reserve_up_response_mwh=up_response,reserve_down_response_mwh=down_response,reserve_net_response_mwh=net_response,reserve_down_request_mw=down_request,reserve_down_market_price=dp,reserve_request_mw=reserve_request,reserve_market_price=mp,harvest=harvest,reserve_target_mwh=target,timestamp=r["timestamp"],spot=spot,original_spot=r["spot"],stress=stressed,import_limit_mw=limit,heat_demand=r["heat_demand"],electric_demand=demand(r),h2=state.hydrogen_kg,co2=state.co2_kg,ch4=state.methane_mwh,thermal=state.heat_mwh,steam=state.steam_mwh,steam_used=x["steam_used_mwh"],steam_charge=x["steam_charge_mwh"],exhaust_steam=x["exhaust_steam_mwh"],hp_steam=x["hp_steam_mwh"],hp_e_loss=x["hp_e_loss_mwh"],hp_q_loss=x["hp_q_loss_mwh"],heat_by_source=dict(h.base.delivered_by_source_mwth),heat_charge_by_source=dict(h.charge_by_source_mwth),engine_exhaust=x["engine_exhaust_mwh"],unit_powers=x["unit_powers_mw"],engine_mode=state.engine.mode,engine_mwh=x["engine_output"]["electricity_mwh"],engine_trip=x["engine_trip"],ptx=x["ptx_mwh"],supply_c=supply_c,return_c=return_c,direct_preheat=x["direct_preheat_mwh"],external_co2=(3000*scale if capacity and times[i].hour<16 else 0)-x["rejected_co2_kg"],captured_co2=x["captured_co2_kg"],emitted_co2=x["emitted_co2_kg"],capture_heat=x["capture_heat_mwh"],capture_power=x["capture_power_mwh"],electrolyser_heat=x["electrolyser_heat_mwh"],recovered_heat=x["recovered_heat_mwh"],rejected_heat=h.rejected_by_source_mwth.get("satama_recovered",0.),import_mwh=power.imported_mw,unmet_heat=h.unmet_heat_mwth,unmet_electric=power.unmet_mw))
+            if args.diagnostics: ledger[-1]["diagnostic"]=diagnostic
         streak=longest=0
         for row in ledger:
             streak=streak+1 if row["unmet_electric"]>1e-8 else 0
