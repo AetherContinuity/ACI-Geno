@@ -18,6 +18,7 @@ class Technology:
     standby_fraction: float=.02
     startup_h: int=0
     source_c: float=60.
+    recoverable_fraction: float=.6  # provisional fraction of non-chemical energy
 
 CASES={
     "pem":Technology("Nel PEM",56.77),
@@ -38,19 +39,19 @@ def step(tech,state,*,rated_mw,request_mw,steam_heat_mwh=0.,headroom_kg=1e12,kee
         raise ValueError("invalid input")
     power=min(rated_mw,request_mw)
     if not rated_mw or not keep_hot and power==0:
-        return ElectrolysisState(0,0,state.operating_hours),dict(h2_kg=0.,electric_mwh=0.,steam_mwh=0.,external_heat_mwh=0.)
+        return ElectrolysisState(0,0,state.operating_hours),dict(h2_kg=0.,electric_mwh=0.,steam_mwh=0.,external_heat_mwh=0.,recoverable_heat_mwh=0.)
     if power<rated_mw*tech.minimum_fraction or state.warm_hours<tech.startup_h:
         warming=power>=rated_mw*tech.minimum_fraction
         # Startup duty is a screening assumption, not measured.
         draw=rated_mw*(.1 if warming else tech.standby_fraction)
         warm=min(tech.startup_h,state.warm_hours+1) if warming else state.warm_hours
-        return ElectrolysisState(warm,state.idle_hours+1,state.operating_hours),dict(h2_kg=0.,electric_mwh=draw,steam_mwh=0.,external_heat_mwh=0.)
+        return ElectrolysisState(warm,state.idle_hours+1,state.operating_hours),dict(h2_kg=0.,electric_mwh=draw,steam_mwh=0.,external_heat_mwh=0.,recoverable_heat_mwh=0.)
     specific=tech.electric_kwh_kg+tech.compression_kwh_kg
     steam_specific=tech.steam_kg_kg*tech.steam_kwh_kg
     # Electric boiler supplies any missing steam duty within total electrical budget.
     h2=min(headroom_kg,power*1000/specific,(power+steam_heat_mwh)*1000/(specific+steam_specific))
     if h2*specific/1000<rated_mw*tech.minimum_fraction:
-        return ElectrolysisState(state.warm_hours,state.idle_hours+1,state.operating_hours),dict(h2_kg=0.,electric_mwh=rated_mw*tech.standby_fraction,steam_mwh=0.,external_heat_mwh=0.)
+        return ElectrolysisState(state.warm_hours,state.idle_hours+1,state.operating_hours),dict(h2_kg=0.,electric_mwh=rated_mw*tech.standby_fraction,steam_mwh=0.,external_heat_mwh=0.,recoverable_heat_mwh=0.)
     steam=h2*steam_specific/1000
     heat=min(steam,steam_heat_mwh)
     return ElectrolysisState(state.warm_hours,0,state.operating_hours+1),dict(h2_kg=h2,electric_mwh=h2*specific/1000+steam-heat,steam_mwh=steam,external_heat_mwh=heat)
