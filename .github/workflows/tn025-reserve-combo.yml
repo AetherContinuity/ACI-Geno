@@ -18,6 +18,7 @@ jobs:
           github-token: ${{ github.token }}
           path: spot-2024
       - run: |
+          # Re-run after counterfactual variable shadowing fix.
           export PYTHONPATH=tn-025-scenario-lab/malli
           python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv baseline.json
           for e in 10 20 30; do
