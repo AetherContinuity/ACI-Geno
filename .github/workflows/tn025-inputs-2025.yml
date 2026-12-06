@@ -1,0 +1,56 @@
+name: TN025 inputs 2025
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-inputs-2025.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Weather
+        run: |
+          mkdir -p inputs-2025
+          PYTHONPATH=tieto/tools python - <<'PY'
+          import fmi_savilahti as f
+          import csv,json,hashlib
+          from datetime import date
+          from pathlib import Path
+          a,b=date(2025,1,1),date(2026,1,1)
+          station,data,missing,attempts=f.fetch_series(a,b)
+          p=Path("inputs-2025/weather.csv")
+          with p.open("w") as out:
+              w=csv.writer(out)
+              w.writerow(["aika_utc","lampotila_c"])
+              w.writerows((t.isoformat(),v) for t,v in sorted(data.items()))
+          report=dict(station=station,parameter=f.PARAM,source=f.BASE,license="CC BY 4.0",count=len(data),missing=[t.isoformat() for t in missing],attempts=attempts,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+          Path("inputs-2025/weather-report.json").write_text(json.dumps(report,indent=2))
+          print("weather",len(data),"missing",len(missing))
+          PY
+      - name: Spot
+        if: always()
+        run: python tn-025-scenario-lab/learning-platform/tools/fetch_spot_2025.py --out inputs-2025/spot
+      - name: Alignment
+        run: |
+          python - <<'PY'
+          import csv
+          from datetime import datetime
+          def stamps(p,k):
+              with open(p) as f: return [datetime.fromisoformat(r[k]) for r in csv.DictReader(f)]
+          a=stamps("inputs-2025/weather.csv","aika_utc")
+          b=stamps("inputs-2025/spot/spot-fi-2025.csv","timestamp_utc")
+          assert len(a)==len(b)==8760 and a==b
+          print("8760 aligned hours")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tn025-inputs-2025
+          path: inputs-2025/

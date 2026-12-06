@@ -2,7 +2,7 @@ import { readFile, writeFile, rename } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const HOUR_MS = 60 * 60 * 1000;
-const ALLOWED_DATASETS = new Set([33, 34, 327, 328, 332, 342, 375, 376]);
+const ALLOWED_DATASETS = new Set([33, 34, 106, 244, 327, 328, 329, 330, 332, 342, 375, 376]);
 const DEFAULT_DELAY_MS = 5000;
 const MIN_DELAY_MS = 2000;
 

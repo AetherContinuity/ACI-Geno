@@ -1,0 +1,112 @@
+{
+  "run_id": 47627610984,
+  "limitations": [
+    "Heat delivered and charged, not fuel consumption",
+    "No monetary heat valuation",
+    "Synthetic stress"
+  ],
+  "rows": [
+    {
+      "electrolyser": 10,
+      "methanation": 500,
+      "outage": 1,
+      "heat_delta_mwh": {
+        "haapaniemi_3": -15700.605945496094,
+        "haapaniemi_sahkokattila": 0,
+        "lampokeskukset": -3376.3619384947256,
+        "pitkalahti_biokaasu": 0,
+        "satama_recovered": 19076.967883990816
+      },
+      "hp_e_loss_mwh": 7271.434647006396,
+      "hp_q_loss_mwh": 14542.869294012791,
+      "terminal_heat_delta": 0,
+      "external_co2_kg": 16688760.519509962,
+      "unmet_heat": 0
+    },
+    {
+      "electrolyser": 30,
+      "methanation": 1000,
+      "outage": 1,
+      "heat_delta_mwh": {
+        "haapaniemi_3": -20680.665019156844,
+        "haapaniemi_sahkokattila": 0,
+        "lampokeskukset": -2012.0315668004089,
+        "pitkalahti_biokaasu": 0,
+        "satama_recovered": 22692.69658595725
+      },
+      "hp_e_loss_mwh": 9113.610744334637,
+      "hp_q_loss_mwh": 18227.221488669275,
+      "terminal_heat_delta": 0,
+      "external_co2_kg": 17520813.17555615,
+      "unmet_heat": 0
+    },
+    {
+      "electrolyser": 10,
+      "methanation": 500,
+      "outage": 0,
+      "heat_delta_mwh": {
+        "haapaniemi_3": -17208.769476609577,
+        "haapaniemi_sahkokattila": 0,
+        "lampokeskukset": -3316.30823523974,
+        "pitkalahti_biokaasu": 0,
+        "satama_recovered": 20525.077711849317
+      },
+      "hp_e_loss_mwh": 7373.900916411656,
+      "hp_q_loss_mwh": 14747.801832823312,
+      "terminal_heat_delta": 0,
+      "external_co2_kg": 17868206.72106094,
+      "unmet_heat": 0
+    },
+    {
+      "electrolyser": 20,
+      "methanation": 1000,
+      "outage": 0,
+      "heat_delta_mwh": {
+        "haapaniemi_3": -25646.302625254557,
+        "haapaniemi_sahkokattila": 0,
+        "lampokeskukset": -2949.145545386464,
+        "pitkalahti_biokaasu": 0,
+        "satama_recovered": 28595.448170641022
+      },
+      "hp_e_loss_mwh": 11229.147030183696,
+      "hp_q_loss_mwh": 22458.294060367392,
+      "terminal_heat_delta": 0,
+      "external_co2_kg": 22557020.693070326,
+      "unmet_heat": 0
+    },
+    {
+      "electrolyser": 30,
+      "methanation": 1000,
+      "outage": 0,
+      "heat_delta_mwh": {
+        "haapaniemi_3": -26970.27547487469,
+        "haapaniemi_sahkokattila": 0,
+        "lampokeskukset": -3350.6506920660304,
+        "pitkalahti_biokaasu": 0,
+        "satama_recovered": 30320.92616694071
+      },
+      "hp_e_loss_mwh": 11406.004770768639,
+      "hp_q_loss_mwh": 22812.009541537278,
+      "terminal_heat_delta": 0,
+      "external_co2_kg": 22745938.71323641,
+      "unmet_heat": 0
+    },
+    {
+      "electrolyser": 20,
+      "methanation": 1000,
+      "outage": 1,
+      "heat_delta_mwh": {
+        "haapaniemi_3": -20383.150832294003,
+        "haapaniemi_sahkokattila": 0,
+        "lampokeskukset": -1841.9387098528455,
+        "pitkalahti_biokaasu": 0,
+        "satama_recovered": 22225.08954214685
+      },
+      "hp_e_loss_mwh": 9335.043644178719,
+      "hp_q_loss_mwh": 18670.087288357438,
+      "terminal_heat_delta": 0,
+      "external_co2_kg": 17818416.626160584,
+      "unmet_heat": 0
+    }
+  ]
+}

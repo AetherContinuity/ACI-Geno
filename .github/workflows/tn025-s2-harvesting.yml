@@ -1,0 +1,33 @@
+name: TN025 S2 Harvesting buffered PtX
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-s2-harvesting.yml'
+      - 'tn-025-scenario-lab/s2/run_harvesting.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: PYTHONPATH=tn-025-scenario-lab/malli python tn-025-scenario-lab/s2/run_e02.py spot-2024/spot-fi-2024.csv e02.json
+      - run: PYTHONPATH=tn-025-scenario-lab/malli python tn-025-scenario-lab/s2/run_harvesting.py e02.json harvesting.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tn025-s2-harvesting
+          path: harvesting.json
+          if-no-files-found: error
+          retention-days: 90

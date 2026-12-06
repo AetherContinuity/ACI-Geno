@@ -1,4 +1,4 @@
-const ALLOWED_DATASETS = new Set([33, 34, 327, 328, 332, 342, 375, 376]);
+const ALLOWED_DATASETS = new Set([33, 34, 106, 244, 327, 328, 329, 330, 332, 342, 375, 376]);
 const MAX_WINDOW_MS = 31 * 24 * 60 * 60 * 1000;
 const MAX_BODY_BYTES = 20 * 1024 * 1024;
 const UPSTREAM_BASE = "https://data.fingrid.fi/api";

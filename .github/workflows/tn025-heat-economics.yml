@@ -1,0 +1,27 @@
+name: TN025 heat economics
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-heat-economics.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptx-sizing
+          run-id: 47596168307
+          github-token: ${{ github.token }}
+          path: ptx
+      - run: python tn-025-scenario-lab/s2/heat_economic_screen.py
+      - run: python tn-025-scenario-lab/s2/partial_lifecycle.py > partial-lifecycle.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heat-economics
+          path: |
+            heat-results.json
+            partial-lifecycle.json

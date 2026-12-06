@@ -1,0 +1,39 @@
+name: TN025 external heat annual
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-external-heat.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv e02.json
+          for spec in "0 0 0" "25 0 0" "0 25 0" "0 0 50" "25 25 50" "75 75 150"; do
+            read -r v m s <<< "$spec"
+            python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "heat-$v-$m-$s.json" --hours 8784 --engine-prices 100 --engine-units 4 --technology soec --hp-steam-limit 10 --volaghy-heat-mw "$v" --mustakorpi-heat-mw "$m" --smr-heat-mw "$s"
+          done
+      - run: |
+          for f in heat-*.json; do
+            python tn-025-scenario-lab/s2/economic_ledger.py "$f" "economic-$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-heat-annual
+          path: |
+            heat-*.json
+            economic-*.json
+          if-no-files-found: error
