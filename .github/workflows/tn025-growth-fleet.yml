@@ -1,0 +1,50 @@
+name: TN025 growth and fleet
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-growth-fleet.yml'
+      - 'tn-025-scenario-lab/s2/integrated_hour.py'
+      - 'tn-025-scenario-lab/s2/run_integrated_annual.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv e02.json
+          for n in 4 6 8 10 12; do
+            for g in 0 .25 .5; do
+              python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "growth-$n-$g.json" --engine-prices 100 --engine-units "$n" --technology soec --hp-steam-limit 10 --stress-hours 753 --stress-import-mw 50 --stress-price-floor 200 --storage-sweep-gwh 50 80 120 --initial-stock-gwh 25 --engine-policy reserve --scale-chain --electric-growth "$g"
+            done
+          done
+      - run: |
+          python - <<'PY'
+          import json,glob
+          files=glob.glob("growth-*.json")
+          assert len(files)==15
+          for f in files:
+              cases=json.load(open(f))
+              assert len(cases)==4
+              for c in cases:
+                  s=c["summary"]
+                  assert s["hours"]==8784
+                  assert s["opening_ch4"]==(25000 if s["capacity_mwh"] else 0)
+                  assert all(-1e-7<=r["ch4"]<=s["capacity_mwh"]+1e-7 for r in c["ledger"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-fleet
+          path: 'growth-*.json'
+          if-no-files-found: error
