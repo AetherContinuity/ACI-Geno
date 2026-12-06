@@ -171,6 +171,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         return dict(hydrogen_kg=hs,co2_kg=cs,methane_mwh=m["closing_mwh"],
                     engine=e,engine_trip=trip,electrolysis=el_state,steam_mwh=steam_closing,steam_used_mwh=steam_used,steam_charge_mwh=steam_charge,exhaust_steam_mwh=exhaust_steam,engine_exhaust_mwh=exhaust,unit_powers_mw=fleet_out["unit_powers_mw"] if fleet_out is not None and not trip else [],hp_steam_mwh=hp_steam,hp_e_loss_mwh=hp_e_loss,hp_q_loss_mwh=hp_q_loss,heat=r["heat"],power=r["power"],
                     allocation=r["allocation"],synthesis=s,storage=m,
+                    diagnostic_offers=r["diagnostic_offers"],diagnostic_selected=r["diagnostic_selected"],diagnostic_generation_mw=r["generation_mw"],
                     ptx_mwh=ptx,recovered_heat_mwh=recovered+direct,electrolyser_heat_mwh=low_grade_heat,direct_preheat_mwh=direct,unrecovered_electrolyser_heat_mwh=low_grade_heat-direct,
                     captured_co2_kg=captured,emitted_co2_kg=emitted-captured,capture_heat_mwh=capture_heat,capture_power_mwh=capture_power,rejected_co2_kg=co2_in-c_in,engine_output=out)
     raise RuntimeError("No feasible dispatch even with PtX disabled")
