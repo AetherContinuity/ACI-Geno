@@ -40,3 +40,13 @@ Yhdistelmä vs normaali: +1.700 GWh moottorisähkö, +5.953 GWh PtX, +0.948 GWh 
 
 ## Tallennusprotokolla
 Jokaisen tutkimussarjan jälkeen säilytä onnistunut ajo, commit, syöteviitteet ja hashit kun saatavilla, parametrit, testinäyttö, numeeriset tulokset, epävarmuudet ja muuttunut hypoteesi. Päivitä tämä synteesi lähdeviitteineen myös negatiivisista tuloksista. verified-*.json käynnistää raportin muodostuksen. Tuntiledgerit ovat vielä vanhenevia Actions-artefakteja; pysyvä R2-arkisto ei ole toteutettu. Ei väitettä automaattisesta synteesin päivityksestä. Vanha [vahdinvaihto](TN025-S2-HANDOVER-2026-12-05.md) säilytetään historiallisena, ei nykytilan auktoriteettina.
+
+## Päivitys v0.2 — saman lähtötilan säätövaste
+[Arkisto](verified-reserve-response-results-2026-12-06.json), [ajo 47695754635](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47695754635), success, 12 tapausta. Ajo #2 epäonnistui base-muuttujan varjostuksen vuoksi; korjattu counterfactual-nimellä, commit 8e2a51bacb29c3e013e05c103c6626680a29224a. Sama koeasetelma kuin edellä. Vaste on Sataman moottorisähkö miinus PtX ja CO2-talteenoton sähkö, erotus saman avaavan tilan vertailuun, rajattuna pyydettyyn määrään. Ei koko verkon mitattu vaste eikä tilitys.
+| Yhdistelmä | Ylös MWh | Alas MWh | Ylös toteutumisaste | Alas toteutumisaste | Ylös bruttoarvoproxy EUR |
+|---|---:|---:|---:|---:|---:|
+|10|693.82|650.44|15.16%|5.14%|324090|
+|20|764.30|836.58|16.71%|5.09%|352614|
+|30|829.62|732.16|18.13%|4.21%|368018|
+
+Havainto: suurempi elektrolyyseri ei automaattisesti kasvata alassäätövastetta; 20 MW ylittää 30 MW tässä kokeessa. Ylössäädön bruttoarvoproxy kasvaa 20->30 vain 4.4%. Ei investointikoon optimia eikä nettotuloa. Toteutumisaste koskee hypoteettisia pyyntöjä, ei hyväksyttyjä tarjouksia. Seuraava koe: erottele sitovat fyysiset rajat, normaaliajoon sisältyvä jousto, varantoraja ja käynnistys; tutki dynaaminen tarjous ja markkinatilitys. [Vaiheen tavoitteet](PHASE-OBJECTIVES.md).
