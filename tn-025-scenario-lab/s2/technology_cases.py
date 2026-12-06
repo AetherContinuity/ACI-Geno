@@ -54,4 +54,5 @@ def step(tech,state,*,rated_mw,request_mw,steam_heat_mwh=0.,headroom_kg=1e12,kee
         return ElectrolysisState(state.warm_hours,state.idle_hours+1,state.operating_hours),dict(h2_kg=0.,electric_mwh=rated_mw*tech.standby_fraction,steam_mwh=0.,external_heat_mwh=0.,recoverable_heat_mwh=0.)
     steam=h2*steam_specific/1000
     heat=min(steam,steam_heat_mwh)
-    return ElectrolysisState(state.warm_hours,0,state.operating_hours+1),dict(h2_kg=h2,electric_mwh=h2*specific/1000+steam-heat,steam_mwh=steam,external_heat_mwh=heat)
+    recoverable=0. if steam_specific else max(0.,h2*(tech.electric_kwh_kg-39.4)/1000)*tech.recoverable_fraction
+    return ElectrolysisState(state.warm_hours,0,state.operating_hours+1),dict(h2_kg=h2,electric_mwh=h2*specific/1000+steam-heat,steam_mwh=steam,external_heat_mwh=heat,recoverable_heat_mwh=recoverable)
