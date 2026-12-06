@@ -3,7 +3,7 @@ import csv, json, hashlib, sys
 from dataclasses import replace
 from pathlib import Path
 from datetime import datetime
-from run_s1_manifest import _read_hourly_inputs
+from weather_inputs import _read_hourly_inputs
 from demand.temperature_demand import calibrate_demand, calculate_demand
 from s1_hourly import kuopio_upper_bound_offers, kuopio_storage_config, HAAPANIEMI_SOURCE, ELECTRIC_BOILER_SOURCE
 from s1_chp_units import unit_offers, unit_heat_cost
