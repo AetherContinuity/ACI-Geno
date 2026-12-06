@@ -112,6 +112,9 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
         ptx=el_power+s["auxiliary_mwh"]+capture_power
         # Direct return-water preheat; ideal exchanger bound, no heat pump.
         low_grade_heat=electrolyser_heat_mw*h_in/hydrogen_rate if hydrogen_rate else 0.
+        if technology is not None:
+            low_grade_heat=el["recoverable_heat_mwh"]
+            source_c=CASES[technology].source_c
         direct=min(low_grade_heat*heat_recovery_fraction,heat_demand*max(0.,min(1.,(source_c-approach_c-return_c)/(supply_c-return_c))))
         steam_remaining=opening.steam_mwh-steam_used
         # CHP steam is charged only from actual dispatched CHP heat, below.
