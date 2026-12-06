@@ -22,7 +22,7 @@ def main():
     a.add_argument("baseline");a.add_argument("output")
     a.add_argument("--hours",type=int,default=8784)
     a.add_argument("--engine-prices",type=float,nargs="+",default=[70,100,150,200])
-    a.add_argument("--import-limit",type=float,default=150.)
+    a.add_argument("--import-limit",type=float,default=None,help="Explicit import cap MW; default no binding artificial cap")
     a.add_argument("--return-offset",type=float,default=0.)
     a.add_argument("--capture-fraction",type=float,default=.9)
     a.add_argument("--co2-buffer-tonnes",type=float,default=300.)
@@ -38,7 +38,7 @@ def main():
     a.add_argument("--harvest-hours",type=int,default=0)
     a.add_argument("--harvest-order",choices=("before","between"),default="before")
     a.add_argument("--stress-hours",type=int,default=0)
-    a.add_argument("--stress-import-mw",type=float,default=50.)
+    a.add_argument("--stress-import-mw",type=float,default=None,help="Explicit import cap for stress experiment")
     a.add_argument("--stress-price-floor",type=float,default=0.)
     a.add_argument("--storage-sweep-gwh",type=float,nargs="+")
     a.add_argument("--engine-policy",choices=["price","deficit","reserve","predictive"],default="price")
@@ -59,6 +59,10 @@ def main():
     a.add_argument("--network-buffer-mw",type=float,default=10.)
     a.add_argument("--heat-control",choices=("price","recovery","predictive"),default="price")
     args=a.parse_args()
+    if args.stress_hours and args.stress_import_mw is None:
+        a.error("--stress-hours requires explicit --stress-import-mw")
+    if args.import_limit is None: args.import_limit=1e9  # numerical nonbinding ceiling, not network capacity
+    if args.stress_import_mw is None: args.stress_import_mw=args.import_limit
     if not 0<=args.network_buffer_mwh<=1000 or not 0<=args.network_buffer_mw<=100: raise ValueError("network buffer limits")
     down_market={}
     if args.reserve_down_bid is not None:
