@@ -27,7 +27,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0, engine_policy="price"):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0, engine_policy="price", reserve_request_mw=0.):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
@@ -76,6 +76,9 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
             target=min(engine_limits.maximum_mw,max(engine_limits.minimum_mw,deficit)) if deficit>1e-8 else 0.
             if engine_policy=="reserve" and not emergency and spot>=engine_price and opening.methane_mwh>storage.reserve_mwh:
                 target=engine_limits.maximum_mw
+        # Additional hypothetical reserve request, bounded by physical commitment below.
+        if not emergency and opening.methane_mwh>storage.reserve_mwh:
+            target=min(engine_limits.maximum_mw,target+max(0.,reserve_request_mw))
         # Conservative start gate: opening stock alone must cover minimum run.
         available=max(0.,opening.methane_mwh*(1-storage.loss_fraction_per_hour)-(0. if emergency else storage.reserve_mwh))
         if opening.engine.mode=="off" and available < engine_limits.maximum_mw/efficiency*max(1.,engine_limits.minimum_up_h):
