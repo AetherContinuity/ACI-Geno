@@ -20,7 +20,15 @@ def main():
     inputs=_read_hourly_inputs(Path("tieto/syotteet/kuopio-savilahti-fmi-2024.csv"))
     if len(inputs)!=8784 or [p.step.start_utc for p in inputs]!=[t for t,v in prices]:
         raise ValueError("alignment")
-    points=calculate_demand(inputs,calibrate_demand(inputs,heat_annual_mwh=1015600,heat_base_mw=35,electricity_annual_mwh=606700,electricity_temperature_share=.3,balance_temperature_c=17))
+    calibration=calibrate_demand(inputs,heat_annual_mwh=1015600,heat_base_mw=35,electricity_annual_mwh=606700,electricity_temperature_share=.3,balance_temperature_c=17)
+    if len(sys.argv)==5:
+        extra=_read_hourly_inputs(Path(sys.argv[3]))
+        with open(sys.argv[4]) as f:
+            more=[(datetime.fromisoformat(r["timestamp_utc"]),float(r["price_eur_mwh"])) for r in csv.DictReader(f)]
+        if len(extra)!=8760 or [p.step.start_utc for p in extra]!=[t for t,v in more]: raise ValueError("2025 alignment")
+        inputs=list(inputs)+list(extra)
+        prices+=more
+    points=calculate_demand(inputs,calibration)
     start=max(range(len(points)-167),key=lambda i:sum(p.heat_demand_mwth for p in points[i:i+168]))
     units=tuple(unit_offers())
     base=units+tuple(o for o in kuopio_upper_bound_offers() if o.source not in (HAAPANIEMI_SOURCE,ELECTRIC_BOILER_SOURCE))
