@@ -1,0 +1,51 @@
+name: TN025 predictive warmup
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-predictive-warmup.yml'
+      - 'tn-025-scenario-lab/s2/integrated_hour.py'
+      - 'tn-025-scenario-lab/s2/run_integrated_annual.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/predictive.py
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv e02.json
+          for policy in price deficit reserve predictive; do
+            python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "warmup-$policy.json" --warmup-year --engine-prices 100 --engine-units 8 --technology soec --hp-steam-limit 10 --stress-hours 753 --stress-import-mw 50 --stress-price-floor 200 --storage-sweep-gwh 50 80 120 --initial-stock-gwh 0 --engine-policy "$policy" --scale-chain --electric-growth .25
+          done
+      - run: |
+          python - <<'PY'
+          import json,glob
+          files=glob.glob("warmup-*.json")
+          assert len(files)==4
+          for f in files:
+              cases=json.load(open(f))
+              assert len(cases)==4
+              for c in cases:
+                  s=c["summary"]
+                  assert s["hours"]==17568
+                  assert s["opening_ch4"]==0
+                  assert not any(r["stress"] for r in c["ledger"][:8784])
+                  assert sum(r["stress"] for r in c["ledger"])==753
+                  assert all(-1e-7<=r["ch4"]<=s["capacity_mwh"]+1e-7 for r in c["ledger"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: predictive-warmup
+          path: 'warmup-*.json'
+          if-no-files-found: error
