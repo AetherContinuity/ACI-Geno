@@ -1,0 +1,18 @@
+name: Satama Light investment tests
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-investment-tests.yml'
+      - 'tn-025-scenario-lab/s2/*investment*.py'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_investment_gate
+        working-directory: tn-025-scenario-lab/s2
