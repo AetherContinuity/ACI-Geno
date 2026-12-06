@@ -45,7 +45,7 @@ def coupled_step(*, heat_demand_mwth, offers, heat_priority, config,
                        for k in sorted({x.priority for x in loads}))
         heat=(round(h.unmet_heat_mwth,8),)
         key=(heat+deficits if heat_first else deficits+heat)+(p.imported_mw,)
-        candidates.append((key,dict(heat=h,power=p,allocation=allocation,generation_mw=generation)))
+        candidates.append((key,dict(heat=h,power=p,allocation=allocation,generation_mw=generation, diagnostic_offers=offers, diagnostic_selected=trial)))
     if not candidates:
         raise ValueError("no feasible coupled candidate")
     return min(candidates,key=lambda x:x[0])[1]
