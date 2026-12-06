@@ -42,6 +42,7 @@ def main():
     a.add_argument("--engine-policy",choices=["price","deficit","reserve","predictive"],default="price")
     a.add_argument("--initial-stock-gwh",type=float)
     a.add_argument("--scale-chain",action="store_true")
+    a.add_argument("--chain-scale",type=float,default=None)
     a.add_argument("--electric-growth",type=float,default=0.)
     a.add_argument("--warmup-year",action="store_true")
     a.add_argument("--observed-two-years",action="store_true")
@@ -49,7 +50,8 @@ def main():
     if args.observed_two_years and args.warmup_year: raise ValueError("choose observed or replay")
     if not 0<=args.electric_growth<=2: raise ValueError("growth")
     if args.scale_chain and (not args.technology or args.engine_units<1): raise ValueError("scaled chain requires technology and fleet")
-    scale=args.engine_units/4 if args.scale_chain else 1.
+    if args.chain_scale is not None and (not args.scale_chain or not 0 < args.chain_scale <= 10): raise ValueError("invalid explicit chain scale")
+    scale=args.chain_scale if args.chain_scale is not None else args.engine_units/4 if args.scale_chain else 1.
     discharge=145. if not args.scale_chain else args.engine_units*18.434/.502
     if args.storage_sweep_gwh and not all(0<v<1000 for v in args.storage_sweep_gwh): raise ValueError("storage sweep")
     if not 0<=args.stress_hours<=args.hours or not 0<=args.stress_import_mw<=args.import_limit or not 0<=args.stress_price_floor<1e6: raise ValueError("stress parameters")
