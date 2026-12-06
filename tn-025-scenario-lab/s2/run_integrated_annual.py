@@ -57,6 +57,7 @@ def main():
     a.add_argument("--dynamic-reserve-bids",action="store_true")
     a.add_argument("--network-buffer-mwh",type=float,default=0.)
     a.add_argument("--network-buffer-mw",type=float,default=10.)
+    a.add_argument("--heat-control",choices=("price","recovery","predictive"),default="price")
     args=a.parse_args()
     if not 0<=args.network_buffer_mwh<=1000 or not 0<=args.network_buffer_mw<=100: raise ValueError("network buffer limits")
     down_market={}
@@ -125,6 +126,7 @@ def main():
         ledger=[]
         observed=[]
         network_stock=0.
+        recovery_history=[]
         for i,r in enumerate(series[:args.hours]):
             offers=tuple(o for o in units if times[i].month not in (6,7,8) and (retain or o.source!="haapaniemi_2"))+tuple(replace(o,available_mwth=60.) if o.source==ELECTRIC_BOILER_SOURCE else o for o in base)
             # Explicit delivered-grade heat sensitivity; no implied project or heat pump.
@@ -168,11 +170,20 @@ def main():
             if args.network_buffer_mwh:
                 cap=args.network_buffer_mwh*(.5 if times[i].month in (12,1,2) else 1.)
                 flow=min(args.network_buffer_mw,max(0.,cap-network_open)) if spot<=20 and not stressed else -min(args.network_buffer_mw,network_open,r["heat_demand"]) if spot>=100 or stressed else 0.
+                if args.heat_control!="price":
+                    surplus=x["heat"].rejected_by_source_mwth.get("satama_recovered",0.)
+                    reserve_room=min(cap,sum(recovery_history[-6:])) if args.heat_control=="predictive" else 0.
+                    if surplus>1e-8:
+                        flow=min(args.network_buffer_mw,surplus,max(0.,cap-network_open))
+                    elif flow>0:
+                        flow=min(flow,max(0.,cap-network_open-reserve_room))
+                    if flow<0 and x["heat"].rejected_by_source_mwth.get("satama_recovered",0.)>1e-8: flow=0.
                 if flow:
                     trial=hour(state,reserve_down_request_mw=down_request,reserve_request_mw=reserve_request,**dict(kwargs,heat_demand=r["heat_demand"]+flow))
                     if trial["heat"].unmet_heat_mwth<=1e-8 and trial["power"].unmet_mw<=x["power"].unmet_mw+1e-8:
                         x=trial
                         network_flow=flow
+            recovery_history.append(x["heat"].rejected_by_source_mwth.get("satama_recovered",0.))
             network_stock=network_open+network_flow
             assert -1e-8<=network_stock<=args.network_buffer_mwh+1e-8
             up_response=down_response=net_response=0.
@@ -190,7 +201,7 @@ def main():
         for row in ledger:
             streak=streak+1 if row["unmet_electric"]>1e-8 else 0
             longest=max(longest,streak)
-        summary=dict(network_buffer_mwh=args.network_buffer_mwh,network_closing_mwh=network_stock,network_charge_mwh=sum(max(0.,r["network_flow_mwh"]) for r in ledger),network_discharge_mwh=sum(max(0.,-r["network_flow_mwh"]) for r in ledger),network_loss_mwh=sum(r["network_loss_mwh"] for r in ledger),dynamic_reserve_bids=args.dynamic_reserve_bids,reserve_up_response_mwh=sum(r["reserve_up_response_mwh"] for r in ledger),reserve_down_response_mwh=sum(r["reserve_down_response_mwh"] for r in ledger),reserve_down_bid=args.reserve_down_bid,reserve_down_share=args.reserve_down_share,reserve_down_requested_mwh=sum(r["reserve_down_request_mw"] for r in ledger),reserve_up_bid=args.reserve_up_bid,reserve_up_share=args.reserve_up_share,reserve_requested_mwh=sum(r["reserve_request_mw"] for r in ledger),harvest_hours=args.harvest_hours,harvest_order=args.harvest_order,harvest_ptx_mwh=sum(r["ptx"] for r in ledger if r["harvest"]),harvest_ch4_delta=sum(r["ch4"]-(ledger[i-1]["ch4"] if i else initial) for i,r in enumerate(ledger) if r["harvest"]),observed_two_years=args.observed_two_years,warmup_year=args.warmup_year,chain_scale=scale,electrolyser_capacity_mw=args.electrolyser_capacity_mw,methanation_kg_h=args.methanation_kg_h,electric_growth=args.electric_growth,discharge_mw=discharge,longest_unmet_hours=longest,stress_unmet_mwh=sum(r["unmet_electric"] for r in ledger if r["stress"]),stress_opening_ch4=(ledger[start-1]["ch4"] if start else initial) if args.stress_hours else None,stress_min_ch4=min((r["ch4"] for r in ledger if r["stress"]),default=None),stress_hours=args.stress_hours,stress_start=times[start].isoformat() if args.stress_hours else None,stress_import_mw=args.stress_import_mw,stress_price_floor=args.stress_price_floor,smr_heat_mw=args.smr_heat_mw,volaghy_heat_mw=args.volaghy_heat_mw,mustakorpi_heat_mw=args.mustakorpi_heat_mw,engine_units=args.engine_units,unavailable_engines=args.unavailable_engines,hp_steam_limit=args.hp_steam_limit,technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,capture_fraction=capture_fraction,co2_buffer_tonnes=args.co2_buffer_tonnes,return_offset_c=args.return_offset,summer_direct_preheat=sum(r["direct_preheat"] for i,r in enumerate(ledger) if times[i].month in (6,7,8)),engine_price=engine_price if capacity else None,import_limit_mw=args.import_limit,retain_hp2=retain,capacity_mwh=capacity,initial_fill=initial/capacity if capacity else 0.,engine_policy=args.engine_policy,opening_ch4=initial,net_ch4_change=state.methane_mwh-initial,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip","external_co2","captured_co2","emitted_co2","capture_heat","capture_power","direct_preheat","electrolyser_heat","recovered_heat","rejected_heat","steam_used","steam_charge","exhaust_steam","hp_steam","engine_exhaust")})
+        summary=dict(heat_control=args.heat_control,network_buffer_mwh=args.network_buffer_mwh,network_closing_mwh=network_stock,network_charge_mwh=sum(max(0.,r["network_flow_mwh"]) for r in ledger),network_discharge_mwh=sum(max(0.,-r["network_flow_mwh"]) for r in ledger),network_loss_mwh=sum(r["network_loss_mwh"] for r in ledger),dynamic_reserve_bids=args.dynamic_reserve_bids,reserve_up_response_mwh=sum(r["reserve_up_response_mwh"] for r in ledger),reserve_down_response_mwh=sum(r["reserve_down_response_mwh"] for r in ledger),reserve_down_bid=args.reserve_down_bid,reserve_down_share=args.reserve_down_share,reserve_down_requested_mwh=sum(r["reserve_down_request_mw"] for r in ledger),reserve_up_bid=args.reserve_up_bid,reserve_up_share=args.reserve_up_share,reserve_requested_mwh=sum(r["reserve_request_mw"] for r in ledger),harvest_hours=args.harvest_hours,harvest_order=args.harvest_order,harvest_ptx_mwh=sum(r["ptx"] for r in ledger if r["harvest"]),harvest_ch4_delta=sum(r["ch4"]-(ledger[i-1]["ch4"] if i else initial) for i,r in enumerate(ledger) if r["harvest"]),observed_two_years=args.observed_two_years,warmup_year=args.warmup_year,chain_scale=scale,electrolyser_capacity_mw=args.electrolyser_capacity_mw,methanation_kg_h=args.methanation_kg_h,electric_growth=args.electric_growth,discharge_mw=discharge,longest_unmet_hours=longest,stress_unmet_mwh=sum(r["unmet_electric"] for r in ledger if r["stress"]),stress_opening_ch4=(ledger[start-1]["ch4"] if start else initial) if args.stress_hours else None,stress_min_ch4=min((r["ch4"] for r in ledger if r["stress"]),default=None),stress_hours=args.stress_hours,stress_start=times[start].isoformat() if args.stress_hours else None,stress_import_mw=args.stress_import_mw,stress_price_floor=args.stress_price_floor,smr_heat_mw=args.smr_heat_mw,volaghy_heat_mw=args.volaghy_heat_mw,mustakorpi_heat_mw=args.mustakorpi_heat_mw,engine_units=args.engine_units,unavailable_engines=args.unavailable_engines,hp_steam_limit=args.hp_steam_limit,technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,capture_fraction=capture_fraction,co2_buffer_tonnes=args.co2_buffer_tonnes,return_offset_c=args.return_offset,summer_direct_preheat=sum(r["direct_preheat"] for i,r in enumerate(ledger) if times[i].month in (6,7,8)),engine_price=engine_price if capacity else None,import_limit_mw=args.import_limit,retain_hp2=retain,capacity_mwh=capacity,initial_fill=initial/capacity if capacity else 0.,engine_policy=args.engine_policy,opening_ch4=initial,net_ch4_change=state.methane_mwh-initial,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip","external_co2","captured_co2","emitted_co2","capture_heat","capture_power","direct_preheat","electrolyser_heat","recovered_heat","rejected_heat","steam_used","steam_charge","exhaust_steam","hp_steam","engine_exhaust")})
         print(json.dumps(summary));results.append(dict(summary=summary,ledger=ledger))
     Path(args.output).write_text(json.dumps(results))
 if __name__=="__main__":main()
