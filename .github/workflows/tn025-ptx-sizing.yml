@@ -1,0 +1,104 @@
+name: TN025 independent PtX sizing
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-ptx-sizing.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-inputs-2025
+          run-id: 47588911996
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          python - <<'PY'
+          import csv,json,hashlib
+          from datetime import datetime,timedelta,timezone
+          from pathlib import Path
+          p=Path("inputs/weather.csv")
+          with p.open() as f:
+              data={datetime.fromisoformat(r["aika_utc"]):float(r["lampotila_c"]) for r in csv.DictReader(f)}
+          times=[datetime(2025,1,1,tzinfo=timezone.utc)+timedelta(hours=i) for i in range(8760)]
+          assert len(data)==8711 and set(data)<=set(times)
+          gaps=[]
+          i=0
+          while i<len(times):
+              if times[i] in data:
+                  i+=1
+                  continue
+              j=i
+              while j<len(times) and times[j] not in data: j+=1
+              gaps.append((i,j))
+              i=j
+          print("Gap lengths:",[(times[i].isoformat(),j-i) for i,j in gaps],flush=True)
+          assert all(i>0 and j<len(times) and (j-i<=6 or (j-i==8 and times[i].isoformat()=='2025-05-21T21:00:00+00:00')) for i,j in gaps), "Long gap needs independent weather data"
+          filled={}
+          for i,j in gaps:
+              for k in range(i,j):
+                  filled[times[k]]=data[times[i-1]]+(data[times[j]]-data[times[i-1]])*(k-i+1)/(j-i+1)
+          target=Path("inputs/weather-completed.csv")
+          with target.open("w") as f:
+              w=csv.writer(f)
+              w.writerow(["aika_utc","lampotila_c"])
+              w.writerows((t.strftime("%Y-%m-%dT%H:%M:%SZ"),data[t] if t in data else filled[t]) for t in times)
+          spot=Path("inputs/spot/spot-fi-2025.csv")
+          assert hashlib.sha256(spot.read_bytes()).hexdigest()=="5014613567407fdf79f7197d0ee3935a30b08f40909463c3797f7a880126c9a7"
+          Path("inputs/completion.json").write_text(json.dumps(dict(source_run=47588911996,method="linear <=6h plus documented 8h May exception",filled=[t.isoformat() for t in filled],weather_sha256=hashlib.sha256(target.read_bytes()).hexdigest()),indent=2))
+          PY
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv e02.json inputs/weather-completed.csv inputs/spot/spot-fi-2025.csv
+          for e in 10 20 30 40 60; do
+            for m in 500 1000 1500 2000; do
+            for outage in 0 1; do
+            python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "observed-$e-$m-$outage.json" --observed-two-years --engine-prices 100 --engine-units 3 --electrolyser-capacity-mw "$e" --methanation-kg-h "$m" --unavailable-engines "$outage" --chain-scale 2 --technology soec --hp-steam-limit 10 --stress-hours 753 --stress-import-mw 50 --stress-price-floor 200 --storage-sweep-gwh 15 25 --initial-stock-gwh 0 --engine-policy predictive --scale-chain --electric-growth .25
+            done
+            done
+          done
+      - run: |
+          python - <<'PY'
+          import json,glob,os
+          from pathlib import Path
+          rows=[]
+          files=glob.glob("observed-*.json")
+          assert len(files)==40
+          for f in files:
+              cases=json.load(open(f))
+              assert len(cases)==3
+              for c in cases:
+                  s=c["summary"]; l=c["ledger"]
+                  assert s["hours"]==len(l)==17544 and s["opening_ch4"]==0
+                  assert l[8784]["timestamp"].startswith("2025-01-01")
+                  assert not any(r["stress"] for r in l[:8784])
+                  assert sum(r["stress"] for r in l)==753
+                  assert all(-1e-7<=r["ch4"]<=s["capacity_mwh"]+1e-7 for r in l)
+                  rows.append(s)
+                  s["import_cost_eur"]=sum(r["import_mwh"]*r["spot"] for r in l)
+                  s["ptx_spot_value_eur"]=sum(r["ptx"]*r["spot"] for r in l)
+                  s["recovered_heat_mwh"]=sum(r["recovered_heat"] for r in l)
+                  print("PTX_RESULT "+json.dumps(s))
+          Path("tn-025-scenario-lab/s2/verified-ptx-sizing-candidate.json").write_text(json.dumps(dict(run_id=int(os.environ["GITHUB_RUN_ID"]),commit=os.environ["GITHUB_SHA"],limitations=["Synthetic stress over observed weather and prices","2024 demand calibration reused","49 interpolated weather hours including one 8h May gap","No full economic comparison"],rows=rows),indent=2))
+          PY
+          python tn-025-scenario-lab/s2/build_report.py --out report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ptx-sizing
+          path: |
+            observed-*.json
+            inputs/
+            report/
+            tn-025-scenario-lab/s2/verified-ptx-sizing-candidate.json
