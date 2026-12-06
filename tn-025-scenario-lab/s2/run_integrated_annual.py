@@ -40,7 +40,13 @@ def main():
     a.add_argument("--storage-sweep-gwh",type=float,nargs="+")
     a.add_argument("--engine-policy",choices=["price","deficit","reserve"],default="price")
     a.add_argument("--initial-stock-gwh",type=float)
+    a.add_argument("--scale-chain",action="store_true")
+    a.add_argument("--electric-growth",type=float,default=0.)
     args=a.parse_args()
+    if not 0<=args.electric_growth<=2: raise ValueError("growth")
+    if args.scale_chain and (not args.technology or args.engine_units<1): raise ValueError("scaled chain requires technology and fleet")
+    scale=args.engine_units/4 if args.scale_chain else 1.
+    discharge=145. if not args.scale_chain else args.engine_units*18.434/.502
     if args.storage_sweep_gwh and not all(0<v<1000 for v in args.storage_sweep_gwh): raise ValueError("storage sweep")
     if not 0<=args.stress_hours<=args.hours or not 0<=args.stress_import_mw<=args.import_limit or not 0<=args.stress_price_floor<1e6: raise ValueError("stress parameters")
     if not all(0<=v<1e6 for v in (args.volaghy_heat_mw,args.mustakorpi_heat_mw)): raise ValueError("invalid external heat")
@@ -59,7 +65,7 @@ def main():
     by_name={o.source:o for o in nominal}
     def demand(r):
         q=r["heat"]
-        return r["net_import_requirement"]-q.get(ELECTRIC_BOILER_SOURCE,0)+sum(q.get(o.source,0)*o.coupled_electricity_mw/o.available_mwth for o in units)
+        return (1+args.electric_growth)*(r["net_import_requirement"]-q.get(ELECTRIC_BOILER_SOURCE,0)+sum(q.get(o.source,0)*o.coupled_electricity_mw/o.available_mwth for o in units))
     cell=Cell("PEM",12000,1,333,1.23,1.48,.00012,.08,.001,.98,500,2000)
     p=plant_point(cell,2000,temperature_k=333,rectifier_efficiency=.96,auxiliary_mw=.5,heat_available_mw=0)
     results=[]
@@ -89,22 +95,22 @@ def main():
             limit=args.stress_import_mw if stressed else args.import_limit
             x=hour(state,spot=spot,heat_demand=r["heat_demand"],electric_demand=demand(r),
                 offers=offers,heat_priority=priority,heat_config=config,
-                storage=ChemicalStorage("methane",capacity,capacity*.5 if args.engine_policy=="reserve" else 0,0,100,145),
-                reactor=Synthesis("CH4",1000,.3,.5,1),
+                storage=ChemicalStorage("methane",capacity,capacity*.5 if args.engine_policy=="reserve" else 0,0,100*scale,discharge),
+                reactor=Synthesis("CH4",1000*scale,.3,.5,1),
                 engine_limits=Limits(fleet.unit_mw*fleet.minimum_fraction,fleet.unit_mw*args.engine_units,fleet.unit_mw*args.engine_units,1,1,1) if fleet else Limits(13,65,65,1,1,1),fleet=fleet,unavailable_engines=args.unavailable_engines,hp_steam_limit_t_h=args.hp_steam_limit,
-                hydrogen_capacity=p["hydrogen_kg_h"]*24 if capacity else 0,
-                co2_capacity=args.co2_buffer_tonnes*1000 if capacity else 0,hydrogen_rate=p["hydrogen_kg_h"],
-                electrolyser_mw=(30. if args.technology and capacity else p["ac_mw"] if not args.technology else 0.),technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,co2_in=3000 if capacity and times[i].hour<16 else 0,
+                hydrogen_capacity=p["hydrogen_kg_h"]*24*scale if capacity else 0,
+                co2_capacity=args.co2_buffer_tonnes*1000*scale if capacity else 0,hydrogen_rate=p["hydrogen_kg_h"],
+                electrolyser_mw=(30.*scale if args.technology and capacity else p["ac_mw"] if not args.technology else 0.),technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,co2_in=3000*scale if capacity and times[i].hour<16 else 0,
                 biomethane_in=0,price_threshold=100,engine_price=engine_price,
                 electrolyser_heat_mw=p["heat_rejection_mw"] if not args.technology else 0.,supply_c=supply_c,return_c=return_c,capture_fraction=capture_fraction,import_limit=limit,emergency=stressed and limit<args.import_limit,engine_policy=args.engine_policy,export_limit=1e6)
             h=x["heat"]; power=x["power"]
             state=Snapshot(x["hydrogen_kg"],x["co2_kg"],x["methane_mwh"],h.storage.closing_mwhth if h.storage else 0.,x["engine"],x["electrolysis"],x["steam_mwh"])
-            ledger.append(dict(timestamp=r["timestamp"],spot=spot,original_spot=r["spot"],stress=stressed,import_limit_mw=limit,heat_demand=r["heat_demand"],electric_demand=demand(r),h2=state.hydrogen_kg,co2=state.co2_kg,ch4=state.methane_mwh,thermal=state.heat_mwh,steam=state.steam_mwh,steam_used=x["steam_used_mwh"],steam_charge=x["steam_charge_mwh"],exhaust_steam=x["exhaust_steam_mwh"],hp_steam=x["hp_steam_mwh"],hp_e_loss=x["hp_e_loss_mwh"],hp_q_loss=x["hp_q_loss_mwh"],heat_by_source=dict(h.base.delivered_by_source_mwth),heat_charge_by_source=dict(h.charge_by_source_mwth),engine_exhaust=x["engine_exhaust_mwh"],unit_powers=x["unit_powers_mw"],engine_mode=state.engine.mode,engine_mwh=x["engine_output"]["electricity_mwh"],engine_trip=x["engine_trip"],ptx=x["ptx_mwh"],supply_c=supply_c,return_c=return_c,direct_preheat=x["direct_preheat_mwh"],external_co2=(3000 if capacity and times[i].hour<16 else 0)-x["rejected_co2_kg"],captured_co2=x["captured_co2_kg"],emitted_co2=x["emitted_co2_kg"],capture_heat=x["capture_heat_mwh"],capture_power=x["capture_power_mwh"],electrolyser_heat=x["electrolyser_heat_mwh"],recovered_heat=x["recovered_heat_mwh"],rejected_heat=h.rejected_by_source_mwth.get("satama_recovered",0.),import_mwh=power.imported_mw,unmet_heat=h.unmet_heat_mwth,unmet_electric=power.unmet_mw))
+            ledger.append(dict(timestamp=r["timestamp"],spot=spot,original_spot=r["spot"],stress=stressed,import_limit_mw=limit,heat_demand=r["heat_demand"],electric_demand=demand(r),h2=state.hydrogen_kg,co2=state.co2_kg,ch4=state.methane_mwh,thermal=state.heat_mwh,steam=state.steam_mwh,steam_used=x["steam_used_mwh"],steam_charge=x["steam_charge_mwh"],exhaust_steam=x["exhaust_steam_mwh"],hp_steam=x["hp_steam_mwh"],hp_e_loss=x["hp_e_loss_mwh"],hp_q_loss=x["hp_q_loss_mwh"],heat_by_source=dict(h.base.delivered_by_source_mwth),heat_charge_by_source=dict(h.charge_by_source_mwth),engine_exhaust=x["engine_exhaust_mwh"],unit_powers=x["unit_powers_mw"],engine_mode=state.engine.mode,engine_mwh=x["engine_output"]["electricity_mwh"],engine_trip=x["engine_trip"],ptx=x["ptx_mwh"],supply_c=supply_c,return_c=return_c,direct_preheat=x["direct_preheat_mwh"],external_co2=(3000*scale if capacity and times[i].hour<16 else 0)-x["rejected_co2_kg"],captured_co2=x["captured_co2_kg"],emitted_co2=x["emitted_co2_kg"],capture_heat=x["capture_heat_mwh"],capture_power=x["capture_power_mwh"],electrolyser_heat=x["electrolyser_heat_mwh"],recovered_heat=x["recovered_heat_mwh"],rejected_heat=h.rejected_by_source_mwth.get("satama_recovered",0.),import_mwh=power.imported_mw,unmet_heat=h.unmet_heat_mwth,unmet_electric=power.unmet_mw))
         streak=longest=0
         for row in ledger:
             streak=streak+1 if row["unmet_electric"]>1e-8 else 0
             longest=max(longest,streak)
-        summary=dict(longest_unmet_hours=longest,stress_unmet_mwh=sum(r["unmet_electric"] for r in ledger if r["stress"]),stress_opening_ch4=(ledger[start-1]["ch4"] if start else initial) if args.stress_hours else None,stress_min_ch4=min((r["ch4"] for r in ledger if r["stress"]),default=None),stress_hours=args.stress_hours,stress_start=times[start].isoformat() if args.stress_hours else None,stress_import_mw=args.stress_import_mw,stress_price_floor=args.stress_price_floor,smr_heat_mw=args.smr_heat_mw,volaghy_heat_mw=args.volaghy_heat_mw,mustakorpi_heat_mw=args.mustakorpi_heat_mw,engine_units=args.engine_units,unavailable_engines=args.unavailable_engines,hp_steam_limit=args.hp_steam_limit,technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,capture_fraction=capture_fraction,co2_buffer_tonnes=args.co2_buffer_tonnes,return_offset_c=args.return_offset,summer_direct_preheat=sum(r["direct_preheat"] for i,r in enumerate(ledger) if times[i].month in (6,7,8)),engine_price=engine_price if capacity else None,import_limit_mw=args.import_limit,retain_hp2=retain,capacity_mwh=capacity,initial_fill=fill,engine_policy=args.engine_policy,opening_ch4=initial,net_ch4_change=state.methane_mwh-initial,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip","external_co2","captured_co2","emitted_co2","capture_heat","capture_power","direct_preheat","electrolyser_heat","recovered_heat","rejected_heat","steam_used","steam_charge","exhaust_steam","hp_steam","engine_exhaust")})
+        summary=dict(chain_scale=scale,electric_growth=args.electric_growth,discharge_mw=discharge,longest_unmet_hours=longest,stress_unmet_mwh=sum(r["unmet_electric"] for r in ledger if r["stress"]),stress_opening_ch4=(ledger[start-1]["ch4"] if start else initial) if args.stress_hours else None,stress_min_ch4=min((r["ch4"] for r in ledger if r["stress"]),default=None),stress_hours=args.stress_hours,stress_start=times[start].isoformat() if args.stress_hours else None,stress_import_mw=args.stress_import_mw,stress_price_floor=args.stress_price_floor,smr_heat_mw=args.smr_heat_mw,volaghy_heat_mw=args.volaghy_heat_mw,mustakorpi_heat_mw=args.mustakorpi_heat_mw,engine_units=args.engine_units,unavailable_engines=args.unavailable_engines,hp_steam_limit=args.hp_steam_limit,technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,capture_fraction=capture_fraction,co2_buffer_tonnes=args.co2_buffer_tonnes,return_offset_c=args.return_offset,summer_direct_preheat=sum(r["direct_preheat"] for i,r in enumerate(ledger) if times[i].month in (6,7,8)),engine_price=engine_price if capacity else None,import_limit_mw=args.import_limit,retain_hp2=retain,capacity_mwh=capacity,initial_fill=fill,engine_policy=args.engine_policy,opening_ch4=initial,net_ch4_change=state.methane_mwh-initial,hours=len(ledger),closing_ch4=state.methane_mwh,peak_ch4=max(r["ch4"] for r in ledger),**{k:sum(r[k] for r in ledger) for k in ("engine_mwh","ptx","import_mwh","unmet_heat","unmet_electric","engine_trip","external_co2","captured_co2","emitted_co2","capture_heat","capture_power","direct_preheat","electrolyser_heat","recovered_heat","rejected_heat","steam_used","steam_charge","exhaust_steam","hp_steam","engine_exhaust")})
         print(json.dumps(summary));results.append(dict(summary=summary,ledger=ledger))
     Path(args.output).write_text(json.dumps(results))
 if __name__=="__main__":main()
