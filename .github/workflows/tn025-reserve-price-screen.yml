@@ -1,0 +1,24 @@
+name: TN025 reserve price screen
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-reserve-price-screen.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: technology-economics
+          run-id: 47628195698
+          github-token: ${{ github.token }}
+          path: tech
+      - run: python tn-025-scenario-lab/s2/reserve_price_screen.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reserve-price-screen
+          path: reserve-price-screen.json
