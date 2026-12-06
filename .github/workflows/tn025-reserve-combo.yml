@@ -1,0 +1,55 @@
+name: TN025 bidirectional reserve replay
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-reserve-combo.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv baseline.json
+          for e in 10 20 30; do
+            m=1000
+            if [ "$e" = 10 ]; then m=500; fi
+            for mode in base up down combo; do
+              up=0; down=0
+              if [ "$mode" = up ] || [ "$mode" = combo ]; then up=.05; fi
+              if [ "$mode" = down ] || [ "$mode" = combo ]; then down=.05; fi
+              python tn-025-scenario-lab/s2/run_integrated_annual.py baseline.json "replay-$e-$mode.json" --engine-prices 100 --engine-units 3 --electrolyser-capacity-mw "$e" --methanation-kg-h "$m" --chain-scale 2 --technology alk --storage-sweep-gwh 15 --initial-stock-gwh 0 --engine-policy predictive --scale-chain --electric-growth .25 --reserve-up-bid 150 --reserve-up-share "$up" --reserve-down-bid 20 --reserve-down-share "$down"
+            done
+          done
+      - run: |
+          python - <<'PY'
+          import json,glob
+          from pathlib import Path
+          rows=[]
+          for f in glob.glob("replay-*.json"):
+              for c in json.load(open(f)):
+                  s=c["summary"]; l=c["ledger"]
+                  if not s["capacity_mwh"]: continue
+                  assert len(l)==8784
+                  assert all(-1e-7<=r["ch4"]<=s["capacity_mwh"]+1e-7 for r in l)
+                  s["import_cost_eur"]=sum(r["import_mwh"]*r["spot"] for r in l)
+                  rows.append(s)
+                  print("REPLAY_RESULT "+json.dumps(s))
+          assert len(rows)==12
+          Path("reserve-combo.json").write_text(json.dumps({"limitations":["Hypothetical requested share, not actual awards","Total dispatch changes, not isolated reserve delivery or settlement"],"rows":rows},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reserve-combo
+          path: |
+            replay-*.json
+            reserve-combo.json
