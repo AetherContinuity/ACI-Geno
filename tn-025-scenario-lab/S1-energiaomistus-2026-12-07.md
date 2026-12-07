@@ -52,6 +52,8 @@ Kirjoituksen väitteet. Ne ovat kirjoittajan, eikä niitä ole tarkistettu:
 
 **[A]** Vuoden 2019 sopimus olisi suojannut Kuopion sähköverkon ristisubventiolta. Lämmöntuotannon investoinneista (HP2:n korvaus 2035) kirjoitus ei sano mitään, vaikka ne olisivat siirtyneet yhteisen yhtiön päätettäviksi, jossa Kuopiolla olisi ollut 40 %. Vastapuolen omaa kirjoitusta ei ole tässä aineistossa.
 
+**[A]** Asiakirjojen perusteella vuonna 2019 asian pysäytti Kuopion omistajaohjausjaosto äänestyksellä, ei Savon Voima. Käyttäjän havainto, jonka mukaan Savon Voima on toistuvasti kieltäytynyt yhteistyöstä, koskee muita kertoja, joita ei ole tarkistettu.
+
 ## 4. Fortum [L]
 
 - Rakenne 1.2.2027 alkaen: Corporate Customers and Markets, Consumer Solutions ja Generation. Lämpö ja jäähdytys sekä ydinvoima kuuluvat Generation-yksikköön. Kaukolämpöä ja SMR:ää ei mainita ([Fortum 26.11.2026](https://www.fortum.com/media/2026/11/fortum-corporation-inside-information-fortum-renews-its-business-structure-and-leadership-team-accelerate-execution-its-customer-led-growth-strategy)). Strategia ja tunnusluvut julkaistaan 2.2.2027.
