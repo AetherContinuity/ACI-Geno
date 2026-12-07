@@ -12,6 +12,7 @@ on:
     paths:
       - ".github/workflows/tn025-testit.yml"
       - "tn-025-scenario-lab/malli/**"
+      - "tn-025-scenario-lab/parametrit/**"
       - "tn-025-scenario-lab/experiments/**"
       - "tn-025-scenario-lab/learning/**"
       - "tn-025-scenario-lab/learning-platform/**"
@@ -21,6 +22,7 @@ on:
     paths:
       - ".github/workflows/tn025-testit.yml"
       - "tn-025-scenario-lab/malli/**"
+      - "tn-025-scenario-lab/parametrit/**"
       - "tn-025-scenario-lab/experiments/**"
       - "tn-025-scenario-lab/learning/**"
       - "tn-025-scenario-lab/learning-platform/**"
@@ -53,6 +55,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.run_entsoe_live
         run: |
           python3 tn-025-scenario-lab/learning-platform/tools/validate_proxy_report_schema.py --input artifacts/entsoe-live/report.json
+      - name: Parameter resolver tests
+        working-directory: tn-025-scenario-lab/parametrit
+        run: python3 -m unittest -v test_resolveri.py
       - name: Existing TN-025 unit tests
         working-directory: tn-025-scenario-lab/malli
         run: |

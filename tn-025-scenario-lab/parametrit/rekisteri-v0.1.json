@@ -1,0 +1,289 @@
+{
+ "schema": "aci/tn025-param/v0.1",
+ "date": "2026-12-07",
+ "classes": {
+  "O": "toteutunut",
+  "P": "päätetty",
+  "S": "suunniteltu",
+  "A": "lähteistetty arvio",
+  "H": "hypoteesi",
+  "?": "avoin"
+ },
+ "parameters": [
+  {
+   "id": "hp2_rated_electric_mw",
+   "unit": "MW",
+   "class": "O",
+   "value": 70,
+   "low": null,
+   "high": null,
+   "source": "https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf",
+   "price_year": null,
+   "note": "Tietokortti 10/2016; ei sovitettu 2019 lupaan (malli/chp_envelope.py)"
+  },
+  {
+   "id": "hp2_rated_heat_mwth",
+   "unit": "MWth",
+   "class": "O",
+   "value": 200,
+   "low": null,
+   "high": null,
+   "source": "https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf",
+   "price_year": null,
+   "note": "CHP-lämpö ilman savukaasupesuria"
+  },
+  {
+   "id": "hp2_end_of_life_year",
+   "unit": "vuosi",
+   "class": "S",
+   "value": 2035,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L22]; tn-025-scenario-lab/S1-syotteet.md",
+   "price_year": null,
+   "note": "noin 2035; jatko on strategia P1"
+  },
+  {
+   "id": "hp3_rated_electric_mw",
+   "unit": "MW",
+   "class": "O",
+   "value": 50,
+   "low": null,
+   "high": null,
+   "source": "https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf",
+   "price_year": null,
+   "note": "SaVE-raportti; poikkeaa 2016-kortista polttoainetehossa"
+  },
+  {
+   "id": "hp3_rated_heat_mwth",
+   "unit": "MWth",
+   "class": "O",
+   "value": 100,
+   "low": null,
+   "high": null,
+   "source": "https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "electric_boiler_mw",
+   "unit": "MW",
+   "class": "O",
+   "value": 60,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L38][L39]; tn-025-scenario-lab/S1-syotteet.md",
+   "price_year": null,
+   "note": "vastaanotettu 10.6.2026; ei kuulu vuoden 2024 referenssiin"
+  },
+  {
+   "id": "electric_boiler_commissioned",
+   "unit": "päivä",
+   "class": "O",
+   "value": "2026-06-10",
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L38][L39]",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "heat_demand_2024_mwh",
+   "unit": "MWh/v",
+   "class": "O",
+   "value": 1015600,
+   "low": null,
+   "high": null,
+   "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "electricity_demand_2024_mwh",
+   "unit": "MWh/v",
+   "class": "O",
+   "value": 606700,
+   "low": null,
+   "high": null,
+   "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "mustakorpi_load_mw",
+   "unit": "MW",
+   "class": "S",
+   "value": 500,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L44] lautakunta 26.11.2026 § 72",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "mustakorpi_heat_recovery_share",
+   "unit": "osuus lämmityskaudella",
+   "class": "S",
+   "value": null,
+   "low": 0.1,
+   "high": 0.2,
+   "source": "Polarnode Kuopio YVA-ohjelma 14.10.2026 s. 34 (tn-025-scenario-lab/S1-Mustakorven-hukkalampo.md)",
+   "price_year": null,
+   "note": "YVA:n ehdollinen tarkasteluoletus; 0 ajetaan erikseen tilana"
+  },
+  {
+   "id": "volaghy_load_mw",
+   "unit": "MW",
+   "class": "S",
+   "value": 250,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L23]",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "volaghy_heat_mwh",
+   "unit": "MWh/v",
+   "class": "S",
+   "value": 640000,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L23]",
+   "price_year": null,
+   "note": "tuntiprofiili puuttuu"
+  },
+  {
+   "id": "smr_max_mwth",
+   "unit": "MWth",
+   "class": "S",
+   "value": 150,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L43] TEM 17.7.2026",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "smr_max_reactors",
+   "unit": "kpl",
+   "class": "S",
+   "value": 4,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 [L43]",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "ldr50_unit_mwth",
+   "unit": "MWth",
+   "class": "S",
+   "value": 50,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 § 03",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "smr_target_year",
+   "unit": "vuosi",
+   "class": "S",
+   "value": 2034,
+   "low": null,
+   "high": null,
+   "source": "TN-025 v0.3.3 § 03",
+   "price_year": null,
+   "note": "Steady Energyn tavoite ensimmäiselle yksikölle"
+  },
+  {
+   "id": "smr_late_year",
+   "unit": "vuosi",
+   "class": "H",
+   "value": 2038,
+   "low": null,
+   "high": null,
+   "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 3",
+   "price_year": null,
+   "note": "myöhästymistila; ei lähdettä"
+  },
+  {
+   "id": "smr_foak_capex_eur",
+   "unit": "EUR/ensimmäinen laitos",
+   "class": "A",
+   "value": null,
+   "low": 200000000.0,
+   "high": 360000000.0,
+   "source": "3North Partners Company Description 18.9.2026 s. 35 (toissijainen: TN-025 v0.3.3 [L8])",
+   "price_year": 2026,
+   "note": "alkuperäinen PDF varmentamatta; laajuus (reaktoria/laitos) varmentamatta"
+  },
+  {
+   "id": "smr_series_capex_eur",
+   "unit": "EUR/reaktori",
+   "class": "A",
+   "value": null,
+   "low": 75000000.0,
+   "high": 150000000.0,
+   "source": "3North Partners Company Description 18.9.2026 s. 98 (toissijainen)",
+   "price_year": 2026,
+   "note": "yhteinen infrastruktuuri erikseen, jos ei sisälly"
+  },
+  {
+   "id": "hp2_modernisation_capex_eur",
+   "unit": "EUR",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "",
+   "price_year": null,
+   "note": "puuttuu; P1 raportoidaan osasummana"
+  },
+  {
+   "id": "hp2_modernisation_lead_time_y",
+   "unit": "vuotta",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "",
+   "price_year": null,
+   "note": "H1:n syöte; puuttuu"
+  },
+  {
+   "id": "smr_construction_licence_year",
+   "unit": "vuosi",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "",
+   "price_year": null,
+   "note": "H1:n syöte; puuttuu"
+  },
+  {
+   "id": "haas_heat_price_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "",
+   "price_year": null,
+   "note": "P3/P5 ostohinta; ei julkista lähdettä, vaihteluväli kirjattava ennen ajoa"
+  },
+  {
+   "id": "discount_rate",
+   "unit": "1/v",
+   "class": "H",
+   "value": 0.05,
+   "low": 0.03,
+   "high": 0.08,
+   "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5",
+   "price_year": null,
+   "note": "tutkimusoletus; herkkyysväli H"
+  }
+ ]
+}
