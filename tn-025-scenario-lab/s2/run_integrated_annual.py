@@ -61,6 +61,7 @@ def main():
     a.add_argument("--network-buffer-mw",type=float,default=10.)
     a.add_argument("--heat-control",choices=("price","recovery","predictive"),default="price")
     a.add_argument("--diagnostics",action="store_true")
+    a.add_argument("--stress-start",default=None,help="K-TALVI: fixed ISO UTC start of stress window instead of max-heat selection")
     args=a.parse_args()
     if args.stress_hours and args.stress_import_mw is None:
         a.error("--stress-hours requires explicit --stress-import-mw")
@@ -110,6 +111,11 @@ def main():
         args.hours=len(series)
     # Same retrospective cold-window selection as S1; not a forecast.
     start=max(range(8784 if args.warmup_year or args.observed_two_years else 0,args.hours-args.stress_hours+1),key=lambda j:sum(r["heat_demand"] for r in series[j:j+args.stress_hours])) if args.stress_hours else 0
+    if args.stress_start:
+        if not args.stress_hours: raise ValueError("--stress-start requires --stress-hours")
+        fixed=datetime.fromisoformat(args.stress_start)
+        if fixed not in times or times.index(fixed)+args.stress_hours>args.hours: raise ValueError("stress window outside series")
+        start=times.index(fixed)
     # Recover service demand from baseline net import, excluding heat-production effects.
     units=unit_offers()
     base=tuple(o for o in kuopio_upper_bound_offers() if o.source!=HAAPANIEMI_SOURCE)
