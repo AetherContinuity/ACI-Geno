@@ -8,7 +8,7 @@ v0.2:ssa S2:n varanto-ohjaus säästi polttoaineen mutta ei käyttänyt sitä tu
 
 ## 2. Asetelma
 
-Kuten v0.2 (S2-ajaja, 30.4.2025–1.5.2026, ikkuna 17.1.2026 + 753 h, ei tuontirajaa, ei hintalattiaa, SOEC, 8 SG-moottoria, varanto-ohjaus, oma CH₄ 50 GWh, ei ostotäydennystä), paitsi: laukaisijan ollessa päällä S2:n `emergency`-tila on tosi (moottorit täydellä teholla, varantotavoite ei rajoita). Laukaisija on voimassa koko vuoden, ei vain ikkunassa.
+Kuten v0.2 (S2-ajaja, 30.4.2025–1.5.2026, ikkuna 17.1.2026 + 753 h, ei tuontirajaa, ei hintalattiaa, SOEC, 8 SG-moottoria, varanto-ohjaus, oma CH₄ 50 GWh, ei ostotäydennystä), paitsi: laukaisijan ollessa päällä varanto-ohjaus ajaa moottorit täydellä teholla ja saa käyttää myös varantotavoitteen alittavan osan varastosta (uusi `release`-tila). S2:n olemassa oleva `emergency`-tila ei käy tähän, koska varanto-ohjauksessa se käynnistää moottorit vain sähkövajeen kattamiseen, eikä vajetta ole ilman tuontirajaa. Laukaisija on voimassa koko vuoden, ei vain ikkunassa.
 
 | Laukaisija | Ehto tunnilla t | Lähde |
 |---|---|---|
@@ -36,4 +36,4 @@ L2 ja L3 raportoidaan ilman hypoteesia. L3:n odotetaan olevan pois päältä kok
 
 ## 5. Koodimuutos
 
-`s2/run_integrated_annual.py` saa valinnaisen parametrin `--release-signal` (CSV: timestamp_utc, flag). Ilman sitä käytös on ennallaan.
+`s2/run_integrated_annual.py` saa valinnaisen parametrin `--release-signal` (CSV: timestamp_utc, flag), ja `s2/integrated_hour.py`:n `hour()` saa parametrin `release` (oletus epätosi). Ilman niitä käytös on ennallaan.
