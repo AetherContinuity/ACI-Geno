@@ -1,0 +1,53 @@
+name: TN025 K-TALVI sää 2025-26
+# FMI Savilahti tuntilämpötila 1.10.2025–1.5.2026 K-TALVI-ennakkokirjaukselle.
+on:
+  workflow_dispatch:
+  push:
+    branches: [k-talvi-aineisto]
+    paths: ['.github/workflows/tn025-k-talvi-saa.yml']
+permissions:
+  contents: write
+jobs:
+  saa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: FMI Savilahti
+        run: |
+          mkdir -p out
+          PYTHONPATH=tieto/tools python - <<'PY'
+          import fmi_savilahti as f
+          import csv, json, hashlib
+          from datetime import date
+          from pathlib import Path
+          a, b = date(2025, 10, 1), date(2026, 5, 1)
+          station, data, missing, attempts = f.fetch_series(a, b)
+          p = Path("out/kuopio-savilahti-fmi-talvi-2025-26.csv")
+          with p.open("w", newline="") as o:
+              w = csv.writer(o)
+              w.writerow(["aika_utc", "lampotila_c"])
+              w.writerows((t.isoformat(), v) for t, v in sorted(data.items()))
+          rep = dict(aineisto="K-TALVI FMI Savilahti 2025-10-01..2026-05-01 UTC", station=station, parameter=f.PARAM,
+                     source=f.BASE, license="CC BY 4.0", count=len(data), missing=[t.isoformat() for t in missing],
+                     attempts=attempts, sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+          Path("out/kuopio-savilahti-fmi-talvi-2025-26.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False))
+          print("havaittu", len(data), "puuttuu", len(missing))
+          PY
+      - name: Tallenna haaraan
+        if: github.ref_name == 'k-talvi-aineisto'
+        run: |
+          cp out/kuopio-savilahti-fmi-talvi-2025-26.* tn-025-scenario-lab/tieto/syotteet/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tn-025-scenario-lab/tieto/syotteet/kuopio-savilahti-fmi-talvi-2025-26.*
+          git commit -m "K-TALVI: FMI Savilahti 2025-26 (ajo ${{ github.run_id }})"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k-talvi-saa
+          path: out/
