@@ -1120,6 +1120,28 @@
    "source": "= hp2_rated_heat_mwth",
    "price_year": null,
    "note": "P1c korvaa HP2:n lämpötehon, ei sähkötehoa"
+  },
+  {
+   "id": "woodchip_eur_mwh_2021",
+   "unit": "EUR/MWh polttoainetta",
+   "class": "O",
+   "value": 23.43,
+   "low": null,
+   "high": null,
+   "source": "Tilastokeskus 12gb, metsähake/-murske käyttöpaikalla (E), neljännesvuosikeskiarvo, haettu aci-pxweb-proxyn kautta 7.12.2026",
+   "price_year": 2021,
+   "note": "ennen tuontikatkoa; 2021Q1–Q4 = 23,1 / 23,2 / 23,1 / 24,3"
+  },
+  {
+   "id": "woodchip_stress_eur_mwh",
+   "unit": "EUR/MWh polttoainetta",
+   "class": "H",
+   "value": 66.0,
+   "low": null,
+   "high": null,
+   "source": "johdettu: woodchip_eur_mwh_2025 × (2025Q2 39,8 / 2021 keskiarvo 23,43) ≈ 39,05 × 1,70",
+   "price_year": 2025,
+   "note": "toistuu yhtä suuri tasosiirto kuin 2021→2025; hypoteesi, ei ennuste"
   }
  ]
 }
