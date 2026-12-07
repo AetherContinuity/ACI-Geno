@@ -933,6 +933,50 @@
    "id": "external_heat_price_eur_mwh",
    "unit": "EUR/MWh",
    "class": "?"
+  },
+  {
+   "value": 0.48,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "DF-moottori kaasulla, hieman SG:tä matalampi; ei toimittajalähdettä",
+   "source": "K-TALVI-ennakkokirjaus-v0.2.md § 3",
+   "id": "df_gas_el_eff",
+   "unit": "osuus",
+   "class": "H"
+  },
+  {
+   "value": 0.45,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "DF-moottori kevyellä polttoöljyllä; ei toimittajalähdettä",
+   "source": "K-TALVI-ennakkokirjaus-v0.2.md § 3",
+   "id": "df_oil_el_eff",
+   "unit": "osuus",
+   "class": "H"
+  },
+  {
+   "value": 280,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "K-TALVI-ennakkokirjaus-v0.2.md § 3 (noin 20 t LNG × 13,89 MWh/t)",
+   "id": "lng_truck_mwh",
+   "unit": "MWh",
+   "class": "H"
+  },
+  {
+   "value": 8,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "S2-ajo 47591570972 (K-TALVI poikkeama 1)",
+   "id": "engine_fleet_units_ktalvi",
+   "unit": "kpl",
+   "class": "H"
   }
  ]
 }
