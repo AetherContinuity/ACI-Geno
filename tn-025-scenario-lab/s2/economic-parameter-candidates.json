@@ -102,6 +102,32 @@
       "status": "unverified",
       "original_source": null,
       "applicability": "Requires original source and scope verification"
+    },
+    {
+      "id": "smr_foak_capex",
+      "unit": "EUR/first_plant",
+      "low": 200000000,
+      "high": 360000000,
+      "base": null,
+      "sensitivity_midpoint": 280000000,
+      "status": "reported_secondary_source",
+      "original_source": "Steady Energy Company Description 2026-09-18, as reported in TN-025 v0.3 §03 [L8] and user supplied assessment",
+      "source_url": "https://aethercontinuity.org/supplements/tn-025-hiilenkierron-oppimisalusta.html",
+      "sensitivity_enabled": true,
+      "applicability": "First plant; do not assume per-reactor scope; primary document not independently verified; midpoint not expected value"
+    },
+    {
+      "id": "smr_series_capex",
+      "unit": "EUR/reactor",
+      "low": 75000000,
+      "high": 150000000,
+      "base": null,
+      "sensitivity_midpoint": 112500000,
+      "status": "reported_secondary_source",
+      "original_source": "Steady Energy Company Description 2026-09-18, as reported in TN-025 v0.3 §03 [L8] and user supplied assessment",
+      "source_url": "https://aethercontinuity.org/supplements/tn-025-hiilenkierron-oppimisalusta.html",
+      "sensitivity_enabled": true,
+      "applicability": "Subsequent series reactor; shared infrastructure additional if excluded; primary document not independently verified; midpoint not expected value"
     }
   ]
 }
