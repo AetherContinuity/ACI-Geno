@@ -13,3 +13,7 @@ Scope: hourly heat and electricity balances, 2024 reference experiments, adaptiv
 Limitations: scenario assumptions are not operational measurements; original coordinator remains separate from newer thermal storage path; CHP recovery at zero load, chronology validation and hourly override validation remain follow-up items. Source candidates require verification before promotion to active parameters. No claim of calibrated digital twin or validated disruption capability.
 
 Next: verify integrated CI, then continue in smaller branches. Preserve reference experiments and distinguish source facts, observations and assumptions.
+
+## S2-tulosten asema (lisätty 2026-12-07 ennen S2:n yhdistämistä)
+
+S2-hakemiston `verified-*.json`-tiedostot, RESEARCH-SYNTHESIS.md ja SYSTEM-REPORT-2026-12-07.md kuvaavat onnistuneita malliajoja, eivät validoituja tuloksia. "Verified" tarkoittaa, että Actions-ajo onnistui ja sen tulos arkistoitiin, ei että tulos olisi tarkistettu havaintoja vasten. Talousparametrit ovat passiivisia ehdokkaita (`s2/economic-parameter-candidates.json`, `active=false`), eikä niillä ole yhteistä suorittavaa rekisteriä (`s2/PARAMETER-INTEGRATION-AUDIT-2026-12-07.md`). Dynaamisen tarjouksen ajo (`verified-reserve-dynamic-results-2026-12-06.json`) on tehty ennen kaksoisvähennyksen korjausta (c6ea3f5) eikä sitä ole uusittu. S2:n yhdistäminen mainiin ei muuta näiden tulosten asemaa.
