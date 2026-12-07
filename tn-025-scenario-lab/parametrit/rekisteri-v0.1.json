@@ -1142,6 +1142,28 @@
    "source": "johdettu: woodchip_eur_mwh_2025 × (2025Q2 39,8 / 2021 keskiarvo 23,43) ≈ 39,05 × 1,70",
    "price_year": 2025,
    "note": "toistuu yhtä suuri tasosiirto kuin 2021→2025; hypoteesi, ei ennuste"
+  },
+  {
+   "id": "capacity_mechanism_co2_limit_g_kwh",
+   "unit": "g CO2/kWh sähköä",
+   "class": "O",
+   "value": 550,
+   "low": null,
+   "high": null,
+   "source": "Asetus (EU) 2019/943, 22 art. 4 kohta",
+   "price_year": null,
+   "note": "4.7.2019 jälkeen käyttöön otettu fossiilinen kapasiteetti ei saa kapasiteettimekanismin maksuja yli rajan; DF-moottori öljyllä noin 590, kaasulla noin 420 (tarkistetaan päästökertoimista ajossa)"
+  },
+  {
+   "id": "engine_third_party_capacity_payment_eur_kw_y",
+   "unit": "EUR/kW/v",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "ei julkista hintaa; raportoidaan tasapainopisteenä",
+   "price_year": null,
+   "note": "Fingridin reservimarkkinat, tehoreservi tai muu varmuusmaksaja; maksu, jolla moottorit ovat omistajalle kustannusneutraalit"
   }
  ]
 }
