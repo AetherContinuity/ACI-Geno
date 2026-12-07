@@ -64,7 +64,7 @@ Jos ratkaisu eroaa joukkojen välillä, molemmat raportoidaan, eikä kumpaakaan 
 
 ## 8. Lämpövirrat, joita v0.3 ei laskenut
 
-1. **PtX-lämpö.** Elektrolyysin matalalämpö ja metanoinnin reaktiolämpö ovat pakkotuotantoa aina, kun elektrolyysi ajaa. Määrät tulevat S2:n kennomallista (`malli/s1_electrochemistry.plant_point`, S2:n ajopiste), ei uudesta parametrista. Matalalämpö kelpaa verkkoon vain lämpöpumpun kautta tai silloin, kun menolämpötila on lämmönlähteen lämpötilaa matalampi. Lämpöpumpun sähkö lasketaan.
+1. **PtX-lämpö.** Elektrolyysin matalalämpö ja metanoinnin reaktiolämpö ovat pakkotuotantoa aina, kun elektrolyysi ajaa. Määrät johdetaan rekisterin ketjuhyötysuhteesta (`ely_low_grade_heat_per_el`, `methanation_heat_per_el`), ei S2:n kennomallista: S2:n PEM-ajopiste (1,558 V) antaa lämmöksi vain 6,5 % sähköstä, mikä ei sovi yhteen rekisterin ketjuhyötysuhteen 0,505 kanssa (se vastaa noin 61 %:n vetyhyötysuhdetta). Ristiriita kirjataan S2:n avoimeksi kohdaksi. Matalalämpö kelpaa verkkoon vain lämpöpumpun kautta tai silloin, kun menolämpötila on lämmönlähteen lämpötilaa matalampi. Lämpöpumpun sähkö lasketaan.
 2. **Moottorien sähköhinnan mukainen ajo.** Moottorit ajavat myös silloin, kun FI-tuntihinta ylittää niiden rajakustannuksen (polttoaine, päästöoikeus ja muuttuva käyttö), lämmön tarpeesta riippumatta. Lämpö menee verkkoon, jos verkossa on tilaa, ja muuten se hukataan lauhdutusjäähdyttimellä. Lämmön tarpeen mukainen ajo säilyy ennallaan.
 3. **Käyttämätön lämpö** raportoidaan lähteittäin (SMR, VolagHy, Mustakorpi, PtX, moottorit) ja kuukausittain, samoin lauhdutusjäähdyttimen tarvittava teho (MW) kussakin strategiassa ja tilassa. Jäähdyttimen pääoma on `?` ja raportoidaan tasapainopisteenä.
 
@@ -84,6 +84,18 @@ P7:n ja P7s:n erotus kolmella hinnalla on SMR:n arvo hintasuojana.
 
 Logistiikkaa ei pidetä P1c:n riskinä. Tontilla on runkopuuvarasto (`haapaniemi_log_yard_mwh`, 13–26 GWh, H), joka on samaa suuruusluokkaa kuin Sataman kaasuvarasto (`satama_storage_mwh` 15 GWh). Mittari 3 ja polttoaineomavaraisuus lasketaan P0:lle, P1a–c:lle, P6c:lle ja P7:lle sen kanssa ja ilman sitä. Varaston käyttönopeutta rajaa haketus (`haapaniemi_chipping_mw`, `?`). Vesikuljetus Kumpusaaren kautta pysyy skenaariona ([S1-Satama-Kumpusaari-logistiikka](S1-Satama-Kumpusaari-logistiikka.md)), eikä sitä mallinneta tässä. Haapaniemen hankintaketju ja -sopimukset ovat käytössä, ja 200 MWth:n kattila polttaa vähemmän kuin HP2 (`hp2_rated_fuel_mw` 280).
 
-## 10. Rekisterilisäykset (19)
+## 9b. Laskentasäännöt v0.4 (korjaukset v0.3:een, kirjattu ennen ajoa)
 
-`ke_heat_purchase_{winter,shoulder,summer}_eur_mwh` (O) · `steady_heat_cost_claim_eur_mwh` (A) · `steady_kuopio_plant_capex_eur` (A) · `smr_om_eur_mwh` (H) · `hp2_replacement_chp_capex_eur` (A) · `dea_wood_chp_large_capex_eur_per_mwe` (A) · `biomass_hob_{capex,fom,vom,eff}` (A) · `p1c_hob_mwth` (H) · `woodchip_eur_mwh_2021` (O) · `woodchip_stress_eur_mwh` (H) · `capacity_mechanism_co2_limit_g_kwh` (O) · `engine_third_party_capacity_payment_eur_kw_y` (?) · `haapaniemi_log_yard_mwh` (H) · `haapaniemi_chipping_mw` (?). Lähteet ovat kunkin rekisteririvin `source`-kentässä.
+1. **Fossiilisten polttoaineiden päästöoikeus kaikille.** v0.3 laski päästöoikeuden vain P6:n ostokaasulle. v0.4:ssä ostettu fossiilinen kaasu (P4, P6, P6c, P7, P7s) ja kevyt polttoöljy (varakattilat, P6o) maksavat päästöoikeuden (`natural_gas_co2_t_per_mwh`, `lfo_co2_t_per_mwh`). Oma PtX-metaani ja puu eivät maksa. v0.3:n vinouma suosi varakattiloita ja P4:ää.
+2. **Öljyn vero.** `lfo_eur_mwh_*` sisältää lämmityksen valmisteverot. Sähköntuotantoon käytetystä öljystä vero vähennetään (`lfo_heat_tax_eur_mwh`).
+3. **SMR:n pääoma variantin mukaan.**
+   - SMR-150: alaraja 3 × `smr_series_capex_eur` (low), yläraja `smr_foak_capex_eur` (high) + `smr_series_capex_eur` (high).
+   - SMR-50: alaraja `smr_series_capex_eur` (low), yläraja `smr_foak_capex_eur` (high) / 2.
+   - HaaS-hinta (P3, P5, P7s) on pääoman annuiteetti tuotettua MWh:ta kohden plus `smr_om_eur_mwh` samassa kulmassa. P2:n (oma) käyttökulu lasketaan koko käytettävissä olevalle energialle, koska kulu on pääosin kiinteä.
+4. **P1b ja P1c annuiteetti** lasketaan `chp_lifetime_y`:llä (H 25 v). P1b:n kiinteät käyttökulut puuttuvat ja kirjataan puuttuviksi.
+5. **Moottorien sähköajon kustannukset.** Sähköajon polttoaine, päästöoikeus ja muuttuva käyttö kohdistetaan menetelmässä A lämmölle sähkön hyvityksen kanssa. Menetelmässä B ne kohdistetaan lämmölle vain verkkoon menneeltä lämmön osuudelta. Hukattu lämpö ei kanna lämmön kustannusta.
+6. **PtX:n ajotunnit** valitaan kahdessa vaiheessa: ensin ajo ilman PtX-lämpöä, josta saadaan moottorien polttoaine. Sitten elektrolyysille valitaan halvimmat tunnit, joilla oma metaani kattaa polttoaineen kapasiteetin rajoissa. Lopuksi ajetaan uudelleen PtX-lämmön kanssa. Toisen ajon muutos moottorien polttoaineessa ei palaa ensimmäiseen vaiheeseen, ja tämä kirjataan rajaukseksi.
+
+## 10. Rekisterilisäykset (29)
+
+`ke_heat_purchase_{winter,shoulder,summer}_eur_mwh` (O) · `steady_heat_cost_claim_eur_mwh` (A) · `steady_kuopio_plant_capex_eur` (A) · `smr_om_eur_mwh` (H) · `hp2_replacement_chp_capex_eur` (A) · `dea_wood_chp_large_capex_eur_per_mwe` (A) · `biomass_hob_{capex,fom,vom,eff}` (A) · `p1c_hob_mwth` (H) · `woodchip_eur_mwh_2021` (O) · `woodchip_stress_eur_mwh` (H) · `capacity_mechanism_co2_limit_g_kwh` (O) · `engine_third_party_capacity_payment_eur_kw_y` (?) · `haapaniemi_log_yard_mwh` (H) · `haapaniemi_chipping_mw` (?) · `lfo_heat_tax_eur_mwh` (O) · `lfo_co2_t_per_mwh`, `natural_gas_co2_t_per_mwh` (A) · `ely_low_grade_heat_per_el`, `methanation_heat_per_el`, `ptx_low_grade_source_c`, `dh_supply_return_{winter,summer}_c`, `heat_exchanger_approach_c`, `chp_lifetime_y` (H). Lähteet ovat kunkin rekisteririvin `source`-kentässä.

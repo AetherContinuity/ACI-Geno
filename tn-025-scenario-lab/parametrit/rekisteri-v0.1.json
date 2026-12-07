@@ -1186,6 +1186,116 @@
    "source": "ei tiedossa",
    "price_year": null,
    "note": "haketuskapasiteetti rajaa, kuinka nopeasti runkopuuvarastoa voi käyttää"
+  },
+  {
+   "id": "lfo_heat_tax_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O",
+   "value": 22.3,
+   "low": null,
+   "high": null,
+   "source": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/valmisteverotus/nestemaiset-polttoaineet/verotaulukot (verotaulukko 1: 5,35 + 16,90 + 0,10 = 22,35 snt/l; 10,02 kWh/l)",
+   "price_year": 2026,
+   "note": "sisältyy lfo_eur_mwh_*-hintoihin; vähennetään, kun öljyä käytetään sähköntuotantoon (veroton)"
+  },
+  {
+   "id": "lfo_co2_t_per_mwh",
+   "unit": "t CO2/MWh polttoainetta",
+   "class": "A",
+   "value": 0.2668,
+   "low": null,
+   "high": null,
+   "source": "IPCC 2006 oletuskerroin 74,1 t/TJ (gas/diesel oil)",
+   "price_year": null,
+   "note": "v0.3:ssa varakattiloiden öljyltä puuttui päästöoikeus"
+  },
+  {
+   "id": "natural_gas_co2_t_per_mwh",
+   "unit": "t CO2/MWh polttoainetta",
+   "class": "A",
+   "value": 0.2016,
+   "low": null,
+   "high": null,
+   "source": "IPCC 2006 oletuskerroin 56,1 t/TJ",
+   "price_year": null,
+   "note": "v0.3:ssa koodissa vakiona ja vain P6:lle"
+  },
+  {
+   "id": "ely_low_grade_heat_per_el",
+   "unit": "MWh lämpöä/MWh sähköä",
+   "class": "H",
+   "value": 0.26,
+   "low": 0.2,
+   "high": 0.33,
+   "source": "johdettu: 1 − ptx_chain_eff_ch4_per_el/0,829 − 0,06 (tasasuuntaaja ja apulaitteet) = 0,33; talteenotto 0,8 (S2 heat_recovery_fraction) → 0,26",
+   "price_year": null,
+   "note": "noin 60 °C; S2:n PEM-kennopiste (1,558 V) antaa vain 0,065, mikä on ristiriidassa ketjuhyötysuhteen 0,505 kanssa (poikkeama 3 § 8)"
+  },
+  {
+   "id": "methanation_heat_per_el",
+   "unit": "MWh lämpöä/MWh sähköä",
+   "class": "H",
+   "value": 0.083,
+   "low": null,
+   "high": null,
+   "source": "johdettu: (ptx_chain_eff_ch4_per_el/0,829 − ptx_chain_eff_ch4_per_el) × 0,8; 0,829 = CH4 LHV / 4 H2 LHV",
+   "price_year": null,
+   "note": "Sabatier-reaktiolämpö, 250–300 °C, kelpaa suoraan verkkoon"
+  },
+  {
+   "id": "ptx_low_grade_source_c",
+   "unit": "°C",
+   "class": "H",
+   "value": 60,
+   "low": null,
+   "high": null,
+   "source": "S2 run_integrated_annual (source_c)",
+   "price_year": null,
+   "note": "matalalämmön käyttö rajattu paluuveden esilämmitykseen ilman lämpöpumppua, kuten S2:ssa"
+  },
+  {
+   "id": "dh_supply_return_winter_c",
+   "unit": "°C",
+   "class": "H",
+   "value": "100,50",
+   "low": null,
+   "high": null,
+   "source": "S2 run_integrated_annual",
+   "price_year": null,
+   "note": "meno, paluu; lokakuu–huhtikuu"
+  },
+  {
+   "id": "dh_supply_return_summer_c",
+   "unit": "°C",
+   "class": "H",
+   "value": "75,45",
+   "low": null,
+   "high": null,
+   "source": "S2 run_integrated_annual",
+   "price_year": null,
+   "note": "meno, paluu; toukokuu–syyskuu"
+  },
+  {
+   "id": "heat_exchanger_approach_c",
+   "unit": "°C",
+   "class": "H",
+   "value": 5,
+   "low": null,
+   "high": null,
+   "source": "S2 integrated_hour (approach_c)",
+   "price_year": null,
+   "note": ""
+  },
+  {
+   "id": "chp_lifetime_y",
+   "unit": "vuotta",
+   "class": "H",
+   "value": 25,
+   "low": null,
+   "high": null,
+   "source": "hypoteesi; DEA:n biomassalaitosten käyttöikä samaa suuruusluokkaa, lukua ei varmennettu",
+   "price_year": null,
+   "note": "P1b:n ja P1c:n annuiteetti"
   }
  ]
 }
