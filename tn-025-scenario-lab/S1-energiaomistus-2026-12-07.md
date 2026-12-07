@@ -35,10 +35,22 @@ Emoyhtiön tilikauden tulos 2025 oli 12,0 M€, eli rahoituserät ja konsernin s
 
 - Yhdistämistä oli tunnusteltu useaan kertaan. Omistajaohjausjaosto antoi ennakkokäsityksen 5.2.2018 ([pöytäkirja 9.12.2019 § 80](https://publish.kuopio.fi/kokous/2019605477-4.PDF)).
 - Aiesopimusluonnos 14.6.2019: Savon Energiaholding hankkii koko Kuopion Energian osakekannan, ja Kuopion osuus SEH:sta nousee 40 %:iin osakevaihdolla. SEH:n kotipaikka siirtyy Kuopioon ([luonnos](https://publish.kuopio.fi/kokous/2019596626-8-1.PDF)).
-- Neuvottelutulos syntyi 14.8.2019. Omistajaohjausjaostossa 23.9.2019 esittelijä veti asian pois listalta, ja 9.12.2019 tilattiin selvitys kolmesta vaihtoehdosta: nykymuoto, neuvottelutulos ja neuvottelutulos korjaustarpeineen (§ 80, yllä).
-- Lopputulosta (miksi järjestely ei toteutunut) ei tarkistettu. **Avoin.**
+- Omistajaohjausjaosto 23.9.2019 äänestyksen jälkeen: fuusio lähtökohtaisesti kannatettava, mutta aiesopimusta ei hyväksytä nykymuodossaan. Jaosto esitti kaupunginhallitukselle aiesopimuksen hylkäämistä ja neuvottelujen jatkamista ([neuvotteluryhmän nimeäminen](https://publish.kuopio.fi/kokous/2019608835-8.PDF)).
+- 9.12.2019 tilattiin selvitys kolmesta vaihtoehdosta: nykymuoto, neuvottelutulos 14.8.2019 ja neuvottelutulos korjaustarpeineen (§ 80, yllä).
+- Lopputulos (miksi järjestely ei toteutunut myöhemmin) on tarkistamatta. **Avoin.**
 
-**[A]** Asiakirjojen perusteella vuonna 2019 asian pysäytti Kuopion puoli, ei Savon Voima. Käyttäjän havainto, jonka mukaan Savon Voima on toistuvasti kieltäytynyt yhteistyöstä, koskee muita kertoja, joita ei ole tarkistettu.
+### 3.1 Puolestapuhujan näkemys (käyttäjän toimittama, ei puolueeton)
+
+Hannu Kananen (kesk.), valtuustoryhmän puheenjohtaja: mielipidekirjoitus "Energiayhtiöiden fuusio on tulevaisuuteen katsomista". Julkaisu ja päivämäärä ovat tuntemattomia, mutta sisältö vastaa vuoden 2019 sopimusta.
+
+Kirjoituksen väitteet. Ne ovat kirjoittajan, eikä niitä ole tarkistettu:
+- Järjestely: SEH ostaa Kuopion Energian ja fuusioi sen Savon Voimaan. Kuopion osuus SEH:sta nousee noin 18 %:sta 40 %:iin, mikä vastaa aiesopimusluonnosta [L].
+- Synergiat noin 6,5 M€ vuodessa, muun muassa polttoainekuljetuksissa.
+- Turvaehdot: sähköverkot pysyvät eri yhtiöissä, verkkoyhtiöiden yhdistäminen vaatii 2/3 omistajista, kaukolämmön hinta määräytyy verkostokohtaisesti ja lämmön hintaa seurataan.
+- Yhdistetty yhtiö olisi liikevaihdoltaan Suomen kolmanneksi suurin. Savon Voima oli 7. ja Kuopion Energia 16.
+- Vastapuolen huoli kirjoittajan omin sanoin: kuopiolaisten siirto- ja lämpömaksut nousisivat haja-asutusalueiden hyväksi.
+
+**[A]** Vuoden 2019 sopimus olisi suojannut Kuopion sähköverkon ristisubventiolta. Lämmöntuotannon investoinneista (HP2:n korvaus 2035) kirjoitus ei sano mitään, vaikka ne olisivat siirtyneet yhteisen yhtiön päätettäviksi, jossa Kuopiolla olisi ollut 40 %. Vastapuolen omaa kirjoitusta ei ole tässä aineistossa.
 
 ## 4. Fortum [L]
 
