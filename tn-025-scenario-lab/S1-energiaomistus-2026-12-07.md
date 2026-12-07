@@ -36,6 +36,12 @@ Emoyhtiön tilikauden tulos 2025 oli 12,0 M€, eli rahoituserät ja konsernin s
 - Yhdistämistä oli tunnusteltu useaan kertaan. Omistajaohjausjaosto antoi ennakkokäsityksen 5.2.2018 ([pöytäkirja 9.12.2019 § 80](https://publish.kuopio.fi/kokous/2019605477-4.PDF)).
 - Aiesopimusluonnos 14.6.2019: Savon Energiaholding hankkii koko Kuopion Energian osakekannan, ja Kuopion osuus SEH:sta nousee 40 %:iin osakevaihdolla. SEH:n kotipaikka siirtyy Kuopioon ([luonnos](https://publish.kuopio.fi/kokous/2019596626-8-1.PDF)).
 - Omistajaohjausjaosto 23.9.2019 äänestyksen jälkeen: fuusio lähtökohtaisesti kannatettava, mutta aiesopimusta ei hyväksytä nykymuodossaan. Jaosto esitti kaupunginhallitukselle aiesopimuksen hylkäämistä ja neuvottelujen jatkamista ([neuvotteluryhmän nimeäminen](https://publish.kuopio.fi/kokous/2019608835-8.PDF)).
+- **Äänestykset** ([kaupunginhallitus 30.9.2019 § 94](https://publish.kuopio.fi/kokous/2019599122.PDF), jossa on mukana jaoston § 65):
+  - Omistajaohjausjaosto 23.9.2019 § 65: Allu Koskisen ehdotus (kannattajat Auvinen, Virtanen, Kosunen), jonka mukaan fuusio on kannatettava mutta sopimusta ei hyväksytä nykymuodossaan. Äänet: Koskinen, Auvinen, Kosunen ja Virtanen ehdotuksen puolesta, Kivelä pohjaehdotuksen eli sopimuksen hyväksymisen puolesta, 4–1. Kivelä jätti eriävän mielipiteen.
+  - Kaupunginhallitus 30.9.2019 § 94: Antti Kivelän muutosehdotus (kannattaja Leila Savolainen) hyväksyä sopimus neuvotteluryhmän esityksen mukaisesti. Äänet 8–2 kaupunginjohtajan esityksen eli palauttamisen puolesta: Auvinen, Eskelinen-Fingerroos, Kaartinen, Koskinen, Kosunen, Punkki, Virtanen ja Vähälä. Kivelän puolesta: Kivelä ja Savolainen, jotka jättivät eriävät mielipiteet (perustelut pöytäkirjan liitteessä 8). Tolppanen jäävi.
+  - Kaupunginhallitus 11.11.2019 § 140: kaupunginjohtaja poisti neuvotteluryhmän nimeämisen esityslistalta ([§ 140](https://publish.kuopio.fi/kokous/2019608835-8.PDF)).
+  - Äänestäjien puoluekannat on tarkistamatta.
+- Aiempi yhdistymisvalmistelu tehtiin 2014 ([Savon Sanomat](https://www.savonsanomat.fi/savo/Neuvotteluryhm%C3%A4-esitt%C3%A4%C3%A4-kuntaomistajille-Savon-Voiman-ja-Kuopion-Energia-yhdist%C3%A4mist%C3%A4/1420317)). Kaupunginjohtaja oli poistanut aiesopimuksen kaupunginhallituksen listalta jo 19.8.2019 ([Yle](https://yle.fi/a/3-10956321)).
 - 9.12.2019 tilattiin selvitys kolmesta vaihtoehdosta: nykymuoto, neuvottelutulos 14.8.2019 ja neuvottelutulos korjaustarpeineen (§ 80, yllä).
 - Lopputulos (miksi järjestely ei toteutunut myöhemmin) on tarkistamatta. **Avoin.**
 
@@ -52,7 +58,7 @@ Kirjoituksen väitteet. Ne ovat kirjoittajan, eikä niitä ole tarkistettu:
 
 **[A]** Vuoden 2019 sopimus olisi suojannut Kuopion sähköverkon ristisubventiolta. Lämmöntuotannon investoinneista (HP2:n korvaus 2035) kirjoitus ei sano mitään, vaikka ne olisivat siirtyneet yhteisen yhtiön päätettäviksi, jossa Kuopiolla olisi ollut 40 %. Vastapuolen omaa kirjoitusta ei ole tässä aineistossa.
 
-**[A]** Asiakirjojen perusteella vuonna 2019 asian pysäytti Kuopion omistajaohjausjaosto äänestyksellä, ei Savon Voima. Käyttäjän havainto, jonka mukaan Savon Voima on toistuvasti kieltäytynyt yhteistyöstä, koskee muita kertoja, joita ei ole tarkistettu.
+**[A]** Asiakirjojen perusteella vuonna 2019 asian pysäyttivät Kuopion omistajaohjausjaosto (4–1) ja kaupunginhallitus (8–2), eivät Savon Voima tai Savon Energiaholding. Sopimuksen hyväksymistä kannattivat Kivelä ja Savolainen. Käyttäjän havainto, jonka mukaan Savon Voima on toistuvasti kieltäytynyt yhteistyöstä, koskee muita kertoja, joita ei ole tarkistettu.
 
 ## 4. Fortum [L]
 
@@ -90,6 +96,7 @@ Nämä tuotantovalinnat määräävät, mitä omistusselvityksen ostaja tai kump
 ## 7. Avoimet
 
 - Kuopion Energia -konsernin tase ja omavaraisuus 2025 (kaupungin tilinpäätöksen konserniliite tai Kuopion Energian tilinpäätös).
-- Miksi vuoden 2019 järjestely ei toteutunut.
+- Miksi vuoden 2019 järjestely ei toteutunut: Kivelän ja Savolaisen eriävät mielipiteet ovat KH 30.9.2019 liitteessä 8, enemmistön perusteluja ei ole pöytäkirjassa.
+- Äänestäjien puoluekannat.
 - Muut Savon Voimalle tehdyt yhteistyöesitykset (käyttäjän havainto).
 - Fortumin strategia ja tunnusluvut 2.2.2027.
