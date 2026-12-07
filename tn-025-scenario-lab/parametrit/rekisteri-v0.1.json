@@ -339,6 +339,83 @@
    "unit": "vuosi",
    "class": "H",
    "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 5 H1"
+  },
+  {
+   "value": 17500,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "tuki 2,8 M€ 9/2026; käynnistyttävä viimeistään 2030; ostajaa ei julkistettu; noin 100 km maantiekuljetus (arvio, ei mitattu reitti); Kiuruveden laitos on Suomen Lantakaasun (Valio ja St1 Biokraft), joka nesteyttää biokaasun liikennepolttoaineeksi St1:n jakeluun: CO2 on kilpailtu, ei Sataman oletussyöte",
+   "source": "TN-025 v0.3.3 [L41]; S1-syotteet.md",
+   "id": "kiuruvesi_co2_t_per_y",
+   "unit": "t/v",
+   "class": "P"
+  },
+  {
+   "value": 35000,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "kapasiteetti, ei toteutunut tuotanto eikä vapaa toimitus",
+   "source": "TN-025 v0.3.3 (s2/PARAMETER-INTEGRATION-AUDIT-2026-12-07.md)",
+   "id": "gasum_kuopio_biomethane_mwh",
+   "unit": "MWh/v",
+   "class": "S"
+  },
+  {
+   "value": null,
+   "low": 0.12,
+   "high": 0.19,
+   "price_year": null,
+   "note": "laskettu, ei mitattu; jalostuksen CO2-hävikki ja puhtaus erikseen",
+   "source": "johdettu: CH4 13,89 MWh/t; raakabiokaasun CH4-osuus 55–65 til-%; CO2/CH4 moolimassasuhde 44/16",
+   "id": "biogas_co2_t_per_mwh_ch4",
+   "unit": "t CO2/MWh CH4",
+   "class": "A"
+  },
+  {
+   "value": null,
+   "low": 0.36,
+   "high": 0.41,
+   "price_year": null,
+   "note": "biogeenisen puupolttoaineen päästökerroin; tarkistettava Tilastokeskuksen polttoaineluokituksesta ennen ajoa",
+   "source": "K-PAATOS-poikkeama-1.md § 2",
+   "id": "wood_co2_t_per_mwh_fuel",
+   "unit": "t CO2/MWh polttoainetta",
+   "class": "H"
+  },
+  {
+   "value": null,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "P4b: lentopolttoaineen vaihtoehtoiskustannus; raportoidaan tasapainopisteenä",
+   "source": "",
+   "id": "methanol_price_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "?"
+  },
+  {
+   "value": null,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "normaalipaineinen säiliö noin 3 400 m3; P4b osasummana kunnes lähde löytyy",
+   "source": "",
+   "id": "methanol_storage_capex_eur",
+   "unit": "EUR",
+   "class": "?"
+  },
+  {
+   "id": "lantakaasu_kiuruvesi_biogas_mwh",
+   "unit": "MWh/v",
+   "class": "S",
+   "value": 100000,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "source": "Pohjois-Savon ELY, Suomen Lantakaasu Oy:n YVA-selostuksen kuulutus (ymparisto.fi AS_kuulutus_SuomenLantakaasuOy.pdf)",
+   "note": "päälaitoksen biokaasu, nesteytetään; St1 vastaa myynnistä. P6:n mahdollinen bio-LNG-lähde ostosopimuksella"
   }
  ]
 }
