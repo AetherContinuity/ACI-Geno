@@ -1296,6 +1296,50 @@
    "source": "hypoteesi; DEA:n biomassalaitosten käyttöikä samaa suuruusluokkaa, lukua ei varmennettu",
    "price_year": null,
    "note": "P1b:n ja P1c:n annuiteetti"
+  },
+  {
+   "id": "volaghy_heat_price_guess_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "H",
+   "value": 15,
+   "low": 5,
+   "high": 25,
+   "source": "arvaus (poikkeama 5): ostaja on käytännössä yksi (Kuopion Energian verkko Sorsasaloon asti); myyjän vaihtoehto on jäähdytys; yläraja Kuopion Energian alle 1 MW:n ostohinnaston tasaprofiilin keskiarvo (24,6)",
+   "price_year": 2025,
+   "note": "ei toteutunut hinta; external_heat_price_eur_mwh pysyy avoimena. Käytetään vain arvausskenaariossa, ei lukittuihin ratkaisuihin"
+  },
+  {
+   "id": "hp2_life_extension_capex_eur",
+   "unit": "EUR",
+   "class": "H",
+   "value": 50000000.0,
+   "low": 30000000.0,
+   "high": 80000000.0,
+   "source": "arvaus (poikkeama 5): 15–40 % uuden vastaavan CHP:n hinnasta (dea_wood_chp_large_capex_eur_per_mwe × 70 MWe = 182 M€ 2020 hinnoin; Lindholm yli 200 M€)",
+   "price_year": 2025,
+   "note": "rajattu käyttöiän jatko: painerunko-osat, turbiinin ja generaattorin peruskorjaus, automaatio, päästövaatimukset. Ei toteutunut hinta"
+  },
+  {
+   "id": "hp2_life_extension_years",
+   "unit": "vuotta",
+   "class": "H",
+   "value": 10,
+   "low": null,
+   "high": null,
+   "source": "arvaus (poikkeama 5): jatko 2035 → 2045",
+   "price_year": null,
+   "note": "P1a:n annuiteettiaika arvausskenaariossa"
+  },
+  {
+   "id": "hp2_fixed_om_eur_y",
+   "unit": "EUR/v",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "ei julkista",
+   "price_year": null,
+   "note": "olemassa olevan HP2:n kiinteät käyttökulut; puuttuvat kaikista strategioista samalla tavalla HP3:n kanssa, mutta P1a kantaa ne yksin HP2:n osalta"
   }
  ]
 }

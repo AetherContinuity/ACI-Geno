@@ -1,0 +1,29 @@
+# K-PÄÄTÖS — poikkeama 5: arvausskenaario kahdelle puuttuvalle hinnalle
+
+**7.12.2026** · kirjattu ennen ajoa · koskee [poikkeaman 2](K-PAATOS-poikkeama-2.md) puuttuvien hintojen sääntöä ja [poikkeaman 3](K-PAATOS-poikkeama-3.md) P1a:ta
+
+Hypoteeseja H1–H4, niiden kumoamisehtoja ja lukittuja ratkaisuja ei muuteta. Puuttuva hinta pysyy lukitussa laskennassa `?`:nä ja raportoidaan osasummana tai tasapainopisteenä. Tämä poikkeama lisää erillisen **arvausskenaarion**, joka raportoidaan lukittujen tulosten rinnalla ja merkitään arvaukseksi.
+
+## 1. Syy
+
+Puolessa maailmantiloista (VolagHy rakentuu) lämmön hinnan vertailu jää osasummaksi, koska VolagHyn lämmön hinta puuttuu. P1a:n (HP2:n jatko) hintaa ei ole lainkaan. Molemmat luvut ovat sopimus- tai yhtiötietoa, jota julkisista lähteistä ei saa. Ilman arvausta malli ei kerro, kumpaan suuntaan nämä puolet tiloista kallistuvat.
+
+## 2. Arvaukset (rekisterissä luokka H)
+
+| Parametri | Perusarvo | Väli | Peruste |
+|---|---|---|---|
+| `volaghy_heat_price_guess_eur_mwh` | 15 €/MWh | 5–25 | Kuopion Energian verkko ulottuu Sorsasaloon, joten ostajia on käytännössä yksi. Myyjän vaihtoehto on jäähdyttää lämpö pois, mikä maksaa vähän. Yläraja on Kuopion Energian alle 1 MW:n ostohinnaston keskiarvo tasaisella profiililla (24,6 €/MWh). Suuri toimittaja saa tätä vähemmän. |
+| `hp2_life_extension_capex_eur` | 50 M€ | 30–80 | Rajattu käyttöiän jatko on 15–40 % uuden vastaavan CHP:n hinnasta. Uuden hinta on DEA:n mukaan 182 M€ (2020 hinnoin) ja Lindholmin mukaan yli 200 M€. |
+| `hp2_life_extension_years` | 10 v | — | Jatko 2035 → 2045. |
+| `hp2_fixed_om_eur_y` | ? | — | Ei julkista tietoa. Puuttuu P1a:sta edelleen, mikä suosii P1a:ta. |
+
+## 3. Laskenta
+
+- **VolagHy-tilat:** VolagHystä verkkoon menevä lämpö hinnoitellaan kulmittain: halvassa kulmassa 5 €/MWh, kalliissa 25 €/MWh. Perusarvo 15 €/MWh raportoidaan erikseen.
+- **P1a:** pääoman annuiteetti lasketaan 10 vuodelle kulmittain: 30 M€ halvassa ja 80 M€ kalliissa kulmassa.
+- **Mustakorven lämmön hinta** pysyy avoimena, joten Mustakorpi-tilat jäävät osasummiksi myös arvausskenaariossa.
+- **H2 ja H4** arvioidaan arvausskenaariossa samalla välisäännöllä kuin lukitut tulokset. Tulos raportoidaan erikseen otsikolla "arvausskenaario", eikä se korvaa lukittua ratkaisua.
+
+## 4. Mitä tämä ei muuta
+
+Lukitut ratkaisut, v0.4:n mittari 1 ja v0.5:n mittari 2 pysyvät sellaisinaan. Jos arvausskenaario kääntää jonkin johtopäätöksen, se raportoidaan arvausriippuvaisena, ja käännön aiheuttava arvaus nimetään.
