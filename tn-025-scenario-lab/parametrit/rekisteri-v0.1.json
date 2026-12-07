@@ -1340,6 +1340,61 @@
    "source": "ei julkista",
    "price_year": null,
    "note": "olemassa olevan HP2:n kiinteät käyttökulut; puuttuvat kaikista strategioista samalla tavalla HP3:n kanssa, mutta P1a kantaa ne yksin HP2:n osalta"
+  },
+  {
+   "id": "cal30_unit_mwth",
+   "unit": "MWth",
+   "class": "S",
+   "value": 30,
+   "low": null,
+   "high": null,
+   "source": "Calogena SA, lausunto Norjan hallitukselle 2025: https://files.nettsteder.regjeringen.no/wpuploads01/sites/578/2025/07/Calogena-SA.pdf",
+   "price_year": null,
+   "note": "allasreaktori, matala paine ja lämpötila; ensimmäinen laitos Cadarache (Ranska). Calogena osallistuu Kuopion YVA-menettelyyn"
+  },
+  {
+   "id": "cal30_kuopio_modules",
+   "unit": "kpl",
+   "class": "S",
+   "value": 3,
+   "low": null,
+   "high": null,
+   "source": "autonocion.com (Calogenan Kuopio-hanke: YVA kattaa kolme moduulia); Kuopion Energian yleisötilaisuus 5.10.2026 (Steady ja Calogena)",
+   "price_year": null,
+   "note": "3 × 30 = 90 MWth; YVA kattaa enintään 150 MW ja neljä reaktoria (TEM 17.7.2026)"
+  },
+  {
+   "id": "cal30_capex_eur",
+   "unit": "EUR/moduuli",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "ei julkista",
+   "price_year": null,
+   "note": "France 2030 -tuki perussuunnitteluun 48 M€ ei ole moduulin hinta"
+  },
+  {
+   "id": "smr_om_two_supplier_high_eur_mwh",
+   "unit": "EUR/MWh lämpöä",
+   "class": "H",
+   "value": 35,
+   "low": null,
+   "high": null,
+   "source": "arvaus (poikkeama 5): kahden toimittajan kilpailu painaa yhden myyjän ylärajaa (smr_om_eur_mwh high 50) puolivälistä kohti perusarvoa",
+   "price_year": 2025,
+   "note": "herkkyys; Fortumin yksinoikeus koskee vain Steadyn reaktoreita"
+  },
+  {
+   "id": "heat_demand_erosion_share",
+   "unit": "osuus",
+   "class": "H",
+   "value": 0.1,
+   "low": 0.0,
+   "high": 0.2,
+   "source": "arvaus (poikkeama 5): taloyhtiöiden siirtyminen maalämpöön; Niiralan Kulma on toteuttanut maalämpöä useisiin kohteisiin (KH 29.8.2022 § 235)",
+   "price_year": null,
+   "note": "kaukolämmön kysynnän pysyvä lasku rakennevuoteen mennessä; huippukysyntä laskee samassa suhteessa"
   }
  ]
 }
