@@ -1164,6 +1164,28 @@
    "source": "ei julkista hintaa; raportoidaan tasapainopisteenä",
    "price_year": null,
    "note": "Fingridin reservimarkkinat, tehoreservi tai muu varmuusmaksaja; maksu, jolla moottorit ovat omistajalle kustannusneutraalit"
+  },
+  {
+   "id": "haapaniemi_log_yard_mwh",
+   "unit": "MWh polttoainetta",
+   "class": "H",
+   "value": null,
+   "low": 13000,
+   "high": 26000,
+   "source": "käyttäjän havainto 7.12.2026: 2 riviä × noin 300 m × 5 m korkeus; leveys 4–6 m, tiiviys 0,55–0,65, 1,9–2,2 MWh/k-m3 (oletuksia)",
+   "price_year": null,
+   "note": "runkopuuvarasto Haapaniemen tontilla; hakekasat lisäksi, määrä tuntematon. Hetkellinen tilanne, ei taattu talvivarasto"
+  },
+  {
+   "id": "haapaniemi_chipping_mw",
+   "unit": "MW polttoainetta",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "ei tiedossa",
+   "price_year": null,
+   "note": "haketuskapasiteetti rajaa, kuinka nopeasti runkopuuvarastoa voi käyttää"
   }
  ]
 }

@@ -82,8 +82,8 @@ Hakkeen hinta ei piikannut kuten sähkö, vaan nousi tasaisesti ja jäi uudelle 
 
 P7:n ja P7s:n erotus kolmella hinnalla on SMR:n arvo hintasuojana.
 
-Logistiikkaa ei pidetä P1c:n riskinä. Haapaniemen hankintaketju ja -sopimukset ovat käytössä, ja 200 MWth:n kattila polttaa vähemmän kuin HP2 (`hp2_rated_fuel_mw` 280).
+Logistiikkaa ei pidetä P1c:n riskinä. Tontilla on runkopuuvarasto (`haapaniemi_log_yard_mwh`, 13–26 GWh, H), joka on samaa suuruusluokkaa kuin Sataman kaasuvarasto (`satama_storage_mwh` 15 GWh). Mittari 3 ja polttoaineomavaraisuus lasketaan P0:lle, P1a–c:lle, P6c:lle ja P7:lle sen kanssa ja ilman sitä. Varaston käyttönopeutta rajaa haketus (`haapaniemi_chipping_mw`, `?`). Vesikuljetus Kumpusaaren kautta pysyy skenaariona ([S1-Satama-Kumpusaari-logistiikka](S1-Satama-Kumpusaari-logistiikka.md)), eikä sitä mallinneta tässä. Haapaniemen hankintaketju ja -sopimukset ovat käytössä, ja 200 MWth:n kattila polttaa vähemmän kuin HP2 (`hp2_rated_fuel_mw` 280).
 
-## 10. Rekisterilisäykset (17)
+## 10. Rekisterilisäykset (19)
 
-`ke_heat_purchase_{winter,shoulder,summer}_eur_mwh` (O) · `steady_heat_cost_claim_eur_mwh` (A) · `steady_kuopio_plant_capex_eur` (A) · `smr_om_eur_mwh` (H) · `hp2_replacement_chp_capex_eur` (A) · `dea_wood_chp_large_capex_eur_per_mwe` (A) · `biomass_hob_{capex,fom,vom,eff}` (A) · `p1c_hob_mwth` (H) · `woodchip_eur_mwh_2021` (O) · `woodchip_stress_eur_mwh` (H) · `capacity_mechanism_co2_limit_g_kwh` (O) · `engine_third_party_capacity_payment_eur_kw_y` (?). Lähteet ovat kunkin rekisteririvin `source`-kentässä.
+`ke_heat_purchase_{winter,shoulder,summer}_eur_mwh` (O) · `steady_heat_cost_claim_eur_mwh` (A) · `steady_kuopio_plant_capex_eur` (A) · `smr_om_eur_mwh` (H) · `hp2_replacement_chp_capex_eur` (A) · `dea_wood_chp_large_capex_eur_per_mwe` (A) · `biomass_hob_{capex,fom,vom,eff}` (A) · `p1c_hob_mwth` (H) · `woodchip_eur_mwh_2021` (O) · `woodchip_stress_eur_mwh` (H) · `capacity_mechanism_co2_limit_g_kwh` (O) · `engine_third_party_capacity_payment_eur_kw_y` (?) · `haapaniemi_log_yard_mwh` (H) · `haapaniemi_chipping_mw` (?). Lähteet ovat kunkin rekisteririvin `source`-kentässä.
