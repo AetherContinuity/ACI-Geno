@@ -1,0 +1,17 @@
+{
+ "kalibrointi": "v0.2 huippusovitus",
+ "smr_modules_absorbed_share": {
+  "1": {
+   "smr_first": 1.0,
+   "volaghy_first": 0.587
+  },
+  "2": {
+   "smr_first": 0.864,
+   "volaghy_first": 0.414
+  },
+  "3": {
+   "smr_first": 0.716,
+   "volaghy_first": 0.299
+  }
+ }
+}

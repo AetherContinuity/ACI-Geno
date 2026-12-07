@@ -1,0 +1,16 @@
+{
+ "smr_modules_absorbed_share": {
+  "1": {
+   "smr_first": 0.927,
+   "volaghy_first": 0.569
+  },
+  "2": {
+   "smr_first": 0.782,
+   "volaghy_first": 0.438
+  },
+  "3": {
+   "smr_first": 0.671,
+   "volaghy_first": 0.327
+  }
+ }
+}
