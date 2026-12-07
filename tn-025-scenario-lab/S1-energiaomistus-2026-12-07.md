@@ -41,7 +41,7 @@ Emoyhtiön tilikauden tulos 2025 oli 12,0 M€, eli rahoituserät ja konsernin s
 
 ### 3.1 Puolestapuhujan näkemys (käyttäjän toimittama, ei puolueeton)
 
-Hannu Kananen (kesk.), valtuustoryhmän puheenjohtaja: mielipidekirjoitus "Energiayhtiöiden fuusio on tulevaisuuteen katsomista". Julkaisu ja päivämäärä ovat tuntemattomia, mutta sisältö vastaa vuoden 2019 sopimusta.
+Hannu Kananen (kesk.), valtuustoryhmän puheenjohtaja: "Energiayhtiöiden fuusio on tulevaisuuteen katsomista", Kuopion Keskustan verkkosivut ([kuopionkeskusta.fi](https://kuopionkeskusta.fi/uutiset/valtuustoryhman-puheenjohtaja-energiayhtioiden-fuusio-on-tulevaisuuteen-katsomista/)). Julkaisija on puolue. Sivu ei auennut työtilasta, joten päivämäärä on tarkistamatta. Sisältö vastaa vuoden 2019 sopimusta.
 
 Kirjoituksen väitteet. Ne ovat kirjoittajan, eikä niitä ole tarkistettu:
 - Järjestely: SEH ostaa Kuopion Energian ja fuusioi sen Savon Voimaan. Kuopion osuus SEH:sta nousee noin 18 %:sta 40 %:iin, mikä vastaa aiesopimusluonnosta [L].
