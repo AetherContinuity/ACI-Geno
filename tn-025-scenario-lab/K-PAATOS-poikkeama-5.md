@@ -25,6 +25,8 @@ Puolessa maailmantiloista (VolagHy rakentuu) lämmön hinnan vertailu jää osas
 | `smr_om_two_supplier_high_eur_mwh` | 35 €/MWh (H) | Jos toimittajia on kaksi, Fortumin yksinoikeus ei määrää hintaa. Herkkyys: SMR-strategiat lasketaan myös käyttökulun ylärajalla 35 eikä 50 €/MWh. |
 | `heat_demand_erosion_share` | 10 % (0–20 %) (H) | Taloyhtiöt siirtyvät maalämpöön, mukaan lukien kaupungin oma Niiralan Kulma. Kysyntä ja huippukysyntä skaalataan alaspäin. |
 
+| `heat_demand_climate_energy_share` | 10 % (H) | Ilmaston lämpeneminen vähentää vuosienergiaa mutta ei kylmimmän jakson huippua. Tuntikysyntä muunnetaan muotoon h' = h − k·(H − h), jossa H on huippu. Huippu säilyy, ja vuosienergia laskee 10 %. |
+
 **Polttamisesta luopumisen hinta.** Kuopion Energia pyrkii eroon polttavasta tekniikasta. Raportoidaan kussakin tilassa ja kulmassa:
 
 - erotus M1(P2-150 tai P3-150, halvempi) − min(M1(P0), M1(P1a, arvaus), M1(P1c))
@@ -35,7 +37,7 @@ Puolessa maailmantiloista (VolagHy rakentuu) lämmön hinnan vertailu jää osas
 - **VolagHy-tilat:** VolagHystä verkkoon menevä lämpö hinnoitellaan kulmittain: halvassa kulmassa 5 €/MWh, kalliissa 25 €/MWh. Perusarvo 15 €/MWh raportoidaan erikseen.
 - **P1a:** pääoman annuiteetti lasketaan 10 vuodelle kulmittain: 30 M€ halvassa ja 80 M€ kalliissa kulmassa.
 - **Mustakorven lämmön hinta** pysyy avoimena, joten Mustakorpi-tilat jäävät osasummiksi myös arvausskenaariossa.
-- **Kysynnän lasku:** ajetaan tasoilla 0 %, 10 % ja 20 %. Muut arvaukset pidetään perusarvoissa.
+- **Kysynnän muutokset:** maalämpö 0 %, 10 % ja 20 % (energia ja huippu laskevat samassa suhteessa) sekä ilmasto 10 % (energia laskee, huippu säilyy). Muut arvaukset pidetään perusarvoissa.
 - **H2 ja H4** arvioidaan arvausskenaariossa samalla välisäännöllä kuin lukitut tulokset. Tulos raportoidaan erikseen otsikolla "arvausskenaario", eikä se korvaa lukittua ratkaisua.
 
 ## 4. Mitä tämä ei muuta

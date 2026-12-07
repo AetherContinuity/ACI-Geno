@@ -1395,6 +1395,17 @@
    "source": "arvaus (poikkeama 5): taloyhtiöiden siirtyminen maalämpöön; Niiralan Kulma on toteuttanut maalämpöä useisiin kohteisiin (KH 29.8.2022 § 235)",
    "price_year": null,
    "note": "kaukolämmön kysynnän pysyvä lasku rakennevuoteen mennessä; huippukysyntä laskee samassa suhteessa"
+  },
+  {
+   "id": "heat_demand_climate_energy_share",
+   "unit": "osuus",
+   "class": "H",
+   "value": 0.1,
+   "low": null,
+   "high": null,
+   "source": "arvaus (poikkeama 5): lämpeneminen vähentää vuosienergiaa mutta ei kylmimmän jakson huippua (pakkasjakso 19.1.–15.2.2026, Fingrid: Sähköjärjestelmän toiminta talvella 2025–2026)",
+   "price_year": null,
+   "note": "muunnos h' = h − k·(H − h), H = huippu; k valitaan niin, että vuosienergia laskee osuuden verran; huippu säilyy"
   }
  ]
 }
