@@ -234,3 +234,17 @@ Kuopion sähkökattilan ja kaukolämpöjärjestelmän tuntitason kytkentä on ra
 ## 17. Kuopion politiikka- ja talousskenaariot
 
 Kuopion CHP:n sähköntuotannon taloudellinen käyttö, polttoaine- ja päästökustannukset sekä EED/RED-sääntelyn vaikutus kaukolämpöjärjestelmän pitkän aikavälin rakenteeseen on eroteltu dokumentissa [Kuopion politiikka- ja talousskenaariot v0.1](S1-Kuopio-politiikka-ja-talouden-skenaariot-v0.1.md). Sääntely käsitellään ulkoisena reunaehtona; sitä ei tulkita suoraan tekniseksi käyttörajoitteeksi tai automaattiseksi CHP:n sulkemispäätökseksi.
+
+## 18. Kuopion Energian päätösvaihtoehdot (K-PÄÄTÖS)
+
+Kysymys: mitä Kuopion kaupungin kannattaa tehdä Kuopion Energialle (HP2:n korvaus, SMR, VolagHy, Mustakorpi, Satama/PtX, omistus). Asetelma on ennakkokirjattu ([ennakkokirjaus v0.1](K-PAATOS-ennakkokirjaus-v0.1.md)), poikkeamat 1–5 lukittu ennen ajoja. Lukittuja tuloksia ei muuteta jälkikäteen.
+
+**Lukitut tulokset.** [v0.4](K-PAATOS-tulokset-v0.4.md): M1:llä (€/MWh, menetelmät A ja B) H2 ja H4 jäävät ratkaisematta – yhdenkään strategian yläraja ei alita kaikkien muiden alarajaa. [v0.5](K-PAATOS-tulokset-v0.5.md): M2 (tuonti kylmimmän 168 h aikana) vahvistaa H2:n molemmilla ajojärjestyssäännöillä. Moottorit laskevat keskituontia mutta huippua vain 22–23 MW; 15 GWh polttoaine kattaa 136 h viikosta.
+
+**Arvausskenaario (ei lukittu tulos).** [K-PAATOS-tulokset-arvaus](K-PAATOS-tulokset-arvaus.md) korvaa puuttuvat syötteet H-luokan arvioilla (poikkeama 5): VolagHyn lämpö 15 €/MWh, HP2:n käyttöiän jatko 50 M€, kahden toimittajan O&M-katto 35 €/MWh, kysynnän eroosio 0/10/20 % ja ilmastovariantti 10 %. Polton lopettamisen hinta +7,5…+54 €/MWh (8–55 M€/v), kasvaa kysynnän eroosion ja VolagHyn myötä. Luvut ovat suuntaa, eivät johtopäätöksiä.
+
+**Avoimet syötteet,** joiden saaminen muuttaa tulosta: Mustakorven lämmön hinta, HP2:n kiinteä O&M, Calogenan capex, konsernijaoston 7.12.2026 käsittelyn sisältö.
+
+**Omistuskonteksti** (ei mallin tulos): [energiaomistus 4.12.](S1-energiaomistus-2026-12-04.md) ja [7.12.](S1-energiaomistus-2026-12-07.md). Puoluepoliittiset kannanotot on merkitty ajamiseksi, ei lähdetiedoksi.
+
+**Kysymykset selvittäjälle:** millä M1-alueella SMR-150 voittaa polton jatkon; kuka kantaa polton lopettamisen hinnan; miten kysynnän eroosio hinnoitellaan pitkissä investoinneissa; mikä on kylmimmän viikon varmistuksen hyväksytty tuontitaso.
