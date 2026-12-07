@@ -1,0 +1,55 @@
+{
+ "aineisto": "K-TALVI ENTSO-E FI 2025-10-01..2026-05-01 UTC",
+ "source": "ENTSO-E Transparency via aci-entsoe-proxy (A44, A80)",
+ "fetched_utc": "2026-12-07T06:51:38Z",
+ "prices": {
+  "quarter_points_observed": 20352,
+  "quarter_points_carried_forward": 0,
+  "hours": 5088,
+  "method": "PT15M -> tunnin aritmeettinen keskiarvo; puuttuvat vartit edellisellä arvolla",
+  "sha256": "5da6f608df71c43bfe6100bd5863e621a0ad90e59dc5079af332fc4a099aa863"
+ },
+ "a80_keys": [
+  "source",
+  "documentType",
+  "bzn",
+  "requested",
+  "files",
+  "no_data",
+  "next_offset",
+  "revisions",
+  "note"
+ ],
+ "raw_sha256": {
+  "a44-fi-2025-10.json": "ec1d22dea71d9b39e3414ef7eabe033619058eb01e6d323adb302c444431408d",
+  "a44-fi-2025-11.json": "fa87ea99c081cb03ead54876411e2c212ade259fc0f9f5b63ffea789c8fdd96e",
+  "a44-fi-2025-12.json": "349230810e01382bef8cece3e13bbf9690ad29a0fa9fd4232c0aadcaeeb34e09",
+  "a44-fi-2026-01.json": "4e33a5d5f9dad9b5994896061cfbb06bd6796fa2a7081db9ae330398ffe3f052",
+  "a44-fi-2026-02.json": "9b76fdfb6c72c8f1452ff75ed8704d073808576bc675a9e112eae1709932d9b1",
+  "a44-fi-2026-03.json": "d977e74d6ed080ce1fc828d3765dd018ec7d58b107c19a7d39e0020f5dad5dd2",
+  "a44-fi-2026-04.json": "6fdad3a747c7a67ec53e00d35f98bd798c80adf29cb709c7ddbeb23d021f926b",
+  "a80-fi-2025-10_2026-04.json": "002bddb866700b2cfb733d684b447e07e59e79ab0265f604933b56b2dfa5db33"
+ },
+ "a80_summary": {
+  "documents": 47,
+  "units": [
+   "Olkiluoto 1-3",
+   "Loviisa 1",
+   "Alholmens Kraft",
+   "Suomenoja",
+   "Vaskiluoto",
+   "Vuosaari",
+   "Forssa",
+   "Naantali"
+  ],
+  "haapaniemi_documents": 0,
+  "note": "K-TALVI T2: Haapaniemestä ei yhtään ≥100 MW keskeytysilmoitusta 1.10.2025–1.5.2026; havaittua N-1-jaksoa ei ole ajettavaksi."
+ },
+ "check_sm020": {
+  "window": "2026-01-17T00Z..2026-02-17T08Z",
+  "hours": 753,
+  "mean_eur_mwh": 158.1,
+  "sm020_mean_eur_mwh": 159,
+  "note": "ero ikkunan rajauksesta; ei korjattu"
+ }
+}
