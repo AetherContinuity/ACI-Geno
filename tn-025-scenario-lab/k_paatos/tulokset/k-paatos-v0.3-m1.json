@@ -1,0 +1,5791 @@
+{
+ "experiment": "K-PÄÄTÖS v0.3 mittari 1",
+ "preregistration": [
+  "K-PAATOS-ennakkokirjaus-v0.1.md",
+  "K-PAATOS-poikkeama-1.md",
+  "K-PAATOS-poikkeama-2.md"
+ ],
+ "unit": "EUR/MWh verkkoon toimitettua lämpöä, [kulma low, kulma high]",
+ "m1": {
+  "2024": {
+   "M1-V1-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      5.17,
+      5.17
+     ],
+     "B_eur_mwh": [
+      9.94,
+      9.94
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.75,
+      19.93
+     ],
+     "B_eur_mwh": [
+      11.82,
+      21.0
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      13.45,
+      67.32
+     ],
+     "B_eur_mwh": [
+      14.52,
+      68.39
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      15.53,
+      27.8
+     ],
+     "B_eur_mwh": [
+      14.18,
+      18.06
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 54907
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -7.44,
+      -0.43
+     ],
+     "B_eur_mwh": [
+      6.11,
+      8.25
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 545585
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      13.45,
+      67.32
+     ],
+     "B_eur_mwh": [
+      14.52,
+      68.39
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.42,
+      47.97
+     ],
+     "B_eur_mwh": [
+      10.49,
+      49.04
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.11,
+      22.22
+     ],
+     "B_eur_mwh": [
+      13.51,
+      16.54
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45751
+    }
+   },
+   "M1-V1-Rajallaan-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      0.77,
+      0.77
+     ],
+     "B_eur_mwh": [
+      4.25,
+      4.25
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.28,
+      20.46
+     ],
+     "B_eur_mwh": [
+      11.5,
+      20.69
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      13.98,
+      67.85
+     ],
+     "B_eur_mwh": [
+      14.2,
+      68.08
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      9.61,
+      22.25
+     ],
+     "B_eur_mwh": [
+      7.44,
+      11.3
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26754
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -4.22,
+      2.79
+     ],
+     "B_eur_mwh": [
+      2.93,
+      5.07
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 255536
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      13.98,
+      67.85
+     ],
+     "B_eur_mwh": [
+      14.2,
+      68.08
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.95,
+      48.5
+     ],
+     "B_eur_mwh": [
+      10.17,
+      48.72
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      6.52,
+      15.22
+     ],
+     "B_eur_mwh": [
+      6.49,
+      9.21
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 21050
+    }
+   },
+   "M1-V1-Rajallaan-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      -0.7,
+      -0.7
+     ],
+     "B_eur_mwh": [
+      1.63,
+      1.63
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.48,
+      20.66
+     ],
+     "B_eur_mwh": [
+      11.48,
+      20.66
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "B_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      8.72,
+      21.25
+     ],
+     "B_eur_mwh": [
+      4.81,
+      8.58
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 11039
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -0.4,
+      6.61
+     ],
+     "B_eur_mwh": [
+      2.04,
+      4.18
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 105400
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "B_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.14,
+      48.69
+     ],
+     "B_eur_mwh": [
+      10.14,
+      48.69
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      4.64,
+      13.1
+     ],
+     "B_eur_mwh": [
+      3.53,
+      6.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 7557
+    }
+   },
+   "M1-V1-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      5.17,
+      5.17
+     ],
+     "B_eur_mwh": [
+      9.94,
+      9.94
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      15.53,
+      27.8
+     ],
+     "B_eur_mwh": [
+      14.18,
+      18.06
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 54907
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -7.44,
+      -0.43
+     ],
+     "B_eur_mwh": [
+      6.11,
+      8.25
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 545585
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.11,
+      22.22
+     ],
+     "B_eur_mwh": [
+      13.51,
+      16.54
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45751
+    }
+   },
+   "M1-V1-Rmyohassa-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      0.77,
+      0.77
+     ],
+     "B_eur_mwh": [
+      4.25,
+      4.25
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      9.61,
+      22.25
+     ],
+     "B_eur_mwh": [
+      7.44,
+      11.3
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26754
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -4.22,
+      2.79
+     ],
+     "B_eur_mwh": [
+      2.93,
+      5.07
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 255536
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      6.52,
+      15.22
+     ],
+     "B_eur_mwh": [
+      6.49,
+      9.21
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 21050
+    }
+   },
+   "M1-V1-Rmyohassa-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      -0.7,
+      -0.7
+     ],
+     "B_eur_mwh": [
+      1.63,
+      1.63
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      8.72,
+      21.25
+     ],
+     "B_eur_mwh": [
+      4.81,
+      8.58
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 11039
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -0.4,
+      6.61
+     ],
+     "B_eur_mwh": [
+      2.04,
+      4.18
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 105400
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      4.64,
+      13.1
+     ],
+     "B_eur_mwh": [
+      3.53,
+      6.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 7557
+    }
+   },
+   "M1-V1-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      5.17,
+      5.17
+     ],
+     "B_eur_mwh": [
+      9.94,
+      9.94
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      15.53,
+      27.8
+     ],
+     "B_eur_mwh": [
+      14.18,
+      18.06
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 54907
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -7.44,
+      -0.43
+     ],
+     "B_eur_mwh": [
+      6.11,
+      8.25
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 545585
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.11,
+      22.22
+     ],
+     "B_eur_mwh": [
+      13.51,
+      16.54
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45751
+    }
+   },
+   "M1-V1-Rei-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      0.77,
+      0.77
+     ],
+     "B_eur_mwh": [
+      4.25,
+      4.25
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      9.61,
+      22.25
+     ],
+     "B_eur_mwh": [
+      7.44,
+      11.3
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26754
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -4.22,
+      2.79
+     ],
+     "B_eur_mwh": [
+      2.93,
+      5.07
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 255536
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      2.53,
+      2.53
+     ],
+     "B_eur_mwh": [
+      5.25,
+      5.25
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      6.52,
+      15.22
+     ],
+     "B_eur_mwh": [
+      6.49,
+      9.21
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 21050
+    }
+   },
+   "M1-V1-Rei-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      -0.7,
+      -0.7
+     ],
+     "B_eur_mwh": [
+      1.63,
+      1.63
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      8.72,
+      21.25
+     ],
+     "B_eur_mwh": [
+      4.81,
+      8.58
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 11039
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -0.4,
+      6.61
+     ],
+     "B_eur_mwh": [
+      2.04,
+      4.18
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 105400
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      -0.44,
+      -0.44
+     ],
+     "B_eur_mwh": [
+      1.73,
+      1.73
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      4.64,
+      13.1
+     ],
+     "B_eur_mwh": [
+      3.53,
+      6.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 7557
+    }
+   },
+   "M1-V0-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      19.97,
+      19.97
+     ],
+     "B_eur_mwh": [
+      24.76,
+      24.76
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.43,
+      20.61
+     ],
+     "B_eur_mwh": [
+      13.72,
+      22.9
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.13,
+      68.0
+     ],
+     "B_eur_mwh": [
+      16.42,
+      70.29
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      34.76,
+      54.98
+     ],
+     "B_eur_mwh": [
+      33.58,
+      41.01
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 159788
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.13,
+      68.0
+     ],
+     "B_eur_mwh": [
+      16.42,
+      70.29
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.1,
+      48.65
+     ],
+     "B_eur_mwh": [
+      12.39,
+      50.94
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      37.7,
+      47.82
+     ],
+     "B_eur_mwh": [
+      35.32,
+      39.58
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 118229
+    }
+   },
+   "M1-V0-Rajallaan-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      12.48,
+      12.48
+     ],
+     "B_eur_mwh": [
+      17.8,
+      17.8
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.53,
+      19.71
+     ],
+     "B_eur_mwh": [
+      12.13,
+      21.31
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      13.23,
+      67.1
+     ],
+     "B_eur_mwh": [
+      14.83,
+      68.7
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      26.46,
+      37.08
+     ],
+     "B_eur_mwh": [
+      23.79,
+      27.26
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 79894
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      13.23,
+      67.1
+     ],
+     "B_eur_mwh": [
+      14.83,
+      68.7
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.2,
+      47.74
+     ],
+     "B_eur_mwh": [
+      10.79,
+      49.34
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      22.51,
+      31.89
+     ],
+     "B_eur_mwh": [
+      22.72,
+      25.98
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 65068
+    }
+   },
+   "M1-V0-Rajallaan-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      7.05,
+      7.05
+     ],
+     "B_eur_mwh": [
+      11.58,
+      11.58
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.04,
+      20.22
+     ],
+     "B_eur_mwh": [
+      11.59,
+      20.77
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      13.74,
+      67.61
+     ],
+     "B_eur_mwh": [
+      14.29,
+      68.16
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      16.21,
+      28.73
+     ],
+     "B_eur_mwh": [
+      15.14,
+      18.97
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 47868
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      13.74,
+      67.61
+     ],
+     "B_eur_mwh": [
+      14.29,
+      68.16
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.7,
+      48.25
+     ],
+     "B_eur_mwh": [
+      10.26,
+      48.81
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.75,
+      22.72
+     ],
+     "B_eur_mwh": [
+      14.4,
+      17.24
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 38013
+    }
+   },
+   "M1-V0-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      19.97,
+      19.97
+     ],
+     "B_eur_mwh": [
+      24.76,
+      24.76
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      34.76,
+      54.98
+     ],
+     "B_eur_mwh": [
+      33.58,
+      41.01
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 159788
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      37.7,
+      47.82
+     ],
+     "B_eur_mwh": [
+      35.32,
+      39.58
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 118229
+    }
+   },
+   "M1-V0-Rmyohassa-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      12.48,
+      12.48
+     ],
+     "B_eur_mwh": [
+      17.8,
+      17.8
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      26.46,
+      37.08
+     ],
+     "B_eur_mwh": [
+      23.79,
+      27.26
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 79894
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      22.51,
+      31.89
+     ],
+     "B_eur_mwh": [
+      22.72,
+      25.98
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 65068
+    }
+   },
+   "M1-V0-Rmyohassa-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      7.05,
+      7.05
+     ],
+     "B_eur_mwh": [
+      11.58,
+      11.58
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      16.21,
+      28.73
+     ],
+     "B_eur_mwh": [
+      15.14,
+      18.97
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 47868
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.75,
+      22.72
+     ],
+     "B_eur_mwh": [
+      14.4,
+      17.24
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 38013
+    }
+   },
+   "M1-V0-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      19.97,
+      19.97
+     ],
+     "B_eur_mwh": [
+      24.76,
+      24.76
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      34.76,
+      54.98
+     ],
+     "B_eur_mwh": [
+      33.58,
+      41.01
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 159788
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      37.7,
+      47.82
+     ],
+     "B_eur_mwh": [
+      35.32,
+      39.58
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 118229
+    }
+   },
+   "M1-V0-Rei-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      12.48,
+      12.48
+     ],
+     "B_eur_mwh": [
+      17.8,
+      17.8
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      26.46,
+      37.08
+     ],
+     "B_eur_mwh": [
+      23.79,
+      27.26
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 79894
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      19.87,
+      19.87
+     ],
+     "B_eur_mwh": [
+      22.71,
+      22.71
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      22.51,
+      31.89
+     ],
+     "B_eur_mwh": [
+      22.72,
+      25.98
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 65068
+    }
+   },
+   "M1-V0-Rei-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      7.05,
+      7.05
+     ],
+     "B_eur_mwh": [
+      11.58,
+      11.58
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      16.21,
+      28.73
+     ],
+     "B_eur_mwh": [
+      15.14,
+      18.97
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 47868
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.37,
+      10.37
+     ],
+     "B_eur_mwh": [
+      13.57,
+      13.57
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.75,
+      22.72
+     ],
+     "B_eur_mwh": [
+      14.4,
+      17.24
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 38013
+    }
+   },
+   "M0-V1-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      5.17,
+      5.17
+     ],
+     "B_eur_mwh": [
+      9.94,
+      9.94
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.75,
+      19.93
+     ],
+     "B_eur_mwh": [
+      11.82,
+      21.0
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      13.45,
+      67.32
+     ],
+     "B_eur_mwh": [
+      14.52,
+      68.39
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      15.53,
+      27.8
+     ],
+     "B_eur_mwh": [
+      14.18,
+      18.06
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 54907
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -7.44,
+      -0.43
+     ],
+     "B_eur_mwh": [
+      6.11,
+      8.25
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 545585
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      13.45,
+      67.32
+     ],
+     "B_eur_mwh": [
+      14.52,
+      68.39
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.42,
+      47.97
+     ],
+     "B_eur_mwh": [
+      10.49,
+      49.04
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.11,
+      22.22
+     ],
+     "B_eur_mwh": [
+      13.51,
+      16.54
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45751
+    }
+   },
+   "M0-V1-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      5.17,
+      5.17
+     ],
+     "B_eur_mwh": [
+      9.94,
+      9.94
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      15.53,
+      27.8
+     ],
+     "B_eur_mwh": [
+      14.18,
+      18.06
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 54907
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -7.44,
+      -0.43
+     ],
+     "B_eur_mwh": [
+      6.11,
+      8.25
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 545585
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.11,
+      22.22
+     ],
+     "B_eur_mwh": [
+      13.51,
+      16.54
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45751
+    }
+   },
+   "M0-V1-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      5.17,
+      5.17
+     ],
+     "B_eur_mwh": [
+      9.94,
+      9.94
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      15.53,
+      27.8
+     ],
+     "B_eur_mwh": [
+      14.18,
+      18.06
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 54907
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -7.44,
+      -0.43
+     ],
+     "B_eur_mwh": [
+      6.11,
+      8.25
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 545585
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      9.99,
+      9.99
+     ],
+     "B_eur_mwh": [
+      13.06,
+      13.06
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      13.11,
+      22.22
+     ],
+     "B_eur_mwh": [
+      13.51,
+      16.54
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45751
+    }
+   },
+   "M0-V0-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      19.97,
+      19.97
+     ],
+     "B_eur_mwh": [
+      24.76,
+      24.76
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.43,
+      20.61
+     ],
+     "B_eur_mwh": [
+      13.72,
+      22.9
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.13,
+      68.0
+     ],
+     "B_eur_mwh": [
+      16.42,
+      70.29
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      34.76,
+      54.98
+     ],
+     "B_eur_mwh": [
+      33.58,
+      41.01
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 159788
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.13,
+      68.0
+     ],
+     "B_eur_mwh": [
+      16.42,
+      70.29
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.1,
+      48.65
+     ],
+     "B_eur_mwh": [
+      12.39,
+      50.94
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      37.7,
+      47.82
+     ],
+     "B_eur_mwh": [
+      35.32,
+      39.58
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 118229
+    }
+   },
+   "M0-V0-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      19.97,
+      19.97
+     ],
+     "B_eur_mwh": [
+      24.76,
+      24.76
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      34.76,
+      54.98
+     ],
+     "B_eur_mwh": [
+      33.58,
+      41.01
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 159788
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      37.7,
+      47.82
+     ],
+     "B_eur_mwh": [
+      35.32,
+      39.58
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 118229
+    }
+   },
+   "M0-V0-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      19.97,
+      19.97
+     ],
+     "B_eur_mwh": [
+      24.76,
+      24.76
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      34.76,
+      54.98
+     ],
+     "B_eur_mwh": [
+      33.58,
+      41.01
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 159788
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      36.36,
+      36.36
+     ],
+     "B_eur_mwh": [
+      37.05,
+      37.05
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      37.7,
+      47.82
+     ],
+     "B_eur_mwh": [
+      35.32,
+      39.58
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 118229
+    }
+   }
+  },
+  "2025": {
+   "M1-V1-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      8.52,
+      8.52
+     ],
+     "B_eur_mwh": [
+      9.78,
+      9.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.72,
+      20.9
+     ],
+     "B_eur_mwh": [
+      11.8,
+      20.98
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.42,
+      68.29
+     ],
+     "B_eur_mwh": [
+      14.5,
+      68.37
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      18.18,
+      31.44
+     ],
+     "B_eur_mwh": [
+      13.33,
+      17.42
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45609
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -2.76,
+      4.25
+     ],
+     "B_eur_mwh": [
+      5.54,
+      7.68
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 549394
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.42,
+      68.29
+     ],
+     "B_eur_mwh": [
+      14.5,
+      68.37
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.39,
+      48.94
+     ],
+     "B_eur_mwh": [
+      10.47,
+      49.02
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      15.88,
+      24.61
+     ],
+     "B_eur_mwh": [
+      12.67,
+      15.41
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26013
+    }
+   },
+   "M1-V1-Rajallaan-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      3.43,
+      3.43
+     ],
+     "B_eur_mwh": [
+      4.07,
+      4.07
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.5,
+      20.68
+     ],
+     "B_eur_mwh": [
+      11.51,
+      20.69
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.2,
+      68.07
+     ],
+     "B_eur_mwh": [
+      14.21,
+      68.08
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      13.38,
+      26.04
+     ],
+     "B_eur_mwh": [
+      7.25,
+      11.1
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 18383
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      1.08,
+      8.09
+     ],
+     "B_eur_mwh": [
+      2.86,
+      5.0
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 255105
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.2,
+      68.07
+     ],
+     "B_eur_mwh": [
+      14.21,
+      68.08
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.16,
+      48.71
+     ],
+     "B_eur_mwh": [
+      10.17,
+      48.72
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      9.7,
+      18.22
+     ],
+     "B_eur_mwh": [
+      6.1,
+      8.74
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 11333
+    }
+   },
+   "M1-V1-Rajallaan-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      1.27,
+      1.27
+     ],
+     "B_eur_mwh": [
+      1.53,
+      1.53
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.48,
+      20.66
+     ],
+     "B_eur_mwh": [
+      11.48,
+      20.66
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "B_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      11.8,
+      24.08
+     ],
+     "B_eur_mwh": [
+      4.77,
+      8.52
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 3857
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      3.66,
+      10.67
+     ],
+     "B_eur_mwh": [
+      2.02,
+      4.16
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 105621
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "B_eur_mwh": [
+      14.18,
+      68.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.14,
+      48.69
+     ],
+     "B_eur_mwh": [
+      10.14,
+      48.69
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      7.2,
+      15.58
+     ],
+     "B_eur_mwh": [
+      3.36,
+      5.92
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 2138
+    }
+   },
+   "M1-V1-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      8.52,
+      8.52
+     ],
+     "B_eur_mwh": [
+      9.78,
+      9.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      18.18,
+      31.44
+     ],
+     "B_eur_mwh": [
+      13.33,
+      17.42
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45609
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -2.76,
+      4.25
+     ],
+     "B_eur_mwh": [
+      5.54,
+      7.68
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 549394
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      15.88,
+      24.61
+     ],
+     "B_eur_mwh": [
+      12.67,
+      15.41
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26013
+    }
+   },
+   "M1-V1-Rmyohassa-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      3.43,
+      3.43
+     ],
+     "B_eur_mwh": [
+      4.07,
+      4.07
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      13.38,
+      26.04
+     ],
+     "B_eur_mwh": [
+      7.25,
+      11.1
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 18383
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      1.08,
+      8.09
+     ],
+     "B_eur_mwh": [
+      2.86,
+      5.0
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 255105
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      9.7,
+      18.22
+     ],
+     "B_eur_mwh": [
+      6.1,
+      8.74
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 11333
+    }
+   },
+   "M1-V1-Rmyohassa-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      1.27,
+      1.27
+     ],
+     "B_eur_mwh": [
+      1.53,
+      1.53
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      11.8,
+      24.08
+     ],
+     "B_eur_mwh": [
+      4.77,
+      8.52
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 3857
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      3.66,
+      10.67
+     ],
+     "B_eur_mwh": [
+      2.02,
+      4.16
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 105621
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      7.2,
+      15.58
+     ],
+     "B_eur_mwh": [
+      3.36,
+      5.92
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 2138
+    }
+   },
+   "M1-V1-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      8.52,
+      8.52
+     ],
+     "B_eur_mwh": [
+      9.78,
+      9.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      18.18,
+      31.44
+     ],
+     "B_eur_mwh": [
+      13.33,
+      17.42
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45609
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -2.76,
+      4.25
+     ],
+     "B_eur_mwh": [
+      5.54,
+      7.68
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 549394
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      15.88,
+      24.61
+     ],
+     "B_eur_mwh": [
+      12.67,
+      15.41
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26013
+    }
+   },
+   "M1-V1-Rei-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      3.43,
+      3.43
+     ],
+     "B_eur_mwh": [
+      4.07,
+      4.07
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      13.38,
+      26.04
+     ],
+     "B_eur_mwh": [
+      7.25,
+      11.1
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 18383
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      1.08,
+      8.09
+     ],
+     "B_eur_mwh": [
+      2.86,
+      5.0
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 255105
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      4.05,
+      4.05
+     ],
+     "B_eur_mwh": [
+      4.51,
+      4.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      9.7,
+      18.22
+     ],
+     "B_eur_mwh": [
+      6.1,
+      8.74
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 11333
+    }
+   },
+   "M1-V1-Rei-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      1.27,
+      1.27
+     ],
+     "B_eur_mwh": [
+      1.53,
+      1.53
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      11.8,
+      24.08
+     ],
+     "B_eur_mwh": [
+      4.77,
+      8.52
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 3857
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      3.66,
+      10.67
+     ],
+     "B_eur_mwh": [
+      2.02,
+      4.16
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 105621
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      1.36,
+      1.36
+     ],
+     "B_eur_mwh": [
+      1.58,
+      1.58
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      7.2,
+      15.58
+     ],
+     "B_eur_mwh": [
+      3.36,
+      5.92
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 2138
+    }
+   },
+   "M1-V0-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      25.87,
+      25.87
+     ],
+     "B_eur_mwh": [
+      25.29,
+      25.29
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      13.3,
+      22.48
+     ],
+     "B_eur_mwh": [
+      13.48,
+      22.66
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      16.0,
+      69.87
+     ],
+     "B_eur_mwh": [
+      16.18,
+      70.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      38.38,
+      56.79
+     ],
+     "B_eur_mwh": [
+      32.36,
+      38.78
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 147905
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      16.0,
+      69.87
+     ],
+     "B_eur_mwh": [
+      16.18,
+      70.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      11.97,
+      50.51
+     ],
+     "B_eur_mwh": [
+      12.15,
+      50.7
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      39.97,
+      50.01
+     ],
+     "B_eur_mwh": [
+      33.51,
+      37.21
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 105223
+    }
+   },
+   "M1-V0-Rajallaan-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      16.64,
+      16.64
+     ],
+     "B_eur_mwh": [
+      17.78,
+      17.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.94,
+      21.12
+     ],
+     "B_eur_mwh": [
+      12.09,
+      21.27
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.64,
+      68.51
+     ],
+     "B_eur_mwh": [
+      14.79,
+      68.66
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      28.32,
+      40.15
+     ],
+     "B_eur_mwh": [
+      22.41,
+      26.14
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 71849
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.64,
+      68.51
+     ],
+     "B_eur_mwh": [
+      14.79,
+      68.66
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.61,
+      49.16
+     ],
+     "B_eur_mwh": [
+      10.75,
+      49.3
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      25.45,
+      34.42
+     ],
+     "B_eur_mwh": [
+      21.65,
+      24.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 42222
+    }
+   },
+   "M1-V0-Rajallaan-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      9.98,
+      9.98
+     ],
+     "B_eur_mwh": [
+      11.23,
+      11.23
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.56,
+      20.74
+     ],
+     "B_eur_mwh": [
+      11.59,
+      20.77
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.26,
+      68.13
+     ],
+     "B_eur_mwh": [
+      14.29,
+      68.16
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      19.18,
+      32.4
+     ],
+     "B_eur_mwh": [
+      14.37,
+      18.37
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 43242
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.26,
+      68.13
+     ],
+     "B_eur_mwh": [
+      14.29,
+      68.16
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.23,
+      48.78
+     ],
+     "B_eur_mwh": [
+      10.26,
+      48.81
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      16.8,
+      25.5
+     ],
+     "B_eur_mwh": [
+      13.6,
+      16.29
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 25061
+    }
+   },
+   "M1-V0-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      25.87,
+      25.87
+     ],
+     "B_eur_mwh": [
+      25.29,
+      25.29
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      38.38,
+      56.79
+     ],
+     "B_eur_mwh": [
+      32.36,
+      38.78
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 147905
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      39.97,
+      50.01
+     ],
+     "B_eur_mwh": [
+      33.51,
+      37.21
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 105223
+    }
+   },
+   "M1-V0-Rmyohassa-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      16.64,
+      16.64
+     ],
+     "B_eur_mwh": [
+      17.78,
+      17.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      28.32,
+      40.15
+     ],
+     "B_eur_mwh": [
+      22.41,
+      26.14
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 71849
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      25.45,
+      34.42
+     ],
+     "B_eur_mwh": [
+      21.65,
+      24.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 42222
+    }
+   },
+   "M1-V0-Rmyohassa-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      9.98,
+      9.98
+     ],
+     "B_eur_mwh": [
+      11.23,
+      11.23
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      19.18,
+      32.4
+     ],
+     "B_eur_mwh": [
+      14.37,
+      18.37
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 43242
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      16.8,
+      25.5
+     ],
+     "B_eur_mwh": [
+      13.6,
+      16.29
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 25061
+    }
+   },
+   "M1-V0-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      25.87,
+      25.87
+     ],
+     "B_eur_mwh": [
+      25.29,
+      25.29
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      38.38,
+      56.79
+     ],
+     "B_eur_mwh": [
+      32.36,
+      38.78
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 147905
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      39.97,
+      50.01
+     ],
+     "B_eur_mwh": [
+      33.51,
+      37.21
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 105223
+    }
+   },
+   "M1-V0-Rei-hlow": {
+    "P1": {
+     "A_eur_mwh": [
+      16.64,
+      16.64
+     ],
+     "B_eur_mwh": [
+      17.78,
+      17.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      28.32,
+      40.15
+     ],
+     "B_eur_mwh": [
+      22.41,
+      26.14
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 71849
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      20.57,
+      20.57
+     ],
+     "B_eur_mwh": [
+      20.59,
+      20.59
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      25.45,
+      34.42
+     ],
+     "B_eur_mwh": [
+      21.65,
+      24.51
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 42222
+    }
+   },
+   "M1-V0-Rei-hhigh": {
+    "P1": {
+     "A_eur_mwh": [
+      9.98,
+      9.98
+     ],
+     "B_eur_mwh": [
+      11.23,
+      11.23
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      19.18,
+      32.4
+     ],
+     "B_eur_mwh": [
+      14.37,
+      18.37
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 43242
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      11.44,
+      11.44
+     ],
+     "B_eur_mwh": [
+      12.15,
+      12.15
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      16.8,
+      25.5
+     ],
+     "B_eur_mwh": [
+      13.6,
+      16.29
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 25061
+    }
+   },
+   "M0-V1-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      8.52,
+      8.52
+     ],
+     "B_eur_mwh": [
+      9.78,
+      9.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      11.72,
+      20.9
+     ],
+     "B_eur_mwh": [
+      11.8,
+      20.98
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      14.42,
+      68.29
+     ],
+     "B_eur_mwh": [
+      14.5,
+      68.37
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      18.18,
+      31.44
+     ],
+     "B_eur_mwh": [
+      13.33,
+      17.42
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45609
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -2.76,
+      4.25
+     ],
+     "B_eur_mwh": [
+      5.54,
+      7.68
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 549394
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      14.42,
+      68.29
+     ],
+     "B_eur_mwh": [
+      14.5,
+      68.37
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.39,
+      48.94
+     ],
+     "B_eur_mwh": [
+      10.47,
+      49.02
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      15.88,
+      24.61
+     ],
+     "B_eur_mwh": [
+      12.67,
+      15.41
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26013
+    }
+   },
+   "M0-V1-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      8.52,
+      8.52
+     ],
+     "B_eur_mwh": [
+      9.78,
+      9.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      18.18,
+      31.44
+     ],
+     "B_eur_mwh": [
+      13.33,
+      17.42
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45609
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -2.76,
+      4.25
+     ],
+     "B_eur_mwh": [
+      5.54,
+      7.68
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 549394
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      15.88,
+      24.61
+     ],
+     "B_eur_mwh": [
+      12.67,
+      15.41
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26013
+    }
+   },
+   "M0-V1-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      8.52,
+      8.52
+     ],
+     "B_eur_mwh": [
+      9.78,
+      9.78
+     ],
+     "missing": [
+      "HP2:n modernisointi",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      18.18,
+      31.44
+     ],
+     "B_eur_mwh": [
+      13.33,
+      17.42
+     ],
+     "missing": [
+      "nesteytyslaitos",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 45609
+    },
+    "P4b": {
+     "A_eur_mwh": [
+      -2.76,
+      4.25
+     ],
+     "B_eur_mwh": [
+      5.54,
+      7.68
+     ],
+     "missing": [
+      "metanolin hinta",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 549394
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      10.61,
+      10.61
+     ],
+     "B_eur_mwh": [
+      11.33,
+      11.33
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      15.88,
+      24.61
+     ],
+     "B_eur_mwh": [
+      12.67,
+      15.41
+     ],
+     "missing": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ],
+     "engine_fuel_mwh": 26013
+    }
+   },
+   "M0-V0-Rajallaan-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      25.87,
+      25.87
+     ],
+     "B_eur_mwh": [
+      25.29,
+      25.29
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      13.3,
+      22.48
+     ],
+     "B_eur_mwh": [
+      13.48,
+      22.66
+     ],
+     "missing": [
+      "SMR:n käyttö- ja polttoainekulut"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      16.0,
+      69.87
+     ],
+     "B_eur_mwh": [
+      16.18,
+      70.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      38.38,
+      56.79
+     ],
+     "B_eur_mwh": [
+      32.36,
+      38.78
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 147905
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      16.0,
+      69.87
+     ],
+     "B_eur_mwh": [
+      16.18,
+      70.05
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      11.97,
+      50.51
+     ],
+     "B_eur_mwh": [
+      12.15,
+      50.7
+     ],
+     "missing": [
+      "HaaS-hinnasta vain pääoman alaraja"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      39.97,
+      50.01
+     ],
+     "B_eur_mwh": [
+      33.51,
+      37.21
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 105223
+    }
+   },
+   "M0-V0-Rmyohassa-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      25.87,
+      25.87
+     ],
+     "B_eur_mwh": [
+      25.29,
+      25.29
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      38.38,
+      56.79
+     ],
+     "B_eur_mwh": [
+      32.36,
+      38.78
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 147905
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      39.97,
+      50.01
+     ],
+     "B_eur_mwh": [
+      33.51,
+      37.21
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 105223
+    }
+   },
+   "M0-V0-Rei-h0.0": {
+    "P1": {
+     "A_eur_mwh": [
+      25.87,
+      25.87
+     ],
+     "B_eur_mwh": [
+      25.29,
+      25.29
+     ],
+     "missing": [
+      "HP2:n modernisointi"
+     ],
+     "engine_fuel_mwh": 0
+    },
+    "P2": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P3": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P4": {
+     "A_eur_mwh": [
+      38.38,
+      56.79
+     ],
+     "B_eur_mwh": [
+      32.36,
+      38.78
+     ],
+     "missing": [
+      "nesteytyslaitos"
+     ],
+     "engine_fuel_mwh": 147905
+    },
+    "P5a": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P5b": {
+     "A_eur_mwh": [
+      37.29,
+      37.29
+     ],
+     "B_eur_mwh": [
+      34.38,
+      34.38
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 0
+    },
+    "P6": {
+     "A_eur_mwh": [
+      39.97,
+      50.01
+     ],
+     "B_eur_mwh": [
+      33.51,
+      37.21
+     ],
+     "missing": [],
+     "engine_fuel_mwh": 105223
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "A": {
+   "h2_states_with_determined_best": 0,
+   "h2_states_total": 48,
+   "h2_best_counts": {},
+   "h2_dominant": null,
+   "h2_verdict": "ratkaisematon",
+   "h4_order_counts": {
+    "sama": 32,
+    "määrittämätön": 16
+   },
+   "h4_verdict": "ratkaisematon"
+  },
+  "B": {
+   "h2_states_with_determined_best": 0,
+   "h2_states_total": 48,
+   "h2_best_counts": {},
+   "h2_dominant": null,
+   "h2_verdict": "ratkaisematon",
+   "h4_order_counts": {
+    "sama": 32,
+    "määrittämätön": 16
+   },
+   "h4_verdict": "ratkaisematon"
+  }
+ },
+ "limitations": [
+  "lämpöjohtoinen ajo (moottorit eivät aja pelkän sähkön takia),",
+  "VolagHy- ja Mustakorpi-lämpö otetaan ensin hinnatta (?), SMR ensin,",
+  "olemassa olevan CHP:n ja varakattiloiden kiinteät kulut ja pääoma puuttuvat",
+  "kaikista strategioista samalla tavalla (paitsi P1:n modernisointi), PtX:n",
+  "lämmöntalteenotto ei mukana. Kysyntä 2024-säällä (huippusovitus v0.2);",
+  "hintavuosi 2025 käyttää samaa kysyntää."
+ ],
+ "parameter_snapshot": {
+  "schema": "aci/tn025-param/v0.1",
+  "parameters": [
+   {
+    "id": "asset_lifetime_y",
+    "variant": "base",
+    "value": 20,
+    "unit": "vuotta",
+    "class": "H",
+    "source": "s2/capex.py (20 v, 5 %)"
+   },
+   {
+    "id": "benefit_alloc_eta_heat",
+    "variant": "base",
+    "value": 0.9,
+    "unit": "osuus",
+    "class": "H",
+    "source": "K-PAATOS-poikkeama-2.md § 2"
+   },
+   {
+    "id": "benefit_alloc_eta_power",
+    "variant": "base",
+    "value": 0.39,
+    "unit": "osuus",
+    "class": "H",
+    "source": "K-PAATOS-poikkeama-2.md § 2"
+   },
+   {
+    "id": "co2_capture_capex_eur",
+    "variant": "high",
+    "value": 43000000.0,
+    "unit": "EUR",
+    "class": "H",
+    "source": "Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-018: Saipem/Stockholm Exergi 600 M€ / 800 kt skaalattu 10 kt/v, eksponentti 0,6–0,8"
+   },
+   {
+    "id": "co2_capture_capex_eur",
+    "variant": "low",
+    "value": 18000000.0,
+    "unit": "EUR",
+    "class": "H",
+    "source": "Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-018: Saipem/Stockholm Exergi 600 M€ / 800 kt skaalattu 10 kt/v, eksponentti 0,6–0,8"
+   },
+   {
+    "id": "discount_rate",
+    "variant": "base",
+    "value": 0.05,
+    "unit": "1/v",
+    "class": "H",
+    "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5"
+   },
+   {
+    "id": "eboiler_eff",
+    "variant": "base",
+    "value": 0.99,
+    "unit": "osuus",
+    "class": "H",
+    "source": "K-PAATOS-poikkeama-2.md"
+   },
+   {
+    "id": "electric_boiler_mw",
+    "variant": "base",
+    "value": 60,
+    "unit": "MW",
+    "class": "O",
+    "source": "TN-025 v0.3.3 [L38][L39]; tn-025-scenario-lab/S1-syotteet.md"
+   },
+   {
+    "id": "electricity_demand_2024_mwh",
+    "variant": "base",
+    "value": 606700,
+    "unit": "MWh/v",
+    "class": "O",
+    "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md"
+   },
+   {
+    "id": "electricity_tax_class2_eur_mwh",
+    "variant": "base",
+    "value": 0.63,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Vero.fi sähkövero veroluokka II 0,063 snt/kWh 1.1.2023–31.3.2026"
+   },
+   {
+    "id": "electrolysis_capex_eur_per_kw",
+    "variant": "high",
+    "value": 2300,
+    "unit": "EUR/kWe",
+    "class": "A",
+    "source": "ACER 2024 MMR Hydrogen s. 49 (ALK 1900, PEM 2300, IEA 2024); IEA GHR2025 asennettu Kiinan ulkopuolella 2000–2600 USD/kW — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-020"
+   },
+   {
+    "id": "electrolysis_capex_eur_per_kw",
+    "variant": "low",
+    "value": 1900,
+    "unit": "EUR/kWe",
+    "class": "A",
+    "source": "ACER 2024 MMR Hydrogen s. 49 (ALK 1900, PEM 2300, IEA 2024); IEA GHR2025 asennettu Kiinan ulkopuolella 2000–2600 USD/kW — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-020"
+   },
+   {
+    "id": "engine_capex_eur_per_kwe",
+    "variant": "high",
+    "value": 2500,
+    "unit": "EUR/kWe",
+    "class": "A",
+    "source": "ACER AEGIS 1281 (FI CHP gas engine new entry 895 EUR/kW); Wärtsilä 2024 1000; Kiel 1400; TN-022 1500–2500 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-014"
+   },
+   {
+    "id": "engine_capex_eur_per_kwe",
+    "variant": "low",
+    "value": 895,
+    "unit": "EUR/kWe",
+    "class": "A",
+    "source": "ACER AEGIS 1281 (FI CHP gas engine new entry 895 EUR/kW); Wärtsilä 2024 1000; Kiel 1400; TN-022 1500–2500 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-014"
+   },
+   {
+    "id": "engine_count",
+    "variant": "base",
+    "value": 3,
+    "unit": "kpl",
+    "class": "H",
+    "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)"
+   },
+   {
+    "id": "engine_el_eff",
+    "variant": "base",
+    "value": 0.502,
+    "unit": "osuus",
+    "class": "A",
+    "source": "Wärtsilä 50SG -esite (s2/engine_fleet.py)"
+   },
+   {
+    "id": "engine_fom_eur_per_kw_y",
+    "variant": "base",
+    "value": 28,
+    "unit": "EUR/kW/v",
+    "class": "A",
+    "source": "ACER AEGIS 1281 FI CHP gas engine new entry (Mission-010-tutkimusindeksi.md M010-014)"
+   },
+   {
+    "id": "engine_heat_eff",
+    "variant": "base",
+    "value": 0.51,
+    "unit": "osuus",
+    "class": "H",
+    "source": "s2/engine_fleet.py (lämpö 0,35 + pakokaasu 0,16)"
+   },
+   {
+    "id": "engine_unit_mwe",
+    "variant": "base",
+    "value": 18.434,
+    "unit": "MW",
+    "class": "A",
+    "source": "Wärtsilä 50SG -esite (s2/engine_fleet.py)"
+   },
+   {
+    "id": "engine_vom_eur_per_mwh_el",
+    "variant": "base",
+    "value": 4.6,
+    "unit": "EUR/MWh sähköä",
+    "class": "A",
+    "source": "ACER AEGIS 1281 (Mission-010-tutkimusindeksi.md M010-014)"
+   },
+   {
+    "id": "eua_eur_t_2024",
+    "variant": "base",
+    "value": 64.8,
+    "unit": "EUR/t CO2",
+    "class": "O",
+    "source": "EEA/ETC-CM ETS Report 2025 (vuosikeskiarvo 64,8)"
+   },
+   {
+    "id": "eua_eur_t_2025",
+    "variant": "base",
+    "value": 74.0,
+    "unit": "EUR/t CO2",
+    "class": "O",
+    "source": "ESMA Carbon markets report 2026 (vuosikeskiarvo 74)"
+   },
+   {
+    "id": "gas_chp_tax_eur_mwh",
+    "variant": "base",
+    "value": 15.724,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Vero.fi verotaulukko 3, maakaasu 1.1.2023–31.3.2026"
+   },
+   {
+    "id": "grid_energy_fee_eur_mwh",
+    "variant": "high",
+    "value": 11.98,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"
+   },
+   {
+    "id": "grid_energy_fee_eur_mwh",
+    "variant": "low",
+    "value": 6.0,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"
+   },
+   {
+    "id": "haapaniemi_peak_heat_mw",
+    "variant": "base",
+    "value": 300,
+    "unit": "MWth",
+    "class": "O",
+    "source": "S0-balances.md (Kuopion Energian sivusto)"
+   },
+   {
+    "id": "heat_demand_2024_mwh",
+    "variant": "base",
+    "value": 1015600,
+    "unit": "MWh/v",
+    "class": "O",
+    "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md"
+   },
+   {
+    "id": "hp2_rated_electric_mw",
+    "variant": "base",
+    "value": 70,
+    "unit": "MW",
+    "class": "O",
+    "source": "https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf"
+   },
+   {
+    "id": "hp2_rated_fuel_mw",
+    "variant": "base",
+    "value": 280,
+    "unit": "MW",
+    "class": "O",
+    "source": "Haapaniemi 2 tietokortti 10/2016 (malli/chp_envelope.py)"
+   },
+   {
+    "id": "hp2_rated_heat_mwth",
+    "variant": "base",
+    "value": 200,
+    "unit": "MWth",
+    "class": "O",
+    "source": "https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf"
+   },
+   {
+    "id": "hp3_continues",
+    "variant": "base",
+    "value": 1,
+    "unit": "totuusarvo",
+    "class": "H",
+    "source": "s2/asset-transition.md"
+   },
+   {
+    "id": "hp3_rated_electric_mw",
+    "variant": "base",
+    "value": 50,
+    "unit": "MW",
+    "class": "O",
+    "source": "https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf"
+   },
+   {
+    "id": "hp3_rated_fuel_mw",
+    "variant": "base",
+    "value": 159,
+    "unit": "MW",
+    "class": "O",
+    "source": "Haapaniemi 3 tietokortti 2016 ja lupa 2019 (malli/chp_envelope.py)"
+   },
+   {
+    "id": "hp3_rated_heat_mwth",
+    "variant": "base",
+    "value": 100,
+    "unit": "MWth",
+    "class": "O",
+    "source": "https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf"
+   },
+   {
+    "id": "ldr50_unit_mwh_per_y",
+    "variant": "base",
+    "value": 400000,
+    "unit": "MWh/v",
+    "class": "A",
+    "source": "S1-syotteet.md (TN-025 [A])"
+   },
+   {
+    "id": "ldr50_unit_mwth",
+    "variant": "base",
+    "value": 50,
+    "unit": "MWth",
+    "class": "S",
+    "source": "TN-025 v0.3.3 § 03"
+   },
+   {
+    "id": "lfo_eur_mwh_2024",
+    "variant": "base",
+    "value": 110.05,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12ge, kevyt polttoöljy eur/MWh kuluttajahinta, 2024 kuukausien keskiarvo ilman alv:tä (24 % 1–8/2024, 25,5 % 9/2024–)"
+   },
+   {
+    "id": "lfo_eur_mwh_2025",
+    "variant": "base",
+    "value": 98.94,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12ge, kevyt polttoöljy eur/MWh kuluttajahinta, 2025 kuukausien keskiarvo ilman alv:tä (24 % 1–8/2024, 25,5 % 9/2024–)"
+   },
+   {
+    "id": "lng_delivery_premium_eur_mwh",
+    "variant": "high",
+    "value": 20,
+    "unit": "EUR/MWh",
+    "class": "H",
+    "source": "K-PAATOS-poikkeama-2.md (pyyhkäisy 0/10/20)"
+   },
+   {
+    "id": "lng_delivery_premium_eur_mwh",
+    "variant": "low",
+    "value": 0,
+    "unit": "EUR/MWh",
+    "class": "H",
+    "source": "K-PAATOS-poikkeama-2.md (pyyhkäisy 0/10/20)"
+   },
+   {
+    "id": "lng_tank_capex_eur_per_m3",
+    "variant": "high",
+    "value": 8000,
+    "unit": "EUR/m3",
+    "class": "H",
+    "source": "s2/engine_storage_capex.py (analyytikon herkkyys; Hamina 2018 100 M€/30000 m3 ei pelkkä säiliö)"
+   },
+   {
+    "id": "lng_tank_capex_eur_per_m3",
+    "variant": "low",
+    "value": 2000,
+    "unit": "EUR/m3",
+    "class": "H",
+    "source": "s2/engine_storage_capex.py (analyytikon herkkyys; Hamina 2018 100 M€/30000 m3 ei pelkkä säiliö)"
+   },
+   {
+    "id": "methanation_capex_eur_per_kw_ch4",
+    "variant": "high",
+    "value": 1500,
+    "unit": "EUR/kW CH4",
+    "class": "A",
+    "source": "IEA Bioenergy Task 44 2025 s. 74 (katalyyttinen 1 MW 1000–1500); STORE&GO 940 (Gantenbein ym. 2021); TN-022 400–750 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-019"
+   },
+   {
+    "id": "methanation_capex_eur_per_kw_ch4",
+    "variant": "low",
+    "value": 400,
+    "unit": "EUR/kW CH4",
+    "class": "A",
+    "source": "IEA Bioenergy Task 44 2025 s. 74 (katalyyttinen 1 MW 1000–1500); STORE&GO 940 (Gantenbein ym. 2021); TN-022 400–750 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-019"
+   },
+   {
+    "id": "methanol_tank_capex_eur_per_gwh",
+    "variant": "base",
+    "value": 20000,
+    "unit": "EUR/GWh",
+    "class": "H",
+    "source": "Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-013: SLCOE 2026 (sciencedirect S0360544226009837) metanolivarasto 0,02 M€/GWh"
+   },
+   {
+    "id": "mustakorpi_heat_months",
+    "variant": "base",
+    "value": "10,11,12,1,2,3,4",
+    "unit": "kuukaudet",
+    "class": "H",
+    "source": "K-PAATOS-ennakkokirjaus-v0.1.md (lämmityskausi)"
+   },
+   {
+    "id": "mustakorpi_heat_recovery_share",
+    "variant": "high",
+    "value": 0.2,
+    "unit": "osuus lämmityskaudella",
+    "class": "S",
+    "source": "Polarnode Kuopio YVA-ohjelma 14.10.2026 s. 34 (tn-025-scenario-lab/S1-Mustakorven-hukkalampo.md)"
+   },
+   {
+    "id": "mustakorpi_heat_recovery_share",
+    "variant": "low",
+    "value": 0.1,
+    "unit": "osuus lämmityskaudella",
+    "class": "S",
+    "source": "Polarnode Kuopio YVA-ohjelma 14.10.2026 s. 34 (tn-025-scenario-lab/S1-Mustakorven-hukkalampo.md)"
+   },
+   {
+    "id": "mustakorpi_load_mw",
+    "variant": "base",
+    "value": 500,
+    "unit": "MW",
+    "class": "S",
+    "source": "TN-025 v0.3.3 [L44] lautakunta 26.11.2026 § 72"
+   },
+   {
+    "id": "natural_gas_eur_mwh_2024",
+    "variant": "base",
+    "value": 57.44,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12gw, siirtoverkkoasiakas 277 778–1 111 111 MWh/v, 2024 kuukausien keskiarvo"
+   },
+   {
+    "id": "natural_gas_eur_mwh_2025",
+    "variant": "base",
+    "value": 52.9,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12gw, siirtoverkkoasiakas 277 778–1 111 111 MWh/v, 2025 kuukausien keskiarvo"
+   },
+   {
+    "id": "ptx_chain_eff_ch4_per_el",
+    "variant": "base",
+    "value": 0.505,
+    "unit": "MWh CH4/MWh sähköä",
+    "class": "A",
+    "source": "johdettu: elektrolyysi 55 kWh/kg H2 (LHV 33,33) × metanointi 0,833 stoikiometrinen"
+   },
+   {
+    "id": "reserve_boiler_eff",
+    "variant": "base",
+    "value": 0.9,
+    "unit": "osuus",
+    "class": "H",
+    "source": "K-PAATOS-poikkeama-2.md"
+   },
+   {
+    "id": "reserve_boilers_mwth",
+    "variant": "base",
+    "value": 362.1,
+    "unit": "MWth",
+    "class": "O",
+    "source": "S0-balances.md: Kuopion Energian kattilaluettelon nimellistehojen summa"
+   },
+   {
+    "id": "satama_electrolysis_mw",
+    "variant": "base",
+    "value": 20,
+    "unit": "MWe",
+    "class": "H",
+    "source": "s2/RESEARCH-SYNTHESIS.md (ALK 20 MW, tutkimuskoko)"
+   },
+   {
+    "id": "satama_methanation_kg_ch4_h",
+    "variant": "base",
+    "value": 1000,
+    "unit": "kg CH4/h",
+    "class": "H",
+    "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)"
+   },
+   {
+    "id": "satama_storage_mwh",
+    "variant": "base",
+    "value": 15000,
+    "unit": "MWh polttoainetta",
+    "class": "H",
+    "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)"
+   },
+   {
+    "id": "smr_foak_capex_eur",
+    "variant": "high",
+    "value": 360000000.0,
+    "unit": "EUR/ensimmäinen laitos",
+    "class": "A",
+    "source": "3North Partners Company Description 18.9.2026 s. 35 (toissijainen: TN-025 v0.3.3 [L8])"
+   },
+   {
+    "id": "smr_foak_capex_eur",
+    "variant": "low",
+    "value": 200000000.0,
+    "unit": "EUR/ensimmäinen laitos",
+    "class": "A",
+    "source": "3North Partners Company Description 18.9.2026 s. 35 (toissijainen: TN-025 v0.3.3 [L8])"
+   },
+   {
+    "id": "smr_late_year",
+    "variant": "base",
+    "value": 2038,
+    "unit": "vuosi",
+    "class": "H",
+    "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 3"
+   },
+   {
+    "id": "smr_lifetime_y",
+    "variant": "base",
+    "value": 40,
+    "unit": "vuotta",
+    "class": "H",
+    "source": "TN-025 HaaS-alarajan laskelma (keskustelu 7.12.2026)"
+   },
+   {
+    "id": "smr_max_mwth",
+    "variant": "base",
+    "value": 150,
+    "unit": "MWth",
+    "class": "S",
+    "source": "TN-025 v0.3.3 [L43] TEM 17.7.2026"
+   },
+   {
+    "id": "smr_series_capex_eur",
+    "variant": "low",
+    "value": 75000000.0,
+    "unit": "EUR/reaktori",
+    "class": "A",
+    "source": "3North Partners Company Description 18.9.2026 s. 98 (toissijainen)"
+   },
+   {
+    "id": "smr_target_year",
+    "variant": "base",
+    "value": 2034,
+    "unit": "vuosi",
+    "class": "S",
+    "source": "TN-025 v0.3.3 § 03"
+   },
+   {
+    "id": "structural_year",
+    "variant": "base",
+    "value": 2036,
+    "unit": "vuosi",
+    "class": "H",
+    "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 3"
+   },
+   {
+    "id": "volaghy_heat_mwh",
+    "variant": "base",
+    "value": 640000,
+    "unit": "MWh/v",
+    "class": "S",
+    "source": "TN-025 v0.3.3 [L23]"
+   },
+   {
+    "id": "woodchip_eur_mwh_2024",
+    "variant": "base",
+    "value": 36.2,
+    "unit": "EUR/MWh polttoainetta",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2024Q1–Q4 keskiarvo (aci-pxweb-proxy)"
+   },
+   {
+    "id": "woodchip_eur_mwh_2025",
+    "variant": "base",
+    "value": 39.05,
+    "unit": "EUR/MWh polttoainetta",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2025Q1–Q4 keskiarvo (aci-pxweb-proxy)"
+   }
+  ],
+  "sha256": "ba3f4a0b18e081557f19060e75438dc07611b52c700ab76831edc25cca298e2d"
+ }
+}
