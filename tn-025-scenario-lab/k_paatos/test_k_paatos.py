@@ -35,5 +35,52 @@ class Dispatch(unittest.TestCase):
         self.assertEqual(k.dispatch(u, 40, 7, {1}, 0)[1], 40)
 
 
+import v04  # noqa: E402
+from datetime import datetime, timezone  # noqa: E402
+
+
+class V04Units(unittest.TestCase):
+    def setUp(self):
+        self.reg = k.Registry()
+        self.st = dict(mustakorpi=False, volaghy=False, smr="ajallaan", recovery=0.0)
+
+    def test_variants_and_components(self):
+        u = k.units(self.reg, "P7s-50", self.st)
+        self.assertEqual(sum(1 for x in u.values() if x["kind"] == "smr"), 1)
+        self.assertIn("Hakekattila", u)
+        self.assertIn("PtX", u)
+        self.assertEqual(sum(1 for x in k.units(self.reg, "P3-150", self.st).values() if x["kind"] == "smr"), 3)
+        p0 = k.units(self.reg, "P0", self.st)
+        self.assertEqual(set(p0), {"HP3", "Sähkökattila", "Varakattilat"})
+        oil = k.units(self.reg, "P6o", self.st)["M1"]
+        self.assertEqual(oil["fuel"], "oil")
+        self.assertAlmostEqual(oil["el_eff"], self.reg.get("df_oil_el_eff"))
+
+    def test_v03_names_unchanged(self):
+        self.assertIn("HP2", k.units(self.reg, "P1", self.st))
+        self.assertEqual(sum(1 for x in k.units(self.reg, "P2", self.st).values() if x["kind"] == "smr"), 3)
+
+    def test_lowgrade_fraction(self):
+        self.assertAlmostEqual(v04.lowgrade_fraction(self.reg, 1), 0.1)
+        self.assertAlmostEqual(v04.lowgrade_fraction(self.reg, 7), 1 / 3)
+
+    def test_smr_capex(self):
+        r = self.reg
+        self.assertEqual(v04.smr_capex(r, "P2-50", "low"), r.get("smr_series_capex_eur", "low"))
+        self.assertEqual(v04.smr_capex(r, "P2-150", "high"), r.get("smr_foak_capex_eur", "high") + r.get("smr_series_capex_eur", "high"))
+
+    def test_power_led_engines_dump_heat(self):
+        # kysyntä katettu SMR:llä, korkea hinta -> moottorit ajavat sähköä, lämpö hukataan
+        u = {"SMR1": dict(th=50, el=0, kind="smr"),
+             "M1": dict(th=10, el=10, kind="engine", fuel_per_th=2.0, fuel="gas", el_eff=0.5)}
+        t = datetime(2024, 7, 1, tzinfo=timezone.utc)
+        r = v04.simulate(self.reg, "P6", u, [(t, 40.0, 0.0)], {t: 1000.0}, 2025, "low", 39.0)
+        self.assertAlmostEqual(r["dumped_engine_heat_mwh"], 10.0)
+        self.assertGreater(r["engine_power_only_mwh_el"], 0)
+        self.assertAlmostEqual(r["unabsorbed_by_source"]["SMR"], 10.0)
+        r2 = v04.simulate(self.reg, "P6", u, [(t, 40.0, 0.0)], {t: 10.0}, 2025, "low", 39.0)
+        self.assertEqual(r2["dumped_engine_heat_mwh"], 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()
