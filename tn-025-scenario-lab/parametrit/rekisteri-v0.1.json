@@ -977,6 +977,149 @@
    "id": "engine_fleet_units_ktalvi",
    "unit": "kpl",
    "class": "H"
+  },
+  {
+   "id": "ke_heat_purchase_winter_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O",
+   "value": 31.03,
+   "low": null,
+   "high": null,
+   "source": "https://www.kuopionenergia.fi/wp-content/uploads/2024/12/ke_2_suuntainen_lampokauppa_hinnasto_2025.pdf",
+   "price_year": 2025,
+   "note": "joulu-helmikuu, alv 0, voimassa alle 1 MW toimitusteholla; VolagHy-perustapauksena käyttö on H (poikkeama 3)"
+  },
+  {
+   "id": "ke_heat_purchase_shoulder_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O",
+   "value": 26.22,
+   "low": null,
+   "high": null,
+   "source": "https://www.kuopionenergia.fi/wp-content/uploads/2024/12/ke_2_suuntainen_lampokauppa_hinnasto_2025.pdf",
+   "price_year": 2025,
+   "note": "maalis-toukokuu ja syys-marraskuu, alv 0, alle 1 MW"
+  },
+  {
+   "id": "ke_heat_purchase_summer_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O",
+   "value": 14.98,
+   "low": null,
+   "high": null,
+   "source": "https://www.kuopionenergia.fi/wp-content/uploads/2024/12/ke_2_suuntainen_lampokauppa_hinnasto_2025.pdf",
+   "price_year": 2025,
+   "note": "kesä-elokuu, alv 0, alle 1 MW"
+  },
+  {
+   "id": "steady_heat_cost_claim_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "A",
+   "value": 40,
+   "low": null,
+   "high": null,
+   "source": "Tommi Nyman (Steady Energy), haastattelu atw Vol. 70 (2025): https://kernd.de/wp-content/uploads/2025/07/Interview_Tommi_Nyman_atw_2025-2.pdf",
+   "price_year": 2025,
+   "note": "toimittajan oma konservatiivinen arvio: alle 40 EUR/MWh, pääoma ja käyttö mukana. Arvo on väitetty yläraja, ei toteuma"
+  },
+  {
+   "id": "steady_kuopio_plant_capex_eur",
+   "unit": "EUR",
+   "class": "A",
+   "value": 200000000.0,
+   "low": null,
+   "high": null,
+   "source": "Yle 2026, https://yle.fi/a/74-20237162 (Steady Energy: 2 reaktoria, 100 MW)",
+   "price_year": 2026,
+   "note": "toimittajan arvio; sama luku Kuopion Energian Lindholmilla (https://yle.fi/a/74-20149152); sisältyy smr_foak_capex_eur-väliin"
+  },
+  {
+   "id": "smr_om_eur_mwh",
+   "unit": "EUR/MWh lämpöä",
+   "class": "H",
+   "value": 25,
+   "low": 19,
+   "high": 50,
+   "source": "johdettu: steady_heat_cost_claim_eur_mwh − steady_kuopio_plant_capex_eur annuiteettina (discount_rate 0,03–0,08, 40 v, 800 GWh/v) = 19–29; yläraja yhden myyjän sopimushinta",
+   "price_year": 2025,
+   "note": "käyttö, kunnossapito, polttoaine ja jätehuolto yhteensä. Fortumilla yksinoikeus Steadyn reaktorien käyttö- ja kunnossapitopalveluihin: hinta ei ole kilpailtu, siksi yläraja 2 × perusarvo (hypoteesi). Mittari 1 raportoi lisäksi tasapainopisteen (poikkeama 3)"
+  },
+  {
+   "id": "hp2_replacement_chp_capex_eur",
+   "unit": "EUR",
+   "class": "A",
+   "value": 200000000.0,
+   "low": null,
+   "high": null,
+   "source": "Esa Lindholm, Yle 2025: https://yle.fi/a/74-20149152 (\"200 miljoonaa tuskin riittäisi\")",
+   "price_year": 2025,
+   "note": "arvo on toimitusjohtajan mukaan alaraja (\"tuskin riittäisi\"); mittari 1 käyttää sitä alarajana ja raportoi tasapainopisteen. Ristiintarkistus dea_wood_chp_large_capex_eur_per_mwe × 70 MWe = 182 M EUR (2020 hinnoin)"
+  },
+  {
+   "id": "dea_wood_chp_large_capex_eur_per_mwe",
+   "unit": "EUR/MWe",
+   "class": "A",
+   "value": 2600000.0,
+   "low": null,
+   "high": null,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), wood chips CHP large extraction, s. 138-139",
+   "price_year": 2020,
+   "note": "nimellisinvestointi 2020; epävarmuusrajoja ei voitu kohdistaa tekstiotteesta"
+  },
+  {
+   "id": "biomass_hob_capex_eur_per_mwth",
+   "unit": "EUR/MWth",
+   "class": "A",
+   "value": 440000.0,
+   "low": 380000.0,
+   "high": 520000.0,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), wood chips HOP large 103,4 MW, s. 169-170",
+   "price_year": 2020,
+   "note": "lämpökattila savukaasupesurilla; 2030-arvo 0,42. Indeksoimaton 2020-hinta: harha alaspäin"
+  },
+  {
+   "id": "biomass_hob_fom_eur_per_mwth_y",
+   "unit": "EUR/MWth/v",
+   "class": "A",
+   "value": 34600,
+   "low": 29500,
+   "high": 39900,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170",
+   "price_year": 2020,
+   "note": ""
+  },
+  {
+   "id": "biomass_hob_vom_eur_mwh",
+   "unit": "EUR/MWh lämpöä",
+   "class": "A",
+   "value": 2.7,
+   "low": 2.3,
+   "high": 3.7,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170",
+   "price_year": 2020,
+   "note": ""
+  },
+  {
+   "id": "biomass_hob_eff",
+   "unit": "osuus (LHV)",
+   "class": "A",
+   "value": 1.149,
+   "low": 0.89,
+   "high": 1.16,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170",
+   "price_year": 2020,
+   "note": "yli 1 savukaasujen lauhdutuksen vuoksi; alaraja 0,89 ilman lauhdutusta. Kuopion paluulämpötila ratkaisee, kumpi pätee"
+  },
+  {
+   "id": "p1c_hob_mwth",
+   "unit": "MWth",
+   "class": "H",
+   "value": 200,
+   "low": null,
+   "high": null,
+   "source": "= hp2_rated_heat_mwth",
+   "price_year": null,
+   "note": "P1c korvaa HP2:n lämpötehon, ei sähkötehoa"
   }
  ]
 }

@@ -1,0 +1,64 @@
+# K-PÄÄTÖS — poikkeama 3: P1:n jako, P7/P7s, SMR-variantit ja käyttökulut
+
+**7.12.2026** · kirjattu ennen v0.4-ajoa · koskee [K-PAATOS-ennakkokirjaus-v0.1.md](K-PAATOS-ennakkokirjaus-v0.1.md) §§ 2–4 ja [poikkeamaa 2](K-PAATOS-poikkeama-2.md)
+
+Hypoteeseja H1–H4 ja niiden kumoamisehtoja ei muuteta. Muutokset koskevat strategiajoukkoa ja parametreja.
+
+## 1. Syy
+
+1. P1 ("HP2:n jatko tai modernisointi") niputti kolme eri investointia. Lindholmin mukaan HP2:n korvaaminen samanlaisella CHP-laitoksella maksaa yli 200 M€. Rajattu käyttöiän jatko on eri asia, ja pelkkä lämpökattila on kolmas. v0.3:n tasapainopiste (P1 voittaa alle 89–187 M€:n modernisoinnilla, jos SMR myöhästyy) ei kerro, kumpaa näistä luku tarkoittaa.
+2. Satamalle ei ollut ympärivuotista CO2-lähdettä ilman VolagHyta. Biomassakattilan savukaasu on sellainen.
+3. SMR:n käyttökulut puuttuivat. Fortumilla on yksinoikeus Steadyn reaktorien käyttö- ja kunnossapitopalveluihin, joten hinta ei synny kilpailussa.
+4. P2 ja P3 ajettiin vain yhdellä mitoituksella. v0.3:n mukaan verkko absorboi kolmen moduulin lämmöstä 72 % ja yhden moduulin lämmöstä 100 % (ilman VolagHyta). Take-or-pay-ehdolla tehollinen lämmön hinta oli 1,0–3,3-kertainen sopimushintaan nähden. Mitoitus on siis päätösmuuttuja.
+
+## 2. Strategiat (lisäykset ja jako)
+
+| ID | Strategia | Pääoma rekisteristä |
+|---|---|---|
+| P1a | HP2:n rajattu käyttöiän jatko, HP3 jatkaa | `hp2_modernisation_capex_eur` = `?` → tasapainopiste kuten ennen |
+| P1b | Uusi biomassa-CHP HP2:n kokoluokassa (70 MWe / 200 MWth) | `hp2_replacement_chp_capex_eur` 200 M€ alarajana; tasapainopiste yläsuuntaan |
+| P1c | Biomassalämpökattila 200 MWth, ei sähköä | `biomass_hob_*` (DEA, 0,38–0,52 M€/MWth) |
+| P7 | P1c ja Satama (elektrolyysi, metanointi, varasto, moottorit); CO2 kattilan savukaasusta ympäri vuoden | P1c + Sataman rekisterierät |
+| P7s | P7 ja SMR palveluna (P3) | P7 + ostovelvoite |
+
+Vanha P1 poistuu, ja sen v0.3-tulokset siirtyvät P1a:lle.
+
+P7s:ssä kattila on kesällä seis, jos SMR kattaa kuorman. Kesän CO2 tulee silloin puskurivarastosta tai ostetaan (`kiuruvesi_co2_t_per_y`, `biogas_co2_lcoc_eur_t`). Molemmat raportoidaan, eikä kumpaakaan valita jälkikäteen.
+
+## 3. SMR-variantit
+
+Kumpikin ajetaan sekä P2:lle (oma) että P3:lle (palvelu).
+
+| Variantti | Mitoitus | Ostoehto (P3) | Pääoma (P2) |
+|---|---|---|---|
+| SMR-150 | 3 × 50 MW | take-or-pay koko tuotannosta | `smr_foak_capex_eur` + sarjamoduuli |
+| SMR-50 | 1 × 50 MW | joustava: maksetaan vain absorboidusta lämmöstä | `smr_series_capex_eur` alarajana; ensimmäisen laitoksen lisä raportoidaan tasapainopisteenä |
+
+## 4. SMR:n käyttökulut
+
+`smr_om_eur_mwh` (H): perusarvo 25 €/MWh, alaraja 19 ja yläraja 50 €/MWh. Erä kattaa käytön, kunnossapidon, polttoaineen ja jätehuollon.
+
+- **Johdettu toimittajan omasta luvusta.** Steadyn mukaan LDR-50-lämpö maksaa alle 40 €/MWh pääoma mukaan lukien. Kuopion kahden reaktorin laitos maksaa toimittajan arvion mukaan 200 M€. Pääoman annuiteetti on 40 vuoden käyttöiällä, 800 GWh:n vuosituotannolla ja korolla 3–8 % 10,8–21,0 €/MWh. Käytölle jää siis 19–29 €/MWh, jos toimittajan luku pitää.
+- **Yläraja on yhden myyjän sopimushinta**, 2 × perusarvo. Luku on hypoteesi, ei havainto, ja siksi mittari 1 raportoi lisäksi tasapainopisteen eli käyttökulun, jolla SMR-strategia menettää paremmuutensa kussakin tilassa.
+- **HaaS-hinnan alaraja (P3)** on poikkeaman 2 sääntöä tarkentaen pääoman annuiteetti plus `smr_om_eur_mwh`, kun aiemmin se oli pelkkä annuiteetti. Yläraja säilyy ennallaan.
+
+## 5. Ulkoisen lämmön hinta
+
+`external_heat_price_eur_mwh` säilyy `?`:nä. Kuopion Energian julkinen lämmön ostohinnasto on talvella 31,03, keväällä ja syksyllä 26,22 sekä kesällä 14,98 €/MWh (alv 0). Se kirjataan O-luokkaan, mutta se on voimassa vain alle 1 MW:n toimittajille. VolagHyn ja Mustakorven perustapauksena sen käyttö on hypoteesi. Mittari 1 raportoi ulkoisen lämmön tasapainohinnan kuten ennenkin, ja hinnasto näytetään sen vertailukohtana.
+
+## 6. Hintavuodet
+
+DEA:n luvut ovat vuoden 2020 hintoja, eikä niitä indeksoida. Harha on alaspäin, eli se suosii P1c:tä ja P7:ää. Se kirjataan tulosraporttiin.
+
+## 7. Hypoteesien arviointi laajennetulla joukolla
+
+H2–H4 arvioidaan kahdesti:
+
+- alkuperäisellä joukolla, jossa P1 = P1a, eli v0.3:n joukolla
+- laajennetulla joukolla, johon kuuluvat P1a–c, P7, P7s ja SMR-variantit
+
+Jos ratkaisu eroaa joukkojen välillä, molemmat raportoidaan, eikä kumpaakaan valita jälkikäteen. Laajennus ei näin voi kääntää lukittua tulosta huomaamatta.
+
+## 8. Rekisterilisäykset (13)
+
+`ke_heat_purchase_{winter,shoulder,summer}_eur_mwh` (O) · `steady_heat_cost_claim_eur_mwh` (A) · `steady_kuopio_plant_capex_eur` (A) · `smr_om_eur_mwh` (H) · `hp2_replacement_chp_capex_eur` (A) · `dea_wood_chp_large_capex_eur_per_mwe` (A) · `biomass_hob_{capex,fom,vom,eff}` (A) · `p1c_hob_mwth` (H). Lähteet ovat kunkin rekisteririvin `source`-kentässä.
