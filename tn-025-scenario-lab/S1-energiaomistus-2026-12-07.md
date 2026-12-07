@@ -40,7 +40,8 @@ Emoyhtiön tilikauden tulos 2025 oli 12,0 M€, eli rahoituserät ja konsernin s
   - Omistajaohjausjaosto 23.9.2019 § 65: Allu Koskisen ehdotus (kannattajat Auvinen, Virtanen, Kosunen), jonka mukaan fuusio on kannatettava mutta sopimusta ei hyväksytä nykymuodossaan. Äänet: Koskinen, Auvinen, Kosunen ja Virtanen ehdotuksen puolesta, Kivelä pohjaehdotuksen eli sopimuksen hyväksymisen puolesta, 4–1. Kivelä jätti eriävän mielipiteen.
   - Kaupunginhallitus 30.9.2019 § 94: Antti Kivelän muutosehdotus (kannattaja Leila Savolainen) hyväksyä sopimus neuvotteluryhmän esityksen mukaisesti. Äänet 8–2 kaupunginjohtajan esityksen eli palauttamisen puolesta: Auvinen, Eskelinen-Fingerroos, Kaartinen, Koskinen, Kosunen, Punkki, Virtanen ja Vähälä. Kivelän puolesta: Kivelä ja Savolainen, jotka jättivät eriävät mielipiteet (perustelut pöytäkirjan liitteessä 8). Tolppanen jäävi.
   - Kaupunginhallitus 11.11.2019 § 140: kaupunginjohtaja poisti neuvotteluryhmän nimeämisen esityslistalta ([§ 140](https://publish.kuopio.fi/kokous/2019608835-8.PDF)).
-  - Äänestäjien puoluekannat on tarkistamatta.
+  - Puoluekannat: Kivelä kesk. ja Kosunen sd. ([KH:n järjestäytyminen 2017](https://publish.kuopio.fi/kokous/2018492060-3-2.PDF)), Koskinen kok. ([Yrittäjät](https://www.yrittajat.fi/uutiset/esittelyssa-jasenyrittajavaltuutetut)). Savolainen KESK, Kaartinen SDP ja Harri Auvinen VIHR ovat vuoden 2025 ehdokaslistalta (Tilastokeskus 14v4), joten vuoden 2019 kanta voi poiketa. Virtanen, Eskelinen-Fingerroos, Punkki ja Vähälä on tarkistamatta.
+  - **[A]** Sopimusta kannatti keskusta (Kivelä, Savolainen). Sitä vastustivat kokoomus, SDP, vihreät ja muut. Keskusta on vahvin Savon Energiaholdingin muissa omistajakunnissa.
 - Aiempi yhdistymisvalmistelu tehtiin 2014 ([Savon Sanomat](https://www.savonsanomat.fi/savo/Neuvotteluryhm%C3%A4-esitt%C3%A4%C3%A4-kuntaomistajille-Savon-Voiman-ja-Kuopion-Energia-yhdist%C3%A4mist%C3%A4/1420317)). Kaupunginjohtaja oli poistanut aiesopimuksen kaupunginhallituksen listalta jo 19.8.2019 ([Yle](https://yle.fi/a/3-10956321)).
 - 9.12.2019 tilattiin selvitys kolmesta vaihtoehdosta: nykymuoto, neuvottelutulos 14.8.2019 ja neuvottelutulos korjaustarpeineen (§ 80, yllä).
 - Lopputulos (miksi järjestely ei toteutunut myöhemmin) on tarkistamatta. **Avoin.**
@@ -93,10 +94,16 @@ Helenin kiinnostuksesta Kuopion Energiaan ei ole löytynyt viitettä. Rivi on p�
 
 Nämä tuotantovalinnat määräävät, mitä omistusselvityksen ostaja tai kumppani hinnoittelee.
 
+## 6b. Valtuusto 2025–2029 [L]
+
+Kuopion kaupunginvaltuusto (59): KESK 17, SDP 14, KOK 12, VIHR 7, VAS 4, PS 3, KD 2. Lähde: Tilastokeskus StatFin/kvaa/14v4, valitut, haettu aci-pxweb-proxyn kautta 7.12.2026. Kuopion Energian hallituksen puheenjohtaja on 5/2026 alkaen Sallamaarit Markkanen ([Asiakastieto](https://www.asiakastieto.fi/yritykset/fi/kuopion-energia-oy/20647004/paattajat)), joka oli vuoden 2025 kuntavaaleissa keskustan ehdokas.
+
+**[A]** Keskusta on suurin ryhmä, mutta sillä on 29 % paikoista. Vuonna 2019 kumoutunut asetelma (keskusta puolesta, kokoomus ja SDP vastaan) ei yksin riitä enemmistöön kumpaankaan suuntaan.
+
 ## 7. Avoimet
 
 - Kuopion Energia -konsernin tase ja omavaraisuus 2025 (kaupungin tilinpäätöksen konserniliite tai Kuopion Energian tilinpäätös).
 - Miksi vuoden 2019 järjestely ei toteutunut: Kivelän ja Savolaisen eriävät mielipiteet ovat KH 30.9.2019 liitteessä 8, enemmistön perusteluja ei ole pöytäkirjassa.
-- Äänestäjien puoluekannat.
+- Virtasen, Eskelinen-Fingerroosin, Punkin ja Vähälän puoluekannat vuonna 2019.
 - Muut Savon Voimalle tehdyt yhteistyöesitykset (käyttäjän havainto).
 - Fortumin strategia ja tunnusluvut 2.2.2027.
