@@ -19,6 +19,9 @@ Nimet [s2/asset-transition.md](s2/asset-transition.md):n tunnuksiin sidottuina. 
 | P3 | SMR ulkopuolisena hankeyhtiönä ja pitkänä lämmönostosopimuksena (HaaS) | C + SMR | ei pääomaa; ostovelvoite |
 | P4 | Satama Light vaiheittain, HP2 poistuu | D | vaiheittainen |
 | P5 | Integraattori (TN-018): yhtiö omistaa verkon ja varakapasiteetin, ostaa perustuotannon ulkoisilta | C + ulkoiset | varakapasiteetti |
+| P6 | Ostetun kaasun varasto ja moottorit ilman elektrolyysiä ja metanointia, HP2 poistuu | C + varasto | moottorit ja varasto |
+
+P6 on P4:n vertailukohta. Sama varasto (sama muoto ja koko) ja samat moottorit, polttoaineena ostettu LNG tai biometaani. Jos P4 ei ole P6:ta parempi millään mittarilla missään tilassa, elektrolyysi ja metanointi eivät kuulu varmuusperusteeseen, vaan niiden peruste on hiilen kierto ja osaaminen, joka hinnoitellaan erikseen.
 
 Omistusrakenteen muutos (myynti, kumppani) ei ole strategia tässä mallissa: se siirtää samat riskit ostajalle hintaan, jota malli ei arvioi. Se kirjataan vertailukohdaksi, ei ajeta.
 
@@ -41,6 +44,9 @@ Tiloille ei anneta todennäköisyyksiä. Odotusarvoa ei lasketa.
 Mittareita ei yhdistetä indeksiksi. Kullekin lasketaan oma katumusmatriisi (strategian tulos miinus kyseisen tilan paras tulos).
 
 1. Lämmön vuosikustannus €/MWh: muuttuvat kulut ja pääoman annuiteetti. Puuttuva kustannus on `null`, ei nolla; tapaus, jossa summa sisältää `null`-arvon, raportoidaan osasummana.
+   - HP2:n modernisoinnin kustannusta ei arvata. P1:lle raportoidaan tasapainopiste: modernisointikustannus, jolla P1 on kussakin tilassa yhtä hyvä kuin paras muu strategia.
+   - HaaS-hinta (P3, P5) on vaihteluväli. Alaraja on SMR:n pääomakustannus energiaa kohden rekisterin CAPEX-väleillä (myyjän on katettava ainakin se). Yläraja on kalleimman vaihtoehtoisen lämmön kustannus samassa tilassa.
+   - Varaston (P4, P6) kustannukseen kuuluvat nesteytyksen sähkö ja pääoma sekä kiehumishäviö rekisterin vaihteluväleillä.
 2. Talven paikallinen ohjattava sähköteho (MW) ja tuontihuippu kylmimmällä 168 tunnilla.
 3. Lämpövaje N-1-tilanteessa (suurin yksikkö pois), MWh.
 4. Omistajan riskissä oleva pääoma M€ ja ostovelvoitteen nykyarvo M€ erikseen.
@@ -48,7 +54,7 @@ Mittareita ei yhdistetä indeksiksi. Kullekin lasketaan oma katumusmatriisi (str
 
 ## 5. Hypoteesit
 
-**H1 (optiokonflikti).** P1:n lukittumisvuosi on aikaisempi kuin vuosi, jona SMR:n toteutuminen ajallaan on havaittavissa (rakentamislupa myönnetty). Kumoutuu, jos lupavaihe on havaittavissa ennen P1:n lukittumista. Läpimenoajat ovat syötteitä; ilman lähdettä ne ovat [H] ja raportoidaan herkkyytenä.
+**H1 (optiokonflikti, kynnysmuoto).** HP2:n modernisoinnin läpimenoaikaa (2–6 v) ja SMR:n rakentamislupavuotta (2028–2033) ei arvioida, vaan ne pyyhkäistään. Tulos on raja: optiokonflikti syntyy niissä yhdistelmissä, joissa P1 on lukittava ennen kuin lupavaihe on havaittavissa (P1:n lukittumisvuosi = HP2:n poistumisvuosi − läpimenoaika). Hypoteesi: konflikti syntyy yli puolessa pyyhkäistyistä yhdistelmistä. Kumoutuu, jos osuus on enintään puolet. Raja raportoidaan sellaisenaan, jotta kaupunki voi tarkistaa sen yhdellä toimittajakyselyllä.
 
 **H2 (ei dominoivaa strategiaa).** Yksikään strategia ei ole jokaisessa tilassa paras mittareilla 1–4. Jos yksi strategia dominoi, tulos kirjataan sellaisenaan: vastaus olisi ollut pääteltävissä ilman tuntimallia, eikä mallilla ole tähän kysymykseen lisäarvoa.
 
