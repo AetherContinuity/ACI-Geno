@@ -75,7 +75,7 @@ def simulate(reg, strategy, u, pts, prices, year, v, wood, ptx_hours=frozenset()
     meth_heat = ptx_el * reg.get("methanation_heat_per_el")
     low_heat = ptx_el * reg.get("ely_low_grade_heat_per_el", "base" if v == "low" else "low")
     A = B = 0.0
-    r = dict(engine_fuel_mwh=0.0, engine_power_only_mwh_el=0.0, dumped_engine_heat_mwh=0.0, dump_peak_mw=0.0,
+    r = dict(heat_by_kind={}, engine_fuel_mwh=0.0, engine_power_only_mwh_el=0.0, dumped_engine_heat_mwh=0.0, dump_peak_mw=0.0,
              smr_absorbed_mwh=0.0, ext_absorbed_by_month={}, oil_heat_mwh=0.0, ptx_heat_delivered_mwh=0.0,
              unabsorbed_by_source={}, unabsorbed_by_month={}, deficit_mwh=0.0)
     ub, um = r["unabsorbed_by_source"], r["unabsorbed_by_month"]
@@ -144,6 +144,7 @@ def simulate(reg, strategy, u, pts, prices, year, v, wood, ptx_hours=frozenset()
             q = min(x["th"], rest)
             rest -= q
             used[name] = q
+            r["heat_by_kind"][x["kind"]] = r["heat_by_kind"].get(x["kind"], 0.0) + q
             if x["kind"] == "chp":
                 A += q * c
                 B += q * gross * m13.heat_share(x["th"], x["el"], reg)
