@@ -1296,6 +1296,116 @@
    "source": "hypoteesi; DEA:n biomassalaitosten käyttöikä samaa suuruusluokkaa, lukua ei varmennettu",
    "price_year": null,
    "note": "P1b:n ja P1c:n annuiteetti"
+  },
+  {
+   "id": "volaghy_heat_price_guess_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "H",
+   "value": 15,
+   "low": 5,
+   "high": 25,
+   "source": "arvaus (poikkeama 5): ostaja on käytännössä yksi (Kuopion Energian verkko Sorsasaloon asti); myyjän vaihtoehto on jäähdytys; yläraja Kuopion Energian alle 1 MW:n ostohinnaston tasaprofiilin keskiarvo (24,6)",
+   "price_year": 2025,
+   "note": "ei toteutunut hinta; external_heat_price_eur_mwh pysyy avoimena. Käytetään vain arvausskenaariossa, ei lukittuihin ratkaisuihin"
+  },
+  {
+   "id": "hp2_life_extension_capex_eur",
+   "unit": "EUR",
+   "class": "H",
+   "value": 50000000.0,
+   "low": 30000000.0,
+   "high": 80000000.0,
+   "source": "arvaus (poikkeama 5): 15–40 % uuden vastaavan CHP:n hinnasta (dea_wood_chp_large_capex_eur_per_mwe × 70 MWe = 182 M€ 2020 hinnoin; Lindholm yli 200 M€)",
+   "price_year": 2025,
+   "note": "rajattu käyttöiän jatko: painerunko-osat, turbiinin ja generaattorin peruskorjaus, automaatio, päästövaatimukset. Ei toteutunut hinta"
+  },
+  {
+   "id": "hp2_life_extension_years",
+   "unit": "vuotta",
+   "class": "H",
+   "value": 10,
+   "low": null,
+   "high": null,
+   "source": "arvaus (poikkeama 5): jatko 2035 → 2045",
+   "price_year": null,
+   "note": "P1a:n annuiteettiaika arvausskenaariossa"
+  },
+  {
+   "id": "hp2_fixed_om_eur_y",
+   "unit": "EUR/v",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "ei julkista",
+   "price_year": null,
+   "note": "olemassa olevan HP2:n kiinteät käyttökulut; puuttuvat kaikista strategioista samalla tavalla HP3:n kanssa, mutta P1a kantaa ne yksin HP2:n osalta"
+  },
+  {
+   "id": "cal30_unit_mwth",
+   "unit": "MWth",
+   "class": "S",
+   "value": 30,
+   "low": null,
+   "high": null,
+   "source": "Calogena SA, lausunto Norjan hallitukselle 2025: https://files.nettsteder.regjeringen.no/wpuploads01/sites/578/2025/07/Calogena-SA.pdf",
+   "price_year": null,
+   "note": "allasreaktori, matala paine ja lämpötila; ensimmäinen laitos Cadarache (Ranska). Calogena osallistuu Kuopion YVA-menettelyyn"
+  },
+  {
+   "id": "cal30_kuopio_modules",
+   "unit": "kpl",
+   "class": "S",
+   "value": 3,
+   "low": null,
+   "high": null,
+   "source": "autonocion.com (Calogenan Kuopio-hanke: YVA kattaa kolme moduulia); Kuopion Energian yleisötilaisuus 5.10.2026 (Steady ja Calogena)",
+   "price_year": null,
+   "note": "3 × 30 = 90 MWth; YVA kattaa enintään 150 MW ja neljä reaktoria (TEM 17.7.2026)"
+  },
+  {
+   "id": "cal30_capex_eur",
+   "unit": "EUR/moduuli",
+   "class": "?",
+   "value": null,
+   "low": null,
+   "high": null,
+   "source": "ei julkista",
+   "price_year": null,
+   "note": "France 2030 -tuki perussuunnitteluun 48 M€ ei ole moduulin hinta"
+  },
+  {
+   "id": "smr_om_two_supplier_high_eur_mwh",
+   "unit": "EUR/MWh lämpöä",
+   "class": "H",
+   "value": 35,
+   "low": null,
+   "high": null,
+   "source": "arvaus (poikkeama 5): kahden toimittajan kilpailu painaa yhden myyjän ylärajaa (smr_om_eur_mwh high 50) puolivälistä kohti perusarvoa",
+   "price_year": 2025,
+   "note": "herkkyys; Fortumin yksinoikeus koskee vain Steadyn reaktoreita"
+  },
+  {
+   "id": "heat_demand_erosion_share",
+   "unit": "osuus",
+   "class": "H",
+   "value": 0.1,
+   "low": 0.0,
+   "high": 0.2,
+   "source": "arvaus (poikkeama 5): taloyhtiöiden siirtyminen maalämpöön; Niiralan Kulma on toteuttanut maalämpöä useisiin kohteisiin (KH 29.8.2022 § 235)",
+   "price_year": null,
+   "note": "kaukolämmön kysynnän pysyvä lasku rakennevuoteen mennessä; huippukysyntä laskee samassa suhteessa"
+  },
+  {
+   "id": "heat_demand_climate_energy_share",
+   "unit": "osuus",
+   "class": "H",
+   "value": 0.1,
+   "low": null,
+   "high": null,
+   "source": "arvaus (poikkeama 5): lämpeneminen vähentää vuosienergiaa mutta ei kylmimmän jakson huippua (pakkasjakso 19.1.–15.2.2026, Fingrid: Sähköjärjestelmän toiminta talvella 2025–2026)",
+   "price_year": null,
+   "note": "muunnos h' = h − k·(H − h), H = huippu; k valitaan niin, että vuosienergia laskee osuuden verran; huippu säilyy"
   }
  ]
 }
