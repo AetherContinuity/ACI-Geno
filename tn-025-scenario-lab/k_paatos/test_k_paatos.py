@@ -82,5 +82,22 @@ class V04Units(unittest.TestCase):
         self.assertEqual(r2["dumped_engine_heat_mwh"], 0.0)
 
 
+class M2V05(unittest.TestCase):
+    def test_engines_run_for_power_and_dump_surplus(self):
+        u = {"C": dict(th=100, el=50, kind="chp"), "B": dict(th=200, el=0, kind="hob", fuel_per_th=1.0),
+             "M": dict(th=20, el=20, kind="engine", fuel_per_th=2.0),
+             "E": dict(th=60, el=-60, kind="eboiler"), "R": dict(th=300, el=0, kind="reserve")}
+        d, gap, dumped, fuel = k.dispatch_m2_v05(u, 110, 1, set(), True)
+        self.assertEqual((d["C"], d["M"], d["B"], gap), (100, 20, 0, 0))
+        self.assertEqual((dumped, fuel), (10, 40))
+        d, gap, dumped, _ = k.dispatch_m2_v05(u, 400, 1, set(), False)
+        self.assertEqual((d["C"], d["B"], d["R"], d["E"], d["M"] if "M" in d else 0), (100, 200, 100, 0, 0))
+
+    def test_eboiler_last(self):
+        u = {"R": dict(th=50, el=0, kind="reserve"), "E": dict(th=60, el=-60, kind="eboiler")}
+        d, gap, _, _ = k.dispatch_m2_v05(u, 80, 1, set(), False)
+        self.assertEqual((d["R"], d["E"], gap), (50, 30, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

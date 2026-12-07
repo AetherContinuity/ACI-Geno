@@ -156,6 +156,40 @@ def dispatch(u: dict, demand: float, month: int, season: set, engine_fuel: float
     return out, max(0.0, rest), fuel
 
 
+ORDER_M2_V05_TAIL = ("hob", "reserve", "eboiler")
+
+
+def dispatch_m2_v05(u: dict, demand: float, month: int, season: set, run: bool):
+    """Poikkeama 4: mittarin 2 ikkuna. Moottorit ajavat polttoainetunneilla täydellä teholla sähkön takia;
+    niiden lämpö syrjäyttää vain ei-CHP-yksiköitä, ylijäämä hukataan. Sähkökattila viimeisenä.
+    Palauttaa (toimitettu lämpö yksiköittäin, vaje, hukattu lämpö, polttoaine)."""
+    rest, out = demand, {}
+    for kind in ("smr", "ext", "ext_season", "chp"):
+        for name, x in u.items():
+            if x["kind"] != kind or (kind == "ext_season" and month not in season):
+                continue
+            q = max(0.0, min(x["th"], rest))
+            out[name] = q
+            rest -= q
+    dumped = fuel = 0.0
+    if run:
+        for name, x in u.items():
+            if x["kind"] == "engine":
+                out[name] = x["th"]  # täysi sähköteho; lämpö kirjataan tuotetuksi
+                fuel += x["th"] * x["fuel_per_th"]
+                take = min(x["th"], max(0.0, rest))
+                dumped += x["th"] - take
+                rest -= take
+    for kind in ORDER_M2_V05_TAIL:
+        for name, x in u.items():
+            if x["kind"] != kind:
+                continue
+            q = max(0.0, min(x["th"], rest))
+            out[name] = q
+            rest -= q
+    return out, max(0.0, rest), dumped, fuel
+
+
 def run(reg: Registry, weather: dict, strategies=STRATEGIES) -> dict:
     season = {int(m) for m in reg.get("mustakorpi_heat_months").split(",")}
     states = []
@@ -213,6 +247,34 @@ def run(reg: Registry, weather: dict, strategies=STRATEGIES) -> dict:
                     imp_sum += imp
                     chp_el_min = min(chp_el_min, gen)
                     deficit_win += gap
+                # Poikkeama 4 (v0.5): sama ikkuna, sama polttoaine, moottorit sähkön takia, sähkökattila viimeisenä.
+                def m2_import(d, st_=st, e_=None):
+                    g = sum(u[n]["el"] * (q / u[n]["th"]) for n, q in d.items()
+                            if u[n]["kind"] in ("chp", "engine") and u[n]["th"])
+                    load = e_ + (reg.get("mustakorpi_load_mw") if st_["mustakorpi"] else 0) + \
+                        (reg.get("volaghy_load_mw") if st_["volaghy"] else 0) + d.get("Sähkökattila", 0.0)
+                    return load - g
+                base5 = {}
+                for i in win:
+                    t, h, e = pts[i]
+                    d0, _, _, _ = dispatch_m2_v05(u, h, t.month, season, False)
+                    base5[i] = m2_import(d0, e_=e)
+                run5, left5 = set(), fuel
+                for i in sorted(win, key=lambda j: -base5[j]):
+                    if not eng or left5 < full_fuel:
+                        break
+                    run5.add(i)
+                    left5 -= full_fuel
+                v05 = dict(import_peak=0.0, import_sum=0.0, deficit=0.0, dumped=0.0, dump_peak=0.0, engine_hours=len(run5))
+                for i in win:
+                    t, h, e = pts[i]
+                    d, gap, dumped, _ = dispatch_m2_v05(u, h, t.month, season, i in run5)
+                    imp5 = m2_import(d, e_=e)
+                    v05["import_peak"] = max(v05["import_peak"], imp5)
+                    v05["import_sum"] += imp5
+                    v05["deficit"] += gap
+                    v05["dumped"] += dumped
+                    v05["dump_peak"] = max(v05["dump_peak"], dumped)
                 # M3: N-1 koko vuosi; suurin yksikkö pois (SMR-paikka yhtenä yksikkönä erikseen)
                 big = max((n for n in u if u[n]["kind"] in ("chp", "hob", "smr", "ext", "engine")), key=lambda n: u[n]["th"], default=None)
                 smr_site = {n for n in u if u[n]["kind"] == "smr"}
@@ -245,6 +307,9 @@ def run(reg: Registry, weather: dict, strategies=STRATEGIES) -> dict:
                     m2_dispatchable_el_mw=round(sum(x["el"] for x in u.values() if x["kind"] in ("chp", "engine")), 2),
                     m2_import_peak_mw=round(imp_peak, 1), m2_import_mean_mw=round(imp_sum / W, 1),
                     m2_heat_deficit_window_mwh=round(deficit_win, 1),
+                    m2_v05=dict(import_peak_mw=round(v05["import_peak"], 1), import_mean_mw=round(v05["import_sum"] / W, 1),
+                                heat_deficit_window_mwh=round(v05["deficit"], 1), dumped_heat_window_mwh=round(v05["dumped"], 1),
+                                dump_peak_mw=round(v05["dump_peak"], 1), engine_run_hours=v05["engine_hours"]),
                     m3_n1_deficit_mwh=round(n1, 1), m3_n1_largest_unit=big,
                     m3_smr_site_loss_deficit_mwh=round(n1_site, 1) if smr_site else None,
                     m3_n1_without_reserve_boilers_mwh=round(n1_nores, 1),
