@@ -22,13 +22,17 @@ Lukittuja hypoteeseja H1–H4 ja niiden kumoamisehtoja ei muuteta. Poikkeama lis
 |---|---|---|
 | Haapaniemen savukaasut | rekisterin polttoainetehosta ja päästökertoimesta | vain jos strategiassa on polttoon perustuvaa tuotantoa käynnissä samalla tunnilla tai varastoitavissa |
 | Biokaasun jalostuksen CO₂ (Gasum Kuopio) | rekisteri | sopimus oletetaan; kapasiteetti ei ole toteutunut tuotanto |
-| Kiuruvesi | rekisteri | kuljetus; sopimus oletetaan |
+| Kiuruvesi | rekisteri | kilpailtu: laitos on Suomen Lantakaasun (Valio ja St1 Biokraft), ja talteenotto on suunnattu e-polttoaineisiin; ajetaan vain herkkyytenä, ei perustilana |
 | Ei lähdettä | 0 | P4:n PtX-osa ei käy |
 
 CO₂:n saatavuus lasketaan tunneittain strategian oman tuotantorakenteen mukaan. Erityisesti: jos SMR korvaa polton (P2/P3 yhdistettynä Satamaan), Haapaniemen savukaasulähde poistuu.
 
 **Havainto, joka raportoidaan:** P4:n vuotuinen CO₂-tarve suhteessa kunkin lähteen määrään, ja niiden tilojen osuus, joissa P4:n PtX-osa ei saa CO₂:ta.
 
-## 3. Rekisterin lisäykset
+## 3. P6:n polttoaine
 
-`parametrit/rekisteri-v0.1.json`: `kiuruvesi_co2_t_per_y`, `gasum_kuopio_biomethane_mwh`, `biogas_co2_t_per_mwh_ch4`, `wood_co2_t_per_mwh_fuel`, `methanol_price_eur_mwh` ja `methanol_storage_capex_eur`. Luokat ja lähteet tiedostossa.
+Kiuruveden päälaitos nesteyttää biokaasun (rekisteri `lantakaasu_kiuruvesi_biogas_mwh`). Bio-LNG on P6:n mahdollinen polttoaine ostosopimuksella, mikä raportoidaan P6:n uusiutuvana varianttina fossiilisen LNG:n rinnalla. Saatavuus ja hinta ovat St1:n myyntisopimuksen takana.
+
+## 4. Rekisterin lisäykset
+
+`parametrit/rekisteri-v0.1.json`: `kiuruvesi_co2_t_per_y`, `gasum_kuopio_biomethane_mwh`, `biogas_co2_t_per_mwh_ch4`, `wood_co2_t_per_mwh_fuel`, `methanol_price_eur_mwh`, `methanol_storage_capex_eur` ja `lantakaasu_kiuruvesi_biogas_mwh`. Luokat ja lähteet tiedostossa.

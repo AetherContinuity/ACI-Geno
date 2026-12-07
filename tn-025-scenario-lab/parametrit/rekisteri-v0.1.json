@@ -345,7 +345,7 @@
    "low": null,
    "high": null,
    "price_year": null,
-   "note": "tuki 2,8 M€ 9/2026; käynnistyttävä viimeistään 2030; ostajaa ei julkistettu; noin 100 km maantiekuljetus (arvio, ei mitattu reitti)",
+   "note": "tuki 2,8 M€ 9/2026; käynnistyttävä viimeistään 2030; ostajaa ei julkistettu; noin 100 km maantiekuljetus (arvio, ei mitattu reitti); Kiuruveden laitos on Suomen Lantakaasun (Valio ja St1 Biokraft), joka nesteyttää biokaasun liikennepolttoaineeksi St1:n jakeluun: CO2 on kilpailtu, ei Sataman oletussyöte",
    "source": "TN-025 v0.3.3 [L41]; S1-syotteet.md",
    "id": "kiuruvesi_co2_t_per_y",
    "unit": "t/v",
@@ -405,6 +405,17 @@
    "id": "methanol_storage_capex_eur",
    "unit": "EUR",
    "class": "?"
+  },
+  {
+   "id": "lantakaasu_kiuruvesi_biogas_mwh",
+   "unit": "MWh/v",
+   "class": "S",
+   "value": 100000,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "source": "Pohjois-Savon ELY, Suomen Lantakaasu Oy:n YVA-selostuksen kuulutus (ymparisto.fi AS_kuulutus_SuomenLantakaasuOy.pdf)",
+   "note": "päälaitoksen biokaasu, nesteytetään; St1 vastaa myynnistä. P6:n mahdollinen bio-LNG-lähde ostosopimuksella"
   }
  ]
 }
