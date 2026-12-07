@@ -1,0 +1,296 @@
+"""K-PÄÄTÖS v0.1 -ajo (ennakkokirjaus #50, poikkeama 1 #53).
+
+Seulontamalli rakennevuodelle (rekisteri: structural_year). Kaikki luvut
+resolverista; puuttuva arvo on None ja tulos raportoidaan osasummana.
+
+Rajaukset (myös tulostiedostossa): ei sähkön hintaa eikä muuttuvia kuluja
+(mittari 1 vain pääomaosa); kysyntä mallinnettu 2024-kalibroinnista; lämmön
+ajojärjestys kiinteä ansiojärjestys, ei markkinaohjaus; VolagHyn lämpö tasainen
+profiili; hanketilojen kuormat nimellisinä.
+
+Käyttö (tn-025-scenario-lab-hakemistosta):
+  python3 k_paatos/run_k_paatos.py --out k_paatos/tulokset
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import itertools
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+LAB = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(LAB / "parametrit"))
+sys.path.insert(0, str(LAB / "malli"))
+from resolveri import Registry  # noqa: E402
+from core.types import HourlyInput, TimeStep  # noqa: E402
+from demand.temperature_demand import calibrate_demand, calculate_demand  # noqa: E402
+
+STRATEGIES = ("P1", "P2", "P3", "P4", "P4b", "P5a", "P5b", "P6")
+ORIGINAL = ("P1", "P2", "P3", "P4", "P5a", "P5b", "P6")
+SMR_STATES = ("ajallaan", "myohassa", "ei")
+HEAT_RECOVERY = (0.0, "low", "high")  # Mustakorven hukkalämpöosuus
+
+
+def read_weather(path: Path) -> tuple[list[HourlyInput], int]:
+    rows = list(csv.DictReader(path.open(encoding="utf-8-sig")))
+    data = {datetime.fromisoformat(r["aika_utc"].replace("Z", "+00:00")): float(r["lampotila_c"]) for r in rows}
+    t0, t1 = min(data), max(data)
+    out, filled, t = [], 0, t0
+    while t <= t1:
+        if t not in data:  # lineaarinen täyttö lyhyisiin aukkoihin
+            a = max(k for k in data if k < t)
+            b = min(k for k in data if k > t)
+            if (b - a) > timedelta(hours=7):
+                raise ValueError(f"aukko liian pitkä {a}..{b}")
+            data[t] = data[a] + (data[b] - data[a]) * ((t - a) / (b - a))
+            filled += 1
+        out.append(HourlyInput(step=TimeStep(start_utc=t, duration_h=1.0), temperature_c=data[t], electricity_price_eur_mwh=None))
+        t += timedelta(hours=1)
+    return out, filled
+
+
+def demand_series(reg: Registry, cal_inputs, inputs):
+    cal = calibrate_demand(cal_inputs, heat_annual_mwh=reg.get("heat_demand_2024_mwh"), heat_base_mw=35.0,
+                           electricity_annual_mwh=reg.get("electricity_demand_2024_mwh"),
+                           electricity_temperature_share=0.30, balance_temperature_c=17.0)
+    pts = []
+    for x in inputs:
+        dd = max(0.0, cal.balance_temperature_c - x.temperature_c)
+        pts.append((x.step.start_utc, cal.heat_base_mwth + cal.heat_coefficient_mwth_per_c * dd,
+                    cal.electricity_base_mw + cal.electricity_coefficient_mw_per_c * dd))
+    return pts, cal
+
+
+def units(reg: Registry, strategy: str, state: dict) -> dict:
+    """Lämpöyksiköt rakennevuonna (MWth, MWe, tyyppi)."""
+    yr = reg.get("structural_year")
+    u = {}
+    if reg.get("hp3_continues"):
+        u["HP3"] = dict(th=reg.get("hp3_rated_heat_mwth"), el=reg.get("hp3_rated_electric_mw"), kind="chp")
+    if strategy == "P1":
+        u["HP2"] = dict(th=reg.get("hp2_rated_heat_mwth"), el=reg.get("hp2_rated_electric_mw"), kind="chp")
+    smr_year = {"ajallaan": reg.get("smr_target_year"), "myohassa": reg.get("smr_late_year"), "ei": None}[state["smr"]]
+    if strategy in ("P2", "P3", "P5a", "P5b") and smr_year is not None and smr_year <= yr:
+        n = int(reg.get("smr_max_mwth") // reg.get("ldr50_unit_mwth"))
+        for i in range(n):
+            u[f"SMR{i+1}"] = dict(th=reg.get("ldr50_unit_mwth"), el=0.0, kind="smr")
+    if state["volaghy"]:
+        u["VolagHy"] = dict(th=reg.get("volaghy_heat_mwh") / 8760.0, el=0.0, kind="ext")
+    if state["mustakorpi"] and state["recovery"] != 0.0:
+        u["Mustakorpi"] = dict(th=reg.get("mustakorpi_load_mw") * reg.get("mustakorpi_heat_recovery_share", state["recovery"]),
+                               el=0.0, kind="ext_season")
+    if strategy in ("P4", "P6") or (strategy == "P4b" and state["volaghy"]):
+        ue = reg.get("engine_unit_mwe")
+        for i in range(int(reg.get("engine_count"))):
+            u[f"M{i+1}"] = dict(th=ue / reg.get("engine_el_eff") * reg.get("engine_heat_eff"), el=ue, kind="engine",
+                                fuel_per_th=1.0 / reg.get("engine_heat_eff"))
+    u["Sähkökattila"] = dict(th=reg.get("electric_boiler_mw"), el=-reg.get("electric_boiler_mw"), kind="eboiler")
+    u["Varakattilat"] = dict(th=reg.get("reserve_boilers_mwth"), el=0.0, kind="reserve")
+    return u
+
+
+ORDER = ("smr", "ext", "ext_season", "chp", "engine", "eboiler", "reserve")
+
+
+def dispatch(u: dict, demand: float, month: int, season: set, engine_fuel: float, exclude: set = frozenset(),
+             engines_first: bool = False):
+    """Ansiojärjestys; palauttaa (toimitettu lämpö yksiköittäin, vaje, käytetty polttoaine MWh)."""
+    rest, out, fuel = demand, {}, 0.0
+    order = ORDER if not engines_first else ("smr", "ext", "ext_season", "engine", "chp", "eboiler", "reserve")
+    for kind in order:
+        for name, x in u.items():
+            if x["kind"] != kind or name in exclude:
+                continue
+            if kind == "ext_season" and month not in season:
+                continue
+            cap = x["th"]
+            if kind == "engine":
+                cap = min(cap, engine_fuel / x["fuel_per_th"])
+            q = max(0.0, min(cap, rest))
+            out[name] = q
+            rest -= q
+            if kind == "engine" and q > 0:
+                f = q * x["fuel_per_th"]
+                engine_fuel -= f
+                fuel += f
+    return out, max(0.0, rest), fuel
+
+
+def run(reg: Registry, weather: dict) -> dict:
+    season = {int(m) for m in reg.get("mustakorpi_heat_months").split(",")}
+    states = []
+    for m, v, s, rec in itertools.product((True, False), (True, False), SMR_STATES, HEAT_RECOVERY):
+        if not m and rec != 0.0:
+            continue
+        states.append(dict(mustakorpi=m, volaghy=v, smr=s, recovery=rec))
+    res = {}
+    for wname, pts in weather.items():
+        heat = [h for _, h, _ in pts]
+        order = sorted(range(len(pts)), key=lambda i: -heat[i])
+        W = int(reg.get("stress_window_h"))
+        # kylmin yhtenäinen ikkuna lämmön kysynnän mukaan
+        best, start = -1, 0
+        acc = sum(heat[:W])
+        for i in range(len(pts) - W + 1):
+            if i:
+                acc += heat[i + W - 1] - heat[i - 1]
+            if acc > best:
+                best, start = acc, i
+        win = range(start, start + W)
+        for st in states:
+            sk = f"M{int(st['mustakorpi'])}-V{int(st['volaghy'])}-R{st['smr']}-h{st['recovery']}"
+            for p in STRATEGIES:
+                u = units(reg, p, st)
+                fuel = reg.get("satama_storage_mwh") if any(x["kind"] == "engine" for x in u.values()) else 0.0
+                # M2: kylmin ikkuna, moottorit ensin (varmuuskäyttö), polttoaine ei täydenny ikkunan aikana
+                imp_peak, imp_sum, chp_el_min = 0.0, 0.0, 1e9
+                deficit_win = 0.0
+                for i in win:
+                    t, h, e = pts[i]
+                    d, gap, used = dispatch(u, h, t.month, season, fuel, engines_first=True)
+                    fuel -= used
+                    gen = sum(u[n]["el"] * (q / u[n]["th"]) for n, q in d.items()
+                              if u[n]["kind"] in ("chp", "engine") and u[n]["th"])
+                    boiler = d.get("Sähkökattila", 0.0)
+                    load = e + (reg.get("mustakorpi_load_mw") if st["mustakorpi"] else 0) + \
+                        (reg.get("volaghy_load_mw") if st["volaghy"] else 0) + boiler
+                    imp = load - gen
+                    imp_peak = max(imp_peak, imp)
+                    imp_sum += imp
+                    chp_el_min = min(chp_el_min, gen)
+                    deficit_win += gap
+                # M3: N-1 koko vuosi; suurin yksikkö pois (SMR-paikka yhtenä yksikkönä erikseen)
+                big = max((n for n in u if u[n]["kind"] in ("chp", "smr", "ext", "engine")), key=lambda n: u[n]["th"], default=None)
+                smr_site = {n for n in u if u[n]["kind"] == "smr"}
+                n1 = n1_site = n1_nores = base_nores = 0.0
+                for t, h, _ in pts:
+                    n1 += dispatch(u, h, t.month, season, 1e12, exclude={big} if big else set())[1]
+                    if smr_site:
+                        n1_site += dispatch(u, h, t.month, season, 1e12, exclude=smr_site)[1]
+                    n1_nores += dispatch(u, h, t.month, season, 1e12, exclude=({big} if big else set()) | {"Varakattilat"})[1]
+                    base_nores += dispatch(u, h, t.month, season, 1e12, exclude={"Varakattilat"})[1]
+                # H3 ja keskittymä: koko vuosi, kaksi etusijajärjestystä kesällä
+                summer = [(t, h) for t, h, _ in pts if t.month in (6, 7, 8)]
+                smr_th = sum(x["th"] for x in u.values() if x["kind"] == "smr")
+                ext_th = u["VolagHy"]["th"] if "VolagHy" in u else 0.0
+                smr_avail = smr_th * len(summer)
+                unabs_smr_first = sum(max(0.0, smr_th - h) for _, h in summer)
+                unabs_ext_first = sum(min(smr_th, max(0.0, smr_th + ext_th - h)) for _, h in summer)
+                annual = [dispatch(u, h, t.month, season, 1e12) for t, h, _ in pts]
+                tot = sum(h for _, h, _ in pts)
+                sors = sum(sum(q for n, q in d.items() if u[n]["kind"] == "smr" or n == "VolagHy") for d, _, _ in annual)
+                smr_abs = sum(sum(q for n, q in d.items() if u[n]["kind"] == "smr") for d, _, _ in annual)
+                volaghy_abs = sum(d.get("VolagHy", 0.0) for d, _, _ in annual)
+                # SMR toisena (VolagHy etusijalla): SMR saa vain VolagHyn jälkeen jäävän kysynnän
+                smr_abs_v_first = sum(min(smr_th, max(0.0, h - ext_th)) for _, h, _ in pts)
+                hp3_hours = sum(1 for d, _, _ in annual if d.get("HP3", 0) > 0)
+                summer_hp3 = sum(1 for (d, _, _), (t, _, _) in zip(annual, pts) if t.month in (6, 7, 8) and d.get("HP3", 0) > 0)
+                res.setdefault(wname, {}).setdefault(sk, {})[p] = dict(
+                    available=not (p == "P4b" and not st["volaghy"]),
+                    units={n: round(x["th"], 2) for n, x in u.items()},
+                    m2_dispatchable_el_mw=round(sum(x["el"] for x in u.values() if x["kind"] in ("chp", "engine")), 2),
+                    m2_import_peak_mw=round(imp_peak, 1), m2_import_mean_mw=round(imp_sum / W, 1),
+                    m2_heat_deficit_window_mwh=round(deficit_win, 1),
+                    m3_n1_deficit_mwh=round(n1, 1), m3_n1_largest_unit=big,
+                    m3_smr_site_loss_deficit_mwh=round(n1_site, 1) if smr_site else None,
+                    m3_n1_without_reserve_boilers_mwh=round(n1_nores, 1),
+                    heat_from_reserve_boilers_without_n1_mwh=round(base_nores, 1),
+                    smr_annual_available_mwh=round(smr_th * len(pts), 0),
+                    smr_annual_absorbed_share_smr_first=round(smr_abs / (smr_th * len(pts)), 3) if smr_th else None,
+                    smr_annual_absorbed_share_volaghy_first=round(smr_abs_v_first / (smr_th * len(pts)), 3) if smr_th else None,
+                    volaghy_heat_share_of_demand=round(volaghy_abs / tot, 3),
+                    h3_smr_summer_available_mwh=round(smr_avail, 0),
+                    h3_unabsorbed_share_smr_first=round(unabs_smr_first / smr_avail, 3) if smr_avail else None,
+                    h3_unabsorbed_share_volaghy_first=round(unabs_ext_first / smr_avail, 3) if smr_avail else None,
+                    sorsasalo_corridor_heat_share=round(sors / tot, 3),
+                    hp3_operating_hours=hp3_hours, hp3_summer_operating_hours=summer_hp3,
+                )
+        res[wname]["_window"] = dict(start=pts[start][0].isoformat(), hours=W,
+                                       mean_heat_mw=round(best / W, 1), peak_heat_mw=round(heat[order[0]], 1))
+    return res
+
+
+def capital(reg: Registry) -> dict:
+    """Mittari 4: omistajan pääoma ja ostovelvoite, M€; None = puuttuu."""
+    r, n = reg.get("discount_rate"), reg.get("smr_lifetime_y")
+    ann = r / (1 - (1 + r) ** -n)
+    mod_mwh = reg.get("ldr50_unit_mwh_per_y")
+    n_mod = int(reg.get("smr_max_mwth") // reg.get("ldr50_unit_mwth"))
+    smr_mwh = mod_mwh * n_mod  # take-or-pay koko tuotannolle
+    lcoh = {v: reg.get("smr_foak_capex_eur", v) * ann / mod_mwh for v in ("low", "high")}  # FOAK yhden moduulin tuotannolle
+    lcoh_series = {v: reg.get("smr_series_capex_eur", v) * ann / mod_mwh for v in ("low", "high")}
+    pv = lambda price: price * smr_mwh / ann / 1e6  # noqa: E731  ostovelvoitteen nykyarvo, M€
+    eng_kw = reg.get("engine_unit_mwe") * reg.get("engine_count") * 1000
+    eng = {v: reg.get("engine_capex_eur_per_kwe", v) * eng_kw / 1e6 for v in ("low", "high")}
+    hp2 = reg.optional("hp2_modernisation_capex_eur")
+    return {
+        "annuity_factor": round(ann, 5), "smr_mwh_per_y": round(smr_mwh),
+        "haas_price_floor_eur_mwh": {"foak": {k: round(v, 1) for k, v in lcoh.items()},
+                                      "series_3x": {k: round(v, 1) for k, v in lcoh_series.items()}},
+        "P1": {"capital_meur": hp2, "breakeven_vs_P2_meur": [reg.get("smr_foak_capex_eur", "low") / 1e6, reg.get("smr_foak_capex_eur", "high") / 1e6],
+               "note": "P1 on M4:llä P2:ta parempi, jos modernisointi alittaa P2:n pääoman"},
+        "P2": {"capital_meur": [reg.get("smr_foak_capex_eur", "low") / 1e6, reg.get("smr_foak_capex_eur", "high") / 1e6],
+               "note": "FOAK ensimmäinen laitos; laajuus (reaktoreita) varmentamatta; tilassa 'ei' kehityskulut ?"},
+        "P3": {"capital_meur": 0.0, "obligation_pv_meur_floor": [round(pv(lcoh_series["low"])), round(pv(lcoh["high"]))],
+               "note": "alaraja = myyjän pääomakustannus; käyttö, polttoaine ja kate päälle"},
+        "P4": {"capital_meur_partial": [round(eng["low"], 1), round(eng["high"], 1)],
+               "missing": ["elektrolyysi", "metanointi", "CO2-talteenotto", "LNG-varasto ja nesteytys (lng_liquefaction_capex_eur ?)"]},
+        "P4b": {"capital_meur_partial": [round(eng["low"], 1), round(eng["high"], 1)],
+                "missing": [n for n in ("methanol_storage_capex_eur",) if reg.optional(n) is None] + ["metanolin hinta ?"]},
+        "P5a": {"capital_meur": 0.0, "obligation_pv_meur_floor": [round(pv(lcoh_series["low"])), round(pv(lcoh["high"]))],
+                "note": "take-or-pay kuten P3"},
+        "P5b": {"capital_meur": 0.0, "obligation_pv_meur_floor": [0, 0],
+                "note": "joustava osto; varakapasiteetti = olemassa olevat kattilat (oletus, ei lisäpääomaa)"},
+        "P6": {"capital_meur_partial": [round(eng["low"], 1), round(eng["high"], 1)],
+               "missing": ["LNG-varasto (lng_liquefaction_capex_eur ? ei tarvita, mutta säiliö ?)"]},
+    }
+
+
+def h1(reg: Registry) -> dict:
+    eol = reg.get("hp2_end_of_life_year")
+    combos = []
+    for lead in range(int(reg.get("hp2_modernisation_lead_time_sweep_y", "low")), int(reg.get("hp2_modernisation_lead_time_sweep_y", "high")) + 1):
+        for lic in range(int(reg.get("smr_construction_licence_year_sweep", "low")), int(reg.get("smr_construction_licence_year_sweep", "high")) + 1):
+            lock = eol - lead
+            combos.append(dict(lead_y=lead, licence_year=lic, p1_lock_year=lock, conflict=lock < lic))
+    share = sum(c["conflict"] for c in combos) / len(combos)
+    thr = {lic: min((c["lead_y"] for c in combos if c["licence_year"] == lic and c["conflict"]), default=None)
+           for lic in sorted({c["licence_year"] for c in combos})}
+    return dict(combos=combos, conflict_share=round(share, 3), verdict="vahvistuu" if share > 0.5 else "kumoutuu",
+                threshold_lead_by_licence_year=thr,
+                rule="konflikti, jos HP2:n poistumisvuosi − läpimenoaika < lupavuosi")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    reg = Registry()
+    root = LAB.parent
+    cal_inputs, _ = read_weather(root / "tieto/syotteet/kuopio-savilahti-fmi-2024.csv")
+    win_inputs, filled = read_weather(LAB / "tieto/syotteet/kuopio-savilahti-fmi-talvi-2025-26.csv")
+    p24, cal = demand_series(reg, cal_inputs, cal_inputs)
+    p25, _ = demand_series(reg, cal_inputs, win_inputs)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    result = dict(
+        experiment="K-PÄÄTÖS v0.1", preregistration=["K-PAATOS-ennakkokirjaus-v0.1.md", "K-PAATOS-poikkeama-1.md"],
+        weather={"2024": "FMI Savilahti 2024 (8784 h)", "talvi-2025-26": f"FMI Savilahti 1.10.2025–30.4.2026, {filled} h interpoloitu"},
+        demand_calibration=dict(heat_coef_mwth_per_c=round(cal.heat_coefficient_mwth_per_c, 3), heat_base_mw=cal.heat_base_mwth),
+        limitations=["ei sähkön hintaa eikä muuttuvia kuluja: mittari 1 vain pääomaosa (M4:n kautta)",
+                     "kysyntä mallinnettu 2024-kalibroinnista, ei mitattu", "lämmön ajojärjestys kiinteä ansiojärjestys",
+                     "VolagHyn lämpö tasainen 73 MW; hankkeiden sähkökuormat nimellisinä", "lämpövarasto ja verkostopuskuri pois",
+                     "talvi 2025–26 kattaa vain loka–huhtikuun: H3 ja vuositason luvut vain 2024-säällä"],
+        h1=h1(reg), physics=run(reg, {"2024": p24, "talvi-2025-26": p25}), capital=capital(reg),
+    )
+    result["parameter_snapshot"] = reg.snapshot()
+    (out / "k-paatos-v0.1.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"h1": {k: result["h1"][k] for k in ("conflict_share", "verdict")},
+                      "snapshot": result["parameter_snapshot"]["sha256"]}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

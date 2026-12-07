@@ -13,6 +13,7 @@ on:
       - ".github/workflows/tn025-testit.yml"
       - "tn-025-scenario-lab/malli/**"
       - "tn-025-scenario-lab/parametrit/**"
+      - "tn-025-scenario-lab/k_paatos/**"
       - "tn-025-scenario-lab/experiments/**"
       - "tn-025-scenario-lab/learning/**"
       - "tn-025-scenario-lab/learning-platform/**"
@@ -23,6 +24,7 @@ on:
       - ".github/workflows/tn025-testit.yml"
       - "tn-025-scenario-lab/malli/**"
       - "tn-025-scenario-lab/parametrit/**"
+      - "tn-025-scenario-lab/k_paatos/**"
       - "tn-025-scenario-lab/experiments/**"
       - "tn-025-scenario-lab/learning/**"
       - "tn-025-scenario-lab/learning-platform/**"
@@ -58,6 +60,9 @@ jobs:
       - name: Parameter resolver tests
         working-directory: tn-025-scenario-lab/parametrit
         run: python3 -m unittest -v test_resolveri.py
+      - name: K-PAATOS tests
+        working-directory: tn-025-scenario-lab/k_paatos
+        run: python3 -m unittest -v test_k_paatos.py
       - name: Existing TN-025 unit tests
         working-directory: tn-025-scenario-lab/malli
         run: |

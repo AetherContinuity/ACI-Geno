@@ -374,15 +374,15 @@
    "class": "A"
   },
   {
-   "value": null,
-   "low": 0.36,
-   "high": 0.41,
+   "value": 0.4032,
+   "low": 0.342,
+   "high": 0.4752,
    "price_year": null,
-   "note": "biogeenisen puupolttoaineen päästökerroin; tarkistettava Tilastokeskuksen polttoaineluokituksesta ennen ajoa",
-   "source": "K-PAATOS-poikkeama-1.md § 2",
+   "note": "biogeeninen; Tilastokeskuksen polttoaineluokitusta ei saatu työtilaan (stat.fi estetty), IPCC-oletus käytössä",
+   "source": "IPCC 2006 Guidelines Vol. 2 Table 2.2, Wood/Wood Waste: 112 t CO2/TJ (vaihteluväli 95–132 t/TJ)",
    "id": "wood_co2_t_per_mwh_fuel",
    "unit": "t CO2/MWh polttoainetta",
-   "class": "H"
+   "class": "A"
   },
   {
    "value": null,
@@ -416,6 +416,160 @@
    "price_year": null,
    "source": "Pohjois-Savon ELY, Suomen Lantakaasu Oy:n YVA-selostuksen kuulutus (ymparisto.fi AS_kuulutus_SuomenLantakaasuOy.pdf)",
    "note": "päälaitoksen biokaasu, nesteytetään; St1 vastaa myynnistä. P6:n mahdollinen bio-LNG-lähde ostosopimuksella"
+  },
+  {
+   "value": 300,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "mallin kysynnän huippua verrataan tähän",
+   "source": "S0-balances.md (Kuopion Energian sivusto)",
+   "id": "haapaniemi_peak_heat_mw",
+   "unit": "MWth",
+   "class": "O"
+  },
+  {
+   "value": 362.1,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "ei toimitusvarma teho; valtaosa öljykattiloita, polttoainevarastot tuntemattomat",
+   "source": "S0-balances.md: Kuopion Energian kattilaluettelon nimellistehojen summa",
+   "id": "reserve_boilers_mwth",
+   "unit": "MWth",
+   "class": "O"
+  },
+  {
+   "value": 1,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "HP3 jatkaa kaikissa strategioissa; ei omistajan päätös",
+   "source": "s2/asset-transition.md",
+   "id": "hp3_continues",
+   "unit": "totuusarvo",
+   "class": "H"
+  },
+  {
+   "value": 2036,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "ensimmäinen kokonainen vuosi HP2:n poistumisen jälkeen",
+   "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 3",
+   "id": "structural_year",
+   "unit": "vuosi",
+   "class": "H"
+  },
+  {
+   "value": 18.434,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "18V50SG nimellispiste",
+   "source": "Wärtsilä 50SG -esite (s2/engine_fleet.py)",
+   "id": "engine_unit_mwe",
+   "unit": "MW",
+   "class": "A"
+  },
+  {
+   "value": 0.502,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "Wärtsilä 50SG -esite (s2/engine_fleet.py)",
+   "id": "engine_el_eff",
+   "unit": "osuus",
+   "class": "A"
+  },
+  {
+   "value": 0.51,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "talteenotto oletus",
+   "source": "s2/engine_fleet.py (lämpö 0,35 + pakokaasu 0,16)",
+   "id": "engine_heat_eff",
+   "unit": "osuus",
+   "class": "H"
+  },
+  {
+   "value": 3,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "ei mitoitussuositus",
+   "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)",
+   "id": "engine_count",
+   "unit": "kpl",
+   "class": "H"
+  },
+  {
+   "value": 15000,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)",
+   "id": "satama_storage_mwh",
+   "unit": "MWh polttoainetta",
+   "class": "H"
+  },
+  {
+   "value": null,
+   "low": 600,
+   "high": 1500,
+   "price_year": null,
+   "note": "toimitussisältö avoin; varmentamaton",
+   "source": "s2/engine_storage_capex.py",
+   "id": "engine_capex_eur_per_kwe",
+   "unit": "EUR/kWe",
+   "class": "H"
+  },
+  {
+   "value": "10,11,12,1,2,3,4",
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "YVA:n 10–20 % koskee lämmityskautta",
+   "source": "K-PAATOS-ennakkokirjaus-v0.1.md (lämmityskausi)",
+   "id": "mustakorpi_heat_months",
+   "unit": "kuukaudet",
+   "class": "H"
+  },
+  {
+   "value": 40,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "TN-025 HaaS-alarajan laskelma (keskustelu 7.12.2026)",
+   "id": "smr_lifetime_y",
+   "unit": "vuotta",
+   "class": "H"
+  },
+  {
+   "value": 168,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 4 mittari 2",
+   "id": "stress_window_h",
+   "unit": "h",
+   "class": "H"
+  },
+  {
+   "id": "ldr50_unit_mwh_per_y",
+   "unit": "MWh/v",
+   "class": "A",
+   "value": 400000,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "source": "S1-syotteet.md (TN-025 [A])",
+   "note": "noin 8 000 h täydellä teholla; kesällä ei verkon kysyntää (H3)"
   }
  ]
 }
