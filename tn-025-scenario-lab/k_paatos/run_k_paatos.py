@@ -73,42 +73,70 @@ def demand_series(reg: Registry, cal_inputs, inputs, heat_base_mw: float):
     return pts, cal
 
 
+STRATEGIES_V04 = ("P0", "P1a", "P1b", "P1c", "P2-150", "P2-50", "P3-150", "P3-50", "P4", "P4b", "P5a", "P5b",
+                  "P6", "P6o", "P6c", "P7", "P7s-150", "P7s-50")
+# v0.3-joukko laajennetun joukon tunnuksin (poikkeama 3 § 7)
+ORIGINAL_V04 = {"P1": "P1a", "P2": "P2-150", "P3": "P3-150", "P4": "P4", "P4b": "P4b", "P5a": "P5a", "P5b": "P5b", "P6": "P6"}
+WOOD_BOILER = ("P1c", "P6c", "P7", "P7s")
+ENGINES = ("P4", "P6", "P6o", "P6c", "P7", "P7s")
+PTX = ("P4", "P7", "P7s")
+SMR_BASES = ("P2", "P3", "P5a", "P5b", "P7s")
+
+
+def base_of(strategy: str) -> str:
+    return strategy.split("-")[0]
+
+
+def smr_modules(reg: Registry, strategy: str) -> int:
+    size = strategy.split("-")[1] if "-" in strategy else None
+    if size == "50":
+        return 1
+    return int(reg.get("smr_max_mwth") // reg.get("ldr50_unit_mwth"))
+
+
 def units(reg: Registry, strategy: str, state: dict) -> dict:
-    """Lämpöyksiköt rakennevuonna (MWth, MWe, tyyppi)."""
+    """Lämpöyksiköt rakennevuonna (MWth, MWe, tyyppi). Hyväksyy v0.3- ja v0.4-tunnukset."""
     yr = reg.get("structural_year")
+    b = base_of(strategy)
     u = {}
     if reg.get("hp3_continues"):
         u["HP3"] = dict(th=reg.get("hp3_rated_heat_mwth"), el=reg.get("hp3_rated_electric_mw"), kind="chp")
-    if strategy == "P1":
+    if b in ("P1", "P1a", "P1b"):
         u["HP2"] = dict(th=reg.get("hp2_rated_heat_mwth"), el=reg.get("hp2_rated_electric_mw"), kind="chp")
+    if b in WOOD_BOILER:
+        u["Hakekattila"] = dict(th=reg.get("p1c_hob_mwth"), el=0.0, kind="hob", fuel_per_th=1.0 / reg.get("biomass_hob_eff"))
     smr_year = {"ajallaan": reg.get("smr_target_year"), "myohassa": reg.get("smr_late_year"), "ei": None}[state["smr"]]
-    if strategy in ("P2", "P3", "P5a", "P5b") and smr_year is not None and smr_year <= yr:
-        n = int(reg.get("smr_max_mwth") // reg.get("ldr50_unit_mwth"))
-        for i in range(n):
+    if b in SMR_BASES and smr_year is not None and smr_year <= yr:
+        for i in range(smr_modules(reg, strategy)):
             u[f"SMR{i+1}"] = dict(th=reg.get("ldr50_unit_mwth"), el=0.0, kind="smr")
     if state["volaghy"]:
         u["VolagHy"] = dict(th=reg.get("volaghy_heat_mwh") / 8760.0, el=0.0, kind="ext")
     if state["mustakorpi"] and state["recovery"] != 0.0:
         u["Mustakorpi"] = dict(th=reg.get("mustakorpi_load_mw") * reg.get("mustakorpi_heat_recovery_share", state["recovery"]),
                                el=0.0, kind="ext_season")
-    if strategy in ("P4", "P6") or (strategy == "P4b" and state["volaghy"]):
+    if b in ENGINES or (b == "P4b" and state["volaghy"]):
         ue = reg.get("engine_unit_mwe")
+        oil = b == "P6o"
+        el_eff = reg.get("df_oil_el_eff") if oil else reg.get("engine_el_eff")
         for i in range(int(reg.get("engine_count"))):
-            u[f"M{i+1}"] = dict(th=ue / reg.get("engine_el_eff") * reg.get("engine_heat_eff"), el=ue, kind="engine",
-                                fuel_per_th=1.0 / reg.get("engine_heat_eff"))
+            u[f"M{i+1}"] = dict(th=ue / el_eff * reg.get("engine_heat_eff"), el=ue, kind="engine",
+                                fuel_per_th=1.0 / reg.get("engine_heat_eff"), fuel="oil" if oil else "meoh" if b == "P4b" else "gas",
+                                el_eff=el_eff)
+    if b in PTX:
+        u["PtX"] = dict(th=0.0, el=-reg.get("satama_electrolysis_mw"), kind="ptx")
     u["Sähkökattila"] = dict(th=reg.get("electric_boiler_mw"), el=-reg.get("electric_boiler_mw"), kind="eboiler")
     u["Varakattilat"] = dict(th=reg.get("reserve_boilers_mwth"), el=0.0, kind="reserve")
     return u
 
 
-ORDER = ("smr", "ext", "ext_season", "chp", "engine", "eboiler", "reserve")
+ORDER = ("smr", "ext", "ext_season", "chp", "hob", "engine", "eboiler", "reserve")
 
 
 def dispatch(u: dict, demand: float, month: int, season: set, engine_fuel: float, exclude: set = frozenset(),
              engines_first: bool = False):
     """Ansiojärjestys; palauttaa (toimitettu lämpö yksiköittäin, vaje, käytetty polttoaine MWh)."""
     rest, out, fuel = demand, {}, 0.0
-    order = ORDER if not engines_first else ("smr", "ext", "ext_season", "engine", "chp", "eboiler", "reserve")
+    order = ORDER if not engines_first else ("smr", "ext", "ext_season", "engine", "chp", "hob", "eboiler", "reserve")
     for kind in order:
         for name, x in u.items():
             if x["kind"] != kind or name in exclude:
@@ -128,7 +156,7 @@ def dispatch(u: dict, demand: float, month: int, season: set, engine_fuel: float
     return out, max(0.0, rest), fuel
 
 
-def run(reg: Registry, weather: dict) -> dict:
+def run(reg: Registry, weather: dict, strategies=STRATEGIES) -> dict:
     season = {int(m) for m in reg.get("mustakorpi_heat_months").split(",")}
     states = []
     for m, v, s, rec in itertools.product((True, False), (True, False), SMR_STATES, HEAT_RECOVERY):
@@ -151,7 +179,7 @@ def run(reg: Registry, weather: dict) -> dict:
         win = range(start, start + W)
         for st in states:
             sk = f"M{int(st['mustakorpi'])}-V{int(st['volaghy'])}-R{st['smr']}-h{st['recovery']}"
-            for p in STRATEGIES:
+            for p in strategies:
                 u = units(reg, p, st)
                 fuel = reg.get("satama_storage_mwh") if any(x["kind"] == "engine" for x in u.values()) else 0.0
                 # M2: kylmin ikkuna; moottorit CHP:n jälkeen (eivät syrjäytä CHP-sähköä), ennen sähkökattilaa; polttoaine ei täydenny
@@ -186,7 +214,7 @@ def run(reg: Registry, weather: dict) -> dict:
                     chp_el_min = min(chp_el_min, gen)
                     deficit_win += gap
                 # M3: N-1 koko vuosi; suurin yksikkö pois (SMR-paikka yhtenä yksikkönä erikseen)
-                big = max((n for n in u if u[n]["kind"] in ("chp", "smr", "ext", "engine")), key=lambda n: u[n]["th"], default=None)
+                big = max((n for n in u if u[n]["kind"] in ("chp", "hob", "smr", "ext", "engine")), key=lambda n: u[n]["th"], default=None)
                 smr_site = {n for n in u if u[n]["kind"] == "smr"}
                 n1 = n1_site = n1_nores = base_nores = 0.0
                 for t, h, _ in pts:
