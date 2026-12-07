@@ -1,0 +1,81 @@
+# Energiaomistus: omistusasetelma ja ostajaehdokkaat — 7.12.2026
+
+Jatkaa tiedostoa [S1-energiaomistus-2026-12-04](S1-energiaomistus-2026-12-04.md). Merkinnät: **[L]** tarkistettu lähteestä, **[A]** arvio tai päättely. Ei aktiivisia malliparametreja. Ei oletettua myyntiä.
+
+## 1. Tunnusluvut 2025 [L]
+
+| Yhtiö | Liikevaihto | Liikevoitto | Liikevoitto-% | Henkilöstö |
+|---|---|---|---|---|
+| Kuopion Energia Oy (emo: tuotanto ja kaukolämpö) | 91,4 M€ | 5,3 M€ | 5,8 | 115 |
+| Kuopion Sähköverkko Oy (tytär) | 19,9 M€ | 4,8 M€ | 24,2 | 26 |
+
+Lähde: [Kuopion Energia, tunnusluvut](https://www.kuopionenergia.fi/yritys/yritystiedot/tunnusluvut/).
+
+Emoyhtiön kehitys (Asiakastieto, [taloustiedot](https://www.asiakastieto.fi/yritykset/fi/kuopion-energia-oy/20647004/taloustiedot); [Proff](https://www.proff.fi/yrityksen/kuopion-energia-oy/kuopio/energiahuolto/2064700-4I00BD)):
+
+| | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| Liikevaihto, M€ | 91,4 | 102,6 | 105,4 | 103,4 | 91,4 |
+| Liikevoitto, M€ | 24,3 | 22,8 | 18,3 | 8,8 | 5,3 |
+| Omavaraisuusaste, % | 32,0 | 31,7 | 35,9 | 32,4 | 35,6 |
+
+Emoyhtiön tilikauden tulos 2025 oli 12,0 M€, eli rahoituserät ja konsernin sisäiset erät lisäävät sitä. Konsernin omavaraisuusaste ja tase vuonna 2025: **avoin**. Asiakastiedon Rating Alfa -sivun esimerkkianalyysi antaa konsernille vuodelta 2021 liikevaihdon 164 M€, tuloksen 25,9 M€ ja omavaraisuusasteen 59,4 %, mutta luku on esimerkkiteksti, eikä sitä käytetä.
+
+**[A]** Sähköverkko tuottaa noin 48 % konsernin liikevoitosta 18 %:lla liikevaihdosta. Tuotannon ja kaukolämmön liikevoitto on pudonnut viidessä vuodessa noin viidennekseen. Emoyhtiön omavaraisuusaste on omistajapoliittisen rajan (≥ 35 %) tuntumassa, ja HP2:n korvausinvestointi (Lindholm: yli 200 M€) on yli kaksinkertainen emoyhtiön liikevaihtoon nähden.
+
+## 2. Jo toteutunut irrottautuminen: Väre → Helen [L]
+
+- Väre Oy:n omistajat Savon Voima, Kymenlaakson Sähkö, Alva-yhtiöt, Kuopion Energia ja Lappeenrannan Energia myivät koko osakekannan Helenille ([PwC, kauppailmoitus](https://www.pwc.fi/en/services/references/deal-announcement-helen-acquires-Vare.html)).
+- Väreen sopimukset siirtyivät Helenille 1.6.2026 ([Helen 1.6.2026](https://www.helen.fi/en/news/2026/vare-and-helen-merged)).
+- Väre syntyi Kombo Energiana 2018 Jyväskylän Energian, Kuopion Energian, Lappeenrannan Energian ja Savon Voiman yhteisyrityksenä ([KKV](https://www.kkv.fi/en/current/press-releases/fcca-approves-kombo-energia-joint-venture-formed-by-jyvaskylan-energia-kuopion-energia-lappeenrannan-energia-and-savon-voima/)).
+
+**[A]** Kuopion Energia on jo myynyt sähkön vähittäismyynnin. Jäljellä ovat tuotanto, kaukolämpö ja sähköverkko.
+
+## 3. Savon Voima -yhdistyminen 2018–2019 [L]
+
+- Yhdistämistä oli tunnusteltu useaan kertaan. Omistajaohjausjaosto antoi ennakkokäsityksen 5.2.2018 ([pöytäkirja 9.12.2019 § 80](https://publish.kuopio.fi/kokous/2019605477-4.PDF)).
+- Aiesopimusluonnos 14.6.2019: Savon Energiaholding hankkii koko Kuopion Energian osakekannan, ja Kuopion osuus SEH:sta nousee 40 %:iin osakevaihdolla. SEH:n kotipaikka siirtyy Kuopioon ([luonnos](https://publish.kuopio.fi/kokous/2019596626-8-1.PDF)).
+- Neuvottelutulos syntyi 14.8.2019. Omistajaohjausjaostossa 23.9.2019 esittelijä veti asian pois listalta, ja 9.12.2019 tilattiin selvitys kolmesta vaihtoehdosta: nykymuoto, neuvottelutulos ja neuvottelutulos korjaustarpeineen (§ 80, yllä).
+- Lopputulosta (miksi järjestely ei toteutunut) ei tarkistettu. **Avoin.**
+
+**[A]** Asiakirjojen perusteella vuonna 2019 asian pysäytti Kuopion puoli, ei Savon Voima. Käyttäjän havainto, jonka mukaan Savon Voima on toistuvasti kieltäytynyt yhteistyöstä, koskee muita kertoja, joita ei ole tarkistettu.
+
+## 4. Fortum [L]
+
+- Rakenne 1.2.2027 alkaen: Corporate Customers and Markets, Consumer Solutions ja Generation. Lämpö ja jäähdytys sekä ydinvoima kuuluvat Generation-yksikköön. Kaukolämpöä ja SMR:ää ei mainita ([Fortum 26.11.2026](https://www.fortum.com/media/2026/11/fortum-corporation-inside-information-fortum-renews-its-business-structure-and-leadership-team-accelerate-execution-its-customer-led-growth-strategy)). Strategia ja tunnusluvut julkaistaan 2.2.2027.
+- Fortum myi 50 % Stockholm Exergistä institutionaalisille sijoittajille ([MTV](https://www.mtvuutiset.fi/artikkeli/fortum-myy-50-prosentin-osuutensa-tukholman-kaukolampoyhtiosta-kauppahinta-2-9-miljardia-euroa/8181818)) ja harkitsee Pärnun ja Tarton kaukolämmön myyntiä ([ERR](https://www.err.ee/955538/fortum-kaalub-parnu-ja-tartu-kaugkuttearide-muumist)).
+- Fortum osti norjalaisen Elmeran kuluttajaliiketoimintaansa (pörssitiedote 23.10.2026).
+- Steady Energy -puitesopimus 13.1.2026: yksinoikeus käyttö- ja kunnossapitopalveluihin Suomessa ja Ruotsissa ([WNN](https://wnn.world-nuclear.org/articles/fortum-deepens-cooperation-with-steady-energy)) sekä 2,1 M€:n pääomasijoitus ([Fortum](https://www.fortum.com/media/2026/01/fortum-deepens-its-collaboration-steady-energy-developer-district-heating-reactors)).
+- Fortumin ja Huoltovarmuuskeskuksen Meri-Pori-varavoimasopimus kattaa ajan 1.3.2024–31.12.2026 ([HVK](https://www.huoltovarmuuskeskus.fi/en/a/fortum-and-finnish-national-emergency-supply-agency-agree-to-reserve-the-production-of-meri-pori-coal-fired-power-plant-for-emergency-situations)).
+
+**[A]** Fortum ei ole Kuopion Energian ostajaehdokas. Kaukolämmön suunta on myynti, kasvun suunta kuluttajat, ja Kuopion kuluttaja-asiakkaat ovat jo Helenillä. Fortumin rooli on SMR:n ainoa käyttö- ja kunnossapitopalvelun myyjä, jos SMR rakennetaan. HVK:n varavoimasopimus on malli, jolla Haapaniemen moottorien kolmannen osapuolen rahoitus (K-PÄÄTÖS v0.4, 100–229 €/kW/v) voisi toteutua.
+
+## 5. Ostajaehdokkaat osittain [A]
+
+| Osa | Todennäköinen kiinnostunut | Peruste |
+|---|---|---|
+| Sähköverkko | infrastruktuurirahastot, eläkeyhtiöt | säännelty tuotto ja 24 %:n liikevoittoprosentti |
+| Kaukolämpöverkko ilman tuotantoa | Helen, rahastot | asiakasmonopoli; Helen kokoaa valtakunnallista asiakaskuntaa, ja sillä on Steadyn kanssa aiesopimus enintään 10 SMR:stä |
+| Lämmöntuotanto ja HP2:n korvaus | ei luontevaa ostajaa | investointiseinämä, SMR:n ensimmäisen laitoksen riski ja liikevoiton lasku |
+| Tuotanto palveluna | lämpöoperaattorit, SMR-hankeyhtiö | ostavat lämmöntoimitussopimuksen, eivät omaisuutta |
+| Koko yhtiö osakevaihdolla | Savon Energiaholding (2019:n malli) | kantaisi HP2:n korvauksen; kieltäytyminen olisi järkevää |
+
+Helenin kiinnostuksesta Kuopion Energiaan ei ole löytynyt viitettä. Rivi on päättelyä.
+
+**Riski kaupungille [A]:** jos verkko myydään ja tuotanto pidetään, kaupunki pitää osan, jota kukaan ei halua, ja menettää kassavirran, jolla tuotannon investointi olisi rahoitettu.
+
+## 6. Kytkentä K-PÄÄTÖKSEEN
+
+[K-PAATOS-tulokset-v0.4](K-PAATOS-tulokset-v0.4.md):
+- P0 (ei uutta tuotantoa) ja P1c (hakekattila 76–104 M€) pitävät lämmöntuotannon kevyenä ilman 200 M€:n sitoumusta.
+- HP2:n jatko on halvin, jos se maksaa alle noin 90–140 M€.
+- SMR on hintasuoja, ei perusratkaisu.
+
+Nämä tuotantovalinnat määräävät, mitä omistusselvityksen ostaja tai kumppani hinnoittelee.
+
+## 7. Avoimet
+
+- Kuopion Energia -konsernin tase ja omavaraisuus 2025 (kaupungin tilinpäätöksen konserniliite tai Kuopion Energian tilinpäätös).
+- Miksi vuoden 2019 järjestely ei toteutunut.
+- Muut Savon Voimalle tehdyt yhteistyöesitykset (käyttäjän havainto).
+- Fortumin strategia ja tunnusluvut 2.2.2027.
