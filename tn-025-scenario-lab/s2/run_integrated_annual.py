@@ -62,6 +62,7 @@ def main():
     a.add_argument("--heat-control",choices=("price","recovery","predictive"),default="price")
     a.add_argument("--diagnostics",action="store_true")
     a.add_argument("--stress-start",default=None,help="K-TALVI: fixed ISO UTC start of stress window instead of max-heat selection")
+    a.add_argument("--release-signal",default=None,help="K-TALVI v0.3: CSV timestamp_utc,flag; flag=1 releases reserve (engines full, no reserve floor)")
     args=a.parse_args()
     if args.stress_hours and args.stress_import_mw is None:
         a.error("--stress-hours requires explicit --stress-import-mw")
@@ -99,6 +100,11 @@ def main():
     if not all(0<=v<1e6 for v in (args.volaghy_heat_mw,args.mustakorpi_heat_mw)): raise ValueError("invalid external heat")
     fleet=Fleet(units=args.engine_units) if args.engine_units else None
     rows=json.loads(Path(args.baseline).read_text())["rows"]
+    release=set()
+    if args.release_signal:
+        import csv as _csv
+        with open(args.release_signal) as _f:
+            release={datetime.fromisoformat(r["timestamp_utc"].replace("Z","+00:00")) for r in _csv.DictReader(_f) if r["flag"]=="1"}
     series=[r for r in rows if r["mode"]=="D0_B_exit"]
     if args.observed_two_years: args.hours=17544
     if len(series)!=(17544 if args.observed_two_years else 8784) or not 1<=args.hours<=len(series): raise ValueError("coverage")
@@ -175,7 +181,7 @@ def main():
                 co2_capacity=args.co2_buffer_tonnes*1000*scale if capacity else 0,hydrogen_rate=p["hydrogen_kg_h"],
                 electrolyser_mw=((args.electrolyser_capacity_mw if args.electrolyser_capacity_mw is not None else 30.*scale) if args.technology and capacity else p["ac_mw"] if not args.technology else 0.),technology=args.technology if capacity else None,steam_capacity_mwh=args.steam_capacity,co2_in=3000*scale if capacity and times[i].hour<16 else 0,
                 biomethane_in=0,price_threshold=100,engine_price=engine_price,
-                electrolyser_heat_mw=p["heat_rejection_mw"] if not args.technology else 0.,supply_c=supply_c,return_c=return_c,capture_fraction=capture_fraction,import_limit=limit,emergency=stressed and limit<args.import_limit,engine_policy="reserve" if args.engine_policy=="predictive" else args.engine_policy,export_limit=1e6)
+                electrolyser_heat_mw=p["heat_rejection_mw"] if not args.technology else 0.,supply_c=supply_c,return_c=return_c,capture_fraction=capture_fraction,import_limit=limit,emergency=stressed and limit<args.import_limit,release=times[i] in release,engine_policy="reserve" if args.engine_policy=="predictive" else args.engine_policy,export_limit=1e6)
             x=hour(state,reserve_down_request_mw=down_request,reserve_request_mw=reserve_request,**kwargs)
             network_loss=network_stock*.002
             network_open=network_stock-network_loss

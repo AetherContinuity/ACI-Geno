@@ -27,7 +27,7 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
          heat_config, storage, reactor, engine_limits, hydrogen_capacity,
          co2_capacity, hydrogen_rate, electrolyser_mw, co2_in, biomethane_in,
          price_threshold, engine_price, import_limit, export_limit,
-         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0, engine_policy="price", reserve_request_mw=0., reserve_down_request_mw=0.):
+         emergency=False, heat_recovery_fraction=0.8, electrolyser_heat_mw=0., supply_c=100., return_c=50., source_c=60., approach_c=5., capture_fraction=0., capture_heat_fraction=0.5, technology=None, steam_capacity_mwh=0., hp_steam_limit_t_h=0., fleet=None, unavailable_engines=0, engine_policy="price", reserve_request_mw=0., reserve_down_request_mw=0., release=False):
     """Trial dispatch is pure; only the selected closing state is returned.
     Engine may trip on fuel shortage; report it explicitly.
     PtX is curtailed as a whole if its electricity is not served.
@@ -76,13 +76,14 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
                 export_limit_mw=export_limit,heat_first=True)
             deficit=reference["power"].unmet_mw
             target=min(engine_limits.maximum_mw,max(engine_limits.minimum_mw,deficit)) if deficit>1e-8 else 0.
-            if engine_policy=="reserve" and not emergency and spot>=engine_price and opening.methane_mwh>storage.reserve_mwh:
+            # K-TALVI v0.3: release = varanto vapautettu todellisesta signaalista (täysi teho, ei varantotavoitetta)
+            if engine_policy=="reserve" and (release or (not emergency and spot>=engine_price and opening.methane_mwh>storage.reserve_mwh)):
                 target=engine_limits.maximum_mw
         # Additional hypothetical reserve request, bounded by physical commitment below.
         if not emergency and opening.methane_mwh>storage.reserve_mwh:
             target=min(engine_limits.maximum_mw,target+max(0.,reserve_request_mw))
         # Conservative start gate: opening stock alone must cover minimum run.
-        available=max(0.,opening.methane_mwh*(1-storage.loss_fraction_per_hour)-(0. if emergency else storage.reserve_mwh))
+        available=max(0.,opening.methane_mwh*(1-storage.loss_fraction_per_hour)-(0. if emergency or release else storage.reserve_mwh))
         if opening.engine.mode=="off" and available < engine_limits.maximum_mw/efficiency*max(1.,engine_limits.minimum_up_h):
             target=0.
         e=commit(engine_limits,opening.engine,target,1.)
@@ -96,11 +97,11 @@ def hour(opening, *, spot, heat_demand, electric_demand, offers, heat_priority,
                 e=replace(e,power_mw=fleet_out['electricity_mwh'])
         m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,
                        delivery_mwh=biomethane_in,requested_fuel_mwh=e.power_mw/efficiency,
-                       duration_h=1.,emergency=emergency)
+                       duration_h=1.,emergency=emergency or release)
         trip=m["unmet_fuel_mwh"]>1e-8
         if trip:
             e=State("off",0.,1.)
-            m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,delivery_mwh=biomethane_in,requested_fuel_mwh=0.,duration_h=1.,emergency=emergency)
+            m=storage.step(opening_mwh=opening.methane_mwh,production_mwh=fuel,delivery_mwh=biomethane_in,requested_fuel_mwh=0.,duration_h=1.,emergency=emergency or release)
         out=engine_output(m["used_mwh"],efficiency,fleet.heat_fraction if fleet is not None else .40)
         exhaust=m["used_mwh"]*fleet.exhaust_fraction if fleet is not None else 0.
         # Capture limited by assumed high-grade heat and remaining CO2 buffer.

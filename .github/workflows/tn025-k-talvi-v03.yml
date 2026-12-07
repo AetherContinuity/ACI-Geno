@@ -1,0 +1,71 @@
+name: TN025 K-TALVI v0.3 ajo
+# K-TALVI-ennakkokirjaus + poikkeama 1: S2:n stressiasetelma havaitulla talvella 2025-26.
+on:
+  workflow_dispatch:
+  push:
+    branches: [k-talvi-v03]
+    paths: ['.github/workflows/tn025-k-talvi-v03.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  ajo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-inputs-2025
+          run-id: 47588911996
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Täydennä 2025-sää S2:n menetelmällä
+        run: |
+          python - <<'PY'
+          import csv,json,hashlib
+          from datetime import datetime,timedelta,timezone
+          from pathlib import Path
+          with open("inputs/weather.csv") as f:
+              data={datetime.fromisoformat(r["aika_utc"]):float(r["lampotila_c"]) for r in csv.DictReader(f)}
+          times=[datetime(2025,1,1,tzinfo=timezone.utc)+timedelta(hours=i) for i in range(8760)]
+          assert len(data)==8711 and set(data)<=set(times)
+          gaps=[];i=0
+          while i<len(times):
+              if times[i] in data: i+=1; continue
+              j=i
+              while j<len(times) and times[j] not in data: j+=1
+              gaps.append((i,j)); i=j
+          assert all(i>0 and j<len(times) and (j-i<=6 or (j-i==8 and times[i].isoformat()=='2025-05-21T21:00:00+00:00')) for i,j in gaps)
+          filled={}
+          for i,j in gaps:
+              for k in range(i,j): filled[times[k]]=data[times[i-1]]+(data[times[j]]-data[times[i-1]])*(k-i+1)/(j-i+1)
+          with open("inputs/weather-completed.csv","w") as f:
+              w=csv.writer(f); w.writerow(["aika_utc","lampotila_c"])
+              w.writerows((t.strftime("%Y-%m-%dT%H:%M:%SZ"),data[t] if t in data else filled[t]) for t in times)
+          assert hashlib.sha256(Path("inputs/spot/spot-fi-2025.csv").read_bytes()).hexdigest()=="5014613567407fdf79f7197d0ee3935a30b08f40909463c3797f7a880126c9a7"
+          PY
+      - name: Sarja
+        run: PYTHONPATH=tn-025-scenario-lab/malli python tn-025-scenario-lab/k_talvi/build_series.py inputs/weather-completed.csv inputs/spot/spot-fi-2025.csv base.json series-meta.json
+      - name: Signaalit
+        run: python tn-025-scenario-lab/k_talvi/build_signals.py base.json tn-025-scenario-lab/tieto/syotteet/fi-nettotuonti-2025-26.csv signals
+      - name: Ajot
+        run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli:tn-025-scenario-lab/s2
+          COMMON="--engine-prices 100 --engine-units 8 --technology soec --hp-steam-limit 10 --stress-hours 753 --stress-import-mw 1e9 --stress-price-floor 0 --storage-sweep-gwh 50 --initial-stock-gwh 0 --scale-chain --electric-growth .25 --stress-start 2026-01-17T00:00:00+00:00"
+          python tn-025-scenario-lab/s2/run_integrated_annual.py base.json out-price.json $COMMON --engine-policy price > /dev/null
+          python tn-025-scenario-lab/s2/run_integrated_annual.py base.json out-L0.json $COMMON --engine-policy reserve > /dev/null
+          for L in L1 L2 L3 L4; do
+            python tn-025-scenario-lab/s2/run_integrated_annual.py base.json "out-$L.json" $COMMON --engine-policy reserve --release-signal "signals/signal-$L.csv" > /dev/null
+          done
+      - name: Yhteenveto ja tallennus
+        run: |
+          python tn-025-scenario-lab/k_talvi/summarize_v03.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tn-025-scenario-lab/k_talvi/tulokset/k-talvi-v0.3.json
+          git commit -m "K-TALVI v0.3: tulokset (ajo ${{ github.run_id }})"
+          git push

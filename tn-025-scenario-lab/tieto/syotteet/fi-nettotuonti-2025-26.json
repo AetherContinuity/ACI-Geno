@@ -1,0 +1,13 @@
+{
+ "source": "ENTSO-E A11 via aci-entsoe-proxy",
+ "borders": [
+  "SE1",
+  "SE3",
+  "EE",
+  "NO4"
+ ],
+ "hours": 8880,
+ "missing_border_direction_hours": 0,
+ "calls": 48,
+ "sha256": "8b73bd2b523d351081e7b7bbfe9540b6406296b6b055e735f765830039750dd8"
+}
