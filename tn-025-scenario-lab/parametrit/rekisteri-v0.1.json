@@ -400,7 +400,7 @@
    "low": null,
    "high": null,
    "price_year": null,
-   "note": "normaalipaineinen säiliö noin 3 400 m3; P4b osasummana kunnes lähde löytyy",
+   "note": "normaalipaineinen säiliö noin 3 400 m3; P4b osasummana kunnes lähde löytyy; korvattu methanol_tank_capex_eur_per_gwh:llä v0.2:ssa",
    "source": "",
    "id": "methanol_storage_capex_eur",
    "unit": "EUR",
@@ -518,14 +518,14 @@
   },
   {
    "value": null,
-   "low": 600,
-   "high": 1500,
+   "low": 895,
+   "high": 2500,
    "price_year": null,
-   "note": "toimitussisältö avoin; varmentamaton",
-   "source": "s2/engine_storage_capex.py",
+   "note": "toimitusrajat ja hintavuodet eivät yhtenäisiä; herkkyyspisteet 0,9/1,4/2,0/2,5 M€/MW, ei jakauma",
+   "source": "ACER AEGIS 1281 (FI CHP gas engine new entry 895 EUR/kW); Wärtsilä 2024 1000; Kiel 1400; TN-022 1500–2500 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-014",
    "id": "engine_capex_eur_per_kwe",
    "unit": "EUR/kWe",
-   "class": "H"
+   "class": "A"
   },
   {
    "value": "10,11,12,1,2,3,4",
@@ -570,6 +570,94 @@
    "price_year": null,
    "source": "S1-syotteet.md (TN-025 [A])",
    "note": "noin 8 000 h täydellä teholla; kesällä ei verkon kysyntää (H3)"
+  },
+  {
+   "value": null,
+   "low": 1900,
+   "high": 2300,
+   "price_year": 2024,
+   "note": "sisältää kaasunkäsittelyn, sähköisen BoP:n ja EPC:n; pinon vaihto erikseen",
+   "source": "ACER 2024 MMR Hydrogen s. 49 (ALK 1900, PEM 2300, IEA 2024); IEA GHR2025 asennettu Kiinan ulkopuolella 2000–2600 USD/kW — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-020",
+   "id": "electrolysis_capex_eur_per_kw",
+   "unit": "EUR/kWe",
+   "class": "A"
+  },
+  {
+   "value": 20,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "s2/RESEARCH-SYNTHESIS.md (ALK 20 MW, tutkimuskoko)",
+   "id": "satama_electrolysis_mw",
+   "unit": "MWe",
+   "class": "H"
+  },
+  {
+   "value": null,
+   "low": 400,
+   "high": 1500,
+   "price_year": null,
+   "note": "toimitusrajat heterogeeniset",
+   "source": "IEA Bioenergy Task 44 2025 s. 74 (katalyyttinen 1 MW 1000–1500); STORE&GO 940 (Gantenbein ym. 2021); TN-022 400–750 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-019",
+   "id": "methanation_capex_eur_per_kw_ch4",
+   "unit": "EUR/kW CH4",
+   "class": "A"
+  },
+  {
+   "value": 1000,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)",
+   "id": "satama_methanation_kg_ch4_h",
+   "unit": "kg CH4/h",
+   "class": "H"
+  },
+  {
+   "value": null,
+   "low": 18000000.0,
+   "high": 43000000.0,
+   "price_year": null,
+   "note": "herkkyys, ei kustannusarvio; savukaasutalteenotto 10 kt/v",
+   "source": "Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-018: Saipem/Stockholm Exergi 600 M€ / 800 kt skaalattu 10 kt/v, eksponentti 0,6–0,8",
+   "id": "co2_capture_capex_eur",
+   "unit": "EUR",
+   "class": "H"
+  },
+  {
+   "value": null,
+   "low": 40,
+   "high": 137,
+   "price_year": null,
+   "note": "erotetun CO2:n puhdistus, nesteytys ja varasto; ei biokaasun tuotantoa",
+   "source": "EBA 2025 Biogenic CO2 from Biogases s. 25 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-018",
+   "id": "biogas_co2_lcoc_eur_t",
+   "unit": "EUR/t CO2",
+   "class": "A"
+  },
+  {
+   "value": null,
+   "low": 2000,
+   "high": 8000,
+   "price_year": null,
+   "note": "ei nesteytystä",
+   "source": "s2/engine_storage_capex.py (analyytikon herkkyys; Hamina 2018 100 M€/30000 m3 ei pelkkä säiliö)",
+   "id": "lng_tank_capex_eur_per_m3",
+   "unit": "EUR/m3",
+   "class": "H"
+  },
+  {
+   "value": 20000,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "alkuperäinen viite ja rajaus varmentamatta",
+   "source": "Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-013: SLCOE 2026 (sciencedirect S0360544226009837) metanolivarasto 0,02 M€/GWh",
+   "id": "methanol_tank_capex_eur_per_gwh",
+   "unit": "EUR/GWh",
+   "class": "H"
   }
  ]
 }

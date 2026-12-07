@@ -1,4 +1,4 @@
-"""K-PÄÄTÖS v0.1 -ajo (ennakkokirjaus #50, poikkeama 1 #53).
+"""K-PÄÄTÖS v0.2 -ajo (ennakkokirjaus #50, poikkeama 1 #53).
 
 Seulontamalli rakennevuodelle (rekisteri: structural_year). Kaikki luvut
 resolverista; puuttuva arvo on None ja tulos raportoidaan osasummana.
@@ -52,8 +52,17 @@ def read_weather(path: Path) -> tuple[list[HourlyInput], int]:
     return out, filled
 
 
-def demand_series(reg: Registry, cal_inputs, inputs):
-    cal = calibrate_demand(cal_inputs, heat_annual_mwh=reg.get("heat_demand_2024_mwh"), heat_base_mw=35.0,
+def peak_matched_base(reg: Registry, cal_inputs, balance=17.0) -> float:
+    """Perusteho, jolla vuosienergia ja ilmoitettu huipputeho täsmäävät (v0.2)."""
+    dd = [max(0.0, balance - x.temperature_c) for x in cal_inputs]
+    s, n, m = sum(dd), len(dd), max(dd)
+    e, peak = reg.get("heat_demand_2024_mwh"), reg.get("haapaniemi_peak_heat_mw")
+    c = (e - peak * n) / (s - m * n)
+    return peak - c * m
+
+
+def demand_series(reg: Registry, cal_inputs, inputs, heat_base_mw: float):
+    cal = calibrate_demand(cal_inputs, heat_annual_mwh=reg.get("heat_demand_2024_mwh"), heat_base_mw=heat_base_mw,
                            electricity_annual_mwh=reg.get("electricity_demand_2024_mwh"),
                            electricity_temperature_share=0.30, balance_temperature_c=17.0)
     pts = []
@@ -145,13 +154,27 @@ def run(reg: Registry, weather: dict) -> dict:
             for p in STRATEGIES:
                 u = units(reg, p, st)
                 fuel = reg.get("satama_storage_mwh") if any(x["kind"] == "engine" for x in u.values()) else 0.0
-                # M2: kylmin ikkuna, moottorit ensin (varmuuskäyttö), polttoaine ei täydenny ikkunan aikana
+                # M2: kylmin ikkuna; moottorit CHP:n jälkeen (eivät syrjäytä CHP-sähköä), ennen sähkökattilaa; polttoaine ei täydenny
                 imp_peak, imp_sum, chp_el_min = 0.0, 0.0, 1e9
                 deficit_win = 0.0
+                # v0.2: polttoaine kohdistetaan tunneille, joilla tuonti ilman moottoreita on suurin
+                eng = [n for n in u if u[n]["kind"] == "engine"]
+                base_imp = {}
                 for i in win:
                     t, h, e = pts[i]
-                    d, gap, used = dispatch(u, h, t.month, season, fuel, engines_first=True)
-                    fuel -= used
+                    d0, _, _ = dispatch(u, h, t.month, season, 0.0)
+                    g0 = sum(u[n]["el"] * (q / u[n]["th"]) for n, q in d0.items() if u[n]["kind"] == "chp" and u[n]["th"])
+                    base_imp[i] = e - g0 + d0.get("Sähkökattila", 0.0)
+                run_hours, left = set(), fuel
+                full_fuel = sum(u[n]["th"] * u[n]["fuel_per_th"] for n in eng)
+                for i in sorted(win, key=lambda j: -base_imp[j]):
+                    if not eng or left < full_fuel:
+                        break
+                    run_hours.add(i)
+                    left -= full_fuel
+                for i in win:
+                    t, h, e = pts[i]
+                    d, gap, used = dispatch(u, h, t.month, season, full_fuel if i in run_hours else 0.0)
                     gen = sum(u[n]["el"] * (q / u[n]["th"]) for n, q in d.items()
                               if u[n]["kind"] in ("chp", "engine") and u[n]["th"])
                     boiler = d.get("Sähkökattila", 0.0)
@@ -225,6 +248,14 @@ def capital(reg: Registry) -> dict:
     pv = lambda price: price * smr_mwh / ann / 1e6  # noqa: E731  ostovelvoitteen nykyarvo, M€
     eng_kw = reg.get("engine_unit_mwe") * reg.get("engine_count") * 1000
     eng = {v: reg.get("engine_capex_eur_per_kwe", v) * eng_kw / 1e6 for v in ("low", "high")}
+    ely = {v: reg.get("electrolysis_capex_eur_per_kw", v) * reg.get("satama_electrolysis_mw") * 1000 / 1e6 for v in ("low", "high")}
+    ch4_kw = reg.get("satama_methanation_kg_ch4_h") * 13.89  # kW CH4 (LHV 13,89 kWh/kg)
+    meth = {v: reg.get("methanation_capex_eur_per_kw_ch4", v) * ch4_kw / 1e6 for v in ("low", "high")}
+    cc = {v: reg.get("co2_capture_capex_eur", v) / 1e6 for v in ("low", "high")}
+    tank_m3 = reg.get("satama_storage_mwh") / 13.89 / 0.45 / 0.85  # LNG 0,45 t/m3, 85 % käyttöosuus
+    lng = {v: reg.get("lng_tank_capex_eur_per_m3", v) * tank_m3 / 1e6 for v in ("low", "high")}
+    meoh = reg.get("methanol_tank_capex_eur_per_gwh") * reg.get("satama_storage_mwh") / 1000 / 1e6
+    rng = lambda *parts: [round(sum(p["low"] for p in parts), 1), round(sum(p["high"] for p in parts), 1)]  # noqa: E731
     hp2 = reg.optional("hp2_modernisation_capex_eur")
     return {
         "annuity_factor": round(ann, 5), "smr_mwh_per_y": round(smr_mwh),
@@ -236,16 +267,19 @@ def capital(reg: Registry) -> dict:
                "note": "FOAK ensimmäinen laitos; laajuus (reaktoreita) varmentamatta; tilassa 'ei' kehityskulut ?"},
         "P3": {"capital_meur": 0.0, "obligation_pv_meur_floor": [round(pv(lcoh_series["low"])), round(pv(lcoh["high"]))],
                "note": "alaraja = myyjän pääomakustannus; käyttö, polttoaine ja kate päälle"},
-        "P4": {"capital_meur_partial": [round(eng["low"], 1), round(eng["high"], 1)],
-               "missing": ["elektrolyysi", "metanointi", "CO2-talteenotto", "LNG-varasto ja nesteytys (lng_liquefaction_capex_eur ?)"]},
-        "P4b": {"capital_meur_partial": [round(eng["low"], 1), round(eng["high"], 1)],
-                "missing": [n for n in ("methanol_storage_capex_eur",) if reg.optional(n) is None] + ["metanolin hinta ?"]},
+        "P4": {"capital_meur_partial": rng(eng, ely, meth, cc, lng),
+               "parts_meur": {"moottorit": rng(eng), "elektrolyysi": rng(ely), "metanointi": rng(meth),
+                              "co2_talteenotto": rng(cc), "lng_sailio": rng(lng)},
+               "missing": ["nesteytyslaitos (lng_liquefaction_capex_eur ?)", "H2-puskuri", "pinon vaihto", "liitynnät"]},
+        "P4b": {"capital_meur_partial": [round(eng["low"] + meoh, 1), round(eng["high"] + meoh, 1)],
+                "parts_meur": {"moottorit": rng(eng), "metanolisailio": round(meoh, 2)},
+                "missing": ["metanolin hinta ?", "moottoreiden metanolikelpoisuus"]},
         "P5a": {"capital_meur": 0.0, "obligation_pv_meur_floor": [round(pv(lcoh_series["low"])), round(pv(lcoh["high"]))],
                 "note": "take-or-pay kuten P3"},
         "P5b": {"capital_meur": 0.0, "obligation_pv_meur_floor": [0, 0],
                 "note": "joustava osto; varakapasiteetti = olemassa olevat kattilat (oletus, ei lisäpääomaa)"},
-        "P6": {"capital_meur_partial": [round(eng["low"], 1), round(eng["high"], 1)],
-               "missing": ["LNG-varasto (lng_liquefaction_capex_eur ? ei tarvita, mutta säiliö ?)"]},
+        "P6": {"capital_meur_partial": rng(eng, lng), "parts_meur": {"moottorit": rng(eng), "lng_sailio": rng(lng)},
+               "missing": ["vastaanotto ja höyrystys", "polttoaineen ensitäyttö"]},
     }
 
 
@@ -272,22 +306,27 @@ def main(argv=None):
     root = LAB.parent
     cal_inputs, _ = read_weather(root / "tieto/syotteet/kuopio-savilahti-fmi-2024.csv")
     win_inputs, filled = read_weather(LAB / "tieto/syotteet/kuopio-savilahti-fmi-talvi-2025-26.csv")
-    p24, cal = demand_series(reg, cal_inputs, cal_inputs)
-    p25, _ = demand_series(reg, cal_inputs, win_inputs)
+    base = peak_matched_base(reg, cal_inputs)
+    p24, cal = demand_series(reg, cal_inputs, cal_inputs, base)
+    p25, _ = demand_series(reg, cal_inputs, win_inputs, base)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     result = dict(
-        experiment="K-PÄÄTÖS v0.1", preregistration=["K-PAATOS-ennakkokirjaus-v0.1.md", "K-PAATOS-poikkeama-1.md"],
+        experiment="K-PÄÄTÖS v0.2",
+        changes_from_v01=["kysynnän perusteho sovitettu ilmoitettuun 300 MW huippuun (v0.1: kiinteä 35 MW, huippu 375 MW)",
+                          "moottoreiden polttoaine kohdistetaan suurimman tuonnin tunneille (v0.1: ikkunan alusta)",
+                          "moottorit ajojärjestyksessä CHP:n jälkeen ja ennen sähkökattilaa (v0.1: ennen CHP:tä, jolloin ne syrjäyttivät HP3:n sähköä)",
+                          "P4/P4b/P6 pääomat Mission 010 -lähteistä"], preregistration=["K-PAATOS-ennakkokirjaus-v0.1.md", "K-PAATOS-poikkeama-1.md"],
         weather={"2024": "FMI Savilahti 2024 (8784 h)", "talvi-2025-26": f"FMI Savilahti 1.10.2025–30.4.2026, {filled} h interpoloitu"},
-        demand_calibration=dict(heat_coef_mwth_per_c=round(cal.heat_coefficient_mwth_per_c, 3), heat_base_mw=cal.heat_base_mwth),
+        demand_calibration=dict(heat_coef_mwth_per_c=round(cal.heat_coefficient_mwth_per_c, 3), heat_base_mw=round(cal.heat_base_mwth, 2)),
         limitations=["ei sähkön hintaa eikä muuttuvia kuluja: mittari 1 vain pääomaosa (M4:n kautta)",
-                     "kysyntä mallinnettu 2024-kalibroinnista, ei mitattu", "lämmön ajojärjestys kiinteä ansiojärjestys",
+                     "kysyntä mallinnettu 2024-kalibroinnista ja 300 MW huipusta, ei mitattu tuntisarja", "lämmön ajojärjestys kiinteä ansiojärjestys",
                      "VolagHyn lämpö tasainen 73 MW; hankkeiden sähkökuormat nimellisinä", "lämpövarasto ja verkostopuskuri pois",
                      "talvi 2025–26 kattaa vain loka–huhtikuun: H3 ja vuositason luvut vain 2024-säällä"],
         h1=h1(reg), physics=run(reg, {"2024": p24, "talvi-2025-26": p25}), capital=capital(reg),
     )
     result["parameter_snapshot"] = reg.snapshot()
-    (out / "k-paatos-v0.1.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "k-paatos-v0.2.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"h1": {k: result["h1"][k] for k in ("conflict_share", "verdict")},
                       "snapshot": result["parameter_snapshot"]["sha256"]}, ensure_ascii=False))
 
