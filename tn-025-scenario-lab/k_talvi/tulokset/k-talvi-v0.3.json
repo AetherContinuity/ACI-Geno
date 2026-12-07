@@ -1,0 +1,83 @@
+{
+ "experiment": "K-TALVI v0.3",
+ "preregistration": "K-TALVI-ennakkokirjaus-v0.3.md",
+ "run_id": 47823103344,
+ "commit": "8362f429d07279ddb4a98902990a152ca1ccf00a",
+ "signal_hours": {
+  "L1": 239,
+  "L2": 63,
+  "L3": 0,
+  "L4": 1847
+ },
+ "rows": [
+  {
+   "case": "hinta",
+   "engine_window_mwh": 10034,
+   "engine_top100_mwh": 0,
+   "stock_at_window_start": 14973,
+   "engine_autumn_mwh": 46341,
+   "engine_annual_mwh": 96997,
+   "trigger_hours_year": 0,
+   "trigger_hours_window": 0
+  },
+  {
+   "case": "varanto-L0",
+   "engine_window_mwh": 3304,
+   "engine_top100_mwh": 0,
+   "stock_at_window_start": 26567,
+   "engine_autumn_mwh": 42335,
+   "engine_annual_mwh": 80758,
+   "trigger_hours_year": 0,
+   "trigger_hours_window": 0
+  },
+  {
+   "case": "varanto-L1",
+   "engine_window_mwh": 15503,
+   "engine_top100_mwh": 1921,
+   "stock_at_window_start": 26410,
+   "engine_autumn_mwh": 42413,
+   "engine_annual_mwh": 85593,
+   "trigger_hours_year": 239,
+   "trigger_hours_window": 160
+  },
+  {
+   "case": "varanto-L2",
+   "engine_window_mwh": 7931,
+   "engine_top100_mwh": 1329,
+   "stock_at_window_start": 26567,
+   "engine_autumn_mwh": 42335,
+   "engine_annual_mwh": 82845,
+   "trigger_hours_year": 63,
+   "trigger_hours_window": 53
+  },
+  {
+   "case": "varanto-L3",
+   "engine_window_mwh": 3304,
+   "engine_top100_mwh": 0,
+   "stock_at_window_start": 26567,
+   "engine_autumn_mwh": 42335,
+   "engine_annual_mwh": 80758,
+   "trigger_hours_year": 0,
+   "trigger_hours_window": 0
+  },
+  {
+   "case": "varanto-L4",
+   "engine_window_mwh": 5027,
+   "engine_top100_mwh": 149,
+   "stock_at_window_start": 4135,
+   "engine_autumn_mwh": 36979,
+   "engine_annual_mwh": 102126,
+   "trigger_hours_year": 1847,
+   "trigger_hours_window": 667
+  }
+ ],
+ "t5": {
+  "ratio": 1.545,
+  "verdict": "vahvistuu"
+ },
+ "t6": {
+  "reserve_L4_top100": 149,
+  "price_top100": 0,
+  "verdict": "vahvistuu"
+ }
+}
