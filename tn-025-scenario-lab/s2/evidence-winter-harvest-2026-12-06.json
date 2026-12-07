@@ -1,0 +1,71 @@
+{
+  "id": "WIN-2026-12-06",
+  "classification": "observed snapshot, not chronological input",
+  "sources": [
+    {
+      "url": "https://www.fingrid.fi/sahkomarkkinat/sahkojarjestelman-tila/",
+      "attachment": "Sähköjärjestelmän tila - Fingrid(13).pdf",
+      "pages": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "timestamp": "2026-12-06T11:09:00+02:00",
+      "production_mw": 11911,
+      "consumption_mw": 11338,
+      "net_export_mw": 556,
+      "spot_eur_mwh": 5.18,
+      "wind_mw": 6758,
+      "nuclear_mw": 2588,
+      "hydro_mw": 1269,
+      "industrial_chp_mw": 905,
+      "district_heat_chp_mw": 205,
+      "consumption_co2_g_kwh": 13,
+      "system_state": "normal"
+    },
+    {
+      "url": "https://www.svk.se/om-kraftsystemet/kontrollrummet/",
+      "attachment": "Kontrollrummet _ Svenska kraftnät(1).pdf",
+      "pages": [
+        3,
+        4
+      ],
+      "displayed_price_eur_mwh": {
+        "SE1": 5,
+        "SE2": 3,
+        "SE3": 138,
+        "SE4": 252
+      },
+      "price_label": "10:00-Nu",
+      "flow_label": "08:45-09:00",
+      "net_export_mw": {
+        "FI": 297,
+        "SE": 3636
+      }
+    }
+  ],
+  "limitations": [
+    "Snapshots not synchronized; do not reconcile as one balance",
+    "Duration and actual reserve activation unknown",
+    "No Kuopio local grid or heat availability inferred",
+    "PDFs not copied into repository"
+  ],
+  "experiment": {
+    "status": "proposed",
+    "synthetic_duration_hours": [
+      12,
+      24,
+      72
+    ],
+    "spot_eur_mwh": 5.18,
+    "electrolyser_mw": [
+      10,
+      20,
+      30
+    ],
+    "sequence": "harvest then stress, and stress then harvest; compare continuous inventory and reserve activation",
+    "note": "Duration and fixed price are scenario assumptions, not observations"
+  }
+}

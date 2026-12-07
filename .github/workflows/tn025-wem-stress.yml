@@ -1,0 +1,32 @@
+name: TN025 WEM synthetic stress
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-wem-stress.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv e02.json
+          for h in 0 24 72 168 336 753; do
+            python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "stress-$h.json" --engine-prices 100 --engine-units 4 --technology soec --hp-steam-limit 10 --stress-hours "$h" --stress-import-mw 50 --stress-price-floor 200
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wem-synthetic-stress
+          path: 'stress-*.json'
+          if-no-files-found: error

@@ -1,0 +1,64 @@
+name: TN025 active technology integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-active-technology.yml'
+      - 'tn-025-scenario-lab/s2/integrated_hour.py'
+      - 'tn-025-scenario-lab/s2/engine_fleet.py'
+      - 'tn-025-scenario-lab/s2/run_integrated_annual.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  active:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: PYTHONPATH=tn-025-scenario-lab/malli python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv e02.json
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          for tech in pem alk pa soec; do
+            python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "$tech-168.json" --hours 168 --engine-prices 100 --engine-units 4 --technology "$tech" --hp-steam-limit 10
+          done
+          python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json soec-n1-168.json --hours 168 --engine-prices 100 --engine-units 4 --unavailable-engines 1 --technology soec --hp-steam-limit 10
+      - run: |
+          python - <<'PY'
+          import json,glob,math
+          for p in glob.glob('*-168.json'):
+              cases=json.load(open(p))
+              assert any(c['summary']['engine_mwh']>0 for c in cases), p+' never activated engine'
+              if p.startswith('soec'):
+                  assert any(c['summary']['hp_steam']>0 for c in cases), p+' never activated CHP steam'
+              for case in cases:
+                  steam=0
+                  for r in case['ledger']:
+                      assert abs(r['steam']-(steam-r['steam_used']+r['steam_charge']+r['exhaust_steam']+r['hp_steam']))<1e-6
+                      assert 0<=r['steam']<=10+1e-6
+                      assert r['exhaust_steam']+r['capture_heat']<=r['engine_exhaust']+1e-6
+                      assert abs(sum(r['unit_powers'])-r['engine_mwh'])<1e-6
+                      assert all(0<=x<=18.434+1e-6 for x in r['unit_powers'])
+                      steam=r['steam']
+          PY
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          for tech in pem alk pa soec; do
+            python tn-025-scenario-lab/s2/run_integrated_annual.py e02.json "$tech-annual.json" --engine-prices 100 --engine-units 4 --technology "$tech" --hp-steam-limit 10
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: active-technology-168
+          path: |
+            *-168.json
+            *-annual.json
+          if-no-files-found: error

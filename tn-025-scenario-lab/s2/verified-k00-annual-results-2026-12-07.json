@@ -1,0 +1,57 @@
+{
+  "run_id": 47713219257,
+  "commit": "a4ebfa07104b28c8e7ee5571fad582386c9f5d73",
+  "rows": [
+    {
+      "mode": "legacy",
+      "capacity_mwh": 0,
+      "hours": 8784,
+      "import_mwh": 540026.3555688729,
+      "peak_import_mw": 119.5826834485689,
+      "import_cost_eur": 26959926.55975435,
+      "unmet_electric": 2.7000623958883807e-13,
+      "unmet_heat": 0,
+      "closing_ch4": 0
+    },
+    {
+      "mode": "legacy",
+      "capacity_mwh": 15000,
+      "hours": 8784,
+      "import_mwh": 632972.1024987246,
+      "peak_import_mw": 134.8677746172033,
+      "import_cost_eur": 28235434.10779975,
+      "unmet_electric": 1.2647660696529783e-12,
+      "unmet_heat": 0,
+      "closing_ch4": 14942.360171166209
+    },
+    {
+      "mode": "market",
+      "capacity_mwh": 0,
+      "hours": 8784,
+      "import_mwh": 540026.3555688729,
+      "peak_import_mw": 119.5826834485689,
+      "import_cost_eur": 26959926.55975435,
+      "unmet_electric": 2.7000623958883807e-13,
+      "unmet_heat": 0,
+      "closing_ch4": 0
+    },
+    {
+      "mode": "market",
+      "capacity_mwh": 15000,
+      "hours": 8784,
+      "import_mwh": 632972.1024987246,
+      "peak_import_mw": 134.8677746172033,
+      "import_cost_eur": 28235434.10779975,
+      "unmet_electric": 1.2647660696529783e-12,
+      "unmet_heat": 0,
+      "closing_ch4": 14942.360171166209
+    }
+  ],
+  "limitations": [
+    "One external heat configuration: Mustakorpi 50 MW, VolagHy 10 MW",
+    "Diagnostic on/off equality at 150 MW, not full historical regression",
+    "Import cost only, not net utility cost",
+    "Market default numerical ceiling 1e9 MW, not verified network capacity",
+    "No reserve replay in this experiment"
+  ]
+}

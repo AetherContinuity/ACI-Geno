@@ -1,0 +1,51 @@
+name: TN025 K00 annual diagnostic
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-k00-annual.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli:tn-025-scenario-lab/s2
+          python -m unittest discover -s tn-025-scenario-lab/s2 -p 'test_diagnostic*.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv baseline.json
+          common=(--hours 8784 --engine-prices 100 --engine-units 3 --electrolyser-capacity-mw 20 --methanation-kg-h 1000 --chain-scale 2 --technology alk --storage-sweep-gwh 15 --initial-stock-gwh 0 --engine-policy predictive --scale-chain --electric-growth .25 --network-buffer-mwh 30.24 --volaghy-heat-mw 10 --mustakorpi-heat-mw 50)
+          python tn-025-scenario-lab/s2/run_integrated_annual.py baseline.json plain.json "${common[@]}" --import-limit 150
+          python tn-025-scenario-lab/s2/run_integrated_annual.py baseline.json diagnostic.json "${common[@]}" --import-limit 150 --diagnostics
+          python tn-025-scenario-lab/s2/run_integrated_annual.py baseline.json market.json "${common[@]}" --diagnostics
+          python - <<'PY'
+          import json
+          a,b,c=[json.load(open(p+'.json')) for p in ('plain','diagnostic','market')]
+          for case in b:
+              for row in case['ledger']:
+                  assert row.pop('diagnostic')['schema_version']=='K00.1'
+          assert a==b, 'diagnostics changed legacy outputs'
+          assert all(case['summary']['import_limit_mw']==1e9 for case in c)
+          for label,cases in [('legacy',a),('market',c)]:
+              for case in cases:
+                  s=case['summary']; l=case['ledger']
+                  assert len(l)==8784
+                  print('K00_RESULT '+json.dumps(dict(mode=label,capacity_mwh=s['capacity_mwh'],hours=len(l),import_mwh=s['import_mwh'],peak_import_mw=max(r['import_mwh'] for r in l),import_cost_eur=sum(r['import_mwh']*r['spot'] for r in l),unmet_electric=s['unmet_electric'],unmet_heat=s['unmet_heat'],closing_ch4=s['closing_ch4'])))
+          print('PASS: diagnostic on/off identical; market default nonbinding numerical ceiling')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k00-annual
+          path: |
+            plain.json
+            diagnostic.json
+            market.json

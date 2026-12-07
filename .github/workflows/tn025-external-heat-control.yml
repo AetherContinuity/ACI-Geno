@@ -1,0 +1,64 @@
+name: TN025 external heat competition
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-external-heat-control.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-spot-2024-47202350271
+          run-id: 47202350271
+          github-token: ${{ github.token }}
+          path: spot-2024
+      - run: |
+          # Re-run after productive electrolysis heat output fix.
+          export PYTHONPATH=tn-025-scenario-lab/malli
+          python tn-025-scenario-lab/s2/run_annual_baseline.py spot-2024/spot-fi-2024.csv baseline.json
+          for e in 20; do
+            m=1000
+            if [ "$e" = 10 ]; then m=500; fi
+            for heat in 0 25 50 100; do
+            for mode in price recovery predictive; do
+              up=.05; down=.05; extra=()
+              extra=(--network-buffer-mwh 30.24 --heat-control "$mode")
+              python tn-025-scenario-lab/s2/run_integrated_annual.py baseline.json "replay-$e-$heat-$mode.json" --mustakorpi-heat-mw "$heat" --volaghy-heat-mw 10 --engine-prices 100 --engine-units 3 --electrolyser-capacity-mw "$e" --methanation-kg-h "$m" --chain-scale 2 --technology alk --storage-sweep-gwh 15 --initial-stock-gwh 0 --engine-policy predictive --scale-chain --electric-growth .25 --reserve-up-bid 150 --reserve-up-share "$up" --reserve-down-bid 20 --reserve-down-share "$down" "${extra[@]}"
+            done
+            done
+          done
+      - run: |
+          python - <<'PY'
+          import json,glob
+          from pathlib import Path
+          rows=[]
+          for f in glob.glob("replay-*.json"):
+              for c in json.load(open(f)):
+                  s=c["summary"]; l=c["ledger"]
+                  if not s["capacity_mwh"]: continue
+                  assert len(l)==8784
+                  assert abs(s["network_charge_mwh"]-s["network_discharge_mwh"]-s["network_loss_mwh"]-s["network_closing_mwh"])<1e-6
+                  assert all(0<=r["network_stock_mwh"]<=s["network_buffer_mwh"]+1e-8 for r in l)
+                  assert all(-1e-7<=r["ch4"]<=s["capacity_mwh"]+1e-7 for r in l)
+                  assert all(0<=r["reserve_up_response_mwh"]<=r["reserve_request_mw"]+1e-8 and 0<=r["reserve_down_response_mwh"]<=r["reserve_down_request_mw"]+1e-8 for r in l)
+                  s["reserve_up_response_value_proxy_eur"]=sum(r["reserve_up_response_mwh"]*(r["reserve_market_price"] or 0) for r in l)
+                  s["reserve_down_response_cost_proxy_eur"]=sum(r["reserve_down_response_mwh"]*(r["reserve_down_market_price"] or 0) for r in l)
+                  s["rejected_heat_mwh"]=sum(r["rejected_heat"] for r in l)
+                  s["import_cost_eur"]=sum(r["import_mwh"]*r["spot"] for r in l)
+                  rows.append(s)
+                  print("REPLAY_RESULT "+json.dumps(s))
+          assert len(rows)==12
+          assert {s['heat_control'] for s in rows}=={'price','recovery','predictive'}
+          Path("heat-control.json").write_text(json.dumps({"limitations":["Hypothetical requested share, not actual awards","Same-opening-state Satama net response proxy, not metered grid delivery or settlement"],"rows":rows},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-heat-control
+          path: |
+            replay-*.json
+            heat-control.json

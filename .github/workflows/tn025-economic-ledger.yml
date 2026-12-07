@@ -1,0 +1,31 @@
+name: TN025 economic ledger
+on:
+  workflow_dispatch:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths:
+      - '.github/workflows/tn025-economic-ledger.yml'
+      - 'tn-025-scenario-lab/s2/economic_ledger.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  economics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: active-technology-168
+          run-id: 47579069506
+          github-token: ${{ github.token }}
+          path: physics
+      - run: |
+          for tech in pem alk pa soec; do
+            python tn-025-scenario-lab/s2/economic_ledger.py "physics/$tech-annual.json" "$tech-economics.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tn025-economic-ledger
+          path: '*-economics.json'
+          if-no-files-found: error

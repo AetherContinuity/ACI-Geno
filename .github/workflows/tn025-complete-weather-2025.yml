@@ -1,0 +1,60 @@
+name: TN025 complete weather 2025
+on:
+  push:
+    branches: [learning-platform/tn025-s2]
+    paths: ['.github/workflows/tn025-complete-weather-2025.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tn025-inputs-2025
+          run-id: 47588911996
+          github-token: ${{ github.token }}
+          path: inputs
+      - run: |
+          python - <<'PY'
+          import csv,json,hashlib
+          from datetime import datetime,timedelta,timezone
+          from pathlib import Path
+          p=Path("inputs/weather.csv")
+          with p.open() as f:
+              data={datetime.fromisoformat(r["aika_utc"]):float(r["lampotila_c"]) for r in csv.DictReader(f)}
+          start=datetime(2025,1,1,tzinfo=timezone.utc)
+          times=[start+timedelta(hours=i) for i in range(8760)]
+          gaps=[]
+          i=0
+          while i<len(times):
+              if times[i] in data:
+                  i+=1
+                  continue
+              j=i
+              while j<len(times) and times[j] not in data: j+=1
+              gaps.append((i,j))
+              i=j
+          print("Gap lengths:",[(times[i].isoformat(),j-i) for i,j in gaps])
+          assert all(i>0 and j<len(times) and j-i<=6 for i,j in gaps), "Long or boundary gap: use independent station instead"
+          filled={}
+          for i,j in gaps:
+              for k in range(i,j):
+                  filled[times[k]]=data[times[i-1]]+(data[times[j]]-data[times[i-1]])*(k-i+1)/(j-i+1)
+          target=Path("inputs/weather-completed.csv")
+          with target.open("w") as f:
+              w=csv.writer(f)
+              w.writerow(["aika_utc","lampotila_c","origin"])
+              w.writerows((t.isoformat(),data[t] if t in data else filled[t],"observed" if t in data else "interpolated") for t in times)
+          with open("inputs/spot/spot-fi-2025.csv") as f:
+              assert [datetime.fromisoformat(r["timestamp_utc"]) for r in csv.DictReader(f)]==times
+          report=dict(observed=len(data),interpolated=len(filled),method="linear, bounded internal gaps <=6h",source_run=47588911996,raw_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),completed_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),filled=[t.isoformat() for t in filled])
+          Path("inputs/completion.json").write_text(json.dumps(report,indent=2))
+          print(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tn025-inputs-2025-completed
+          path: inputs/
