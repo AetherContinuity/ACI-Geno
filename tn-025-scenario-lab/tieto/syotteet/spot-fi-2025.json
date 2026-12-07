@@ -1,0 +1,7 @@
+{
+ "source": "ENTSO-E A44 FI via aci-entsoe-proxy",
+ "hours": 8760,
+ "carried_forward_positions": 0,
+ "mean": 40.49,
+ "sha256": "7d6235aea456584e67788ede1e275abbdf3033d9fe4d15832306e392a7201ed3"
+}

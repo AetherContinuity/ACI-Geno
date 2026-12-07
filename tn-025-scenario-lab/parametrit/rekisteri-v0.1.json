@@ -658,6 +658,182 @@
    "id": "methanol_tank_capex_eur_per_gwh",
    "unit": "EUR/GWh",
    "class": "H"
+  },
+  {
+   "value": 36.2,
+   "low": null,
+   "high": null,
+   "price_year": 2024,
+   "note": "ei alv; puu verotonta",
+   "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2024Q1–Q4 keskiarvo (aci-pxweb-proxy)",
+   "id": "woodchip_eur_mwh_2024",
+   "unit": "EUR/MWh polttoainetta",
+   "class": "O"
+  },
+  {
+   "value": 57.44,
+   "low": null,
+   "high": null,
+   "price_year": 2024,
+   "note": "ei veroja; putkikaasu — Kuopiossa LNG, toimituslisä erikseen",
+   "source": "Tilastokeskus StatFin/ehi/12gw, siirtoverkkoasiakas 277 778–1 111 111 MWh/v, 2024 kuukausien keskiarvo",
+   "id": "natural_gas_eur_mwh_2024",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": 110.05,
+   "low": null,
+   "high": null,
+   "price_year": 2024,
+   "note": "sisältää lämmityskäytön valmisteverot",
+   "source": "Tilastokeskus StatFin/ehi/12ge, kevyt polttoöljy eur/MWh kuluttajahinta, 2024 kuukausien keskiarvo ilman alv:tä (24 % 1–8/2024, 25,5 % 9/2024–)",
+   "id": "lfo_eur_mwh_2024",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": 39.05,
+   "low": null,
+   "high": null,
+   "price_year": 2025,
+   "note": "ei alv; puu verotonta",
+   "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2025Q1–Q4 keskiarvo (aci-pxweb-proxy)",
+   "id": "woodchip_eur_mwh_2025",
+   "unit": "EUR/MWh polttoainetta",
+   "class": "O"
+  },
+  {
+   "value": 52.9,
+   "low": null,
+   "high": null,
+   "price_year": 2025,
+   "note": "ei veroja; putkikaasu — Kuopiossa LNG, toimituslisä erikseen",
+   "source": "Tilastokeskus StatFin/ehi/12gw, siirtoverkkoasiakas 277 778–1 111 111 MWh/v, 2025 kuukausien keskiarvo",
+   "id": "natural_gas_eur_mwh_2025",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": 98.94,
+   "low": null,
+   "high": null,
+   "price_year": 2025,
+   "note": "sisältää lämmityskäytön valmisteverot",
+   "source": "Tilastokeskus StatFin/ehi/12ge, kevyt polttoöljy eur/MWh kuluttajahinta, 2025 kuukausien keskiarvo ilman alv:tä (24 % 1–8/2024, 25,5 % 9/2024–)",
+   "id": "lfo_eur_mwh_2025",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": 64.8,
+   "low": null,
+   "high": null,
+   "price_year": 2024,
+   "note": "",
+   "source": "EEA/ETC-CM ETS Report 2025 (vuosikeskiarvo 64,8)",
+   "id": "eua_eur_t_2024",
+   "unit": "EUR/t CO2",
+   "class": "O"
+  },
+  {
+   "value": 74.0,
+   "low": null,
+   "high": null,
+   "price_year": 2025,
+   "note": "",
+   "source": "ESMA Carbon markets report 2026 (vuosikeskiarvo 74)",
+   "id": "eua_eur_t_2025",
+   "unit": "EUR/t CO2",
+   "class": "O"
+  },
+  {
+   "value": 23.354,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "erillinen lämmöntuotanto; 1.4.2026 alkaen 23,37",
+   "source": "Vero.fi sähkön ja eräiden polttoaineiden verotaulukko 1, maakaasu 1.1.2023–31.3.2026",
+   "id": "gas_heat_tax_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": 15.724,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "vain hyötylämmön osuus; sähköntuotanto veroton",
+   "source": "Vero.fi verotaulukko 3, maakaasu 1.1.2023–31.3.2026",
+   "id": "gas_chp_tax_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": 0.63,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "sähkökattilat kaukolämmössä veroluokka II (vm.fi); elektrolyysin luokka varmentamatta",
+   "source": "Vero.fi sähkövero veroluokka II 0,063 snt/kWh 1.1.2023–31.3.2026",
+   "id": "electricity_tax_class2_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": null,
+   "low": 6.0,
+   "high": 11.98,
+   "price_year": null,
+   "note": "talviarkipäivä 7–21 11,98, muut 6; kuukausihuippu 0,70 EUR/kW/kk erikseen",
+   "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)",
+   "id": "grid_energy_fee_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "O"
+  },
+  {
+   "value": null,
+   "low": 0,
+   "high": 20,
+   "price_year": null,
+   "note": "LNG Kuopioon rekalla putkikaasun hinnan päälle; ei lähdettä",
+   "source": "K-PAATOS-poikkeama-2.md (pyyhkäisy 0/10/20)",
+   "id": "lng_delivery_premium_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "H"
+  },
+  {
+   "value": null,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "Gasum, St1/Lantakaasu: ei julkista hintaa; tasapainopiste",
+   "source": "",
+   "id": "biomethane_price_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "?"
+  },
+  {
+   "value": 0.9,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "hyödynjakomenetelmän viitehyötysuhde; lähde varmennettava",
+   "source": "K-PAATOS-poikkeama-2.md § 2",
+   "id": "benefit_alloc_eta_heat",
+   "unit": "osuus",
+   "class": "H"
+  },
+  {
+   "value": 0.39,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "hyödynjakomenetelmän viitehyötysuhde; lähde varmennettava",
+   "source": "K-PAATOS-poikkeama-2.md § 2",
+   "id": "benefit_alloc_eta_power",
+   "unit": "osuus",
+   "class": "H"
   }
  ]
 }
