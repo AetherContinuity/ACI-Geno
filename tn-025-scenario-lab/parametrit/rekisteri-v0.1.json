@@ -284,6 +284,61 @@
    "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5",
    "price_year": null,
    "note": "tutkimusoletus; herkkyysväli H"
+  },
+  {
+   "value": null,
+   "low": 0.5,
+   "high": 0.75,
+   "price_year": null,
+   "note": "pienen kokoluokan (5–500 t/d) nesteytys; Sataman 20 MW tuottaa noin 18 t/d. Ei sisällä metanoinnin jälkeistä puhdistusta (H2, CO2, kosteus)",
+   "id": "lng_liquefaction_kwh_per_kg",
+   "unit": "kWh sähköä/kg LNG",
+   "class": "A",
+   "source": "Ciambellotti ym. 2021, Energies 15(1):92 (0,54–0,65 kWh/kg); Khan ym. via Baccioli ym. 2018, Appl. Energy (typpiekspanderi 0,745, sekakylmäaine 0,501 kWh/kg)"
+  },
+  {
+   "value": null,
+   "low": 0.0005,
+   "high": 0.002,
+   "price_year": null,
+   "note": "pyyhkäisyväli, ei lähdettä; kiehumiskaasu oletetaan käytettäväksi moottoreissa tai palautetuksi, ei häviöksi, ellei toisin kirjata",
+   "id": "lng_boiloff_share_per_day",
+   "unit": "osuus/vrk",
+   "class": "H",
+   "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 4"
+  },
+  {
+   "value": null,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "P4/P6 varaston kustannus raportoidaan osasummana, kunnes lähde löytyy",
+   "id": "lng_liquefaction_capex_eur",
+   "unit": "EUR",
+   "class": "?",
+   "source": ""
+  },
+  {
+   "value": null,
+   "low": 2,
+   "high": 6,
+   "price_year": null,
+   "note": "pyyhkäisyväli, ei arvio",
+   "id": "hp2_modernisation_lead_time_sweep_y",
+   "unit": "vuotta",
+   "class": "H",
+   "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 5 H1"
+  },
+  {
+   "value": null,
+   "low": 2028,
+   "high": 2033,
+   "price_year": null,
+   "note": "pyyhkäisyväli, ei arvio",
+   "id": "smr_construction_licence_year_sweep",
+   "unit": "vuosi",
+   "class": "H",
+   "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 5 H1"
   }
  ]
 }
