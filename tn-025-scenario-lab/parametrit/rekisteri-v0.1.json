@@ -834,6 +834,105 @@
    "id": "benefit_alloc_eta_power",
    "unit": "osuus",
    "class": "H"
+  },
+  {
+   "value": 280,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "Haapaniemi 2 tietokortti 10/2016 (malli/chp_envelope.py)",
+   "id": "hp2_rated_fuel_mw",
+   "unit": "MW",
+   "class": "O"
+  },
+  {
+   "value": 159,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "SaVE-raportti 180 MW",
+   "source": "Haapaniemi 3 tietokortti 2016 ja lupa 2019 (malli/chp_envelope.py)",
+   "id": "hp3_rated_fuel_mw",
+   "unit": "MW",
+   "class": "O"
+  },
+  {
+   "value": 28,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "ACER AEGIS 1281 FI CHP gas engine new entry (Mission-010-tutkimusindeksi.md M010-014)",
+   "id": "engine_fom_eur_per_kw_y",
+   "unit": "EUR/kW/v",
+   "class": "A"
+  },
+  {
+   "value": 4.6,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "",
+   "source": "ACER AEGIS 1281 (Mission-010-tutkimusindeksi.md M010-014)",
+   "id": "engine_vom_eur_per_mwh_el",
+   "unit": "EUR/MWh sähköä",
+   "class": "A"
+  },
+  {
+   "value": 20,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "moottorit, elektrolyysi, metanointi, varastot",
+   "source": "s2/capex.py (20 v, 5 %)",
+   "id": "asset_lifetime_y",
+   "unit": "vuotta",
+   "class": "H"
+  },
+  {
+   "value": 0.99,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "sähkökattilan hyötysuhde",
+   "source": "K-PAATOS-poikkeama-2.md",
+   "id": "eboiler_eff",
+   "unit": "osuus",
+   "class": "H"
+  },
+  {
+   "value": 0.9,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "öljykattilat",
+   "source": "K-PAATOS-poikkeama-2.md",
+   "id": "reserve_boiler_eff",
+   "unit": "osuus",
+   "class": "H"
+  },
+  {
+   "value": 0.505,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "ei apusähköä, ei nesteytystä",
+   "source": "johdettu: elektrolyysi 55 kWh/kg H2 (LHV 33,33) × metanointi 0,833 stoikiometrinen",
+   "id": "ptx_chain_eff_ch4_per_el",
+   "unit": "MWh CH4/MWh sähköä",
+   "class": "A"
+  },
+  {
+   "value": null,
+   "low": null,
+   "high": null,
+   "price_year": null,
+   "note": "VolagHy ja Mustakorpi; S2-ehdokas 35–45 varmentamaton (s2/economic-parameter-candidates.json); raportoidaan osasummana",
+   "source": "",
+   "id": "external_heat_price_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "?"
   }
  ]
 }
