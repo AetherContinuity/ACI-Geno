@@ -1,0 +1,13 @@
+{
+ "dataset": 336,
+ "name": "S\u00e4hk\u00f6pulatilanne 0\u20133 (Fingrid)",
+ "window": "2026-01-17T00:00Z + 753 h",
+ "points": 15053,
+ "value_counts": {
+  "0": 15053
+ },
+ "first": "2026-01-17T00:00:00.000Z",
+ "last": "2026-02-17T08:57:00.000Z",
+ "source": "aci-fingrid-proxy",
+ "calls": 42
+}
