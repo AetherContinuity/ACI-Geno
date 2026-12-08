@@ -475,3 +475,99 @@ FMI-aseman tuntihavainto merkitään aineistolaji=havainto, luokka=O. Aseman mit
 
 ### 10. Tuntemattomat ja muutoshistoria
 Oikean WFS-vastauksen rakennetta ja vuoden 2024 saatavuutta ei ole vielä varmennettu Actions-ajolla. Jos lähdevastaus poikkeaa synteettisesti testatusta muodosta, haku pysähtyy eikä dataa hyväksytä. Päivitä tämä kortti, jos lähteen käyttäytyminen osoittautuu erilaiseksi.
+
+## kuopio-dynasty
+
+### 1. Tila ja todennettu ajankohta
+Suora haku Kuopion kaupungin Dynasty-kokousjärjestelmästä (kuopio.oncloudos.com) GitHub Actionsista. Todennettu 8.12.2026, ogas3-ajo 48052975939: 282 kokousta, 292 pyyntöä, ei 403- tai 429-vastauksia.
+
+### 2. Lähteet ja käyttöympäristö
+https://kuopio.oncloudos.com/cgi/DREQUEST.PHP, sivut meeting_frames → meetings → meeting → meetingitem. Vain Actionsista; työtilasta ei testattu.
+
+### 3. Omat lähdemateriaalit
+ogas3 tools/eu_avustukset.py, workflow eu-avustukset.
+
+### 4. Reitit, parametrit ja metodit
+GET, `page=<sivu>&id=<tunnus>`. Linkit ovat yksinkertaisissa lainausmerkeissä, ja pykälän otsikko on aria-label-attribuutissa.
+
+### 5. Vastauksen tarkistus ja hiljaiset ansat
+Kaksoislainausmerkkejä olettava jäsennin palauttaa nolla osumaa ilman virhettä (ogas3-ajo 48052613467). Toimielinkohtaiset luettelot ulottuvat vain kuluvaan ja edelliseen vuoteen, joten haku on alaraja. Kuopion Energian omat päätökset eivät ole Dynastyssä.
+
+### 6. Säästeliäs käyttö
+1,5 sekunnin väli pyyntöjen välissä, enintään 600 pyyntöä ajossa, ei rinnakkaisia pyyntöjä.
+
+### 7. Käyttöehdot ja julkaisu
+Julkiset pöytäkirjat. Tulokseen tallennetaan vain pykäläotsikot ja tunnukset, ei henkilönimiä.
+
+### 8. Olemassa olevat työkalut ja valmiit tulokset
+ogas3 data/eu-avustukset/tulos.json ja dynasty-raw/.
+
+### 9. Provenienssi ja syötekerros
+Pykäläotsikko on havainto (O). Sen tulkinta EU-hakemukseksi on luokiteltu käsin.
+
+### 10. Tuntemattomat ja muutoshistoria
+Liitteitä ja päätöstekstejä ei haeta. 8.12.2026: ensimmäinen kortti.
+
+## syke-prtr
+
+### 1. Tila ja todennettu ajankohta
+SYKEn PRTR-rajapinta (E-PRTR:n Suomen data). Todennettu 8.12.2026, ogas3-ajot 48114579521 ja 48118250459.
+
+### 2. Lähteet ja käyttöympäristö
+https://syke-prtr-fastapi-d-cont.azurewebsites.net/api/v1. Vain Actionsista; työtilan agenttiproxy hylkää yhteyden.
+
+### 3. Omat lähdemateriaalit
+ogas3 tools/prtr.py, workflow prtr. Rajapinnan lähdekoodi: github.com/sykefi/prtr (api/main.py).
+
+### 4. Reitit, parametrit ja metodit
+GET `/prtr-metadata`, `/facilities?name_search_str=&placename=&limit=`, `/releases?facility_id=&pollutant_code=&reporting_year=&limit=`.
+
+### 5. Vastauksen tarkistus ja hiljaiset ansat
+Laitos voi olla rekisterissä ilman CO₂-rivejä (Haapaniemi 0000003158: vain NOx, As, Zn). Tyhjä releases-vastaus ei tarkoita nollapäästöä. Biogeeninen CO₂ lasketaan erotuksena CO2 − CO2EXCLBIOMASS.
+
+### 6. Säästeliäs käyttö
+Yksi pyyntö kerrallaan, sekunnin väli.
+
+### 7. Käyttöehdot ja julkaisu
+Julkinen E-PRTR-data, julkaistavissa lähdeviittein.
+
+### 8. Olemassa olevat työkalut ja valmiit tulokset
+ogas3 data/prtr/tulos.json ja HAVAINNOT.md.
+
+### 9. Provenienssi ja syötekerros
+Laitoksen raportoima vuosipäästö (O). Rajapinnan tiedot ovat vuosilta 2017–2024.
+
+### 10. Tuntemattomat ja muutoshistoria
+Rajapinta on SYKEn kehitysversio (d-cont). 8.12.2026: ensimmäinen kortti.
+
+## kohesio
+
+### 1. Tila ja todennettu ajankohta
+EU:n Kohesio-rajapinta. 8.12.2026 ogas3-ajo 48052613467 sai vastauksen 403. Estoa ei kierretty.
+
+### 2. Lähteet ja käyttöympäristö
+kohesio.ec.europa.eu. Actionsista 403. Työtilasta ei testattu.
+
+### 3. Omat lähdemateriaalit
+ogas3 tools/eu_avustukset.py, käyttämätön kohesio()-funktio.
+
+### 4. Reitit, parametrit ja metodit
+Ei toimivaa reittiä. Julkinen maakohtainen lataus (FI-latest.csv) on laillinen vaihtoehto, mutta sen suoraa osoitetta ei ole selvitetty.
+
+### 5. Vastauksen tarkistus ja hiljaiset ansat
+403 on lopetus. Käyttäjäagentin vaihtaminen eston kiertämiseksi on kielletty.
+
+### 6. Säästeliäs käyttö
+Ei hakuja ennen kuin julkinen latausosoite tunnetaan.
+
+### 7. Käyttöehdot ja julkaisu
+Selvittämättä.
+
+### 8. Olemassa olevat työkalut ja valmiit tulokset
+Ei tuloksia.
+
+### 9. Provenienssi ja syötekerros
+Ei käytössä.
+
+### 10. Tuntemattomat ja muutoshistoria
+8.12.2026: ensimmäinen kortti.
