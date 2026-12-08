@@ -25,3 +25,7 @@ PtX-tunnit, varaston keskihinta, moottorien polttoaine, pelkkä sähköajo, vara
 ## 3. Tunnetut rajaukset
 
 Sääntöpohjainen ajo ei ole optimaalinen. Kynnys q on vuositason, ei kausittainen. Varmuuspohja 50 % on valinta, ei johdettu. Nesteytyksen, vastaanoton ja CO₂-puskurin pääoma puuttuu edelleen. Kaasuvero oletetaan e-metaanille.
+
+## 4. Testiajon vaikutus määrittelyyn
+
+Toteutus tarkistettiin 400 tunnin testiajolla (tammikuu 2024). Testin tulosteesta korjattiin kaksi virhettä ennen kirjausta: (1) alkuvarasto oli hinnoiteltu nollaksi ennen ensimmäistä tuotantotuntia, jolloin moottorit polttivat sen ilmaisena; (2) varmuuspohja koski vain pelkkää sähköajoa, jolloin lämpöajo tyhjensi varmuusvaraston tammikuussa. Vuositason tuloksia ei katsottu.
