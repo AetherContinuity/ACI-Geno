@@ -33,7 +33,10 @@ Satama Lightin investointi arvioidaan sivistyneellä arvauksella (rekisterin vai
    - toimitettu PtX-lämpö kuukausittain ja hukattu osuus
    - VolagHyn toteutunut jousto, jos VolagHy on rakentunut.
    Jos jotakin näistä ei voida mitata vaiheessa 1, portti ei voi nojata siihen, ja laajennus on silloin uusi investointipäätös eikä vaiheistuksen jatko. Vaiheistuksen lisäkustannus (10 %:n laajennuslisä, S2) on perusteltu vain, jos pysähtyminen portilla on todellinen vaihtoehto.
-7. **Moottorin pakokaasu samaan talteenottoon: ei omaa varianttia.** Talteenoton kapasiteetin määrää metanoinnin CO₂-tarve (Light 1 noin 1,4 t/h, Satama noin 2,8 t/h). Kun talteenotto on yhteinen, sama määrä CO₂:ta otetaan talteen riippumatta siitä, mistä savukaasuvirrasta se tulee, ja ilmaan päätyvä kokonaismäärä on sama. Valinta vaikuttaa vain siihen, mikä piippu kirjanpidossa vapautuu. Moottorin pakokaasun talteenotto vähentää päästöjä vain, jos kapasiteettia kasvatetaan moottorin huipun mukaan (Light 1 noin 8 t/h täydellä teholla). Silloin metanoinnin yli jäävä CO₂ tarvitsee pysyvän varaston tai ostajan, ja hanke on BECCS tai CO₂:n myynti, ei suljettu kierto. Se on eri strategia, eikä sitä ajeta tässä.
+7. **CO₂-puskuri ja moottorin pakokaasu: ei omaa varianttia.**
+   - Rekisterin talteenotto (`co2_capture_capex_eur`, 10 kt/v) on vuosikapasiteetti. Se edellyttää puskuria: talteenotto käy tasaisesti, metanointi vain halvan sähkön tunteina. Puskurin pääoma puuttuu mallista, kuten v0.4:ssä (`capex.py`: "CO2 capture and buffer"), ja se kirjataan puuttuvaksi myös tässä.
+   - Kun talteenotto on yhteinen, vuodessa talteen otettu määrä on metanoinnin tarve riippumatta siitä, mistä piipusta CO₂ tulee. P7:ssä hakekattila ja HP3 tuottavat CO₂:ta moninkertaisesti tarpeeseen nähden, joten moottorin pakokaasu ei lisää raaka-ainetta eikä vähennä ilmaan päätyvää kokonaismäärää.
+   - Pakokaasulla on merkitystä vasta, kun puun poltto loppuu (SMR-strategiat P7s). Silloin moottorin pakokaasu ja puskuri ovat kierron ainoa oma hiilenlähde, ja vajaus täydennetään biokaasun CO₂:lla (poikkeama 3). Tämä kuuluu P7s:n ajoon, ei tähän poikkeamaan.
 
 ## 4. Raportointi
 
