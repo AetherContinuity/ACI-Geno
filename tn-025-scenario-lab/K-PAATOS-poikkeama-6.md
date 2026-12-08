@@ -25,11 +25,21 @@ Satama Lightin investointi arvioidaan sivistyneellä arvauksella (rekisterin vai
 3. **Biogeenisen CO₂:n päästöoikeus.** Tapaus 0: nykytila, puun CO₂:lla ei hintaa. Tapaus 1: kaikki poltettu puu maksaa päästöoikeuden, EUA kyseisen vuoden hinnalla × `wood_co2_t_per_mwh_fuel` (perusarvo 0,4032 t/MWh). Lisätään hakkeen hintaan, joten se vaikuttaa myös ajojärjestykseen.
    - P7:n talteen ottama CO₂ ei saa hyvitystä, koska e-metaani poltetaan omissa moottoreissa ja hiili päätyy ilmaan. Talteenotto siirtää päästön piipusta moottoriin. Hyvitys kuuluisi vain, jos polttoaine myydään järjestelmän ulkopuolelle tai CO₂ varastoidaan pysyvästi, eikä kumpaakaan ole P7:ssä.
    - Mallin oletus, että oma e-metaani syrjäyttää fossiilisen kaasun päästöoikeuksineen, pysyy v0.4:n mukaisena.
+4. **Kaasun hintastressi.** Putkikaasun hinta (`natural_gas_eur_mwh_*`) korvataan kolmella tasolla: ajovuoden arvo, vuoden 2022 keskiarvo 96,78 €/MWh ja vuoden 2022 kallein kuukausi 153,23 €/MWh (lokakuu). Lähde: Tilastokeskus StatFin/ehi/12gw, kuluttajatyyppi E (277 778–1 111 111 MWh/v), haettu 8.12.2026, sama sarja kuin rekisterin 2024- ja 2025-arvoissa. LNG:n toimituslisä ja päästöoikeus pysyvät ennallaan. Stressi koskee kaikkia strategioita, myös P7:n syrjäyttämää ostokaasua. Sähkön hinta pysyy ajovuoden hintana, vaikka vuonna 2022 sekin oli korkea, joten stressi on vain kaasun hinnan herkkyys eikä vuoden 2022 jäljitelmä.
+5. **Option hinta.** Light 1 on vaiheittaisen hankkeen ensimmäinen vaihe, eikä sitä arvioida lopputilana. Option hinta = (P7 − P6c) × toimitettu lämpö, M€/v, samalla koolla, kullakin avustusosuudella, ETS-tapauksella ja kaasutasolla. Se on se, mitä vaihe 1 maksaa vuodessa enemmän kuin sama varmuus ostokaasulla.
+6. **Vaiheen 2 portti** (päätössääntö, ei laskentaa). Laajennus Light 1 → Light 2 on tarkastelukelpoinen (S2:n `investment_gate`: `eligible_for_review`) vain, jos vaiheen 1 havainnot kattavat sen, mihin laajennuksen kannattavuus nojaa. Vaiheesta 1 kirjataan vähintään kahden lämmityskauden ajalta:
+   - elektrolyysin toteutuneet ajotunnit ja keskimääräinen sähkön hinta niillä tunneilla, verrattuna mallin `ptx_schedule`-valintaan
+   - metanoinnin ja talteenoton käytettävyys (raja ≥ 95 %, S2) ja talteenoton energiankulutus per tonni CO₂
+   - toimitettu PtX-lämpö kuukausittain ja hukattu osuus
+   - VolagHyn toteutunut jousto, jos VolagHy on rakentunut.
+   Jos jotakin näistä ei voida mitata vaiheessa 1, portti ei voi nojata siihen, ja laajennus on silloin uusi investointipäätös eikä vaiheistuksen jatko. Vaiheistuksen lisäkustannus (10 %:n laajennuslisä, S2) on perusteltu vain, jos pysähtyminen portilla on todellinen vaihtoehto.
+7. **Moottorin pakokaasu samaan talteenottoon: ei omaa varianttia.** Talteenoton kapasiteetin määrää metanoinnin CO₂-tarve (Light 1 noin 1,4 t/h, Satama noin 2,8 t/h). Kun talteenotto on yhteinen, sama määrä CO₂:ta otetaan talteen riippumatta siitä, mistä savukaasuvirrasta se tulee, ja ilmaan päätyvä kokonaismäärä on sama. Valinta vaikuttaa vain siihen, mikä piippu kirjanpidossa vapautuu. Moottorin pakokaasun talteenotto vähentää päästöjä vain, jos kapasiteettia kasvatetaan moottorin huipun mukaan (Light 1 noin 8 t/h täydellä teholla). Silloin metanoinnin yli jäävä CO₂ tarvitsee pysyvän varaston tai ostajan, ja hanke on BECCS tai CO₂:n myynti, ei suljettu kierto. Se on eri strategia, eikä sitä ajeta tässä.
 
 ## 4. Raportointi
 
-- Taulukko: strategia × koko × vuosi × kulma × ETS-tapaus, €/MWh.
-- Kääntöpiste s*, ketjun investointi kääntöpisteessä (M€) ja tarvittava avustusosuus, kukin kokoon, vuoteen, kulmaan ja ETS-tapaukseen erikseen. Jos s* jää vaihteluvälin [0, 1] ulkopuolelle, se raportoidaan sellaisenaan.
+- Taulukko: strategia × koko × vuosi × kulma × ETS-tapaus × kaasutaso, €/MWh.
+- Kääntöpiste s*, ketjun investointi kääntöpisteessä (M€) ja tarvittava avustusosuus, kukin kokoon, vuoteen, kulmaan, ETS-tapaukseen ja kaasutasoon erikseen. Jos s* jää vaihteluvälin [0, 1] ulkopuolelle, se raportoidaan sellaisenaan.
+- Option hinta M€/v (P7 − P6c) jokaisella avustusosuudella.
 - Talteen otettu CO₂ (t/a) tiedoksi.
 
 ## 5. Mitä tämä ei muuta
