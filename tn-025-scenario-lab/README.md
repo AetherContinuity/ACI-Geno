@@ -255,7 +255,7 @@ Kysymys: mitä Kuopion kaupungin kannattaa tehdä Kuopion Energialle (HP2:n korv
 
 **CO₂-riippuvuus** ([S1-CO2-lahteet-Sorsasalo](S1-CO2-lahteet-Sorsasalo.md)): VolagHy tarvitsee 250 kt/v CO₂:ta ja aikoo ottaa sen vain Mondilta. Mondin biogeeninen CO₂ oli 2017–2024 E-PRTR:n mukaan 153–204 kt/v, ja tehdas seisoi noin seitsemän viikkoa 2024. Haapaniemi (noin 410 kt/v biogeenistä) on ainoa paikallinen täydennys. Jos täydennys tulee Haapaniemestä, riippuvuus on kaksisuuntainen. [A], vastatesti VolagHyn YVA-selostus.
 
-**Avoimet syötteet,** joiden tarkentaminen voi muuttaa tulosta: Mustakorven lämmön hinta, HP2:n kiinteä O&M ja käyttöiän jatkon hinta, Calogenan capex, VolagHyn ajoprofiili ja CO₂-ratkaisu (YVA-selostus), nesteytyksen hinta, hankeyhtiön lämmön ja kaasun sopimushinnat. Seuraava ajo: K-TALVI, eli mitä varmuuden hinnalla saadaan, kun LNG-täydennys on 0.
+**Avoimet syötteet,** joiden tarkentaminen voi muuttaa tulosta: Mustakorven lämmön hinta, HP2:n kiinteä O&M ja käyttöiän jatkon hinta, Calogenan capex, VolagHyn ajoprofiili ja CO₂-ratkaisu (YVA-selostus), nesteytyksen hinta, hankeyhtiön lämmön ja kaasun sopimushinnat. Varmuuden arvoa on testattu K-TALVI v0.1–v0.3:ssa yhdellä havaitulla tuontijaksolla (17.1.2026 + 753 h). LNG-täydennys (0/1/3 rekkaa/vrk) ratkaisee keston, ja hintaraja 200 €/MWh toimii varannon laukaisijana. Testaamatta on pitkä tuontikatko: LNG ei saatavilla koko lämmityskautena, jolloin P6c ei voi täydentää varastoaan tapahtumien välillä mutta oma tai hankeyhtiön PtX voi. Tämä on seuraava ajo.
 
 **Omistuskonteksti** (ei mallin tulos): [energiaomistus 4.12.](S1-energiaomistus-2026-12-04.md) ja [7.12.](S1-energiaomistus-2026-12-07.md). Puoluepoliittiset kannanotot on merkitty ajamiseksi, ei lähdetiedoksi.
 
