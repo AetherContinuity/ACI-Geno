@@ -1,0 +1,12 @@
+# Kuntaomistajan pääomatase — Agora / TN-025 S2
+2026-12-11. Tutkimusrajapinta I-kerroksen rinnalle; ei arvonmääritys eikä omistussuositus.
+## Kytkentä
+asset-transition.md määrittää tuotannolliset kehityspolut, sovereignty.md päätös- ja sopimusoikeudet, utility-business-scenarios.md erilliset talousnäkökulmat, investment_gate.py ehdollisen laajennuksen. Agora käyttää tuloksia; ei rinnakkaista fysikaalista mallia. Parametrien integraatiokatselmuksen korjaukset säilyvät ensisijaisina.
+## Koeasetelma
+A nykyomistus, B vähemmistöosuuden myynti, C enemmistöosuuden myynti, D kokonaan myynti, E hankekohtainen kumppanuus. Ensimmäinen vertailu samalla tuotantopolulla ja palveluvelvoitteella; toinen sallii omistuksesta riippuvat investointi- ja sopimuspolut. Horisontit 10/30/60 vuotta. Ei oletettua kauppahintaa tai myyntipäätöstä.
+## Rahavirrat ja varannot
+Kaupungin kassavirta: osingot + myyntitulot + muut omistajatulot − pääomasijoitukset − järjestelykulut − toteutuneet takausvastuut. Myyntitulojen käyttö erikseen: velan lyhennys, uudet investoinnit, rahoitusvarat, juokseva kulutus. Velan korkosäästö ja jäljellä oleva velka johdonmukaisesti, ei kaksinkertaista hyvitystä. Jäljellä olevan omistusosuuden arvo ja uuden omaisuuden jäännösarvo erikseen; kassavirtojen kanssa yhteensopiva arvostus. Yhtiön ja kaupungin rahavirtoja ei summata sisäisiä siirtoja eliminoimatta. Vertailu samassa hintavuodessa ja diskonttausperiaatteella. Puuttuvat tiedot null.
+## Ei-rahalliset varannot
+Fyysinen, inhimillinen, kaupallinen, verkosto-, institutionaalinen, strateginen ja adaptiivinen pääoma. Seuraa verkon kuntoa, käyttöikää, osaamisen jatkuvuutta, asiakaspohjaa, sopimusten korvattavuutta, investointioikeuksia ja toteuttamiskelpoisia vaihtoehtoja. Ei mielivaltaista yhteispistemäärää tai euromäärää. Omistusprosentti ei yksin osoita määräysvaltaa. Strategista optioarvoa tutkitaan vaihtoehtoisilla kehityspoluilla, ei lisäämällä sitä automaattisesti kassavirta-arvoon.
+## Tulokset ja hyväksyntä
+Ajokohtainen parametrikuva ja lähteet; erilliset yhtiön, kaupungin ja järjestelmän tulokset. Raportoi jäljellä oleva tuotannollinen varanto, velka, omistusoikeudet, palvelutaso, investointikyky ja epävarmuus. Testaa nollamyynti, täysmyynti, osittainen myynti, myyntitulojen kohdennus ja sisäisten siirtojen eliminointi. Ei paremmuusjärjestystä ilman vertailukelpoista palvelua ja riittävää aineistoa. Tämä dokumentti ei vielä toteuta laskentaa.
