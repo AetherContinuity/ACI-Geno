@@ -37,6 +37,9 @@ def main(argv=None):
                 vals = []
                 for i in (0, 1):
                     alts = [strat[p]["A_eur_mwh"][i] for p in strat if p != s and not strat[p]["missing"]]
+                    if not alts:  # Mustakorpi-tilat: arvausskenaariossa ei täydellisiä vertailukohtia
+                        vals.append(None)
+                        continue
                     best = min(alts)
                     b = (strat[s]["A_eur_mwh"][i] - best) * demand / pkw
                     vals.append(round(b, 1))
@@ -44,7 +47,7 @@ def main(argv=None):
             if "P1a" in row:
                 row["P1a_lisapaaoma_meur"] = {
                     str(int(x)): [round((x * P_KW["P1a"] - max(0.0, b * P_KW["P1a"])) / ann / 1e6, 1)
-                                  for b in row["P1a"]["B_eur_kw_y"]] for x in X_EUR_KW}
+                                  if b is not None else None for b in row["P1a"]["B_eur_kw_y"]] for x in X_EUR_KW}
             out.setdefault(year, {})[sk] = row
     res = dict(experiment="K-PÄÄTÖS poikkeama 13", classification="arvaus, ei lukittu tulos",
                preregistration=["K-PAATOS-poikkeama-13.md", "K-PAATOS-poikkeama-5.md"],

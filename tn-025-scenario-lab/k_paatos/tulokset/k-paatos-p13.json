@@ -1,0 +1,1767 @@
+{
+ "experiment": "K-PÄÄTÖS poikkeama 13",
+ "classification": "arvaus, ei lukittu tulos",
+ "preregistration": [
+  "K-PAATOS-poikkeama-13.md",
+  "K-PAATOS-poikkeama-5.md"
+ ],
+ "unit": "B €/kW/v [halpa, kallis]; lisäpääoma M€ [halpa, kallis]",
+ "demand_mwh": 1015600,
+ "annuity_factor": 0.1295,
+ "tulokset": {
+  "2024": {
+   "M1-V1-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -20.3,
+      72.3
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      227.7,
+      453.1
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      -25.6
+     ],
+     "50": [
+      27.0,
+      -12.1
+     ],
+     "100": [
+      54.1,
+      15.0
+     ]
+    }
+   },
+   "M1-V1-Rajallaan-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rajallaan-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -20.3,
+      72.3
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      227.7,
+      453.1
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      -25.6
+     ],
+     "50": [
+      27.0,
+      -12.1
+     ],
+     "100": [
+      54.1,
+      15.0
+     ]
+    }
+   },
+   "M1-V1-Rmyohassa-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rmyohassa-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -20.3,
+      72.3
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      227.7,
+      453.1
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      -25.6
+     ],
+     "50": [
+      27.0,
+      -12.1
+     ],
+     "100": [
+      54.1,
+      15.0
+     ]
+    }
+   },
+   "M1-V1-Rei-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rei-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -58.0,
+      -111.6
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      232.9,
+      425.5
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M1-V0-Rajallaan-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rajallaan-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -127.1,
+      -111.6
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      232.9,
+      425.5
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M1-V0-Rmyohassa-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rmyohassa-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -127.1,
+      -111.6
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      232.9,
+      425.5
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M1-V0-Rei-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rei-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M0-V1-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -20.3,
+      72.3
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      227.7,
+      453.1
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      -25.6
+     ],
+     "50": [
+      27.0,
+      -12.1
+     ],
+     "100": [
+      54.1,
+      15.0
+     ]
+    }
+   },
+   "M0-V1-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -20.3,
+      72.3
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      227.7,
+      453.1
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      -25.6
+     ],
+     "50": [
+      27.0,
+      -12.1
+     ],
+     "100": [
+      54.1,
+      15.0
+     ]
+    }
+   },
+   "M0-V1-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -20.3,
+      72.3
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      227.7,
+      453.1
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      -25.6
+     ],
+     "50": [
+      27.0,
+      -12.1
+     ],
+     "100": [
+      54.1,
+      15.0
+     ]
+    }
+   },
+   "M0-V0-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -58.0,
+      -111.6
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      232.9,
+      425.5
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M0-V0-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -127.1,
+      -111.6
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      232.9,
+      425.5
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M0-V0-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -127.1,
+      -111.6
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      232.9,
+      425.5
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   }
+  },
+  "2025": {
+   "M1-V1-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      20.9,
+      113.5
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      236.7,
+      490.9
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      2.2,
+      -47.8
+     ],
+     "50": [
+      15.7,
+      -34.3
+     ],
+     "100": [
+      42.8,
+      -7.3
+     ]
+    }
+   },
+   "M1-V1-Rajallaan-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rajallaan-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      20.9,
+      113.5
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      236.7,
+      490.9
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      2.2,
+      -47.8
+     ],
+     "50": [
+      15.7,
+      -34.3
+     ],
+     "100": [
+      42.8,
+      -7.3
+     ]
+    }
+   },
+   "M1-V1-Rmyohassa-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rmyohassa-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      20.9,
+      113.5
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      236.7,
+      490.9
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      2.2,
+      -47.8
+     ],
+     "50": [
+      15.7,
+      -34.3
+     ],
+     "100": [
+      42.8,
+      -7.3
+     ]
+    }
+   },
+   "M1-V1-Rei-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V1-Rei-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      11.9,
+      -44.1
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      188.6,
+      375.4
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      7.1,
+      13.5
+     ],
+     "50": [
+      20.6,
+      27.0
+     ],
+     "100": [
+      47.6,
+      54.1
+     ]
+    }
+   },
+   "M1-V0-Rajallaan-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rajallaan-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -66.9,
+      -44.1
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      173.5,
+      375.4
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M1-V0-Rmyohassa-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rmyohassa-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -66.9,
+      -44.1
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      173.5,
+      375.4
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M1-V0-Rei-hlow": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M1-V0-Rei-hhigh": {
+    "P1a": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      null,
+      null
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys",
+      "ostolämmön hinta (VolagHy/Mustakorpi)"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      null,
+      null
+     ],
+     "50": [
+      null,
+      null
+     ],
+     "100": [
+      null,
+      null
+     ]
+    }
+   },
+   "M0-V1-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      20.9,
+      113.5
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      236.7,
+      490.9
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      2.2,
+      -47.8
+     ],
+     "50": [
+      15.7,
+      -34.3
+     ],
+     "100": [
+      42.8,
+      -7.3
+     ]
+    }
+   },
+   "M0-V1-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      20.9,
+      113.5
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      236.7,
+      490.9
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      2.2,
+      -47.8
+     ],
+     "50": [
+      15.7,
+      -34.3
+     ],
+     "100": [
+      42.8,
+      -7.3
+     ]
+    }
+   },
+   "M0-V1-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      20.9,
+      113.5
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      236.7,
+      490.9
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      2.2,
+      -47.8
+     ],
+     "50": [
+      15.7,
+      -34.3
+     ],
+     "100": [
+      42.8,
+      -7.3
+     ]
+    }
+   },
+   "M0-V0-Rajallaan-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      11.9,
+      -44.1
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      188.6,
+      375.4
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      7.1,
+      13.5
+     ],
+     "50": [
+      20.6,
+      27.0
+     ],
+     "100": [
+      47.6,
+      54.1
+     ]
+    }
+   },
+   "M0-V0-Rmyohassa-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -66.9,
+      -44.1
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      173.5,
+      375.4
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   },
+   "M0-V0-Rei-h0.0": {
+    "P1a": {
+     "B_eur_kw_y": [
+      -66.9,
+      -44.1
+     ],
+     "osasumma": false,
+     "puuttuu": []
+    },
+    "P6c": {
+     "B_eur_kw_y": [
+      173.5,
+      375.4
+     ],
+     "osasumma": true,
+     "puuttuu": [
+      "nesteytys / vastaanotto ja höyrystys"
+     ]
+    },
+    "P1a_lisapaaoma_meur": {
+     "25": [
+      13.5,
+      13.5
+     ],
+     "50": [
+      27.0,
+      27.0
+     ],
+     "100": [
+      54.1,
+      54.1
+     ]
+    }
+   }
+  }
+ },
+ "parameter_snapshot": {
+  "schema": "aci/tn025-param/v0.1",
+  "parameters": [
+   {
+    "id": "discount_rate",
+    "variant": "base",
+    "value": 0.05,
+    "unit": "1/v",
+    "class": "H",
+    "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5"
+   },
+   {
+    "id": "electricity_demand_2024_mwh",
+    "variant": "base",
+    "value": 606700,
+    "unit": "MWh/v",
+    "class": "O",
+    "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md"
+   },
+   {
+    "id": "haapaniemi_peak_heat_mw",
+    "variant": "base",
+    "value": 300,
+    "unit": "MWth",
+    "class": "O",
+    "source": "S0-balances.md (Kuopion Energian sivusto)"
+   },
+   {
+    "id": "heat_demand_2024_mwh",
+    "variant": "base",
+    "value": 1015600,
+    "unit": "MWh/v",
+    "class": "O",
+    "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md"
+   },
+   {
+    "id": "hp2_life_extension_years",
+    "variant": "base",
+    "value": 10,
+    "unit": "vuotta",
+    "class": "H",
+    "source": "arvaus (poikkeama 5): jatko 2035 → 2045"
+   }
+  ],
+  "sha256": "eb5ab047b488dfd08851e2f885a423a958d9f747ea0a86dee4cc3c1c60d9a6f8"
+ }
+}
