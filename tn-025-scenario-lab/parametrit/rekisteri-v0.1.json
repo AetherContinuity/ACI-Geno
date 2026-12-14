@@ -1309,6 +1309,17 @@
    "note": "ei toteutunut hinta; external_heat_price_eur_mwh pysyy avoimena. Käytetään vain arvausskenaariossa, ei lukittuihin ratkaisuihin"
   },
   {
+   "id": "mustakorpi_heat_price_guess_eur_mwh",
+   "unit": "EUR/MWh",
+   "class": "H",
+   "value": 25,
+   "low": 15,
+   "high": 35,
+   "source": "arvaus (poikkeama 12): matalalämpöinen hukkalämpö vaatii lämpöpumpun; lämmityskauden spot 56 (2024) ja 47 (2025) €/MWh, COP 3 → sähkö 16–19 €/MWh lämpöä; alaraja datakeskus kantaa pumpun, yläraja Kuopion Energia kantaa pumpun, sähkön ja siirron",
+   "price_year": 2025,
+   "note": "COP ja pumpun hinta ilman lähdettä"
+  },
+  {
    "id": "hp2_life_extension_capex_eur",
    "unit": "EUR",
    "class": "H",
