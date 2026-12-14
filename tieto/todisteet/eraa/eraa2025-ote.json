@@ -6,8 +6,8 @@
   "https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/20260701-Corrigendum-Annex-II-ACER-Decision-06-2026-ERAA-2025.pdf",
   "https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-06-2026-ERAA-2025-Annex-Ig-Country-Comments.pdf"
  ],
- "luettu": "2026-12-14 WebFetch (mallin litterointi; välimuistikopiot haettu 2026-10-22 / 2026-11-14 / 2026-11-29 UTC). Työtilan verkko ei salli acer.europa.eu:ta, PDF:iä ei tallennettu.",
- "varmennus": "EI tarkistettu PDF:stä. Luvut on tarkistettava alkuperäisestä ennen käyttöä Q-mittauksessa.",
+ "luettu": "2026-12-14 21:14 UTC: PDF:t ladattu suoraan acer.europa.eu:sta (curl, HTTP 200), teksti pdftotext -layout; aiempi WebFetch-litterointi korvattu",
+ "varmennus": "Tarkistettu PDF:stä 2026-12-14: kaikki taulukkoarvot täsmäsivät WebFetch-litterointiin. FI00 Table 6 tarkistettu summana (2000−70−40−560 = 1330).",
  "kohdevuodet": [
   2028,
   2030,
@@ -389,8 +389,14 @@
   }
  },
  "maakommentit": {
-  "FI": "Luotettavuusstandardi 2,1 h/a; CHP-poistumat voivat nostaa LOLE:n sen yli 2028; LOLE jopa 8–13 h/a (investoijan riskinkäsittelystä riippuen); niukkuustapahtumat 1–4 GW, kesto yksittäisistä tunneista 56 tuntiin; Suomi tarvitsee tuontia kylminä tyyninä huippuina; Aurora Line pienensi lähivuosien riskiä; 2035 riski korkea; uudet siirtoyhteydet siirretty ERAA 2026:een; strateginen reservi voimassa 2032 asti mutta siihen ei ole sopimuksia.",
+  "FI": "Luotettavuusstandardi 2,1 h/a; CHP-poistumat voivat nostaa LOLE:n sen yli 2028; LOLE jopa 8–13 h/a (investoijan riskinkäsittelystä riippuen); niukkuustapahtumat 1–4 GW, kesto yksittäisistä tunneista 56 tuntiin; Suomi tarvitsee tuontia kylminä tyyninä huippuina; Aurora Line pienensi lähivuosien riskiä; 2035 riski korkea; uudet siirtoyhteydet siirretty ERAA 2026:een; strateginen reservi voimassa 2032 asti mutta siihen ei ole sopimuksia. Huoltovarmuuskeskus on hankkinut Meri-Porin hiilivoimalan vuoden 2026 loppuun kriisireserviksi (markkinoiden ulkopuolinen). Hallituksen työryhmä luovutti 6/2025 raportin fossiilittomasta joustomallista.",
   "SE": "Standardi 1,0 h/a; ylittyy SE3:ssa ja SE4:ssä; syinä kulutuksen kasvu, naapurialueiden kasvava riski (samanaikaiset niukkuudet), SE4:n 440 MW CCGT poistuu 2028 (valmiuspäätös jatkaa 2029); DSR-laajennuksesta huolimatta riski korkea.",
-  "EE": "ei löytynyt luetusta tekstistä"
+  "EE": "ei löytynyt luetusta tekstistä",
+  "DK": "Energinet: ERAA 2025 -tulokset perustuvat hieman keskimääräistä lämpimämpien säävuosien valintaan, mikä voi johtaa liian pieniin investointeihin."
+ },
+ "tiedostot": {
+  "20260701-Corrigendum-Annex-II-ACER-Decision-06-2026-ERAA-2025.pdf": "3c8f0226708d0813e9840d609a5beb3b0e67eff53cc285fbc35401eba08cc7c6",
+  "ACER-Decision-06-2026-ERAA-2025-Annex-II-Amendments.pdf": "98ee1502ec73d1886675bdf094fb1b0382b41950f74e7e3b31dc8e28001c5237",
+  "ACER-Decision-06-2026-ERAA-2025-Annex-Ig-Country-Comments.pdf": "9c24a61b85d3a41f93436c675c6ee84ab2e751ea30e9af5ad2395ffa90e8ca16"
  }
 }

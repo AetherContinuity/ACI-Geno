@@ -93,12 +93,12 @@ nousisi. [P]
 5. Fingridin oletus niukkuustilanteen tuonnista Virosta (noin 1 000 MW): päätelty kalvon luvuista 4 100/3 100/1 000 MW,
    ei vahvistettu riittävyysraportista. Haetaan riittävyysselvitys 2025 Markon Chromen kautta. ERAA 2025 (§ 6) antaa
    Virolle LOLE 13–44 h/a, mikä on ristiriidassa oletuksen kanssa.
-6. ERAA-luvut tarkistettava PDF:stä (työtilan verkko ei salli acer.europa.eu:ta).
+6. Meri-Porin kriisireservi päättyy 2026 lopussa: jatkuuko 2027?
 
 ## 6. ERAA 2025: alueellinen niukkuus luvuin
 
 Lähde: ACER Decision 06/2026 (Annex II + Corrigendum 1.7.2026 + Annex Ig), ote `tieto/todisteet/eraa/eraa2025-ote.json`.
-**Luvut on litteroitu WebFetchillä, ei tarkistettu PDF:stä.** [T, varauksin]
+PDF:t tallennettu samaan kansioon; luvut tarkistettu PDF:stä 14.12.2026. [T]
 
 LOLE h/a (out-of-market measures mukana), kohdevuodet 2028 / 2030 / 2033 / 2035:
 
@@ -119,7 +119,9 @@ Havainnot:
 3. **SE1 on ainoa naapuri, jolla on pelivaraa** (LOLE ≤ 0,35). Suomen niukkuusajan apu tulee käytännössä pohjoisesta. [P]
 4. **ERAA olettaa Suomeen +2 000 MW kulutusjoustoa** jo 2028 (EVA, DSR Expansion). Sama oletustyyppi kuin Fingridillä. [T]
 5. **Maakommentti (FI):** niukkuustapahtumat 1–4 GW, kesto enintään 56 h; strateginen reservi voimassa 2032 asti,
-   mutta siihen ei ole sopimuksia. [T]
+   mutta siihen ei ole sopimuksia; Meri-Pori on Huoltovarmuuskeskuksen kriisireservinä vuoden 2026 loppuun. [T]
+7. **Maakommentti (DK):** ERAA 2025:n säävuosivalinta on hieman keskimääräistä lämpimämpi. Suomen LOLE voi siis olla
+   aliarvioitu kylmien vuosien osalta. [T + P]
 6. **Ruotsi** nimeää syyksi naapurialueiden samanaikaisen niukkuuden. [T]
 
 ## 7. Lisäkapasiteetin vuoto naapureihin [P]
