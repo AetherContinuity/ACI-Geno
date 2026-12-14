@@ -39,6 +39,8 @@ Datasetit TN-025:lle: 124 kulutus 15 min, 74 tuotanto, 75 tuuli 15 min, 201 kauk
 - Enintään 400 riviä per kutsu; `page` ei välity.
 - 429 palautuu HTTP 200:lla viestinä `{"error":"Fingrid returned 429"}`: tarkista runko.
   Lokiin `runko=lahde_virhe`, `virhe_luokka=fingrid-429`.
+- **Pythonin oletus-User-Agent (`Python-urllib/…`) saa 403:n** (14.12.2026); curl toimii. Aseta oma User-Agent,
+  esim. `aci-geno-tutkimus/1` (`tieto/analyysit/dsr-2026/hae.py`).
 - **DS 105 (spot) palauttaa vakionollaa** oikeilla aikaleimoilla (4.9.2026). Hinta ENTSO-E:stä.
 - Rivit tulevat uusin ensin.
 - 15 min resoluutio alkoi 13.6.2023; vanhempi historia tunneittain.
