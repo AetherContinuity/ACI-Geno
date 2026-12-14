@@ -146,13 +146,16 @@ Hankeikkuna v2, Eduskunta v1, Finlex, Digitraffic (`?meri=`). Työtila ja Action
 Repo `AetherContinuity/aci-policy-proxy`.
 
 ### 4. Reitit, parametrit ja metodit
-`?hi=`, `?hi_since=`, `?asia=`, `?votes=`, `?fx=`, `?doc=`, `?meri=`. `?hi=kohteet/haku` on POST.
+`?hi=`, `?hi_since=`, `?asia=`, `?votes=`, `?fx=`, `?doc=`, `?meri=`, `?edk_search=`, `?dyn=`. `?hi=kohteet/haku` on POST.
+- **Asiakirjan koko teksti:** `?edk_search=` JSONilla `{"category":"asiakirja","maxResults":2,"startFromIndex":0,"expression":{"and":[{"property":"eduskuntatunnus","match":"HE 354/2026 vp"}]}}` palauttaa `results[].asiakirja.fullText` (HE 354/2026 vp: 454 000 merkkiä, 14.12.2026). Vain `asiakirja` kelpaa kategoriaksi; `vaskiasiakirja`, `dokumentti` ja `valtiopaivaasiakirja` antavat 400. eduskunta.fi:n PDF-osoite palauttaa Actionsille sivuston HTML-kuoren, ja valtioneuvosto.fi sekä tem.fi palauttavat Actionsille 403:n (14.12.2026).
+- **Kuopion Dynasty:** `?dyn=meeting_handlers | meetings&dynid=<toimielin> | meeting&dynid=<kokous> | meetingitem&dynid=<kokous>-<asia> | rss/meetingitems&show=100`, välimuisti 15 min. Käytä tätä ennen WebFetchiä tai Actions-hakua.
 
 ### 5. Vastauksen tarkistus ja hiljaiset ansat
 - Hankeikkunan `kohteet/haku`: tuntematon hakukenttä ohitetaan ja koko korpus palautuu; vain `teksti` suodattaa.
 - Tulokset ovat sisäkkäisiä (`kohde.tunnus`, ei juuressa).
 - Eduskunnan `search` järjestää eikä suodata: `?asia=` palauttaa parhaan osuman, vaikka pyydettyä ei ole.
-  Palautettua tunnusta verrataan pyydettyyn.
+  Palautettua tunnusta verrataan pyydettyyn. Sama koskee `?edk_search=`-asiakirjahakua: tarkista `asiakirja.eduskuntatunnus`.
+- Finlexin `?fx=akn/fi/doc/government-proposal/<v>/<n>/fin@` palauttaa 404, kunnes Finlex on julkaissut HE:n (HE 354/2026: 404 vielä 14.12.2026, HE 350/2026: 200).
 
 ### 6. Säästeliäs käyttö
 Kuukausikaappaus (ogas3 `monthly-snapshot.yml`) hakee Hankeikkunan; muut lukevat commitoidun tuloksen.

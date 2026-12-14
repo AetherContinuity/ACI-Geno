@@ -1,0 +1,15 @@
+{
+ "lahde": "Eduskunnan avoin data, api/v1/search category=asiakirja, kenttä fullText",
+ "proxy": "aci-policy-proxy ?edk_search=",
+ "upstream": "https://api.eduskunta.fi/api/v1/search?q=%7B%22category%22%3A%22asiakirja%22%2C%22maxResults%22%3A2%2C%22startFromIndex%22%3A0%2C%22expression%22%3A%7B%22and%22%3A%5B%7B%22property%22%3A%22eduskuntatunnus%22%2C%22match%22%3A%22HE%20354%2F2026%20vp%22%7D%5D%7D%7D",
+ "haettu_utc": "2026-12-14T19:22:12.892Z",
+ "eduskuntatunnus": "HE 354/2026 vp",
+ "edktunnus": "EDK-2026-AK-76608",
+ "nimeke": "Hallituksen esitys eduskunnalle laiksi sähkömarkkinalain muuttamisesta",
+ "laadintapvm": "2026-12-07",
+ "viimeisinJulkaisuajankohta": "2026-12-11T11:27:25.374+00:00",
+ "tiedosto": "HE_354_2026_vp.txt",
+ "sha256": "5568f5fc3331b51659ebdfc20b610bb2bffc877541b76c3d4916d8a52b3228f1",
+ "merkkeja": 454220,
+ "huom": "Virallinen asiakirja (TekijäL 9 §). Teksti sellaisenaan API:n fullText-kentästä; taulukot ja alaviitteet voivat puuttua."
+}
