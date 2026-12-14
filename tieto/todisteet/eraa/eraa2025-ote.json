@@ -1,0 +1,396 @@
+{
+ "skeema": "eraa-ote/0",
+ "lahde": "ACER Decision 06/2026 on ERAA 2025, Annex II (Amendments, 24.4.2026) + Corrigendum 1.7.2026 + Annex Ig (Country Comments)",
+ "urlit": [
+  "https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-06-2026-ERAA-2025-Annex-II-Amendments.pdf",
+  "https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/20260701-Corrigendum-Annex-II-ACER-Decision-06-2026-ERAA-2025.pdf",
+  "https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-06-2026-ERAA-2025-Annex-Ig-Country-Comments.pdf"
+ ],
+ "luettu": "2026-12-14 WebFetch (mallin litterointi; välimuistikopiot haettu 2026-10-22 / 2026-11-14 / 2026-11-29 UTC). Työtilan verkko ei salli acer.europa.eu:ta, PDF:iä ei tallennettu.",
+ "varmennus": "EI tarkistettu PDF:stä. Luvut on tarkistettava alkuperäisestä ennen käyttöä Q-mittauksessa.",
+ "kohdevuodet": [
+  2028,
+  2030,
+  2033,
+  2035
+ ],
+ "lole_h_v_oom": {
+  "_otsikko": "Table 1: Average LOLE, bidding zone values, with out-of-market measures (Corrigendum korjaa EE00 ja MT00)",
+  "FI00": [
+   1.27,
+   1.56,
+   8.82,
+   2.76
+  ],
+  "EE00": [
+   24.11,
+   13.12,
+   43.68,
+   14.68
+  ],
+  "LV00": [
+   0.03,
+   0.09,
+   2.8,
+   2.47
+  ],
+  "LT00": [
+   14.54,
+   15.93,
+   38.58,
+   19.54
+  ],
+  "SE01": [
+   0.02,
+   0.19,
+   0.35,
+   0.26
+  ],
+  "SE02": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SE03": [
+   1.4,
+   3.12,
+   8.54,
+   4.4
+  ],
+  "SE04": [
+   6.5,
+   7.81,
+   10.03,
+   6.61
+  ],
+  "PL00": [
+   8.85,
+   14.38,
+   12.18,
+   21.76
+  ],
+  "DKE1": [
+   14.63,
+   19.38,
+   7.02,
+   16.5
+  ],
+  "_huom": "EE00 2033: Annex II 43.01, Corrigendum 43.68 (käytetty korjattua)"
+ },
+ "ens_gwh_oom": {
+  "_otsikko": "Table 3: Average ENS, with out-of-market measures",
+  "FI00": [
+   0.59,
+   0.61,
+   3.52,
+   1.02
+  ],
+  "EE00": [
+   4.06,
+   1.91,
+   6.98,
+   2.61
+  ],
+  "LV00": [
+   0.0,
+   0.0,
+   0.08,
+   0.09
+  ],
+  "LT00": [
+   2.55,
+   4.54,
+   12.12,
+   6.97
+  ],
+  "SE01": [
+   0.0,
+   0.0,
+   0.01,
+   0.0
+  ],
+  "SE02": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SE03": [
+   0.29,
+   0.62,
+   4.09,
+   1.31
+  ],
+  "SE04": [
+   2.34,
+   2.51,
+   3.71,
+   1.88
+  ],
+  "PL00": [
+   10.66,
+   22.54,
+   21.47,
+   56.59
+  ],
+  "DKE1": [
+   4.79,
+   4.24,
+   0.46,
+   2.05
+  ],
+  "_huom": "Corrigendum: LT00 2028 = 2.56"
+ },
+ "lole_ennen_jalkeen_cs": {
+  "_otsikko": "Table 7: LOLE, ED module, without out-of-market measures, before/after curtailment sharing; [ennen, jälkeen] per vuosi",
+  "FI00": [
+   [
+    0.2,
+    1.3
+   ],
+   [
+    1.0,
+    1.6
+   ],
+   [
+    7.6,
+    8.8
+   ],
+   [
+    1.2,
+    2.8
+   ]
+  ],
+  "EE00": [
+   [
+    23.1,
+    24.1
+   ],
+   [
+    11.1,
+    13.1
+   ],
+   [
+    32.0,
+    43.7
+   ],
+   [
+    6.5,
+    14.7
+   ]
+  ],
+  "LV00": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.6,
+    2.8
+   ],
+   [
+    0.1,
+    2.5
+   ]
+  ],
+  "LT00": [
+   [
+    10.8,
+    14.5
+   ],
+   [
+    8.2,
+    15.9
+   ],
+   [
+    28.1,
+    38.6
+   ],
+   [
+    13.1,
+    19.5
+   ]
+  ],
+  "SE01": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.2
+   ],
+   [
+    0.0,
+    0.4
+   ],
+   [
+    0.0,
+    0.3
+   ]
+  ],
+  "SE03": [
+   [
+    0.3,
+    1.4
+   ],
+   [
+    0.8,
+    3.1
+   ],
+   [
+    4.7,
+    8.5
+   ],
+   [
+    0.9,
+    4.4
+   ]
+  ],
+  "SE04": [
+   [
+    0.4,
+    6.5
+   ],
+   [
+    0.3,
+    7.8
+   ],
+   [
+    0.7,
+    10.0
+   ],
+   [
+    0.6,
+    6.6
+   ]
+  ],
+  "PL00": [
+   [
+    6.6,
+    11.7
+   ],
+   [
+    9.5,
+    14.4
+   ],
+   [
+    8.6,
+    12.2
+   ],
+   [
+    19.2,
+    21.8
+   ]
+  ],
+  "DKE1": [
+   [
+    6.1,
+    14.6
+   ],
+   [
+    5.1,
+    19.4
+   ],
+   [
+    1.3,
+    7.0
+   ],
+   [
+    7.1,
+    16.5
+   ]
+  ]
+ },
+ "kapasiteettimuutos_eva_mw": {
+  "_otsikko": "Corrigendum Table 6: decision variables by study zone (EVA)",
+  "FI00": {
+   "DSR Expansion": [
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "Gas CCGT Retirement": [
+    -70,
+    0,
+    0,
+    0
+   ],
+   "Gas OCGT Retirement": [
+    -40,
+    0,
+    0,
+    0
+   ],
+   "Hard coal Retirement": [
+    -560,
+    -530,
+    -300,
+    -30
+   ],
+   "Total": [
+    1330,
+    1470,
+    1700,
+    1970
+   ]
+  },
+  "SE03": {
+   "DSR Expansion": [
+    360,
+    2610,
+    2620,
+    2620
+   ],
+   "Gas OCGT Retirement": [
+    -20,
+    -20,
+    0,
+    0
+   ],
+   "Light oil Retirement": [
+    -130,
+    0,
+    0,
+    0
+   ],
+   "Total": [
+    210,
+    2590,
+    2620,
+    2620
+   ]
+  },
+  "SE04": {
+   "DSR Expansion": [
+    70,
+    610,
+    610,
+    610
+   ],
+   "Gas CCGT Retirement": [
+    -420,
+    0,
+    0,
+    0
+   ],
+   "Total": [
+    -350,
+    610,
+    610,
+    610
+   ]
+  }
+ },
+ "maakommentit": {
+  "FI": "Luotettavuusstandardi 2,1 h/a; CHP-poistumat voivat nostaa LOLE:n sen yli 2028; LOLE jopa 8–13 h/a (investoijan riskinkäsittelystä riippuen); niukkuustapahtumat 1–4 GW, kesto yksittäisistä tunneista 56 tuntiin; Suomi tarvitsee tuontia kylminä tyyninä huippuina; Aurora Line pienensi lähivuosien riskiä; 2035 riski korkea; uudet siirtoyhteydet siirretty ERAA 2026:een; strateginen reservi voimassa 2032 asti mutta siihen ei ole sopimuksia.",
+  "SE": "Standardi 1,0 h/a; ylittyy SE3:ssa ja SE4:ssä; syinä kulutuksen kasvu, naapurialueiden kasvava riski (samanaikaiset niukkuudet), SE4:n 440 MW CCGT poistuu 2028 (valmiuspäätös jatkaa 2029); DSR-laajennuksesta huolimatta riski korkea.",
+  "EE": "ei löytynyt luetusta tekstistä"
+ }
+}

@@ -91,9 +91,46 @@ nousisi. [P]
 3. Mitä 6.11.2026 tiedote tarkalleen sanoo (koko teksti lukematta)?
 4. FI–NO-rajan kapasiteetti ja sopimus.
 5. Fingridin oletus niukkuustilanteen tuonnista Virosta (noin 1 000 MW): päätelty kalvon luvuista 4 100/3 100/1 000 MW,
-   ei vahvistettu riittävyysraportista. Haetaan riittävyysselvitys 2025 Markon Chromen kautta.
+   ei vahvistettu riittävyysraportista. Haetaan riittävyysselvitys 2025 Markon Chromen kautta. ERAA 2025 (§ 6) antaa
+   Virolle LOLE 13–44 h/a, mikä on ristiriidassa oletuksen kanssa.
+6. ERAA-luvut tarkistettava PDF:stä (työtilan verkko ei salli acer.europa.eu:ta).
 
-## 6. Kytkennät ACI:n työhön
+## 6. ERAA 2025: alueellinen niukkuus luvuin
+
+Lähde: ACER Decision 06/2026 (Annex II + Corrigendum 1.7.2026 + Annex Ig), ote `tieto/todisteet/eraa/eraa2025-ote.json`.
+**Luvut on litteroitu WebFetchillä, ei tarkistettu PDF:stä.** [T, varauksin]
+
+LOLE h/a (out-of-market measures mukana), kohdevuodet 2028 / 2030 / 2033 / 2035:
+
+| Alue | 2028 | 2030 | 2033 | 2035 | Standardi |
+|---|---|---|---|---|---|
+| FI | 1,27 | 1,56 | 8,82 | 2,76 | 2,1 |
+| EE | 24,11 | 13,12 | 43,68 | 14,68 | — |
+| LT | 14,54 | 15,93 | 38,58 | 19,54 | — |
+| SE3 | 1,40 | 3,12 | 8,54 | 4,40 | 1,0 |
+| SE4 | 6,50 | 7,81 | 10,03 | 6,61 | 1,0 |
+| SE1 | 0,02 | 0,19 | 0,35 | 0,26 | 1,0 |
+
+Havainnot:
+1. **Viro on alueen niukin.** LOLE 13–44 h/a. Oletus, että Viro vie Suomeen noin 1 000 MW niukkuustilanteessa,
+   on ERAA:n valossa heikko. [P]
+2. **Niukkuus jaetaan.** Curtailment sharing nostaa LOLE:a alueilla, joilla oma vaje on pieni: FI 2028 0,2 → 1,3,
+   SE4 0,4 → 6,5, SE3 0,3 → 1,4 h/a. Tämä on § 8:n "vuodon" mitattu muoto: naapurin vaje siirtyy osin muille. [T + P]
+3. **SE1 on ainoa naapuri, jolla on pelivaraa** (LOLE ≤ 0,35). Suomen niukkuusajan apu tulee käytännössä pohjoisesta. [P]
+4. **ERAA olettaa Suomeen +2 000 MW kulutusjoustoa** jo 2028 (EVA, DSR Expansion). Sama oletustyyppi kuin Fingridillä. [T]
+5. **Maakommentti (FI):** niukkuustapahtumat 1–4 GW, kesto enintään 56 h; strateginen reservi voimassa 2032 asti,
+   mutta siihen ei ole sopimuksia. [T]
+6. **Ruotsi** nimeää syyksi naapurialueiden samanaikaisen niukkuuden. [T]
+
+## 7. Lisäkapasiteetin vuoto naapureihin [P]
+
+- Vain Suomessa niukkuutta: lisäkapasiteetin hyöty jää Suomeen.
+- Kaikilla niukkuutta: markkinakytkentä ja curtailment sharing jakavat sen siirtorajojen puitteissa (vienti EE noin 1 000,
+  SE3 1 200, SE1 noin 1 900 MW). Suomen oma LOLE paranee vähemmän kuin MW-määrä antaisi olettaa.
+- Vientiä ei voi rajoittaa kotimaisen niukkuuden vuoksi (EU-sähkömarkkina-asetus, 70 % -sääntö) [?] artiklaviite tarkistamatta.
+- Seuraus: toimitusvarmuus on alueellinen hyödyke. Maksaja (Suomi) ja hyötyjä (alue) eriytyvät, mikä on OGAS3-rajauksen kysymys.
+
+## 8. Kytkennät ACI:n työhön
 
 - **WEM § 12 (BCI)** mittaa FI–SE1-hintaeron sitovuutta, koska flow-based-laskennassa ei ole kahdenvälistä NTC:tä.
 - **WEM § 16** EstLink-käyttöaste: raja on Baltic CNTC, joten NTC-suhde on siellä mielekäs.
