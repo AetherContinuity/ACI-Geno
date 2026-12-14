@@ -143,6 +143,30 @@ Havainnot:
    aliarvioitu kylmien vuosien osalta. [T + P]
 6. **Ruotsi** nimeää syyksi naapurialueiden samanaikaisen niukkuuden. [T]
 
+### 6.1 Toteutunut hintajousto talvella 2025–2026 (`tieto/analyysit/dsr-2026/`)
+
+Perusmalli (OLS, hinta < 100 €/MWh -tunnit, R² 0,88, jäännöksen sd 443 MW): kulutus ~ lämpötila, 24 h lämpötila,
+tunti × arki/vkl, pyhät. Jäännös korkean hinnan tunteina: [T: laskettu; P: tulkinta]
+
+| Hinta €/MWh | h | jäännös ka MW | lämpötila ka |
+|---|---|---|---|
+| < 100 | 1 239 | +4 | −4,4 |
+| 100–150 | 518 | −367 | −12,2 |
+| 150–250 | 294 | −445 | −12,7 |
+| 250–500 | 83 | −595 | −15,1 |
+| ≥ 500 | 1 | (−1 015) | — |
+
+- Kylmin kymmenys (≤ −18,1 °C, sama ka −20,3 °C): halvat tunnit +31 MW, ≥ 150 €/MWh −539 MW → ero noin 570 MW.
+  Ei selity lämpötilamallin harhalla.
+- Hintajaksoja ≥ 150 €/MWh 47, pisin 22 h. Jäännös ei hiipunut jakson sisällä (13+ h: −601 MW).
+- Suuruus on samaa luokkaa kuin ERAA:n National Trends -DSR alle 375 €/MWh (noin 540–790 MW, 2028).
+- **Ei testattu:** ≥ 500 €/MWh (1 tunti) eikä monen vuorokauden kesto (pisin jakso 22 h). Tuonti SE1:stä oli täynnä,
+  mutta katkaisi jaksot.
+- Reagoija on tuntematon. Todennäköinen osa: kaukolämmön sähkökattilat, jotka ajetaan alas kalliina tunteina
+  (polttoaineen vaihto, ei tuotannon keskeytys). [?] Tarkistettava.
+- Varaukset: tuntihavainnot eivät ole riippumattomia (autokorrelaatio), joten keskivirheet ovat liian pieniä;
+  hinta ja kulutus määräytyvät yhdessä.
+
 ## 7. Lisäkapasiteetin vuoto naapureihin [P]
 
 - Vain Suomessa niukkuutta: lisäkapasiteetin hyöty jää Suomeen.
