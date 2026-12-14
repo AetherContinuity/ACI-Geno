@@ -118,6 +118,15 @@ Havainnot:
    SE4 0,4 → 6,5, SE3 0,3 → 1,4 h/a. Tämä on § 8:n "vuodon" mitattu muoto: naapurin vaje siirtyy osin muille. [T + P]
 3. **SE1 on ainoa naapuri, jolla on pelivaraa** (LOLE ≤ 0,35). Suomen niukkuusajan apu tulee käytännössä pohjoisesta. [P]
 4. **ERAA olettaa Suomeen +2 000 MW kulutusjoustoa** jo 2028 (EVA, DSR Expansion). Sama oletustyyppi kuin Fingridillä. [T]
+   - Lähde: Annex 1 Table 19, FI00 "National VoLL/CONE study" 2,00 GW kaikille kohdevuosille; Table 9: Energiavirasto 2023. [T]
+   - Mallinnus (Annex 2 § 2.x, Table 7): explicit DSR = teollisuusjousto, mallinnetaan kuten tuotantolaitos
+     (aktivointihinta, tuntikohtainen saatavuus, enimmäistunnit/vrk, **oletus 24 h**). Rajoitusta peräkkäisille
+     vuorokausille ei mainita. Jos Fingrid ei ole ilmoittanut pienempää tuntirajaa, malli voi ajaa 2 GW koko
+     7 vrk:n pakkasjakson. [T + P]
+   - Todellisuudessa viikon jousto ei ole siirtoa vaan tuotannon keskeytystä (sellu, metallit, elektrolyysi,
+     datakeskukset). Lämpöpumppujen ja sähköautojen implicit DSR siirtää tunteja, ei päiviä. [P]
+   - Avoin: mikä on Fingridin ERAA:lle ilmoittama FI-DSR:n tuntiraja ja aktivointihinta? (ERAA-datapaketti, entsoe.eu)
+8. **Viron oma luotettavuusstandardi on 8 h/a** (Annex 1). ERAA:n LOLE 13–44 h/a ylittää senkin. [T]
 5. **Maakommentti (FI):** niukkuustapahtumat 1–4 GW, kesto enintään 56 h; strateginen reservi voimassa 2032 asti,
    mutta siihen ei ole sopimuksia; Meri-Pori on Huoltovarmuuskeskuksen kriisireservinä vuoden 2026 loppuun. [T]
 7. **Maakommentti (DK):** ERAA 2025:n säävuosivalinta on hieman keskimääräistä lämpimämpi. Suomen LOLE voi siis olla
