@@ -125,7 +125,17 @@ Havainnot:
      7 vrk:n pakkasjakson. [T + P]
    - Todellisuudessa viikon jousto ei ole siirtoa vaan tuotannon keskeytystä (sellu, metallit, elektrolyysi,
      datakeskukset). Lämpöpumppujen ja sähköautojen implicit DSR siirtää tunteja, ei päiviä. [P]
-   - Avoin: mikä on Fingridin ERAA:lle ilmoittama FI-DSR:n tuntiraja ja aktivointihinta? (ERAA-datapaketti, entsoe.eu)
+   - **ERAA-datapaketista (tarkistettu 14.12.2026, `tieto/todisteet/eraa/data/`):** [T]
+     - EVA:n +2 000 MW = Residential_DSR band 1 (1 000 MW) + Commercial_DSR band 1 (1 000 MW), lähde
+       "VOLL CONE study". Aktivointiraja 3 h/vrk (kotitaloudet) ja 4 h/vrk (palvelut), aktivointihinta 9,57 €/MWh,
+       CAPEX 76 / 41 €/kW, elinikä 15 v. → Tämä 2 GW kattaa vain päivän 3–4 huippotuntia, ei vuorokautta.
+     - Lisäksi National Trends -skenaarion nykyinen explicit DSR FI: 1 332 MW (2028), 1 679 (2030), 2 132 (2033),
+       2 490 (2035); siitä 1 282 / 1 617 / 2 053 / 2 233 MW mallinnettu **24 h/vrk** (hinnat 150–1 500 €/MWh),
+       vain yksi kaista 8 h/vrk. Rajoitusta peräkkäisille vuorokausille ei ole.
+     - Vertailu: Viron DSR 173–235 MW, 6 h/vrk, 2 000 €/MWh; SE3/SE4 24 h/vrk.
+   - **Johtopäätös:** 7 vrk:n tuulettomalla pakkasjaksolla ERAA:n Suomen jousto on noin 1,3 GW koko ajan
+     (teollisuus, 24 h/vrk, kestoa ei rajoiteta) + 2 GW kotitalous- ja palvelujoustoa 3–4 h/vrk. Kestävyys on
+     testaamatta teollisuuskaistan osalta; se on mallin heikoin oletus pitkässä tapahtumassa. [P]
 8. **Viron oma luotettavuusstandardi on 8 h/a** (Annex 1). ERAA:n LOLE 13–44 h/a ylittää senkin. [T]
 5. **Maakommentti (FI):** niukkuustapahtumat 1–4 GW, kesto enintään 56 h; strateginen reservi voimassa 2032 asti,
    mutta siihen ei ole sopimuksia; Meri-Pori on Huoltovarmuuskeskuksen kriisireservinä vuoden 2026 loppuun. [T]
