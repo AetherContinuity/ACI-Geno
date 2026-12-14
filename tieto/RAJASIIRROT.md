@@ -64,6 +64,9 @@ Elering on ajoittain lyhytaikaisesti rajoittanut EstLink 1:n kapasiteettia. [T: 
 | mFRR kapasiteetti | FI+SE+DK yhdistetty pohjoismainen markkina 2024 | aFRR-markkinalle allokoitu rajakapasiteetti käytetään ensin aFRR:ään, jäännös mFRR:ään | [T] |
 | mFRR energia | Nordic mFRR EAM 4.3.2025 (15 min, automaattinen) → MARI, todennäköisin syys–lokakuu 2027 | — | [T] |
 | FCR 2027 | Fingrid ei hanki vuosimarkkinalta 2027, vain tuntimarkkina | — | [T] |
+| aFRR Q1/2027 | alassäätöä −20…−35 MW, ylössäätöä +20…+40 MW kaikilla tunneilla | — | [T: STT 11.12.2026] |
+| aFRR-ehdot 1.2.2027 | EV vahvisti 30.10.2026; itsenäisen aggregoinnin kompensaatiomalli, aggregaattorin vakuudet, Datahub-valtuutus pakolliseksi | ei rajavaikutusta | [T: STT 14.12.2026] |
+| mFRR-ehdot | Fingrid veti vahvistettavat mFRR-sopimusehdot pois ehtopaketista kesällä 2026; uusi aikataulu auki | — | [T: STT 14.12.2026] |
 
 **Yhteistyösopimus päättyy 5/2027.** Svenska kraftnät ja Statnett ovat ilmoittaneet reservimarkkinoita
 koskevan pohjoismaisen yhteistyösopimuksen päättymisestä toukokuussa 2027; Fingridin tiedotteen (6.11.2026)
