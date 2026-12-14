@@ -1,0 +1,184 @@
+[
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-01T00%3A00%3A00Z&end=2025-12-04T23%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:25:49+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41847
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-04T23%3A00%3A00Z&end=2025-12-08T22%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:25:52+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41855
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-08T22%3A00%3A00Z&end=2025-12-12T21%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:25:55+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41841
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-12T21%3A00%3A00Z&end=2025-12-16T20%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:25:59+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41820
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-16T20%3A00%3A00Z&end=2025-12-20T19%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:02+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41855
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-20T19%3A00%3A00Z&end=2025-12-24T18%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:05+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41858
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-24T18%3A00%3A00Z&end=2025-12-28T17%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:09+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41874
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2025-12-28T17%3A00%3A00Z&end=2026-01-01T16%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:12+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41848
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-01T16%3A00%3A00Z&end=2026-01-05T15%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:14+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41836
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-05T15%3A00%3A00Z&end=2026-01-09T14%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:17+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41834
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-09T14%3A00%3A00Z&end=2026-01-13T13%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:21+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41864
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-13T13%3A00%3A00Z&end=2026-01-17T12%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:24+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41830
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-17T12%3A00%3A00Z&end=2026-01-21T11%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:27+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41850
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-21T11%3A00%3A00Z&end=2026-01-25T10%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:29+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41840
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-25T10%3A00%3A00Z&end=2026-01-29T09%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:32+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41846
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-01-29T09%3A00%3A00Z&end=2026-02-02T08%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:35+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41842
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-02-02T08%3A00%3A00Z&end=2026-02-06T07%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:38+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41860
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-02-06T07%3A00%3A00Z&end=2026-02-10T06%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:40+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41868
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-02-10T06%3A00%3A00Z&end=2026-02-14T05%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:42+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41848
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-02-14T05%3A00%3A00Z&end=2026-02-18T04%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:46+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41834
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-02-18T04%3A00%3A00Z&end=2026-02-22T03%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:49+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41828
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-02-22T03%3A00%3A00Z&end=2026-02-26T02%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:52+00:00",
+"http": 200,
+"ok": true,
+"tavua": 41860
+},
+{
+"url": "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api?ds=124&start=2026-02-26T02%3A00%3A00Z&end=2026-03-01T00%3A00%3A00Z&size=380",
+"alku_utc": "2026-12-14T21:26:54+00:00",
+"http": 200,
+"ok": true,
+"tavua": 30872
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=FI&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-14T21:26:57+00:00",
+"http": 200,
+"ok": true,
+"tavua": 631116
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=FI&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-14T21:27:18+00:00",
+"http": 200,
+"ok": true,
+"tavua": 633685
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=FI&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-14T21:27:33+00:00",
+"http": 200,
+"ok": true,
+"tavua": 574489
+}
+]

@@ -1,0 +1,120 @@
+{
+ "kaistat": {
+  "<100": {
+   "n": 1239,
+   "jaannos_ka_mw": 4,
+   "jaannos_mediaani_mw": 18,
+   "keskivirhe_mw": 13,
+   "lampotila_ka": -4.4,
+   "kulutus_ka_mw": 11802
+  },
+  "100–150": {
+   "n": 518,
+   "jaannos_ka_mw": -367,
+   "jaannos_mediaani_mw": -358,
+   "keskivirhe_mw": 17,
+   "lampotila_ka": -12.2,
+   "kulutus_ka_mw": 12831
+  },
+  "150–250": {
+   "n": 294,
+   "jaannos_ka_mw": -445,
+   "jaannos_mediaani_mw": -433,
+   "keskivirhe_mw": 25,
+   "lampotila_ka": -12.7,
+   "kulutus_ka_mw": 13207
+  },
+  "250–500": {
+   "n": 83,
+   "jaannos_ka_mw": -595,
+   "jaannos_mediaani_mw": -512,
+   "keskivirhe_mw": 45,
+   "lampotila_ka": -15.1,
+   "kulutus_ka_mw": 13740
+  },
+  "≥500": {
+   "n": 1,
+   "jaannos_ka_mw": -1015,
+   "jaannos_mediaani_mw": -1015,
+   "keskivirhe_mw": null,
+   "lampotila_ka": -13.8,
+   "kulutus_ka_mw": 13877
+  }
+ },
+ "opetus": {
+  "n": 1255,
+  "R2": 0.879,
+  "jaannos_sd_mw": 443
+ },
+ "kylmin_kymmenys": {
+  "raja_c": -18.1,
+  "hinta_lt_100": {
+   "n": 59,
+   "jaannos_ka_mw": 31,
+   "jaannos_mediaani_mw": 121,
+   "keskivirhe_mw": 58,
+   "lampotila_ka": -20.3,
+   "kulutus_ka_mw": 14103
+  },
+  "hinta_ge_150": {
+   "n": 61,
+   "jaannos_ka_mw": -539,
+   "jaannos_mediaani_mw": -503,
+   "keskivirhe_mw": 70,
+   "lampotila_ka": -20.3,
+   "kulutus_ka_mw": 14353
+  }
+ },
+ "jaksot_ge_150": {
+  "lukumaara": 47,
+  "pisimmat_h": [
+   22,
+   22,
+   20,
+   18,
+   17,
+   17,
+   17,
+   16,
+   16,
+   14
+  ],
+  "tunnit_yhteensa": 378
+ },
+ "jaannos_jakson_kohdan_mukaan": {
+  "1–2": {
+   "n": 83,
+   "jaannos_ka_mw": -344,
+   "jaannos_mediaani_mw": -342,
+   "keskivirhe_mw": 42,
+   "lampotila_ka": -12.5,
+   "kulutus_ka_mw": 13114
+  },
+  "3–6": {
+   "n": 110,
+   "jaannos_ka_mw": -368,
+   "jaannos_mediaani_mw": -361,
+   "keskivirhe_mw": 35,
+   "lampotila_ka": -12.7,
+   "kulutus_ka_mw": 13330
+  },
+  "7–12": {
+   "n": 116,
+   "jaannos_ka_mw": -610,
+   "jaannos_mediaani_mw": -601,
+   "keskivirhe_mw": 44,
+   "lampotila_ka": -13.1,
+   "kulutus_ka_mw": 13361
+  },
+  "13+": {
+   "n": 69,
+   "jaannos_ka_mw": -601,
+   "jaannos_mediaani_mw": -521,
+   "keskivirhe_mw": 45,
+   "lampotila_ka": -15.2,
+   "kulutus_ka_mw": 13517
+  }
+ },
+ "huom": "Kuvaileva. Korkea hinta osuu kylmiin huipputunteihin; jos malli aliarvioi kulutusta ääripakkasella, jäännös on harhaisesti positiivinen ja peittää joustoa. Siksi kylmimmän kymmenyksen vertailu.",
+ "syote_sha256": "0ec840d07708d351bd05f08cbc007d983fcbad8c572b1ea4ae44cb1b09dfb29f"
+}
