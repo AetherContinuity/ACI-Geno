@@ -320,3 +320,32 @@ Haapaniemi yhteensä 2557886 t, kaikki 2592300 t. Yrityskohtainen Oy-rivi 258566
 
 ### ETS-aineistolähde: EUETS.INFO (15.12.2026)
 Markon löytämä https://github.com/jabrell/euetsinfo ; dokumentaatio https://jabrell.github.io/euetsinfo/ tarkistettu. Kiinnitetty versio 4, 6.11.2026, https://doi.org/10.5281/zenodo.24013118. Versio korjaa vanhentuneisiin EUTL-latausosoitteisiin liittyvän ongelman. Installations ja Compliance yhdistetään laitosavaimella dokumentaation mukaan; ENTSO-E-linkitys erikseen varmennettava. EEX-hintadata ei sisälly ladattavaan pakettiin lisenssisyistä. Bruegel https://ets.bruegel.org/ vaihtoehtoinen käyttöliittymä. Aineistoa ei vielä ladattu eikä Haapaniemen ilmaisjakoa varmennettu. Ensimmäinen testi: täsmäytä 2013–2024 päästöt Energiaviraston laitosriveihin ennen ilmaisjaon analyysiä. Ei uusia malliajoja.
+
+### Haapaniemi: ETS-ilmaisjako ja velvoite 2005–2025
+Marko + ChatGPT, 15.12.2026. Käyttäjän toimittama eutl_data_package_2026-07-21.zip, installations.csv ja compliance.csv, snapshot 21.7.2026 (ei aiemmin suunniteltu marraskuun v4). FI_147, FI-62331104-1. Kaikki 2013–2024 päästöt täsmäävät Energiaviraston PDF:n s.2 riviin. Palautukset vastaavat päästöjä 2005–2024; 2025 palautus puuttuu snapshotista, ei osoitus laiminlyönnistä.
+
+| Vuosi | Todennettu | Ilmaisjako | Erotus |
+|---|---:|---:|---:|
+| 2005 | 532547 | 639431 | -106884 |
+| 2006 | 618926 | 639432 | -20506 |
+| 2007 | 576927 | 639432 | -62505 |
+| 2008 | 555541 | 507977 | 47564 |
+| 2009 | 572129 | 507977 | 64152 |
+| 2010 | 593683 | 507977 | 85706 |
+| 2011 | 494003 | 507977 | -13974 |
+| 2012 | 437249 | 609687 | -172438 |
+| 2013 | 357329 | 198549 | 158780 |
+| 2014 | 270835 | 165953 | 104882 |
+| 2015 | 260490 | 136627 | 123863 |
+| 2016 | 249143 | 119012 | 130131 |
+| 2017 | 199011 | 102586 | 96425 |
+| 2018 | 247919 | 86691 | 161228 |
+| 2019 | 203178 | 71311 | 131867 |
+| 2020 | 174177 | 56482 | 117695 |
+| 2021 | 187449 | 42272 | 145177 |
+| 2022 | 187162 | 41186 | 145976 |
+| 2023 | 140004 | 40100 | 99904 |
+| 2024 | 81189 | 39014 | 42175 |
+| 2025 | 47963 | 37928 | 10035 |
+
+2013–2024 päästöt 2 557 886, ilmaisjako 1 099 783, erotus 1 458 103. Ei ostomäärä eikä kassakulu; pankitetut oikeudet, siirrot ja hinnat avoinna. 2012–2013 ilmaisjako −67,4 %. 2013–2025 ilmaisjako −80,9 %, päästöt −86,6 %. Vaiheen III sääntömuutoksen täsmällinen laitoskohtainen peruste vielä tarkistettava. Ei kausaalipäätelmää. Ei mallimuutoksia.
