@@ -175,6 +175,23 @@ tunti × arki/vkl, pyhät. Jäännös korkean hinnan tunteina: [T: laskettu; P: 
 - Vientiä ei voi rajoittaa kotimaisen niukkuuden vuoksi (EU-sähkömarkkina-asetus, 70 % -sääntö) [?] artiklaviite tarkistamatta.
 - Seuraus: toimitusvarmuus on alueellinen hyödyke. Maksaja (Suomi) ja hyötyjä (alue) eriytyvät, mikä on OGAS3-rajauksen kysymys.
 
+## 9. Svenska kraftnät KMA2025 (Kortsiktig marknadsanalys 2026–2030, maaliskuu 2026)
+
+Tarkistettu PDF:stä 15.12.2026 (Markon toimittama tiedosto, sha256 `e03ed255447502dc…`; ei tallennettu repoon,
+tekijänoikeus epäselvä). KMA ei ole ennuste vaan suunnittelumalli (s. 3), 35 säävuotta (s. 5). [T]
+- SE1:n keskimääräinen energiaylijäämä 14 TWh (2026) → −1 TWh (2030): nettoviejästä nettotuojaksi (s. 16, 28). [T]
+- 2030 SE1 nettotuo Pohjois-Suomesta; vienti- ja tuontimäärät lähenevät (s. 25). [T]
+- SE1–FI-hintaero kapenee; Suomen hinta laskee jakson lopussa suhteessa SE1:een vahvistuneen taseen vuoksi (s. 17, 21). [T]
+- Sitovat nätelementit (s. 62): SE1–FI-CNEC A 11,8 % ajasta 2026 → 3,2 % 2030; SE1–FI-CNEC B 19,6 % ajasta 2030
+  (varjohinta 9,4 tEUR/MWh). Lisäksi SE1–FI:n RAM < 70 % Fmax:sta 25 % ajasta 2030. [T]
+  (Korjaus: aiempi WebFetch-ote yhdisti kaksi eri CNEC:iä muotoon "11,8 → 19,6 %".)
+- Oletukset: Suomen kulutus 88 → 116 TWh (2026–2030), 6–11 TWh alempi kuin KMA2024:ssä (s. 10); Suomen muu
+  lämpövoima 6 305 → 5 699 MW (s. 35); Baltian muu lämpövoima 4 373 → 3 313 MW (s. 37). EU ETS 71,9 → 82,0 €/t (s. 41). [T]
+- Ruotsin kysyntä: teollisuus 48 → 62 TWh, vety 0 → 13 TWh (s. 9); alueittain ei eritelty. [T]
+- Ei erillistä Suomen tai Baltian riittävyyslukua (energiatase, ei tehotase). [T]
+- Seuraus tuontivarmuudelle: SE1 on ainoa naapuri, jolla on pelivaraa (ERAA § 6), ja KMA2025 ennakoi sen ylijäämän
+  katoavan vuoteen 2030. Energiatase ei kuitenkaan kerro talvihuipun tehotasetta. [P]
+
 ## 8. Kytkennät ACI:n työhön
 
 - **WEM § 12 (BCI)** mittaa FI–SE1-hintaeron sitovuutta, koska flow-based-laskennassa ei ole kahdenvälistä NTC:tä.
