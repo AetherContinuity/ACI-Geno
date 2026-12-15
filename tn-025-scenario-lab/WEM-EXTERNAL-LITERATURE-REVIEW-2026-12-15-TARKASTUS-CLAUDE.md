@@ -116,6 +116,17 @@ riittävyysarvio). Koko teksti (PDF Markolta, sha256 ad33fd57005cba70…, ei rep
 
 **Vesivoimavarastot:** ACI:n HEM-monitori seuraa jo NVE:n magasinstatistikkia ja ENTSO-E A72:ta (SE, FI) poikkeamana saman viikon
 mediaanista. WEMin SOURCE-aukko ei vaadi uutta mittaria: HEMin varastopoikkeama kirjataan WEMin tiukkojen jaksojen rinnalle.
+**K14 Beck-Bang, Overgaard & Keles 2026**, *Electricity supply and demand in the European market: the effect on generation adequacy
+in a dunkelflaute period*, Energy Policy 208, 114910, doi:10.1016/j.enpol.2025.114910 (CC BY). Koko teksti (PDF Markolta,
+sha256 36f36f804d25f44b…, ei repossa).
+- **Lähin menetelmä WEMiin.** Havaittu osa: TSO-data 2016–2023, jäännöskysyntä ja Residual Capacity Margin = jäännöskysyntä /
+  joustava kapasiteetti (asennettu, ei käytettävissä oleva). Liite 7.8: FI keskimäärin 0,56, pahin vuorokausi 0,93; EE 1,01; LT 0,96.
+- Mallinnettu osa: 11 maata (ei FI, ei Baltiaa), suljettu järjestelmä, deterministinen, 2035, pahin kahden viikon jakso (TYNDP-määritelmä)
+  = 2.–15.1.2021 kahdeksasta säävuodesta. ENS kaikissa skenaarioissa, pahin DE; NO ei ENS:ää, SE lähes nolla (GA/DE).
+- Johtopäätös: varastot ja jousto eivät kata monipäiväistä vajetta; siirto ei korvaa samanaikaista vajetta. TYNDP ei raportoi samaan
+  jaksoon ENS:ää, koska se mallintaa koko vuoden keskiarvoistetulla säällä.
+- Heikkoudet: SE ja NO saavat Tanskan tuotantoprofiilin; AT, BE, NL vain vuositason kapasiteettikertoimet; ei kysyntäjoustoa;
+  Pipeline-skenaariota ei sovitettu kysyntään (ENS osin rakenteellinen); teksti sanoo akkujen alkavan 100 %:sta, LP-kaava nollasta.
 
 ## 3. Vertailu WEMiin
 
