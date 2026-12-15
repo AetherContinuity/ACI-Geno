@@ -262,3 +262,19 @@ Kysymys: mitä Kuopion kaupungin kannattaa tehdä Kuopion Energialle (HP2:n korv
 **Omistuskonteksti** (ei mallin tulos): [energiaomistus 4.12.](S1-energiaomistus-2026-12-04.md) ja [7.12.](S1-energiaomistus-2026-12-07.md). Puoluepoliittiset kannanotot on merkitty ajamiseksi, ei lähdetiedoksi.
 
 **Kysymykset selvittäjälle:** millä M1-alueella SMR-150 voittaa polton jatkon; kuka kantaa polton lopettamisen hinnan; miten kysynnän eroosio hinnoitellaan pitkissä investoinneissa; mikä on kylmimmän viikon varmistuksen hyväksytty tuontitaso.
+
+## 19. Avoimet kysymykset mitatusta tuontivarmuudesta (15.12.2026)
+
+Kirjattu ideoiksi, ei kokeiksi. Lukittuihin K-TALVI- ja K-PÄÄTÖS-asetelmiin ei muutoksia.
+
+1. **Valtakunnallinen vaje ja Kuopion osuus.** RAJASIIRROT § 6.2–6.3: talvella 2025–2026 suurin liukuva nettotuonti oli
+   144 h:n jaksolla 2 452 MW (24 h: 3 096 MW), Viro toi vähän (enintään 356 MW), ja tarjottu mFRR-ylössäätö oli kalliina
+   tunteina 29 % pienempi kuin keskimäärin. K-TALVI v0.2:sta lähtien Kuopiolla ei ole paikallista tuontirajaa, koska kantaverkko
+   kattaa sen kulutuksen; mitattu kestotuonti koskee koko maan tasetta, ei Kuopion yhteyttä. Kuopioon valtakunnallinen vaje
+   vaikuttaisi kiertävinä kulutuksen rajoituksina, joita mallissa ei ole. Kysymys: kattaako Satama (moottorit, LNG noin 49–54 h)
+   Kuopion osuuden, jos valtakunnallinen vaje kestää 144 h? Vaatisi uuden ennakkokirjauksen (K-TALVI v0.5): vajeen
+   määritelmä, Kuopion osuuden sääntö (esim. kulutuksen suhteessa), jakso. Päätös Markolla.
+2. **Uusi asuntokanta kysyntätekijänä.** Kuopion vakinaisesti asutut asunnot +6 673 (2017–2024; `tieto/analyysit/pohjois-savo-asunnot/`,
+   tarkastettu). K-PÄÄTÖKSEN `heat_demand_erosion_share` (poikkeama 5) kuvaa nykyasiakkaiden siirtymää maalämpöön; asuntoaineisto
+   ei mittaa sitä eikä kumoa oletusta. Uusi kanta on erillinen, vastakkainen tekijä, jolle mallissa ei ole muuttujaa, ja uudet
+   rakennukset voivat nekin valita maalämmön. Ei käytetä ennen kuin liittymätieto (kaukolämpö vs muu) on saatavilla.
