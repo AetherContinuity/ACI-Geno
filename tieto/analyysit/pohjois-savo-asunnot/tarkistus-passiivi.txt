@@ -1,0 +1,49 @@
+# Tarkistukset (kuvailevat, ei tulkintaa)
+
+## 1. Luokitusavain (stat.fi, WebFetch-litterointi) vs 11ra-aluejako 2026
+- kuntia avaimessa 308, 11ra:ssa 308; vain avaimessa []; vain 11ra:ssa []
+- 2024: kuntasummat = maakuntaluku kaikissa 19 maakunnassa: True []
+- 2025: kuntasummat = maakuntaluku kaikissa 19 maakunnassa: True []
+- Pohjois-Savo (MK11) 19 kuntaa: Iisalmi, Joroinen, Kaavi, Keitele, Kiuruvesi, Kuopio, Lapinlahti, Leppävirta, Pielavesi, Rautalampi, Rautavaara, Siilinjärvi, Sonkajärvi, Suonenjoki, Tervo, Tuusniemi, Varkaus, Vesanto, Vieremä
+
+## 2. Aluejako tauluittain
+- statfinpas_asas_pxt_115a_2024.px: alueita 21 (kysely: valinta)
+- statfinpas_asas_pxt_116a_2024.px: alueita 20 (kysely: valinta)
+- statfinpas_asas_pxt_116f_2024.px: alueita 309 (kysely: kaikki)
+- statfinpas_asas_pxt_006_201700.px: alueita 312 (kysely: kaikki)
+- 11ra.px: alueita 568 (kysely: kaikki)
+- 006 (2017): kuntia 311; ei vuoden 2026 avaimessa: ['099 Honkajoki', '588 Pertunmaa', '911 Valtimo']
+- 116f (2024): kuntia 308; ero 2026 avaimeen: []
+
+## 3. Luokkien nimet (määritelmämuutokset)
+- 006_201700.px Talotyyppi: {'S': 'Kaikki talotyypit', '1': 'Erillinen pientalo', '2': 'Rivi- tai ketjutalo', '3': 'Asuinkerrostalo', '4': 'Muu rakennus (liike-, toimisto- ym.)'}
+- 116f_2024.px Talotyyppi: {'SSS': 'Yhteensä', '1': 'Omakoti- ja paritalot', '2': 'Rivitalot', '3': 'Kerrostalot', '4': 'Muut rakennukset'}
+- 006_201700.px Asunnon kaytössäolo: {'S': 'Kaikki asunnot', '1': 'Vakinaisesti asuttu', '0': 'Ei vakinaisesti asuttu'}
+- 116f_2024.px Asunnon käytössäolo: {'SSS': 'Kaikki asunnot', '1': 'Vakinaisesti asuttu', '0': 'Ei vakinaisesti asuttu'}
+- 15f6 (2025, nykyinen) talotyyppi: {'SSS': 'Yhteensä'}
+
+## 4. Päällekkäisyys: passiivi 115a vs nykyinen 15gq (asuntokuntia, kpl)
+- SSS: 2005: 2429500 / 2429500; 2010: 2537197 / 2537197; 2015: 2634339 / 2634339; 2020: 2766679 / 2766679; 2023: 2844883 / 2844883; 2024: 2860961 / 2860961
+- MK11: 2005: 118760 / 118760; 2010: 121941 / 121941; 2015: 124897 / 124897; 2020: 128116 / 128116; 2023: 130304 / 130304; 2024: 130640 / 130640
+
+## 5. Alaviitteet (note) tauluittain
+- statfinpas_asas_pxt_115a_2024.px:
+    · <A HREF='https://stat.fi/tilasto/dokumentaatio/asas' TARGET=_blank>Tilaston dokumentaatio</A>
+    · Tilastossa käytetään 1.1.2025 aluejakoa koko aikasarjassa. Alueliitoskuntien tiedot on yhdistetty, poikkeuksena kuitenkin osakuntaliitokset. Mm. Längelmäen osa-alueliitos Oriveteen ja Jämsään on toteutettu aikasarjassa vuodesta 2006 alkaen. Vuosina 1985-2005 Längelmäen väestö on kokonaisuudessaan yhdistetty Jämsään. Tiedot eivät ole tämän vuoksi kaikilta osin vertailukelpoisia myöskään Pirkanmaan 
+    · 1.1.2009 siirtyi Sipoon kunnasta 29,1 km2:n suuruinen alue Helsinkiin. Sipoon osakuntaliitos on huomioitu tässä taulukossa vuodesta 2008 alkaen. Muutoksen seurauksena myös seutukuntarajat muuttuivat eivätkä tiedot ole tämän vuoksi kaikilta osin vertailukelpoisia aikasarjassa 1985-2007 Helsingin ja Sipoon sekä Helsingin ja Porvoon seutukuntarajan osalta. Vuonna 2018 voimaan tuli kaksi osakuntaliito
+- statfinpas_asas_pxt_116a_2024.px:
+    · <A HREF='https://stat.fi/tilasto/dokumentaatio/asas' TARGET=_blank>Tilaston dokumentaatio</A>
+    · Tilastossa käytetään 1.1.2025 aluejakoa koko aikasarjassa. Alueliitoskuntien tiedot on yhdistetty, poikkeuksena kuitenkin osakuntaliitokset. Mm. Längelmäen osa-alueliitos Oriveteen ja Jämsään on toteutettu aikasarjassa vuodesta 2006 alkaen. Vuosina 1985-2005 Längelmäen väestö on kokonaisuudessaan yhdistetty Jämsään. Tiedot eivät ole tämän vuoksi kaikilta osin vertailukelpoisia myöskään Pirkanmaan 
+    · [Talotyyppi] Rakennusluokitus 2018:n mukainen talotyyppi.
+- statfinpas_asas_pxt_116f_2024.px:
+    · Korjattu 14.1.2026. Rakennusvuosi -luokituksen virheellinen luokka 2020 on muutettu muotoon 2020 - (2020 ja sen jälkeen rakennetut asunnot).
+    · <A HREF='https://stat.fi/tilasto/dokumentaatio/asas' TARGET=_blank>Tilaston dokumentaatio</A>
+    · Tilastossa käytetään 1.1.2025 aluejakoa. Vuodesta 2005 alkaen talotyyppi on muodostettu rakennusluokitus 2018 pohjalta.
+    · [Talotyyppi] Rakennusluokitus 2018:n mukainen talotyyppi.
+- statfinpas_asas_pxt_006_201700.px:
+    · <A HREF=http://tilastokeskus.fi/til/asas/meta.html TARGET=_blank>Tilaston kuvaus</A>  <A HREF=http://tilastokeskus.fi/til/asas/laa.html TARGET=_blank>Laatuseloste</A>  <A HREF=http://tilastokeskus.fi/til/asas/kas.html TARGET=_blank>Käsitteet ja määritelmät</A>  Tilastossa käytetään 1.1.2018 aluejakoa koko aikasarjassa. Alueliitoskuntien tiedot on yhdistetty, poikkeuksena kuitenkin  osakuntalii
+- 11ra.px:
+    · <A HREF='https://stat.fi/tilasto/dokumentaatio/vaerak' TARGET=_blank>Tilaston dokumentaatio</A>
+    · . tieto on puuttuva
+    · <A HREF=http://guides.stat.fi/historiallisentilastotiedonopas TARGET=_blank>Historiallisen tilastotiedon opas, ks. linkki</A>    Väestötilastoja vuodesta 1750 alkaen pdf-muodossa:  <A HREF=https://tilastokeskus.finna.fi/Search/Results?sort=main_date_str+desc%2Cid+asc&filter%5B%5D=%7Ebuilding%3A%221%2FSTAT%2Fdoria%2F%22&join=AND&bool0%5B%5D=OR&lookfor0%5B%5D=v%C3%A4est%C3%B6rakenne&lookfor0%5B%5
+    · [alue_23_20260101] Tilastossa käytetään 1.1.2026 aluejakoa koko aikasarjassa. Alueliitoskuntien tiedot yhdistetty. Osakuntaliitoksia ei ole huomioitu liitosta edeltävinä vuosina.
