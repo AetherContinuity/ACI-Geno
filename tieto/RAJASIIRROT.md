@@ -201,18 +201,27 @@ MARIa edeltävä vertailutaso. ENTSO-E A11 fyysiset virrat, tunnin ka, nettotuon
 | Kylmin 10 % (≤ −18,1 °C) | 216 | 2 025 / 3 375 | +1 716 | +873 | −603 | 74 % |
 | Pisin ≥ 150 €/MWh -jakso (2.2.2026, 22 h) | 22 | 2 897 / 3 375 | +1 773 | +1 115 | −53 | 95 % |
 
-- **Viro ei tuonut Suomeen tiukkoina tunteina.** Suomi vei Viroon 98 % talven tunneista ja 90 % ≥ 150 €/MWh -tunneista.
-  Suurin tunnin tuonti Virosta oli 356 MW; yli 0 MW 50 tuntina koko talvena.
-- Tuonti tuli Ruotsista: SE1 + SE3 enintään 3 298 MW. Kalliina tunteina FI–SE1/SE3 erosivat hinnaltaan lähes aina
-  (raja täynnä), FI ja EE kytkeytyivät (sama hinta 77 %, pisimmällä jaksolla 95 %).
+- **Viro toi Suomeen vain vähän ja harvoin.** Suomi vei Viroon 98 % talven tunneista ja 90 % ≥ 150 €/MWh -tunneista.
+  Tuontia Virosta oli 40 kalliina tuntina (ka 116 MW, enintään 356 MW).
+- Tuonti tuli Ruotsista: SE1 + SE3 enintään 3 298 MW tunnissa. Kalliina tunteina FI erosi hinnaltaan SE1:stä ja SE3:sta lähes
+  aina ja kytkeytyi EE:hen (sama hinta 77 %, pisimmällä jaksolla 95 %). **Hintaero ei flow-based-kytkennässä osoita,
+  että juuri tämä raja oli täynnä**: SE1→FI-virta oli ≥ 90 % talven maksimistaan (2 105 MW) vain 11 %:na kalliista tunneista,
+  SE3→FI (max 1 196 MW) 55 %:na. Sitova rajoite voi olla muualla (esim. SE1:n sisäinen tai Pohjoismaiden CNE). [?]
+- **Kestotuonti (suurin liukuva keskiarvo):** 24 h 3 096 MW, 72 h 2 804 MW, 144 h 2 452 MW, 168 h 2 445 MW nettona;
+  Ruotsista (SE1 + SE3) 144 h 2 855 MW. Paras kuuden vuorokauden jakso alkoi 2.2.2026. Hetkellinen maksimi (3 421 MW)
+  ei siis kuvaa viikon mittaista tuontia. Luvut ovat toteutunut markkinatulos, eivät kapasiteetti: tuonti voi jäädä
+  alle rajan myös siksi, ettei Suomi tarvinnut enempää.
 - Baltia oli samaan aikaan omassa kulutushuipussaan: ≥ 150 €/MWh -tunneista EE 40 %, LV 40 %, LT 37 %, SE3 42 %
   (odotus ilman samanaikaisuutta 10 %). SE1 vain 8 %.
 - Fingridin talviarvion tuontikapasiteetti (Ruotsista 2 400 MW, Ruotsista ja Virosta 3 400 MW, talvi 2025–2026) on
-  siirtokapasiteetti. Toteutunut Viro-osuus tiukkoina tunteina oli negatiivinen. [P] Laskelma, jossa EE tuo ~1 000 MW
+  siirtokapasiteetti. Toteutunut Viro-osuus tiukkoina tunteina oli nettona vientiä. [P] Laskelma, jossa EE tuo ~1 000 MW
   Suomeen samanaikaisessa pakkasjaksossa, ei saa tukea talvesta 2025–2026.
-- Rajaus: yksi talvi, ei niukkuustilannetta (FI max 330 €/MWh jaksolla). Virta seuraa hintaeroa; todellisessa Suomen
-  niukkuudessa EE-suunta voisi kääntyä, jos Virossa on ylijäämää. ERAA:n EE LOLE 13–44 h/a viittaa siihen, ettei sitä
-  ole varmasti.
+- Rajaus: yksi talvi; ≥ 150 €/MWh on hintastressin mittari, ei fyysisen niukkuuden osoitus (FI kallein jakso ka 330 €/MWh).
+  Virta seuraa hintaeroa; todellisessa Suomen niukkuudessa EE-suunta voisi kääntyä, jos Virossa on ylijäämää. ERAA:n
+  EE LOLE 13–44 h/a viittaa siihen, ettei sitä ole varmasti. Tuloksia ei yleistetä vuoteen 2029 ilman lisätalvia ja
+  muuttuneen kapasiteetin huomioimista.
+- Tarkastettu: ChatGPT (Marko + ChatGPT, 15.12.2026, keskustelussa). Puuttuvien virtojen nollaus ja tuntien peräkkäisyys
+  korjattu koodiin; ei muuttanut lukuja. Hintaero-tulkinta, EE-sanamuoto, yleistysraja ja kestotuonti korjattu tähän.
 
 ## 7. Lisäkapasiteetin vuoto naapureihin [P]
 

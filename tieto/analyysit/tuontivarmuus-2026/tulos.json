@@ -1,5 +1,5 @@
 {
- "menetelma": "Tuontivarmuus, vaihe 1 (kuvaileva, ei lukittu Q-mittaus). Talvi 2025-2026, MARIa edeltävä vertailutaso.\n\nKysymys: paljonko tuontia Suomeen todella tuli tiukkoina tunteina, miltä rajoilta, ja missä tilassa\nnaapurit olivat samaan aikaan?\n\nTiukat tunnit (UTC-tunti, 1.12.2025-1.3.2026):\n  A = FI day-ahead >= 150 EUR/MWh (sama raja kuin dsr-2026)\n  B = FI-kulutuksen ylin 5 % (DS 124)\n  C = kylmin 10 % (FMI Helsinki, Jyväskylä, Kuopio, Oulu ka.)\nNettotuonti rajalta X = virta X->FI - virta FI->X (ENTSO-E A11, tunnin ka.). Positiivinen = tuontia Suomeen.\nNaapurin samanaikaisuus = naapurin kulutus omassa talven ylimmässä 10 %:ssa samalla tunnilla.\nHintakytkentä = |FI - naapuri| < 0,5 EUR/MWh (raja ei ollut pullonkaula).\nVain vakiokirjasto.",
+ "menetelma": "Tuontivarmuus, vaihe 1 (kuvaileva, ei lukittu Q-mittaus). Talvi 2025-2026, MARIa edeltävä vertailutaso.\n\nKysymys: paljonko tuontia Suomeen todella tuli tiukkoina tunteina, miltä rajoilta, ja missä tilassa\nnaapurit olivat samaan aikaan?\n\nTiukat tunnit (UTC-tunti, 1.12.2025-1.3.2026):\n  A = FI day-ahead >= 150 EUR/MWh (sama raja kuin dsr-2026)\n  B = FI-kulutuksen ylin 5 % (DS 124)\n  C = kylmin 10 % (FMI Helsinki, Jyväskylä, Kuopio, Oulu ka.)\nNettotuonti rajalta X = virta X->FI - virta FI->X (ENTSO-E A11, tunnin ka.). Positiivinen = tuontia Suomeen.\nNaapurin samanaikaisuus = naapurin kulutus omassa talven ylimmässä 10 %:ssa samalla tunnilla.\nHintakytkentä = |FI - naapuri| < 0,5 EUR/MWh. Flow-based-kytkennässä hintaero EI yksin osoita, että juuri tämä\nraja oli täynnä (sitova rajoite voi olla muualla); siksi rajan käyttöaste raportoidaan erikseen (virta / talven max).\nKestotuonti = suurin liukuva 24/72/144/168 h keskiarvo nettotuonnista. Se on toteutunut markkinatulos, ei kapasiteetti.\nKorjaus 15.12.2026 ChatGPT:n tarkastuksen jälkeen: puuttuva virtatunti hylätään (ei nollaa), tuntien peräkkäisyys\ntarkistetaan. Kumpikaan ei muuttanut tuloksia (0 puuttuvaa, 0 aukkoa).\nVain vakiokirjasto.",
  "rajat": {
   "kulutus_p95_mw": 14323,
   "lampo_p10_c": -18.1,
@@ -28,6 +28,11 @@
     "EE": -824.3,
     "NO4": 28.0
    },
+   "rajan_kayttoaste_ge90pct_osuus": {
+    "SE1": 0.076,
+    "SE3": 0.348
+   },
+   "ee_tuontitunteja": 50,
    "vienti_viroon_osuus_tunneista": 0.977,
    "naapurin_hinta": {
     "SE1": 69.2,
@@ -65,6 +70,11 @@
     "EE": -594.6,
     "NO4": 33.4
    },
+   "rajan_kayttoaste_ge90pct_osuus": {
+    "SE1": 0.11,
+    "SE3": 0.546
+   },
+   "ee_tuontitunteja": 40,
    "vienti_viroon_osuus_tunneista": 0.895,
    "naapurin_hinta": {
     "SE1": 139.8,
@@ -102,6 +112,11 @@
     "EE": -802.6,
     "NO4": 33.2
    },
+   "rajan_kayttoaste_ge90pct_osuus": {
+    "SE1": 0.12,
+    "SE3": 0.343
+   },
+   "ee_tuontitunteja": 6,
    "vienti_viroon_osuus_tunneista": 0.944,
    "naapurin_hinta": {
     "SE1": 73.1,
@@ -139,6 +154,11 @@
     "EE": -602.5,
     "NO4": 38.5
    },
+   "rajan_kayttoaste_ge90pct_osuus": {
+    "SE1": 0.097,
+    "SE3": 0.463
+   },
+   "ee_tuontitunteja": 15,
    "vienti_viroon_osuus_tunneista": 0.931,
    "naapurin_hinta": {
     "SE1": 82.0,
@@ -178,6 +198,11 @@
    "EE": -52.5,
    "NO4": 61.3
   },
+  "rajan_kayttoaste_ge90pct_osuus": {
+   "SE1": 0.045,
+   "SE3": 0.727
+  },
+  "ee_tuontitunteja": 12,
   "vienti_viroon_osuus_tunneista": 0.455,
   "naapurin_hinta": {
    "SE1": 95.3,
@@ -200,6 +225,55 @@
   }
  },
  "suurin_havaittu_nettotuonti_mw": 3421,
+ "kestotuonti_suurin_liukuva": {
+  "24h": {
+   "nettotuonti": {
+    "ka_mw": 3096,
+    "alku": "2026-01-29T21"
+   },
+   "SE1_SE3": {
+    "ka_mw": 3024,
+    "alku": "2026-02-12T09"
+   }
+  },
+  "72h": {
+   "nettotuonti": {
+    "ka_mw": 2804,
+    "alku": "2026-01-28T07"
+   },
+   "SE1_SE3": {
+    "ka_mw": 2985,
+    "alku": "2026-01-21T20"
+   }
+  },
+  "144h": {
+   "nettotuonti": {
+    "ka_mw": 2452,
+    "alku": "2026-02-02T07"
+   },
+   "SE1_SE3": {
+    "ka_mw": 2855,
+    "alku": "2026-02-01T23"
+   }
+  },
+  "168h": {
+   "nettotuonti": {
+    "ka_mw": 2445,
+    "alku": "2026-01-28T23"
+   },
+   "SE1_SE3": {
+    "ka_mw": 2842,
+    "alku": "2026-02-01T23"
+   }
+  }
+ },
+ "rajan_talven_max_nettotuonti_mw": {
+  "SE1": 2105,
+  "SE3": 1196,
+  "EE": 356,
+  "NO4": 113
+ },
+ "aikaleima_aukkoja": 0,
  "kattavuus": {
   "tunteja": 2160,
   "virrat": {
