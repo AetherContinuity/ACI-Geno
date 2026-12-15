@@ -2,6 +2,12 @@
 
 Päätetty 15.12.2026 (Marko: "Päätä itse"). Ei uusi mittari: tilannekuvat INVESTOINNIT.md:n aikasarjoja varten.
 
+**Suhde TN-024:ään.** Sivuston TN-024 *Lämpövoiman täsmäytys* (v0.1, 28.9.2026) käyttää samaa Energiaviraston rekisteriä (22.5.2026) ja
+täsmäyttää 7 653 MW lämpövoimaa Fingridin talven noin 4,6 GW:iin (luokat A–F, käytettävyys 69–76 %). Tämä hakemisto ei toista sitä.
+Lisäys: (1) rekisteriversioiden välinen muutosseuranta, (2) ENTSO-E A71:n viive, (3) TN-024:n avoin kohta 4 (suljettujen laitosten
+rekisteritila) osin: Hanasaari ja Salmisaari puuttuvat EV-rekisteristä, A71:ssä yhä mukana. Luvut täsmäävät: 15 037 − 4 369 (ydin)
+− 3 015 (vesi) = 7 653 MW; poistettu lämpövoima 1 025 MW. TN-024 vanhenee 1.1.2027.
+
 **Ensisijainen lähde: Energiaviraston voimalaitosrekisteri** (xlsx, Markon toimittama, päivitetty 22.5.2026, sha256 c7f281baa4f3…).
 Kattaa kaikki koot ja sisältää sarakkeen "käyttövalmiudesta poistettu". Ote: `ev-voimalaitosrekisteri-2026-05-22-saavarma.csv`
 (säävarmat laitokset), kooste `…-kooste.json`. Haltijoiden ilmoitukset; Energiavirasto ei varmenna. Automaattista latausosoitetta ei
