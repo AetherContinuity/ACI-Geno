@@ -6,6 +6,10 @@
 kirjataan tänne lähteineen ja tarkistuspäivineen samassa PR:ssä, jossa sitä käytetään. Keskusteluun jäävä luku ei ole
 tallennettu. Lähteetön luku merkitään [?] eikä sitä käytetä johtopäätöksessä.
 
+**Aikasarjasääntö (15.12.2026):** usein toistuvat luvut (liittymissopimukset, liityntäkyselyt, tarvearviot) kirjataan
+aikasarjana: päivä, luku, määritelmä, lähde. Uusi luku lisätään uutena rivinä, ei korvaa vanhaa. Johtopäätöksessä
+käytetään vain riviä, jonka määritelmä sopii kysymykseen, ja luku esitetään aina päivän ja määritelmän kanssa.
+
 Tila-asteikko: **käytössä** > **rakenteilla** > **FID** (lopullinen investointipäätös) > **luvitus/YVA** > **esisuunnittelu** > **lopetettu**.
 
 ## 1. Hakemisto: missä muu investointitieto on
@@ -49,9 +53,40 @@ hankkeista. [T] Listaus voi olla puutteellinen: haettu 15.12.2026 yhdellä laaja
 | Talvienergiatuki: investointitukeen 8 M€ (talousarvio 2027); Bioenergia ry: asetus rajannee 8 + 8 M€ vuosille 2027–2028 | Energiateollisuus, lausunto TA 2027; bioenergia.fi 7.11.2026 | ensisijainen / järjestön arvio |
 | TEM072:00/2026 asetus alkuvuodesta 2027 (tarjouskilpailu, GBER, Energiavirasto); TEM039 HE syksyllä 2027 | Hankeikkuna | ensisijainen |
 
-## 5. Avoimet
+## 5. Aikasarjat
 
-- Datakeskusten liittymissopimukset "lähes 5 GW (elokuu 2026)": Fingridin kehitysnäkymät Q3/2026 näyttää sisältävän luvun
-  (WebFetch-tiivistelmä), mutta Q-015 kirjasi 14.12. sen lähteettömäksi. Tarkistettava PDF:stä; jos pitää, Q-015:een poikkeama.
+### 5.1 Datakeskusten liittymissopimukset (Fingrid)
+
+| Ajankohta | Luku | Määritelmä | Lähde | Tila |
+|---|---|---|---|---|
+| 30.6.2026 | yli 3 GW | suunniteltu lopullinen laajuus | Fingrid, puolivuosikatsaus 1–6/2026 (ogas3 Q-015 § 3) | tarkistettu (Q-015) |
+| elokuun puoliväli 2026 | lähes 5 GW | nimellisteho | Fingrid, kehitysnäkymät Q3/2026 | WebFetch-tiivistelmä; [?] tarkistettava PDF:stä |
+| lokakuun puoliväli 2026 | yli 5 GW | sisältää jakeluverkkoihin liittyvät | Fingrid, tiedote "Liittymissopimushakemusten käsittely ruuhkautunut" (Q-015 § 3) | tarkistettu (Q-015) |
+
+Huom. Q-015 kirjasi 14.12.2026 "lähes 5 GW (elokuu 2026)" lähteettömäksi. Jos kehitysnäkymien PDF sisältää luvun, Q-015:een
+kirjataan poikkeama (lukittu ennakkorekisteröinti, ei muuteta suoraan).
+
+### 5.2 Kulutuksen liityntäkyselyt (Fingrid, kumulatiivinen)
+
+| Ajankohta | Luku | Määritelmä | Lähde |
+|---|---|---|---|
+| 31.12.2025 | yli 100 GW, josta yli puolet datakeskuksia | kulutuksen liityntäkyselyt kumulatiivisesti | Fingrid, tilinpäätöstiedote 2025 (Q-015 § 3) |
+| 30.6.2026 | yli 145 GW, josta datakeskuksia noin 100 GW | sama | Fingrid, puolivuosikatsaus 1–6/2026 PDF (Q-015 § 3; ogas3 `data/q015/h2-ehdokkaat.json`) |
+
+### 5.3 Uuden säävarman kapasiteetin tarve ja ennuste
+
+| Julkaistu | Luku | Määritelmä | Lähde |
+|---|---|---|---|
+| 5/2025 | noin 800 MW | uutta säätövoimaa tarvitaan vuoteen 2030 | TEM:n fossiilittoman jouston työryhmän loppuraportti (Fingridin Q3/2026 alaviite 19) |
+| 20.9.2026 | noin 1 000 MW | säästä riippumatonta säätövoimaa tarvitaan vuoteen 2030 | Fingrid, MTV-haastattelu (Espoon Sanomat 20.9.2026) |
+| 10/2026 | noin 1 000 MW | säävarmaa energiaa tuottavaa kapasiteettia vuosikymmenen vaihteeseen | Fingrid, johdon katsaus 1.1.–30.9.2026 |
+| 9/2026 | muutamia satoja MW | toteutuvaksi ennustettu uusi säätövoima vuoteen 2030 (ennuste, ei tarve) | Fingrid, kehitysnäkymät Q3/2026, s. 13 |
+| 15.12.2026 | noin 83–88 MW | FID tai käytössä (Tornio, Lappeenranta) | tämä tiedosto § 2 |
+
+Tarve (800 → 1 000 MW), ennuste (muutamia satoja MW) ja toteuma (noin 85 MW) ovat eri kysymyksiä; ne eivät ole ristiriidassa.
+
+## 6. Avoimet
+
+- § 5.1 elokuun rivi tarkistettava kehitysnäkymien PDF:stä.
 - Pohjoismaiden ja Baltian uusi säävarma kapasiteetti (esim. Elering 1 200 MW black start -tarjouskilpailu, Fingrid Current
   3.9.2026) puuttuu.

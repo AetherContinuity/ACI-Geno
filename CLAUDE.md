@@ -1,6 +1,6 @@
 # ACI-Geno — ohje Claude-istunnoille
 
-- **Investoinnit, kapasiteetti ja hankkeet:** lue ensin `tieto/INVESTOINNIT.md`. Kirjaa uudet löydökset sinne lähteineen
+- **Investoinnit, kapasiteetti ja hankkeet:** lue ensin `tieto/INVESTOINNIT.md`. Toistuvat luvut aikasarjana (päivä, luku, määritelmä, lähde), ei korvaten. Kirjaa uudet löydökset sinne lähteineen
   samassa PR:ssä, jossa niitä käytetään. Lähteetön luku merkitään [?] eikä sitä käytetä johtopäätöksessä.
 - **Yhteistyö ChatGPT:n kanssa:** `tn-025-scenario-lab/YHTEISTYO-MARKO-CHATGPT-CLAUDE.md`.
 - **Haut:** lokit `tieto/loki/haut.jsonl` ja `tieto/loki/verkkoluennat.jsonl`, validointi
