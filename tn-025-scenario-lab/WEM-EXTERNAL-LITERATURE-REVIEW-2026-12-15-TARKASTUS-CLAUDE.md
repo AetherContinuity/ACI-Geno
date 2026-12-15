@@ -67,10 +67,6 @@ Tapahtuma: tuuli ja aurinko molemmat alle 30. persentiilin ≥ 2 vrk. Vain tarjo
 ei käytetä sellaisenaan: projektiot validoidaan ensin reanalyysiä vasten, ja monipäiväiset (144 h) tapahtumat ovat juuri se, mitä
 ilmastomallit toistavat heikoimmin. Kesto ja toistuvuus ERA5-reanalyysistä; projektiot vain tarinalinjoina.
 
-**Markon huomio 15.12.2026:** asennettu kapasiteetti ei ole sama kuin markkinoille tarjottu (siirto- ja markkinasopimukset, EU- ja
-Nord Pool -säännöt). Mallit (K1, L2) olettavat asennetun tuotannon tarjoutuvan; WEMin RP_margin mittaa tarjottua. Havainto:
-L2:n mallijousto 1 689 MW vs havaittu noin 1 000 MW, ja TEM-työryhmän tarjousvelvoite oli olemassa juuri tätä eroa varten.
-
 ## 3. Vertailu WEMiin
 
 | WEMin osa | Kirjallisuus | Havainto |
