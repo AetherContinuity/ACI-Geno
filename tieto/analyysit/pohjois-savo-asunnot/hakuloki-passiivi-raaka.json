@@ -1,0 +1,350 @@
+[
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_115a_2024.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T09:11:52+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_115a_2024.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "Vuosi",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Alue",
+"selection": {
+"filter": "item",
+"values": [
+"SSS",
+"MK11",
+"KU140",
+"KU171",
+"KU204",
+"KU239",
+"KU263",
+"KU297",
+"KU402",
+"KU420",
+"KU595",
+"KU686",
+"KU687",
+"KU749",
+"KU762",
+"KU778",
+"KU844",
+"KU857",
+"KU915",
+"KU921",
+"KU925"
+]
+}
+},
+{
+"code": "Tiedot",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T09:11:55+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_116a_2024.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T09:11:59+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_116a_2024.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "Vuosi",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Talotyyppi",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Alue",
+"selection": {
+"filter": "item",
+"values": [
+"SSS",
+"KU140",
+"KU171",
+"KU204",
+"KU239",
+"KU263",
+"KU297",
+"KU402",
+"KU420",
+"KU595",
+"KU686",
+"KU687",
+"KU749",
+"KU762",
+"KU778",
+"KU844",
+"KU857",
+"KU915",
+"KU921",
+"KU925"
+]
+}
+},
+{
+"code": "Asuntokunnan koko",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Tiedot",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T09:12:02+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_116f_2024.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T09:12:07+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_116f_2024.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "Alue",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Talotyyppi",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Rakennusvuosi",
+"selection": {
+"filter": "item",
+"values": [
+"SSS"
+]
+}
+},
+{
+"code": "Asunnon käytössäolo",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Vuosi",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Tiedot",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T09:12:10+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_006_201700.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T09:12:14+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin_Passiivi%2Fasas%2Fstatfinpas_asas_pxt_006_201700.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "Alue",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Asunnon kaytössäolo",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Talotyyppi",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "Rakennusvuosi",
+"selection": {
+"filter": "item",
+"values": [
+"S"
+]
+}
+},
+{
+"code": "Tiedot",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T09:12:17+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fvaerak%2F11ra.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T09:12:19+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fvaerak%2F11ra.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "alue_23_20260101",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "contentscode",
+"selection": {
+"filter": "item",
+"values": [
+"vaerak-vaesto"
+]
+}
+},
+{
+"code": "timeperiod_y",
+"selection": {
+"filter": "item",
+"values": [
+"2024",
+"2025"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T09:12:22+00:00",
+"http": 200,
+"ok": true
+}
+]
