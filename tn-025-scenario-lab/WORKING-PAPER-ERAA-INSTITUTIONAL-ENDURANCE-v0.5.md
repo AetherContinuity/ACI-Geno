@@ -126,6 +126,18 @@ Kuopion Energian päätöksentekoa ei voida johtaa yksinomaan kansallisesta riit
 
 TN-025 Satama on tekninen vertailupohja, WEM havaintopohja ja OGAS3 riskien kohdentumisen kehys. Näitä ei yhdistetä uudeksi laskentamalliksi. Lämpöpalvelun tasavertaisuus, polttoaineen kesto ja sähköntuotannon nettovaikutus ovat vertailun edellytyksiä.
 
+
+### Kunnallinen omistaja ja rahoittaja
+Kuopion omistajastrategia edellyttää kilpailukykyisiä ja luotettavia energiapalveluita sekä tasaista ja kasvavaa tuloutusta, osin mahdollisesti pääoman palautuksena. Tasapainotusohjelman tavoite on 35 M€ pysyviä säästöjä 2027 mennessä; Kuopion Energia kuuluu tuloutustavoitteiden tarkasteluun. Ryhmän 2,5 M€ tavoitetta ei kohdisteta yksin energiayhtiölle. TA2026 kaupunginjohtajan esityksen s.29 konserniluvut M€: liikevaihto 112,3; investoinnit 12; kaupungilta saadut lainat 95; kaupungin takaukset 23; tulos 2. Budjettilukuja, eivät toteumia. Lainoja ja takauksia ei summata nettovastuuksi. Kaupungin 1.12.2026 tiedote nimeää arviointikriteereiksi talouden, elinvoiman, hinnat, toimitusvarmuuden ja investoinnit; nykyomistus on vaihtoehto. 7.12. esityslista kohta 6 ei yksin osoita päätöstä. Tavoite valmistua kesään 2027.
+Omistaja on myös rahoittaja ja takaaja. Tuloutus voi kilpailla investointirahoituksen kanssa, mutta aineisto ei osoita investoinnin estymistä. Omistusmuutos voi myös vapauttaa pääomaa. Kansallisen kapasiteettihyödyn korvaus ja todelliset sopimukset avoimia. HP2:n tehovarmennusta ei tarvita tähän havaintoon.
+Lähteet (relevantit hakutuloskohdat tarkastettu 15.12.2026, kokonaisia PDF:iä ei auditoitu):
+- https://www.kuopio.fi/kuopionkaupunki/organisaatio/kuntakonserni/kuopion-energia-oy/
+- https://www.kuopio.fi/app/uploads/2026/05/talouden-tasapainotusohjelmakirja-paivittyva19052026.pdf#page=5
+- https://www.kuopio.fi/app/uploads/2026/01/talouden-tasapainotusohjelmakirja-paivittyva260126.pdf#page=22
+- https://www.kuopio.fi/app/uploads/2025/10/talousarvio-2026-kaupunginjohtajan-esitys-1.pdf#page=29
+- https://www.kuopio.fi/2026/12/01/kuopion-kaupunki-kaynnistaa-energiaomistuksiin-liittyvien-vaihtoehtojen-selvittamisen/
+- https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?id=2026737&page=meeting
+
 ## 9.2 Ulkoinen tutkimuskenttä
 
 Erillinen WEM-EXTERNAL-LITERATURE-REVIEW-2026-12-15-CHATGPT.md ja sen Claude-katselmointi ovat lähdepolkuja, eivät itsenäistä validointia. Kittel ym. pitkäkestoiset varastot, Malmipuro ym. pohjoismainen riittävyys sekä Nordic Energy Researchin kapasiteettivälineet muodostavat vertailukohteet. Tulokset ja skenaariot eivät ole keskenään suoraan vaihdettavia. Tua Huomon VTT-kirjoitus 8.12.2026, AI investment is flowing – Through Finland or to Finland’s benefit?, nostaa esiin hyötyjen ja kustannusten jakautumisen, laskentakapasiteetin käyttöoikeudet ja tutkimusrahoituksen vastavuoroisuuden. Lähteenä Markon toimittama artikkeliteksti; ei empiirinen riittävyystutkimus eikä näyttö ACI:n hypoteesien oikeellisuudesta.
