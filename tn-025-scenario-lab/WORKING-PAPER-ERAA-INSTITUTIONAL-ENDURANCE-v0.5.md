@@ -368,3 +368,24 @@ Lähteet:
 - https://www.regjeringen.no/no/aktuelt/bedre-styring-av-forsyningssikkerheten/id2960788/
 - https://www.nve.no/nytt-fra-nve/nyheter-energi/styringsmekanisme-for-aa-sikre-forsyningssikkerheten-trer-i-kraft-1-juli/
 - https://www.nve.no/reguleringsmyndigheten/nytt-fra-rme/nyheter-reguleringsmyndigheten-for-energi/ny-rapport-om-driften-av-kraftsystemet
+
+### ETS:n historiallinen markkina-arvostus 2013–2025
+Marko + ChatGPT. Energiaviraston 15.12.2026 ruotsinkielisen tiedotteen Suomen huutokauppojen vuosikeskihinnat: https://www.epressi.com/tiedotteet/energia/auktionsintakterna-fran-den-allmanna-utslappshandeln-uppgick-till-3287-miljoner-euro-ar-2026.html . Yhdistetty aiemmin tallennettuun FI_147 aikasarjaan. Nimelliseurot, ei diskonttausta, ei toteutuneita ostoja, ei pankitusta. 2005–2012 jätetty pois yhtenäisen hintasarjan puuttuessa.
+
+| Vuosi | EUR/t | Päästövelvoite EUR | Ilmaisjako EUR | Netto EUR |
+|---|---:|---:|---:|---:|
+| 2013 | 4.30 | 1536514.70 | 853760.70 | 682754.00 |
+| 2014 | 5.91 | 1600634.85 | 980782.23 | 619852.62 |
+| 2015 | 7.61 | 1982328.90 | 1039731.47 | 942597.43 |
+| 2016 | 5.25 | 1308000.75 | 624813.00 | 683187.75 |
+| 2017 | 5.77 | 1148293.47 | 591921.22 | 556372.25 |
+| 2018 | 15.68 | 3887369.92 | 1359314.88 | 2528055.04 |
+| 2019 | 24.73 | 5024591.94 | 1763521.03 | 3261070.91 |
+| 2020 | 24.33 | 4237726.41 | 1374207.06 | 2863519.35 |
+| 2021 | 54.18 | 10155986.82 | 2290296.96 | 7865689.86 |
+| 2022 | 80.10 | 14991676.20 | 3298998.60 | 11692677.60 |
+| 2023 | 83.60 | 11704334.40 | 3352360.00 | 8351974.40 |
+| 2024 | 64.66 | 5249680.74 | 2522645.24 | 2727035.50 |
+| 2025 | 73.36 | 3518565.68 | 2782398.08 | 736167.60 |
+
+Summat EUR: 66345704.78 / 22834750.47 / 43510954.31. Komission EU-laajuinen 2025 keskihinta 73,43 eroaa Suomen 73,36:sta; ei sekoiteta sarjoja. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026DC0596 . Nettomarkkina-arvo ei ole marginaalinen tuotantokustannus eikä kassakulu; ei netoteta tukia ennen maksatusten varmistusta. Ei mallimuutoksia.
