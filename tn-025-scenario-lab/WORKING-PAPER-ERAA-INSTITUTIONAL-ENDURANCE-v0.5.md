@@ -395,3 +395,19 @@ Marko + ChatGPT. Päästökauppalaki 1270/2023 §§44–45 ja liite IV: Energiav
 
 ### ETS-tulojen käyttötarkoitukset 2025: välillisten kustannusten kompensointi
 Marko + ChatGPT, 15.12.2026. Komission SWD(2026)331, painettu s.49, https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52026SC0331#page=50 : FI 409,8 M€ tuloista 149,9 M€ (36,58 %) välillisten hiilikustannusten kompensointiin; art10(3) jäljelle 259,9 M€, 100 % raportoitu käytetyksi. Ei korvamerkintää. Suurimmat muut kohteet uusiutuvan sähkön tuotantotuki lain 1396/2010 mukaan 212,0 M€ (tuuli, biokaasu, metsähake, puupolttoaine), vesistöjen ja merialueiden hoito 17,0 M€, luonnonsuojelu 15,6 M€. Erotus 15,3 M€ on laskennallinen, ei varmennettu muu menoluokka. Ei päätelmää MW/MWh-kestosta tai yksittäisen tuensaajan maksatuksesta. EEA yksityiskohtainen 2020–2024 Excel julkaistu 22.1.2026: https://www.eea.europa.eu/en/datahub/datahubitem-view/d702153d-e2d0-4a0b-a2e1-06ed3a43d07c ; Reportnet https://reportnet.europa.eu/public/dataflow/1226 (raportointivuosi 2024, ei automaattisesti tulovuosi). Exceliä ei vielä ladattu. Seuraava tarkistus: kompensaation saajat, tukikelpoisuus ja ehdot sekä tuotantotuen teknologiakohtainen erittely SATUsta. Tutkimuskysymys: kustannuskompensaation ja säävarman kapasiteetin ylläpitokannusteen suhde, ei oletusta lainvastaisesta tuesta. Ei mallimuutoksia.
+
+### Suomen alkuperäinen ETS-tulonkäyttöraportti: 2023
+Marko + ChatGPT, 15.12.2026. Käyttäjän toimittama FI-Reporting data.zip, sisältää FI-Reporting data.xlsx (8164 tavua), luettu pandas/openpyxl:llä, 7 välilehteä. Table1: tulot 581571 kEUR, raportoidut maksatukset 592175 kEUR. Table1_FinancialApproach: Equivalent financial value via the general budget; Finland does not ring fence revenues for specific uses, including the auctioning revenues accruing from the operation of the EU ETS in Finland. Table2: 2023, 592175 kEUR, TotalPercentage 100. Table3: kaikki maksatukset 2023.
+
+| Menoluokka | kEUR | Direktiivin kohta |
+|---|---:|---|
+| Energy Aid | 66340 | 10(3)(b) |
+| Aid for production of renewable energy | 75332 | 10(3)(b) |
+| Development of Public Transport | 193333 | 10(3)(f) |
+| Aid for recharging infrastructure for vehicles | 24200 | 10(3)(f) |
+| Aid for pedestrian and cycling infrastructure and municipal public traffic | 16564 | 10(3)(f) |
+| Energy Aid for Energy Efficiency in Buildings | 98700 | 10(3)(h) |
+| Compensation of indirect carbon costs | 117706 | 10a(6), kommenttikenttä |
+| Yhteensä | 592175 | |
+
+Liikenne 234097 kEUR, energiahuolto 141672 kEUR, rakennusten energiatehokkuus 98700 kEUR, välillinen kompensointi 117706 kEUR. Menot ylittävät tulot 10604 kEUR; ei osoitus korvamerkinnästä tai lisäisyydestä. Kompensointi sisältyy tässä raportin kokonaismäärään, joten 2025 nettotulojen raportointitapaa ei sovelleta takautuvasti. Ilman kompensaatiota muut menot 474469 kEUR. Table4 kolmansien maiden tuki ilmoitettu nollaksi. Table3_TotalAmount tyhjä. ARA raportoi latausinfran ja rakennusten energiatehokkuuden maksatukset, muut valtion tilinpäätösehdotuksen perusteella. Ei yrityskohtaisia saajia, MW/MWh, kestoa tai tukiehtoja. Raportin alkuperäistä verkko-osoitetta ei varmennettu, tiedosto ei julkaistu repossa. Ei mallimuutoksia.
