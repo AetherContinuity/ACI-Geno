@@ -138,6 +138,30 @@ Lähteet (relevantit hakutuloskohdat tarkastettu 15.12.2026, kokonaisia PDF:iä 
 - https://www.kuopio.fi/2026/12/01/kuopion-kaupunki-kaynnistaa-energiaomistuksiin-liittyvien-vaihtoehtojen-selvittamisen/
 - https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?id=2026737&page=meeting
 
+
+### Omistajan mittarit ja toteutunut talous 2023–2025
+Omistajastrategia: sijoitetun pääoman tuotto 7,5 %, omavaraisuus vähintään 35 %, tuotannon kasvihuonepäästöjen nollataso 2030, kaukolämmön ja sähkönsiirron toimitusvarmuus kaikissa turvallisuustilanteissa. Valtakunnallista sähköntuotantovalmiutta ei nimetä vastaavaksi tavoitteeksi. Tämä on sanamuotohavainto, ei oikeudellinen arvio kaikista yhtiön velvoitteista.
+
+| Konserni | 2024 | 2025 |
+|---|---:|---:|
+| Liikevaihto M€ (pyöristetty) | 123 | 110 |
+| Liikevoitto M€ (noin) | 15 | 10 |
+| Tilikauden voitto M€ | 6,35 | 13,80 |
+| Poistot M€ | 21,33 | 23,15 |
+| Oma pääoma M€ | 147,45 | 156,68 |
+| Tukku- ja tasesähkön myynti GWh | 210 | 158 |
+
+Vuonna 2023 vastaava sähkön myynti 301 GWh; lasku 2023–25 47,5 %. Myynti ei ole sama kuin oma tuotanto. Lämpimät vuodet, hinnat ja tuotantomäärät vaikuttivat tulokseen. Vuonna 2024 yhtiön ilmoittama sähkön toteutunut myyntihintataso oli kolminkertainen spot-hintaan verrattuna riskienhallinnan ja profiilioptimoinnin ansiosta: vastanäyttö yksinkertaiselle spot-hintaan perustuvalle kannattavuustulkinnalle. Vuonna 2025 emoyhtiön investoinnit noin 13 M€, verkkoyhtiön 6,8 M€; emoyhtiö nosti investointeihin lainaa 20,5 M€. Vuonna 2024 vastaavat 17, 6,6 ja 10 M€. Nostettu laina ei ole nettovelan muutos. Sähkökattilan budjetti 5,4 M€ vuosille 2025–26. Vuoden 2025 emoyhtiön liikevoitto 5,3 M€, verkkoyhtiön 4,8 M€. Konsernin voittoa ei tulkita CHP:n tulokseksi. Poistojen ja investointien erotus ei yksin osoita korjausvelkaa. Rahoituserien, osinkojen, pääomanpalautusten ja kassavirran täydellinen erittely vielä avoin.
+
+Institutionaalinen havainto: omistajan paikallinen toimitusvarmuustavoite ja valtakunnallinen tuotantovalmius eivät ole sama palvelu. Kansallisen valmiuden mahdollinen korvaus on arvioitava erikseen. Ei näyttöä, että omistaja olisi estänyt CHP-investoinnin. Ei uusia malliajoja.
+
+Lähteet: yhtiön tiedotteet 4.4.2025 ja 6.5.2026, tunnusluvut, vastuullisuusraportti 2025 PDF s.55–56 sekä kaupungin omistajastrategia. Tarkastettu verkkohakutulosten tekstikohdista 15.12.2026, ei koko tilinpäätöksen auditointia.
+- https://www.kuopionenergia.fi/ajankohtaista/kuopion-energian-tilinpaatos-2024/
+- https://www.kuopionenergia.fi/ajankohtaista/kuopion-energian-tilinpaatos-2025-paastot-puolittuivat/
+- https://www.kuopionenergia.fi/yritys/yritystiedot/tunnusluvut/
+- https://www.kuopionenergia.fi/wp-content/uploads/2026/05/KuopionEnergia-vastuullisuusraportti_2025.pdf#page=55
+- https://www.kuopio.fi/kuopionkaupunki/organisaatio/kuntakonserni/kuopion-energia-oy/
+
 ## 9.2 Ulkoinen tutkimuskenttä
 
 Erillinen WEM-EXTERNAL-LITERATURE-REVIEW-2026-12-15-CHATGPT.md ja sen Claude-katselmointi ovat lähdepolkuja, eivät itsenäistä validointia. Kittel ym. pitkäkestoiset varastot, Malmipuro ym. pohjoismainen riittävyys sekä Nordic Energy Researchin kapasiteettivälineet muodostavat vertailukohteet. Tulokset ja skenaariot eivät ole keskenään suoraan vaihdettavia. Tua Huomon VTT-kirjoitus 8.12.2026, AI investment is flowing – Through Finland or to Finland’s benefit?, nostaa esiin hyötyjen ja kustannusten jakautumisen, laskentakapasiteetin käyttöoikeudet ja tutkimusrahoituksen vastavuoroisuuden. Lähteenä Markon toimittama artikkeliteksti; ei empiirinen riittävyystutkimus eikä näyttö ACI:n hypoteesien oikeellisuudesta.
