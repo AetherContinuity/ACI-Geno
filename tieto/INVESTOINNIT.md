@@ -20,7 +20,7 @@ Tila-asteikko: **käytössä** > **rakenteilla** > **FID** (lopullinen investoin
 | Verohyvityshankkeet (P2X, teollisuus, varastot) | sivuston repo `tools/data/ekasvu/hankkeet-2026-11-17.md` | 40 hanketta, teho, tila, lähde rivikohtaisesti | 17.11.2026 |
 | YVA-hankkeet | ogas3 `snapshots/yva-rekisteri.json` (kuukausikaappaus) | 785 hanketta (1.10.2026); päivittyy 1.1.2027 | 1.10.2026 |
 | Datakeskushankkeet | `tieto/analyysit/datakeskukset-2026/` | 19 YVA-datakeskusta, MW, kaasuluokka, sitoumustarve HE 354/2026 | 15.12.2026 |
-| Tuotantokapasiteetti yksiköittäin (≥ 100 MW) | `tieto/analyysit/kapasiteettirekisteri/` (ENTSO-E A71, neljännesvuosittain) | FI 52 yksikköä, 14 168 MW (2026); ei näytä sulkemisia | 15.12.2026 |
+| Voimalaitosrekisteri (kaikki koot) | `tieto/analyysit/kapasiteettirekisteri/` (Energiavirasto, ensisijainen; ENTSO-E A71 ≥ 100 MW toissijainen) | säävarma 15 634 MW maksimi, 1 027 MW käyttövalmiudesta poistettu (22.5.2026); A71 ei näytä sulkemisia | 15.12.2026 |
 | Kuopion hankkeet (Satama, SMR, VolagHy, Mustakorpi) | `tn-025-scenario-lab/S0-*`, `S1-*` | nimellistehot, YVA-tila, polttoainevarastot | 12/2026 |
 
 ## 2. Säävarma tuotanto Suomessa (uusi kapasiteetti)

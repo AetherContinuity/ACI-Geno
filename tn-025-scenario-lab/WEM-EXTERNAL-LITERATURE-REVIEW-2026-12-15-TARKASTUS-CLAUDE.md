@@ -128,6 +128,17 @@ sha256 36f36f804d25f44b…, ei repossa).
 - Heikkoudet: SE ja NO saavat Tanskan tuotantoprofiilin; AT, BE, NL vain vuositason kapasiteettikertoimet; ei kysyntäjoustoa;
   Pipeline-skenaariota ei sovitettu kysyntään (ENS osin rakenteellinen); teksti sanoo akkujen alkavan 100 %:sta, LP-kaava nollasta.
 
+**K16 Energiavirasto, Risk Preparedness Plan of Finland** (1393/443/2021, 16.1.2023, asetus (EU) 2019/941). Koko teksti
+(PDF Markolta, sha256 b0c3afea68fa…, ei repossa).
+- Sähkökriisi = merkittävä pula, joka johtaa kiertäviin katkoihin ja kestää niin kauan, että seuraa vakavia kustannuksia.
+- Skenaario 2 (ääri-sää + monivikatilanne tai pitkäaikainen tuotantovaje): "possible", EENS ja LOLE "major"; asiantuntija-arvio, ei
+  lukuja eikä kestoja.
+- **Fingridin kolmiportainen asteikko:** "suuri sähköpulan riski" = kaikki ylössäätötarjoukset käytössä eikä tuontia saada lisää.
+  **RP_margin mittaa etäisyyttä juuri tähän viralliseen kynnykseen.** Tämä sitoo WEMin korjausvaran Fingridin omaan määritelmään.
+- Vapaaehtoinen tukimenettely 2022: noin 350 MW.
+- Alueellisia lisämekanismeja ei pidetty tarpeellisina. Suunnitelma ja skenaariot päivitetään vähintään neljän vuoden välein
+  (edellinen 1/2023).
+
 ## 3. Vertailu WEMiin
 
 | WEMin osa | Kirjallisuus | Havainto |
