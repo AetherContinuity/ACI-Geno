@@ -91,3 +91,6 @@ Tarve (800 → 1 000 MW), ennuste (muutamia satoja MW) ja toteuma (noin 85 MW) o
 
 - Pohjoismaiden ja Baltian uusi säävarma kapasiteetti (esim. Elering 1 200 MW black start -tarjouskilpailu, Fingrid Current
   3.9.2026) puuttuu.
+- Datakeskusten toteutunut sähkönkulutus: VTT kokoaa Datakeskusyhdistyksen kanssa alan vaikutusten kokonaiskuvaa, myös sähkönkulutusta
+  (Huomo, VTT, 8.12.2026, "AI investment is flowing – Through Finland or to Finland's benefit?"). Ei vielä julkaistu; kirjataan § 5:n
+  aikasarjaan, kun julkaistaan. Nyt tiedossa vain liittymäsopimukset ja nimellistehot.
