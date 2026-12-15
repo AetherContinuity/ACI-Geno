@@ -277,3 +277,23 @@ Lähteet:
 - https://www.finlex.fi/fi/lainsaadanto/2025/1174
 - https://valtavahti.fi/organisaatio/kuopion-energia-oy
 - https://www.kuopionenergia.fi/ajankohtaista/kuopion-energian-tilinpaatos-2025-paastot-puolittuivat/
+
+### Todennetut ETS-päästöt: toiminnanharjoittajakohtainen aikasarja
+Energiavirasto 4.4.2025, yrityskohtaiset päästötiedot 2013–2024, PDF s.1, Kuopion Energia Oy. Alkuperäinen taulukko luettu 15.12.2026.
+
+| Vuosi | t CO2 |
+|---|---:|
+| 2013 | 357329 |
+| 2014 | 275160 |
+| 2015 | 264069 |
+| 2016 | 252429 |
+| 2017 | 202561 |
+| 2018 | 248523 |
+| 2019 | 208215 |
+| 2020 | 174432 |
+| 2021 | 189070 |
+| 2022 | 187607 |
+| 2023 | 140373 |
+| 2024 | 85894 |
+
+Summa 2585662 t; muutos 2013–24 -75.96 %. Erillinen toiminnanharjoittajarivi Kuopion Energia (ilman Oy) 2013 6638 t, ei yhdistetty ilman toiminnanharjoittaja- ja laitosrajan varmennusta. Laitoskohtainen PDF ei avautunut. Ilmaisjako, palautukset, 2025 ETS-rivi ja todelliset hankintakulut avoinna. Ei päätellä päästömuutoksen kausaalisuutta. Lähde https://valtioneuvosto.fi/documents/11120570/237497286/Yrityskohtaiset%20p%C3%A4%C3%A4st%C3%B6tiedot%202013-2024.pdf/ab2c48a5-1730-8249-50e5-1a4e08fa39a0?t=1743768318793 . Ei uusia malliajoja.
