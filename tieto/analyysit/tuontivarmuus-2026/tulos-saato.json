@@ -1,0 +1,170 @@
+{
+ "menetelma": "Tuontivarmuus, vaihe 1b: säätösähkö (mFRR) samoina tiukkoina tunteina, talvi 2025-2026. Kuvaileva, ei Q-mittaus.\n\nSyöte: WEM:n lukittu kalibrointiaineisto (sivuston repo tools/data/rp-margin-talvi-2025-2026.json, tiiviste\n11b0dc5b68a2, rev 3, lukittu 16.9.2026): Fingrid DS 373 tarjottu ylössäätö (ei epäkäytettäviä tarjouksia),\nDS 342 aktivoitu mFRR (+ ylös), DS 244 ylössäätöhinta, 15 min. Ei uutta hakua.\nRP_margin = (tarjottu_ylös - max(0, aktivoitu)) / tarjottu_ylös (WEM § 14).\nTunnit ja joukot A/B/C sekä pisin A-jakso ja paras 144 h tuontijakso: analysoi.py / tulos.json.\nMittaa ennen MARIa: kotimainen korjauskyky (tarjottu ylössäätö) ja sen käyttö silloin, kun tuonti on suurimmillaan.\nVain vakiokirjasto.",
+ "rajat": {
+  "kulutus_p95_mw": 14323,
+  "lampo_p10_c": -18.1
+ },
+ "jaksot": {
+  "pisin_A": [
+   "2026-02-02T04",
+   22
+  ],
+  "paras_144h_tuonti": [
+   "2026-02-02T07",
+   144
+  ]
+ },
+ "joukot": {
+  "kaikki": {
+   "tunteja": 2160,
+   "varttia": 8638,
+   "tarjottu_ylos_mw": {
+    "med": 958,
+    "p10": 655,
+    "min": 415
+   },
+   "aktivoitu_ylos_mw": {
+    "ka": 50,
+    "max": 962
+   },
+   "rp_margin": {
+    "med": 1.0,
+    "min": 0.06,
+    "alle_40pct_osuus": 0.0034,
+    "alle_20pct_osuus": 0.0006
+   },
+   "ylossaatohinta": {
+    "med": 79.8,
+    "max": 4400,
+    "ge500_varttia": 52
+   },
+   "day_ahead_ka": 95.5
+  },
+  "A_hinta_ge150": {
+   "tunteja": 381,
+   "varttia": 1522,
+   "tarjottu_ylos_mw": {
+    "med": 678,
+    "p10": 574,
+    "min": 415
+   },
+   "aktivoitu_ylos_mw": {
+    "ka": 49,
+    "max": 562
+   },
+   "rp_margin": {
+    "med": 0.997,
+    "min": 0.064,
+    "alle_40pct_osuus": 0.0099,
+    "alle_20pct_osuus": 0.0026
+   },
+   "ylossaatohinta": {
+    "med": 143.4,
+    "max": 4400,
+    "ge500_varttia": 46
+   },
+   "day_ahead_ka": 223.6
+  },
+  "B_kulutus_ylin5pct": {
+   "tunteja": 108,
+   "varttia": 432,
+   "tarjottu_ylos_mw": {
+    "med": 893,
+    "p10": 620,
+    "min": 444
+   },
+   "aktivoitu_ylos_mw": {
+    "ka": 29,
+    "max": 495
+   },
+   "rp_margin": {
+    "med": 1.0,
+    "min": 0.064,
+    "alle_40pct_osuus": 0.0093,
+    "alle_20pct_osuus": 0.0046
+   },
+   "ylossaatohinta": {
+    "med": 40,
+    "max": 4400,
+    "ge500_varttia": 18
+   },
+   "day_ahead_ka": 163.3
+  },
+  "C_kylmin10pct": {
+   "tunteja": 216,
+   "varttia": 864,
+   "tarjottu_ylos_mw": {
+    "med": 921,
+    "p10": 644,
+    "min": 444
+   },
+   "aktivoitu_ylos_mw": {
+    "ka": 43,
+    "max": 495
+   },
+   "rp_margin": {
+    "med": 1.0,
+    "min": 0.064,
+    "alle_40pct_osuus": 0.0058,
+    "alle_20pct_osuus": 0.0023
+   },
+   "ylossaatohinta": {
+    "med": 93.5,
+    "max": 4400,
+    "ge500_varttia": 18
+   },
+   "day_ahead_ka": 145.8
+  },
+  "pisin_A_jakso": {
+   "tunteja": 22,
+   "varttia": 88,
+   "tarjottu_ylos_mw": {
+    "med": 632,
+    "p10": 499,
+    "min": 444
+   },
+   "aktivoitu_ylos_mw": {
+    "ka": 74,
+    "max": 495
+   },
+   "rp_margin": {
+    "med": 1.0,
+    "min": 0.064,
+    "alle_40pct_osuus": 0.0568,
+    "alle_20pct_osuus": 0.0227
+   },
+   "ylossaatohinta": {
+    "med": 175.5,
+    "max": 4400,
+    "ge500_varttia": 18
+   },
+   "day_ahead_ka": 330.3
+  },
+  "paras_144h_tuontijakso": {
+   "tunteja": 144,
+   "varttia": 576,
+   "tarjottu_ylos_mw": {
+    "med": 788,
+    "p10": 615,
+    "min": 444
+   },
+   "aktivoitu_ylos_mw": {
+    "ka": 41,
+    "max": 557
+   },
+   "rp_margin": {
+    "med": 1.0,
+    "min": 0.457,
+    "alle_40pct_osuus": 0.0,
+    "alle_20pct_osuus": 0.0
+   },
+   "ylossaatohinta": {
+    "med": 118,
+    "max": 700,
+    "ge500_varttia": 7
+   },
+   "day_ahead_ka": 225.4
+  }
+ },
+ "syote_tiiviste": "11b0dc5b68a2"
+}

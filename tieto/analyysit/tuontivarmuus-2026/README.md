@@ -11,6 +11,7 @@ Kuvaileva seuranta ja MARIa (9–10/2027) edeltävä vertailutaso. Ei lukittu Q-
 
 Tarkastus: ChatGPT 15.12.2026 (ks. RAJASIIRROT § 6.2, viimeinen kohta).
 
-Seuraava vaihe (ei tehty): säätösähkö (tarjottu ja aktivoitu ylössäätö, hinnat) samoille tunneille.
+- `analysoi_saato.py <sivusto>/tools/data/rp-margin-talvi-2025-2026.json syote.json ../dsr-2026/syote.json <ogas3>/data/itameri/lampotila-2025-2027.json tulos-saato.json`:
+  mFRR samoille tunneille WEM:n lukitusta kalibrointiaineistosta (tiiviste 11b0dc5b68a2), ei uutta hakua. Tulkinta § 6.3.
 
 Lähteet: ENTSO-E Transparency Platform; Fingrid Oyj, Avoin data, CC BY 4.0; Ilmatieteen laitos, CC BY 4.0.
