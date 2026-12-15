@@ -1,0 +1,82 @@
+# Tarkastus: WEM-EXTERNAL-LITERATURE-REVIEW-2026-12-15-CHATGPT.md
+
+15.12.2026 · Claude · Markon pyynnöstä. Tarkastettava tiedosto (commit 6949be0) jää sellaisenaan; tämä on erillinen tarkastus.
+Periaate: alkuperäislähde, ei tiivistelmä; havaittu ja mallinnettu erikseen; omin sanoin.
+
+## 1. Korjaukset katselmukseen
+
+**L1 Kittel, Roth & Schill.** Luettu arXiv 2411.17683 kokonaan (lehtiversio ei auennut; luvut voivat poiketa hieman).
+Varastotarve, mediaani / maksimi yli 35 säävuoden:
+
+| Skenaario | Mediaani TWh | Maksimi TWh |
+|---|---|---|
+| Saarekkeet | 232 | 378 |
+| TYNDP-sähkösiirrot | 206 | 385 |
+| Sähkö- ja vetysiirrot | 170 | 351 |
+| Kuparilevy | 91 | 159 |
+
+- Katselmuksen "351 TWh realistisemmilla siirtoyhteyksillä" on vetysiirtoskenaarion maksimi, ei sähkösiirtojen.
+- **Vastanäyttö on pahimman tapahtuman osalta väärin päin.** Sähkösiirrot pienentävät tavallisen vuoden tarvetta, mutta
+  maksimi ei juuri muutu (378 → 385). Selvä lasku vasta vedyllä tai kuparilevyllä. Pahin tapahtuma talvi 1996/97, monessa
+  maassa yhtä aikaa, kuukausia, vuodenvaihteen yli. Rajaukset: ei vesivoimakuivuutta, täydellinen ennakointi, ei ilmastonmuutosta.
+
+**L2 Malmipuro ym.** Koko teksti estetty automaattiluennalta. "35 säävuotta" ja "2,6–9,1 h/v" ovat varmentamatta; Zenodo-aineistossa
+säävuosia on 10 (2007–2016), Aallon tiedotteessa 22.6.2026 ei lukuja. Tiedote: puutteet 2030-luvun alussa, riski alkutalven kylmissä
+vähätuulisissa jaksoissa, sähköautojen latauksen ajoitus ratkaisee paljon.
+
+L3 ja L4: ei tarkastettu.
+
+## 2. Katselmuksesta puuttuvat, kokonaan luetut
+
+**K1 Koivunen & Syri 2024**, Energies 17(23) 5928, doi:10.3390/en17235928. PLEXOS, FI/Baltia/SE/NO/DK, 2024 ja 2030, 35 säävuotta
+1982–2016. Mallinnettu, ei validointia havaittuun.
+- 2030 niukkuustunteja (3 999 €/MWh) keskimäärin 2,09 h/a; OL3 poissa tammikuussa 9,17 h/a. Niukkuutta 10 säävuodessa 35:stä,
+  yli 10 h kahdessa. Jäännöskuorman huippu 17,2 GW (säävuosi 2007).
+- Jousto oletettu 10 % huippukuormasta (FI 1 689 MW 2030), portaittain 200–1 000 €/MWh.
+- Samanaikaisuus vain osin: 73 kalliista tunnista 4 johtui muista alueista. LOLE/EENS ei laskettu.
+
+**K3 Li, Basu, Watson & Russchenberg 2021**, Energies 14(20) 6508. Simuloitu tuotanto (Renewables.ninja, MERRA-2, 1985–2016,
+kapasiteetti 2016 tasolla), 11 maata, mm. FI (EE, LV pois). Tapahtuma: tuuli ja aurinko < 20 % yli 24 h.
+- Lähes kaikki loka–helmikuussa, marras–tammikuussa noin 50–100 h/kk/v (Ruotsi yli 150).
+- Naapurimaiden korrelaatio noin 0,3–0,4 (DK–SE 0,5–0,6); kaikissa maissa yhtä aikaa harvoin. Yhdistetty järjestelmä:
+  tapahtumataajuus 3–9 % → noin 3,5 %. Kirjoittajat pitävät tuloksia alustavina.
+
+## 3. Vertailu WEMiin
+
+| WEMin osa | Kirjallisuus | Havainto |
+|---|---|---|
+| DURATION, FREQUENCY, DEPTH | K1, K3, L1 | Muut mallintavat 35–38 säävuodella; WEM havaitsee 1–2 talvea. WEM ei anna toistuvuutta. |
+| CORRECTION / RP_margin | K1 (reservi hintakattona) | Ei löytynyt tutkimusta, joka mittaisi havaittua korjauskykyä pitkissä jaksoissa. Mahdollisesti omaperäinen; varmistettava laajemmalla haulla. |
+| Kestotuonti, samanaikaisuus (RAJASIIRROT § 6.2) | K1, K3, L1 | K3:n alhainen korrelaatio koskee tuulikuivuutta; ACI:n havaittu samanaikaisuus (Baltian ja SE3:n kulutushuiput noin 40 % kalliista tunneista) koskee kylmän ajamaa kysyntää. Eri ilmiöt, erotettava. |
+| Kulutusjousto (dsr-2026, kuvaileva) | K1, L2 | Kulutus lämpötilamallin alapuolella keskimäärin −445 MW hinnoilla 150–250 ja −595 MW 250–500 €/MWh, talvi 2025–2026; samaa luokkaa kuin K1:n alimmat portaat. |
+| Pitkäkestoinen varastointi | L1 | WEMissä ei energiakomponenttia. Pahin tapahtuma, ei keskiarvo, mitoittaa. |
+
+**Kestovaatimus vertailukohtana (tarkistettu 15.12.2026).** TEM:n fossiilittoman jouston työryhmä (loppuraportti 27.5.2025)
+esitti tarjousvelvoitteen: vuorokausimarkkinoille vähintään 18 h klo 05–23 ja hyväksytyn tarjouksen jälkeen neljänä päivänä vähintään
+15 h; rytmi 5 + 2 lepopäivää (SFW:n ja WWF:n lausunnot VN/20253/2024). Tarjousvelvoite, ei toimitusvelvoite; yöt ja 6. vuorokausi
+puuttuvat, joten "78 h vs 144 h" ei ole suora vertailu. Attribuutiota Fingridin toimitusjohtajan kalvoon 5.6.2025 ei varmennettu;
+neuvottelukunnan muistiossa (13.6.2025) Fingridin eriävä mielipide: vain talvitarjonta ja aktivoitumisaikavaatimuksen puute.
+Työryhmä: tehovajeen odotusarvo 2030 ilman uutta kapasiteettia 9 h/a (tavoite 2,1 h), uutta kapasiteettia 800 MW.
+Komission kannan vuoksi pitkäkestoiseen joustoon kohdistus pudotettiin; nykyinen talvienergiatuki (TEM 12.5.2026) perustuu
+ryhmäpoikkeusasetukseen (bioenergia, CHP:n käyttöiän pidennys), rahoitus 8 + 8 M€ (2027–2028). Kestoehto avoin; tarkistetaan
+asetusluonnoksesta.
+
+## 4. WEMin puutteet
+
+1. **Kaksi akselia sekaisin.** Järjestelmän tila (mitä on käytettävissä, geopolitiikka mukaan lukien) mitataan havainnoista – WEMin
+   vahvuus. Sään toistuvuus vaatii pitkän ja ilmastokorjatun aineiston: Copernicus PECD 4.2 (historia ERA5 1950–2024, CMIP6-projektiot
+   SSP126–585, 6 mallia, 2015–2100; ENTSO-E käytti projektioilmastovuosia ensi kerran ERAA 2024:ssä). Kumpikaan ei korvaa toista.
+2. **168 h ikkuna** on lyhyt pahimpiin tapahtumiin (L1: viikkojen–kuukausien sarjat).
+3. **Ei kynnysherkkyyttä** (Kittel & Schill 2410.00244, tiivistelmä: tulokset riippuvat kynnyksestä).
+4. **Vesivoimakuivuus** puuttuu (myös L1:stä).
+
+## 5. Lähtöoletuksia haastava näyttö
+
+- K3: kaikkien maiden samanaikainen tuulikuivuus on harvinaista.
+- K1: Suomen mallinnettu niukkuus on lähes kokonaan omaa (69/73 h), keskimäärin noin 2 h/a.
+- Vastapaino: L1:n pahin tapahtuma on monikansallinen eikä sähkösiirto juuri pienennä sen tarvetta.
+
+## 6. Seuraavaksi
+
+L2:n koko teksti (PDF Markolta tai selaimella); K5 ja WP-001:n siteeraamat (Grams 2017, Bloomfield 2020, Olauson 2017,
+Staffell & Pfenninger 2018, Jääskeläinen 2018) alkuperäisistä; haku havaitusta korjauskyvystä ja pohjoismaisesta riittävyydestä.
