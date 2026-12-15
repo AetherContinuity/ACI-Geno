@@ -15,8 +15,10 @@ Varastotarve, mediaani / maksimi yli 35 säävuoden:
 | Sähkö- ja vetysiirrot | 170 | 351 |
 | Kuparilevy | 91 | 159 |
 
-- Katselmuksen "351 TWh realistisemmilla siirtoyhteyksillä" on vetysiirtoskenaarion maksimi, ei sähkösiirtojen.
-- **Vastanäyttö on pahimman tapahtuman osalta väärin päin.** Sähkösiirrot pienentävät tavallisen vuoden tarvetta, mutta
+- Katselmuksen "351 TWh realistisemmilla siirtoyhteyksillä" on vetysiirtoskenaarion maksimi. **Oikaisu 15.12.2026:** kirjoittajat
+  itse kutsuvat tätä skenaariota tiivistelmässä "policy-relevant interconnection", joten katselmuksen sanamuoto vastaa lähdettä.
+  Asiahuomio pysyy: pelkillä sähkösiirroilla maksimi ei pienene.
+- **Vastanäyttö on pahimman tapahtuman osalta liian vahva.** Sähkösiirrot pienentävät tavallisen vuoden tarvetta, mutta
   maksimi ei juuri muutu (378 → 385). Selvä lasku vasta vedyllä tai kuparilevyllä. Pahin tapahtuma talvi 1996/97, monessa
   maassa yhtä aikaa, kuukausia, vuodenvaihteen yli. Rajaukset: ei vesivoimakuivuutta, täydellinen ennakointi, ei ilmastonmuutosta.
 
