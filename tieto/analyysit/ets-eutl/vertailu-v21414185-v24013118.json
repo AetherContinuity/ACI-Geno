@@ -1,0 +1,1737 @@
+{
+ "vain_v21414185": 21,
+ "vain_v24013118": 5002,
+ "yhteiset": 16968,
+ "erot": 247,
+ "eroluettelo": [
+  {
+   "installation_id": "FI_10",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "179209.0"
+  },
+  {
+   "installation_id": "FI_109",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "5.0"
+  },
+  {
+   "installation_id": "FI_11",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "78508.0"
+  },
+  {
+   "installation_id": "FI_110",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "5.0"
+  },
+  {
+   "installation_id": "FI_112",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "16.0"
+  },
+  {
+   "installation_id": "FI_113",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1103.0"
+  },
+  {
+   "installation_id": "FI_114",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "8.0"
+  },
+  {
+   "installation_id": "FI_115",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "59.0"
+  },
+  {
+   "installation_id": "FI_116",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "56.0"
+  },
+  {
+   "installation_id": "FI_119",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "6.0"
+  },
+  {
+   "installation_id": "FI_121",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "4570.0"
+  },
+  {
+   "installation_id": "FI_122",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "44.0"
+  },
+  {
+   "installation_id": "FI_124",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "4256.0"
+  },
+  {
+   "installation_id": "FI_128",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "11.0"
+  },
+  {
+   "installation_id": "FI_129",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1.0"
+  },
+  {
+   "installation_id": "FI_130",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "398.0"
+  },
+  {
+   "installation_id": "FI_136",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "183.0"
+  },
+  {
+   "installation_id": "FI_141",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "68.0"
+  },
+  {
+   "installation_id": "FI_142",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "217.0"
+  },
+  {
+   "installation_id": "FI_143",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "197.0"
+  },
+  {
+   "installation_id": "FI_144",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "58.0"
+  },
+  {
+   "installation_id": "FI_145",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "8289.0"
+  },
+  {
+   "installation_id": "FI_147",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "47963.0"
+  },
+  {
+   "installation_id": "FI_148",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "65.0"
+  },
+  {
+   "installation_id": "FI_149",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "80.0"
+  },
+  {
+   "installation_id": "FI_15",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3325.0"
+  },
+  {
+   "installation_id": "FI_152",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "159.0"
+  },
+  {
+   "installation_id": "FI_153",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "70.0"
+  },
+  {
+   "installation_id": "FI_154",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "85.0"
+  },
+  {
+   "installation_id": "FI_16",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "574.0"
+  },
+  {
+   "installation_id": "FI_18",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "619.0"
+  },
+  {
+   "installation_id": "FI_191",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "10917.0"
+  },
+  {
+   "installation_id": "FI_202144",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "251.0"
+  },
+  {
+   "installation_id": "FI_203577",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "112.0"
+  },
+  {
+   "installation_id": "FI_203668",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "9.0"
+  },
+  {
+   "installation_id": "FI_205649",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "3651.0",
+   "v24013118": "3589.0"
+  },
+  {
+   "installation_id": "FI_205649",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "4318.0",
+   "v24013118": "4256.0"
+  },
+  {
+   "installation_id": "FI_205649",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "4419.0",
+   "v24013118": "4357.0"
+  },
+  {
+   "installation_id": "FI_205649",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "3651.0",
+   "v24013118": "3589.0"
+  },
+  {
+   "installation_id": "FI_205649",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "2935.0",
+   "v24013118": "2873.0"
+  },
+  {
+   "installation_id": "FI_206088",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3.0"
+  },
+  {
+   "installation_id": "FI_206121",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "7614.0"
+  },
+  {
+   "installation_id": "FI_206136",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "79381.0"
+  },
+  {
+   "installation_id": "FI_206161",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "146113.0",
+   "v24013118": "129403.0"
+  },
+  {
+   "installation_id": "FI_206161",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "147468.0",
+   "v24013118": "129403.0"
+  },
+  {
+   "installation_id": "FI_206161",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "128922.0",
+   "v24013118": "129403.0"
+  },
+  {
+   "installation_id": "FI_206161",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "128922.0",
+   "v24013118": "129403.0"
+  },
+  {
+   "installation_id": "FI_206161",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "128922.0",
+   "v24013118": "129403.0"
+  },
+  {
+   "installation_id": "FI_206840",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1.0"
+  },
+  {
+   "installation_id": "FI_206841",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "24.0"
+  },
+  {
+   "installation_id": "FI_206842",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "83.0"
+  },
+  {
+   "installation_id": "FI_206948",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "54.0"
+  },
+  {
+   "installation_id": "FI_209085",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "9067.0"
+  },
+  {
+   "installation_id": "FI_210",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "201.0"
+  },
+  {
+   "installation_id": "FI_210165",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "464.0"
+  },
+  {
+   "installation_id": "FI_210671",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "217.0"
+  },
+  {
+   "installation_id": "FI_211",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "4.0"
+  },
+  {
+   "installation_id": "FI_217400",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1242.0"
+  },
+  {
+   "installation_id": "FI_220591",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "63732.0"
+  },
+  {
+   "installation_id": "FI_220809",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "13982.0"
+  },
+  {
+   "installation_id": "FI_220810",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "6201.0"
+  },
+  {
+   "installation_id": "FI_220825",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "36427.0"
+  },
+  {
+   "installation_id": "FI_220901",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "2844.0"
+  },
+  {
+   "installation_id": "FI_221048",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "61329.0"
+  },
+  {
+   "installation_id": "FI_221146",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "30930.0"
+  },
+  {
+   "installation_id": "FI_221207",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "4236.0"
+  },
+  {
+   "installation_id": "FI_221394",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "70369.0"
+  },
+  {
+   "installation_id": "FI_221402",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "76958.0"
+  },
+  {
+   "installation_id": "FI_221580",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "5468.0"
+  },
+  {
+   "installation_id": "FI_221640",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "20617.0"
+  },
+  {
+   "installation_id": "FI_221749",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "75366.0"
+  },
+  {
+   "installation_id": "FI_221826",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "60307.0"
+  },
+  {
+   "installation_id": "FI_221926",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "52199.0"
+  },
+  {
+   "installation_id": "FI_222435",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "13846.0"
+  },
+  {
+   "installation_id": "FI_222720",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "8243.0"
+  },
+  {
+   "installation_id": "FI_222720",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "9995.0"
+  },
+  {
+   "installation_id": "FI_222720",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1.0"
+  },
+  {
+   "installation_id": "FI_223180",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "7907.0"
+  },
+  {
+   "installation_id": "FI_223880",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "9047.0"
+  },
+  {
+   "installation_id": "FI_223880",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "8113.0"
+  },
+  {
+   "installation_id": "FI_223881",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "3823.0"
+  },
+  {
+   "installation_id": "FI_223881",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "3396.0"
+  },
+  {
+   "installation_id": "FI_224300",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "0.0"
+  },
+  {
+   "installation_id": "FI_224300",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "",
+   "v24013118": "1489.0"
+  },
+  {
+   "installation_id": "FI_225430",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "42289.0"
+  },
+  {
+   "installation_id": "FI_225941",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3707.0"
+  },
+  {
+   "installation_id": "FI_227263",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1012.0"
+  },
+  {
+   "installation_id": "FI_227264",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "2881.0"
+  },
+  {
+   "installation_id": "FI_228489",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "13381.0"
+  },
+  {
+   "installation_id": "FI_229472",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1439.0"
+  },
+  {
+   "installation_id": "FI_23",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3664.0"
+  },
+  {
+   "installation_id": "FI_236",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "223.0"
+  },
+  {
+   "installation_id": "FI_237",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "9.0"
+  },
+  {
+   "installation_id": "FI_238",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "10.0"
+  },
+  {
+   "installation_id": "FI_239",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "21955.0",
+   "v24013118": "26034.0"
+  },
+  {
+   "installation_id": "FI_239",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "23716.0",
+   "v24013118": "25365.0"
+  },
+  {
+   "installation_id": "FI_239",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "21154.0",
+   "v24013118": "24695.0"
+  },
+  {
+   "installation_id": "FI_239",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "21954.0",
+   "v24013118": "24026.0"
+  },
+  {
+   "installation_id": "FI_239",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "23428.0",
+   "v24013118": "23358.0"
+  },
+  {
+   "installation_id": "FI_239",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1260.0"
+  },
+  {
+   "installation_id": "FI_26",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "96374.0"
+  },
+  {
+   "installation_id": "FI_269",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "587.0"
+  },
+  {
+   "installation_id": "FI_27",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "9155.0"
+  },
+  {
+   "installation_id": "FI_274",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "153.0"
+  },
+  {
+   "installation_id": "FI_284",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "2.0"
+  },
+  {
+   "installation_id": "FI_30",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "5891.0"
+  },
+  {
+   "installation_id": "FI_31",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "789.0"
+  },
+  {
+   "installation_id": "FI_32",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "13.0"
+  },
+  {
+   "installation_id": "FI_333",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "4900.0",
+   "v24013118": "39130.0"
+  },
+  {
+   "installation_id": "FI_336",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "36.0"
+  },
+  {
+   "installation_id": "FI_339",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "125.0"
+  },
+  {
+   "installation_id": "FI_34",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "10799.0"
+  },
+  {
+   "installation_id": "FI_343",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "296.0"
+  },
+  {
+   "installation_id": "FI_345",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "29.0"
+  },
+  {
+   "installation_id": "FI_346",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "169.0"
+  },
+  {
+   "installation_id": "FI_347",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1162.0"
+  },
+  {
+   "installation_id": "FI_35",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "204.0"
+  },
+  {
+   "installation_id": "FI_351",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "145.0"
+  },
+  {
+   "installation_id": "FI_352",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "161.0"
+  },
+  {
+   "installation_id": "FI_354",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "650.0"
+  },
+  {
+   "installation_id": "FI_36",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "317.0"
+  },
+  {
+   "installation_id": "FI_360",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "99.0"
+  },
+  {
+   "installation_id": "FI_361",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3.0"
+  },
+  {
+   "installation_id": "FI_362",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3.0"
+  },
+  {
+   "installation_id": "FI_386",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1075.0"
+  },
+  {
+   "installation_id": "FI_387",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "8463.0"
+  },
+  {
+   "installation_id": "FI_39",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "5139.0"
+  },
+  {
+   "installation_id": "FI_395",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "54854.0",
+   "v24013118": "53556.0"
+  },
+  {
+   "installation_id": "FI_395",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "54660.0",
+   "v24013118": "53556.0"
+  },
+  {
+   "installation_id": "FI_395",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "54343.0",
+   "v24013118": "53556.0"
+  },
+  {
+   "installation_id": "FI_395",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "53134.0",
+   "v24013118": "53556.0"
+  },
+  {
+   "installation_id": "FI_395",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "53134.0",
+   "v24013118": "53556.0"
+  },
+  {
+   "installation_id": "FI_395",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "58648.0"
+  },
+  {
+   "installation_id": "FI_396",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "248725.0",
+   "v24013118": "247791.0"
+  },
+  {
+   "installation_id": "FI_396",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "248725.0",
+   "v24013118": "247791.0"
+  },
+  {
+   "installation_id": "FI_396",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "248725.0",
+   "v24013118": "247791.0"
+  },
+  {
+   "installation_id": "FI_396",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "248725.0",
+   "v24013118": "247791.0"
+  },
+  {
+   "installation_id": "FI_396",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "248725.0",
+   "v24013118": "247791.0"
+  },
+  {
+   "installation_id": "FI_396",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "108210.0"
+  },
+  {
+   "installation_id": "FI_397",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "171352.0",
+   "v24013118": "166661.0"
+  },
+  {
+   "installation_id": "FI_397",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "177577.0",
+   "v24013118": "166661.0"
+  },
+  {
+   "installation_id": "FI_397",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "145236.0",
+   "v24013118": "166661.0"
+  },
+  {
+   "installation_id": "FI_397",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "120063.0",
+   "v24013118": "166661.0"
+  },
+  {
+   "installation_id": "FI_397",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "120384.0",
+   "v24013118": "166661.0"
+  },
+  {
+   "installation_id": "FI_397",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "108674.0"
+  },
+  {
+   "installation_id": "FI_398",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1488.0"
+  },
+  {
+   "installation_id": "FI_399",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "84159.0",
+   "v24013118": "83794.0"
+  },
+  {
+   "installation_id": "FI_399",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "84159.0",
+   "v24013118": "83794.0"
+  },
+  {
+   "installation_id": "FI_399",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "84159.0",
+   "v24013118": "83794.0"
+  },
+  {
+   "installation_id": "FI_399",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "84159.0",
+   "v24013118": "83794.0"
+  },
+  {
+   "installation_id": "FI_399",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "84159.0",
+   "v24013118": "83794.0"
+  },
+  {
+   "installation_id": "FI_399",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "26774.0"
+  },
+  {
+   "installation_id": "FI_40",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "703.0"
+  },
+  {
+   "installation_id": "FI_403",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "108143.0"
+  },
+  {
+   "installation_id": "FI_404",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "154950.0",
+   "v24013118": "213642.0"
+  },
+  {
+   "installation_id": "FI_404",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "157543.0",
+   "v24013118": "213642.0"
+  },
+  {
+   "installation_id": "FI_404",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "131920.0",
+   "v24013118": "213642.0"
+  },
+  {
+   "installation_id": "FI_404",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "126005.0",
+   "v24013118": "213642.0"
+  },
+  {
+   "installation_id": "FI_404",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "126005.0",
+   "v24013118": "213642.0"
+  },
+  {
+   "installation_id": "FI_404",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "14108.0"
+  },
+  {
+   "installation_id": "FI_405",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "41642.0"
+  },
+  {
+   "installation_id": "FI_406",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "158258.0",
+   "v24013118": "155396.0"
+  },
+  {
+   "installation_id": "FI_406",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "157724.0",
+   "v24013118": "155590.0"
+  },
+  {
+   "installation_id": "FI_406",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "148181.0",
+   "v24013118": "146628.0"
+  },
+  {
+   "installation_id": "FI_406",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "145918.0",
+   "v24013118": "144754.0"
+  },
+  {
+   "installation_id": "FI_406",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "145918.0",
+   "v24013118": "148628.0"
+  },
+  {
+   "installation_id": "FI_406",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "6181.0"
+  },
+  {
+   "installation_id": "FI_41",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "665.0"
+  },
+  {
+   "installation_id": "FI_410",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "17609.0"
+  },
+  {
+   "installation_id": "FI_412",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "18085.0"
+  },
+  {
+   "installation_id": "FI_413",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3834.0"
+  },
+  {
+   "installation_id": "FI_414",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "70.0"
+  },
+  {
+   "installation_id": "FI_415",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "45141.0"
+  },
+  {
+   "installation_id": "FI_418",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "945.0"
+  },
+  {
+   "installation_id": "FI_420",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "4158.0"
+  },
+  {
+   "installation_id": "FI_422",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "5975.0"
+  },
+  {
+   "installation_id": "FI_428",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "24259.0"
+  },
+  {
+   "installation_id": "FI_431",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "76947.0"
+  },
+  {
+   "installation_id": "FI_432",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "5029.0"
+  },
+  {
+   "installation_id": "FI_434",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "4074.0"
+  },
+  {
+   "installation_id": "FI_435",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "129991.0",
+   "v24013118": "144180.0"
+  },
+  {
+   "installation_id": "FI_435",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "130508.0",
+   "v24013118": "144180.0"
+  },
+  {
+   "installation_id": "FI_435",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "138478.0",
+   "v24013118": "144180.0"
+  },
+  {
+   "installation_id": "FI_435",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "118134.0",
+   "v24013118": "144180.0"
+  },
+  {
+   "installation_id": "FI_435",
+   "year": "2024",
+   "kentta": "verified",
+   "v21414185": "28936.0",
+   "v24013118": "28924.0"
+  },
+  {
+   "installation_id": "FI_435",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "87524.0",
+   "v24013118": "144180.0"
+  },
+  {
+   "installation_id": "FI_435",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "13437.0"
+  },
+  {
+   "installation_id": "FI_443",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "33586.0"
+  },
+  {
+   "installation_id": "FI_444",
+   "year": "2024",
+   "kentta": "verified",
+   "v21414185": "610595.0",
+   "v24013118": "611103.0"
+  },
+  {
+   "installation_id": "FI_444",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "624236.0"
+  },
+  {
+   "installation_id": "FI_445",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3844594.0"
+  },
+  {
+   "installation_id": "FI_446",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "278269.0"
+  },
+  {
+   "installation_id": "FI_447",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "320912.0"
+  },
+  {
+   "installation_id": "FI_454",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1160.0"
+  },
+  {
+   "installation_id": "FI_462",
+   "year": "2024",
+   "kentta": "verified",
+   "v21414185": "31191.0",
+   "v24013118": "31199.0"
+  },
+  {
+   "installation_id": "FI_463",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "25811.0"
+  },
+  {
+   "installation_id": "FI_47",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "834.0"
+  },
+  {
+   "installation_id": "FI_471",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "138431.0",
+   "v24013118": "153448.0"
+  },
+  {
+   "installation_id": "FI_471",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "136361.0",
+   "v24013118": "153448.0"
+  },
+  {
+   "installation_id": "FI_471",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "127748.0",
+   "v24013118": "153448.0"
+  },
+  {
+   "installation_id": "FI_471",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "127748.0",
+   "v24013118": "153448.0"
+  },
+  {
+   "installation_id": "FI_471",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "127748.0",
+   "v24013118": "153448.0"
+  },
+  {
+   "installation_id": "FI_471",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "18753.0"
+  },
+  {
+   "installation_id": "FI_473",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "12153.0"
+  },
+  {
+   "installation_id": "FI_476",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "63321.0",
+   "v24013118": "81681.0"
+  },
+  {
+   "installation_id": "FI_476",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "42199.0",
+   "v24013118": "81681.0"
+  },
+  {
+   "installation_id": "FI_476",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "29868.0",
+   "v24013118": "81681.0"
+  },
+  {
+   "installation_id": "FI_476",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "19422.0",
+   "v24013118": "81681.0"
+  },
+  {
+   "installation_id": "FI_476",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "19422.0",
+   "v24013118": "81681.0"
+  },
+  {
+   "installation_id": "FI_476",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3721.0"
+  },
+  {
+   "installation_id": "FI_478",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "254.0"
+  },
+  {
+   "installation_id": "FI_481",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "23081.0"
+  },
+  {
+   "installation_id": "FI_484",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3356.0"
+  },
+  {
+   "installation_id": "FI_49",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "67.0"
+  },
+  {
+   "installation_id": "FI_494",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "3.0"
+  },
+  {
+   "installation_id": "FI_495",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "20.0"
+  },
+  {
+   "installation_id": "FI_500",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "70687.0"
+  },
+  {
+   "installation_id": "FI_509",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "13418.0",
+   "v24013118": "18118.0"
+  },
+  {
+   "installation_id": "FI_510",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "13349.0"
+  },
+  {
+   "installation_id": "FI_534",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "49.0"
+  },
+  {
+   "installation_id": "FI_540",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "1.0"
+  },
+  {
+   "installation_id": "FI_541",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "224.0"
+  },
+  {
+   "installation_id": "FI_543",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "15.0"
+  },
+  {
+   "installation_id": "FI_564",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "4123.0"
+  },
+  {
+   "installation_id": "FI_567",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "14.0"
+  },
+  {
+   "installation_id": "FI_569",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "19.0"
+  },
+  {
+   "installation_id": "FI_574",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "9.0"
+  },
+  {
+   "installation_id": "FI_598",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "95.0"
+  },
+  {
+   "installation_id": "FI_610",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "100914.0",
+   "v24013118": "80891.0"
+  },
+  {
+   "installation_id": "FI_610",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "99000.0",
+   "v24013118": "78812.0"
+  },
+  {
+   "installation_id": "FI_610",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "88686.0",
+   "v24013118": "76733.0"
+  },
+  {
+   "installation_id": "FI_610",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "73605.0",
+   "v24013118": "74655.0"
+  },
+  {
+   "installation_id": "FI_610",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "71555.0",
+   "v24013118": "72576.0"
+  },
+  {
+   "installation_id": "FI_622",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "25.0"
+  },
+  {
+   "installation_id": "FI_623",
+   "year": "2021",
+   "kentta": "allocated_free",
+   "v21414185": "577590.0",
+   "v24013118": "577263.0"
+  },
+  {
+   "installation_id": "FI_623",
+   "year": "2022",
+   "kentta": "allocated_free",
+   "v21414185": "577590.0",
+   "v24013118": "577263.0"
+  },
+  {
+   "installation_id": "FI_623",
+   "year": "2023",
+   "kentta": "allocated_free",
+   "v21414185": "577590.0",
+   "v24013118": "577263.0"
+  },
+  {
+   "installation_id": "FI_623",
+   "year": "2024",
+   "kentta": "allocated_free",
+   "v21414185": "577590.0",
+   "v24013118": "577263.0"
+  },
+  {
+   "installation_id": "FI_623",
+   "year": "2025",
+   "kentta": "allocated_free",
+   "v21414185": "577590.0",
+   "v24013118": "577263.0"
+  },
+  {
+   "installation_id": "FI_623",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "533545.0"
+  },
+  {
+   "installation_id": "FI_624",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "7983.0"
+  },
+  {
+   "installation_id": "FI_628",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "2.0"
+  },
+  {
+   "installation_id": "FI_630",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "41.0"
+  },
+  {
+   "installation_id": "FI_632",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "11930.0"
+  },
+  {
+   "installation_id": "FI_639",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "20.0"
+  },
+  {
+   "installation_id": "FI_642",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "73.0"
+  },
+  {
+   "installation_id": "FI_662",
+   "year": "2025",
+   "kentta": "surrendered",
+   "v21414185": "",
+   "v24013118": "11463.0"
+  }
+ ]
+}
