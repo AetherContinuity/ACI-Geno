@@ -68,6 +68,20 @@ Elering on ajoittain lyhytaikaisesti rajoittanut EstLink 1:n kapasiteettia. [T: 
 | aFRR-ehdot 1.2.2027 | EV vahvisti 30.10.2026; itsenäisen aggregoinnin kompensaatiomalli, aggregaattorin vakuudet, Datahub-valtuutus pakolliseksi | ei rajavaikutusta | [T: STT 14.12.2026] |
 | mFRR-ehdot | Fingrid veti vahvistettavat mFRR-sopimusehdot pois ehtopaketista kesällä 2026; uusi aikataulu auki | — | [T: STT 14.12.2026] |
 
+**MARI ja Mimosa (tarkistettu Fingridin sivuilta 15.12.2026):** [T]
+- MARI-liittymisen todennäköisin ajankohta syys–lokakuu 2027; syy: kriittisen muutospyynnön aikataulu ei sovi aiempaan
+  pohjoismaiseen liittymisaikatauluun.
+- mFRR täysin aktivoitunut 12,5 minuutissa, pienin tarjous 1 MW (1 MW askelin); aFRR 5 min.
+- Yhteiseurooppalaisia markkinapaikkoja säätökapasiteetin (mFRR, aFRR) kaupalle ei ole suunnitteilla: MARI jakaa
+  energiaa, ei kapasiteettia.
+- Mimosa korvaa VAKSI-järjestelmän; energiamarkkinat (mFRR, aFRR) syys–lokakuu 2027 MARI-liittymisen kanssa,
+  kapasiteettimarkkinat 2028.
+- [?] Väite "Suomen ja Viron välinen mFRR-energian kauppa käynnistyy" (ulkoisen mallin teksti 15.12.2026) ei löydy
+  Fingridin MARI- tai Mimosa-sivuilta. Tarkistamatta.
+- Tuontivarmuuden kannalta: MARI käyttää vain sitä rajakapasiteettia, joka jää vuorokausi- ja päivänsisäisen
+  markkinan jälkeen. Samanaikaisessa niukkuudessa rajat ovat jo täynnä ja naapureilla vajetta, joten MARI ei tuo
+  lisää tehoa; se optimoi olemassa olevaa. [P]
+
 **Yhteistyösopimus päättyy 5/2027.** Svenska kraftnät ja Statnett ovat ilmoittaneet reservimarkkinoita
 koskevan pohjoismaisen yhteistyösopimuksen päättymisestä toukokuussa 2027; Fingridin tiedotteen (6.11.2026)
 otsikon mukaan ne haluavat neuvotella palveluista, joilla yhteisiä reservimarkkinoita ylläpidetään, ja
