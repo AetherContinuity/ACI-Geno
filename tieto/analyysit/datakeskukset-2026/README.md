@@ -14,8 +14,23 @@ Yhteistyötiedoston tehtävä 2:n rinnakkaissarja (`tn-025-scenario-lab/YHTEISTY
 | S ei kaasua (Kuopio, Iisalmi, Jyväskylä, Pohjois-Pohjanmaa ym.) | 8 | 1 634–2 030 | 4 |
 
 Ei rakenteilla (todennäköisesti ilman liittymissopimusta, jolloin laki koskee): 14 hanketta, 3 716 MW ilmoitettu,
-80 %:n sitoumus olisi noin 2 970 MW. Vertailu: Fingridin arvio noin 1 000 MW säävarmaa kapasiteettia vuosikymmenen
-vaihteeseen; investointipäätöksiä alle 100 MW (aiemman istunnon 2.12.2026 tieto, lähde tarkistettava).
+80 %:n sitoumus olisi noin 2 970 MW.
+
+## Vertailuluvut (tarkistettu 15.12.2026)
+
+| Luku | Lähde | Taso |
+|---|---|---|
+| Tarve noin 1 000 MW säävarmaa kapasiteettia vuosikymmenen vaihteeseen | Fingrid, johdon katsaus 1.1.–30.9.2026; Fingrid-lehti | ensisijainen |
+| Aiempi arvio noin 800 MW uutta säätövoimaa vuoteen 2030 | Fingrid, kehitysnäkymät Q3/2026, s. 13, alaviite 19 → TEM:n fossiilittoman jouston työryhmän loppuraportti | ensisijainen |
+| **Toteutuvaksi arvioitu uusi säätövoima vuoteen 2030: "vain muutamia satoja megawatteja"**; joustavaa kapasiteettia rakennetaan sääntelyn tukemana 2030-luvulla | Fingrid, kehitysnäkymät Q3/2026, s. 13 | ensisijainen (ennuste) |
+| "Investointipäätöksiä on tehty alle sadasta megawatista" | Keskisuomalainen, pääkirjoitus 27.11.2026 | **toissijainen, ei lähdettä**; ei käytetä |
+| Datakeskusten liittymissopimukset lähes 5 GW (nimellisteho), elokuun puoliväli 2026 | Fingrid, kehitysnäkymät Q3/2026 | ensisijainen |
+
+- Aiempi lause "investointipäätöksiä alle 100 MW" (istunto 2.12.2026) palautuu pääkirjoitukseen, ei Fingridiin. Korvattu Fingridin
+  omalla ennusteella: muutamia satoja MW vuoteen 2030.
+- Lähes 5 GW:n solmitut liittymissopimukset jäävät HE 354/2026:n ulkopuolelle (siirtymäsäännös koskee vain tarjouspyyntöjä ilman
+  sopimusta). Sitoumuskysyntä (noin 2 970 MW) koskee siis vain uusia hankkeita, ja se on edelleen moninkertainen Fingridin
+  ennustamaan uuteen säätövoimaan (muutamia satoja MW) nähden. [P]
 
 ## Rajaukset
 
