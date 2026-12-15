@@ -1,0 +1,252 @@
+{
+  "Table1": [
+    [
+      "Criteria",
+      "1000Euros",
+      "1000DomesticCurrency",
+      "Comments"
+    ],
+    [
+      "Total amount of revenues generated from auctioning of allowances",
+      "581571",
+      "",
+      ""
+    ],
+    [
+      "Total amount of revenue generated from the additional allowances pursuant to Article 3ga(3) second subparagraph (2)",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Total amount of revenues from auctioning of allowances or equivalent financial value disbursed for the purposes specified in paragraph 3 of Article 10 of Directive 2003/87/EC",
+      "592175",
+      "",
+      ""
+    ],
+    [
+      "Total amount of revenues from auctioning of allowances or equivalent financial value committed (3) but not disbursed for the purposes specified in paragraph 3 of Article 10 of Directive 2003/87/EC",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Total amount of revenues from auctioning of allowances or equivalent financial value not yet committed or disbursed",
+      "",
+      "",
+      ""
+    ]
+  ],
+  "Table1_FinancialApproach": [
+    [
+      "Criteria",
+      "FinancialApproach",
+      "Comments"
+    ],
+    [
+      "Financial approach\nPlease explain relevant national approach (fund, ad-hoc projects, equivalent financial value via the general budget, or any combination thereof) and any changes to the approach since last reporting,",
+      "Equivalent financial value via the general budget",
+      "Finland does not ring fence revenues for specific uses, including the auctioning revenues accruing from the operation of the EU ETS in Finland."
+    ]
+  ],
+  "Table1_ExchangeRate": [
+    [
+      "Euro",
+      "DomesticCurrency"
+    ],
+    [
+      "1",
+      ""
+    ]
+  ],
+  "Table2": [
+    [
+      "EuroOrDomesticCurrency",
+      "Year",
+      "2023",
+      "TotalPercentage",
+      "Comments"
+    ],
+    [
+      "Euro",
+      "2023",
+      "592175",
+      "100",
+      ""
+    ]
+  ],
+  "Table3": [
+    [
+      "TypeOfuse",
+      "NameProjectOrProgramme",
+      "ShortDescription",
+      "Category",
+      "1000Euros",
+      "1000DomesticCurrency",
+      "StatusAndYearDisbursed",
+      "StatusAndYearCommitted",
+      "Visibility",
+      "MaritimeRedistMechanism",
+      "NECP_JTP",
+      "ManufacturingNetZeroTech",
+      "Comments"
+    ],
+    [
+      "10(3)(b)",
+      "Energy Aid",
+      "development of renewable energies to meet the commitment of the Union",
+      "1. Energy supply, grids and storage (e.g. renewables, self-consumers)",
+      "66340",
+      "",
+      "2023",
+      "",
+      "According to the proposal for the final central government accounts 2023 by the State Treasury ",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "10(3)(b)",
+      "Aid for production of renewable energy",
+      "Aid for production of renewable energy",
+      "1. Energy supply, grids and storage (e.g. renewables, self-consumers)",
+      "75332",
+      "",
+      "2023",
+      "",
+      "According to the proposal for the final central government accounts 2023 by the State Treasury",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "10(3)(f)",
+      "Development of Public Transport",
+      "Aid for development of public transport and purchase of public transportation services",
+      "7. Public transport and mobility (rail, bus, metro, tram, bicycle, walking)",
+      "193333",
+      "",
+      "2023",
+      "",
+      "According to the proposal for the final central government accounts 2023 by the State Treasury",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "10(3)(f)",
+      "Aid for recharging infrastructure for vehicles",
+      "Aid for recharging infrastructure for vehicles",
+      "8. Road transport (cars, trucks)",
+      "24200",
+      "",
+      "2023",
+      "",
+      "Disbursed and reported by ARA the Housing Finance and Development Centrel of Finland",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "10(3)(f)",
+      "Aid for pedestrian and cycling infrastructure and municipal public traffic",
+      "Aid for pedestrian and cycling infrastructure and municipal public traffic",
+      "7. Public transport and mobility (rail, bus, metro, tram, bicycle, walking)",
+      "16564",
+      "",
+      "2023",
+      "",
+      "According to the proposal for the final central government accounts 2023 by the State Treasury",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "10(3)(h)",
+      "Energy Aid for Energy Efficiency in Buildings",
+      "Energy Aid for Energy Efficiency in Buildings",
+      "2. Energy efficiency, heating and cooling in buildings",
+      "98700",
+      "",
+      "2023",
+      "",
+      "Disbursed and reported by ARA the Housing Finance and Development Centrel of Finland",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Compensation of indirect carbon costs",
+      "Compensation of indirect carbon costs referred to in Article 10a(6) in 2023",
+      "15. Other",
+      "117706",
+      "",
+      "2023",
+      "",
+      "According to the proposal for the final central government accounts 2023 by the State Treasury",
+      "",
+      "",
+      "",
+      "Compensation of indirect carbon costs referred to in Article 10a(6) in 2023"
+    ]
+  ],
+  "Table3_TotalAmount": [
+    [
+      "1000Euros",
+      "1000DomesticCurrency"
+    ],
+    [
+      "",
+      ""
+    ]
+  ],
+  "Table4": [
+    [
+      "Criteria",
+      "AmountDisbursed1000DomesticCurrency",
+      "AmountDisbursed1000Euros",
+      "AmountCommited1000DomesticCurrency",
+      "AmountCommitted1000Euros",
+      "Comments"
+    ],
+    [
+      "Total amount used as specified under Articles 10(3) and 3d(4) of Directive 2003/87/EC for supporting third countries other than developing countries",
+      "",
+      "0",
+      "",
+      "0",
+      ""
+    ],
+    [
+      "Total amount used as specified under Articles 10(3) and 3d(4) of Directive 2003/87/EC for supporting developing countries",
+      "",
+      "0",
+      "",
+      "0",
+      ""
+    ],
+    [
+      "Total amount for supporting developing countries through multilateral channels",
+      "",
+      "0",
+      "",
+      "0",
+      ""
+    ],
+    [
+      "Total amount for supporting developing countries through bilateral or regional channels",
+      "",
+      "0",
+      "",
+      "0",
+      ""
+    ]
+  ]
+}
