@@ -33,7 +33,7 @@ Seurantatila koskee sivupolkuja, ei tutkimusta. Seuraava työvaihe on **WEMin ul
 löydetyt tutkimukset alkuperäislähteistä; kysymysten, menetelmien ja mittareiden vertailu WEMiin; mitä on osoitettu
 empiirisesti ja mitä vain mallinnettu; WEMin puutteet ja mahdollisesti omaperäiset havainnot; ACI:n oletuksia haastavat
 tutkimukset. Painopiste: pitkäkestoinen varastointi, alueellisesti samanaikainen sähköpula, pohjoismainen riittävyys.
-Työ: `tieto/kirjallisuus/WEM-VERTAILU.md`.
+Työ: `tn-025-scenario-lab/WEM-EXTERNAL-LITERATURE-REVIEW-2026-12-15-TARKASTUS-CLAUDE.md`.
 
 ## Seurantatila
 
