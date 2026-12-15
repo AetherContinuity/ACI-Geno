@@ -52,6 +52,25 @@ kapasiteetti 2016 tasolla), 11 maata, mm. FI (EE, LV pois). Tapahtuma: tuuli ja 
 - Naapurimaiden korrelaatio noin 0,3–0,4 (DK–SE 0,5–0,6); kaikissa maissa yhtä aikaa harvoin. Yhdistetty järjestelmä:
   tapahtumataajuus 3–9 % → noin 3,5 %. Kirjoittajat pitävät tuloksia alustavina.
 
+**K11 Brayshaw, Poovadiyil, Fischer & Kirk-Davidoff 2026**, *Characterising European Low Renewable Availability Events in Present
+and Future Climate Model Data*, Meteorological Applications 33(3) e70192, doi:10.1002/met.70192 (CC BY). Koko teksti (PDF Markolta,
+sha256 2fa37ae47c9ea1f4…, ei repossa). Aineisto C3S-Energy ja ECEM (EURO-CORDEX, CMIP5, RCP8.5), 1980–2010 ja 2 °C lämpeneminen.
+Tapahtuma: tuuli ja aurinko molemmat alle 30. persentiilin ≥ 2 vrk. Vain tarjonta, ei kysyntää eikä lämpötilaa.
+- Historiallinen kuva johdonmukainen vasta huolellisella käsittelyllä; aineistojen välillä ja sisällä suuria eroja.
+- C3S-ilmastomallit yliarvioivat 4–5 vrk tapahtumia 100–200 % omaan reanalyysiinsa nähden (ECEM selvästi parempi).
+- NAO-negatiivinen talvi: enemmän tapahtumia Pohjois- ja Itä-Euroopassa.
+- 2 °C: monimallikeskiarvo +5–25 % tapahtumia erityisesti pohjoisessa ja lännessä, mutta yksi malli −5–25 %; viisi tarinalinjaa,
+  joita ei voi asettaa todennäköisyysjärjestykseen. Ensemble liian pieni luotettavaan ennusteeseen.
+- CMIP6-pohjainen PECD-versio jätettiin pois (alle 10 v päällekkäisyyttä historian kanssa).
+
+**Seuraus WEMin ilmastoakselille:** ilmastonmuutoksen suunta tuulikuivuuksiin on epävarma, ei automaattisesti helpottava. PECD 4.2:ta
+ei käytetä sellaisenaan: projektiot validoidaan ensin reanalyysiä vasten, ja monipäiväiset (144 h) tapahtumat ovat juuri se, mitä
+ilmastomallit toistavat heikoimmin. Kesto ja toistuvuus ERA5-reanalyysistä; projektiot vain tarinalinjoina.
+
+**Markon huomio 15.12.2026:** asennettu kapasiteetti ei ole sama kuin markkinoille tarjottu (siirto- ja markkinasopimukset, EU- ja
+Nord Pool -säännöt). Mallit (K1, L2) olettavat asennetun tuotannon tarjoutuvan; WEMin RP_margin mittaa tarjottua. Havainto:
+L2:n mallijousto 1 689 MW vs havaittu noin 1 000 MW, ja TEM-työryhmän tarjousvelvoite oli olemassa juuri tätä eroa varten.
+
 ## 3. Vertailu WEMiin
 
 | WEMin osa | Kirjallisuus | Havainto |
