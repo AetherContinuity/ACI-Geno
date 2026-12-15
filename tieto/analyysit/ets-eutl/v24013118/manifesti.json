@@ -1,0 +1,16 @@
+{
+ "zenodo_tietue": "24013118",
+ "versio": "24013118",
+ "doi": "10.5281/zenodo.24013118",
+ "julkaistu": "2026-11-06",
+ "tiedosto": "eutl_data_package_2026-11-06.zip",
+ "koko_tavua": 526850794,
+ "sha256": "4c44db94fe5a384959bd23d2e789881232153e426c9574c9d947cd35446f252d",
+ "zenodo_tarkiste": "md5:e69e85bdc30c074984e42d5c75c1f7e3",
+ "fi_rivit": {
+  "compliance": 21970,
+  "installations": 845
+ },
+ "lisenssi": "CC BY 4.0, Jan Abrell, euets.info",
+ "huom": "Vain registry_id = FI. Koko pakettia ei tallennettu."
+}
