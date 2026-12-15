@@ -99,12 +99,30 @@ sha256 07121416e1745545…, ei repossa).
 **Seuraus WEMille:** ERAA olettaa täydellisen ennakoinnin, joten ennuste- ja vikapoikkeamien korjaus (mFRR) on mallin ulkopuolella.
 RP_margin mittaa juuri tätä. Tämä on WEMin selkein ero ERAA:han, ei kilpaileva riittävyysarvio.
 
+**K15 Svenska kraftnät, En bedömning av resurstillräckligheten för svensk elförsörjning** (Svk2023/2960, 16.2.2024, kansallinen
+riittävyysarvio). Koko teksti (PDF Markolta, sha256 ad33fd57005cba70…, ei repossa). EMPS/Samnett, flow-based, 35 säävuotta × 7, 2024–2028.
+- LOLE Ruotsi 1,36–3,70 h/a 2024–2028 (standardi 1,0). Svk valitsi tietoisesti optimistiset oletukset; tulos "välin alapäässä" (liite 2).
+- **Kuivat vuodet** (1982, 1994, 1996, 2003): LOLE esim. 2025 4,67 vs 1,85 h/a (taulukot 24, 28).
+- **Syyt (taulukko 30):** 100 % niukkuustunneista 15.11.–15.3.; tuontirajoite SE4:n etelän HVDC:llä 93 % (2024) → 24 % (2028);
+  ydinvoimala poissa SE3:ssa 43–71 %; tuuli alle 3 000 MW 31–46 %. Niukkuus ei ole pääosin tuulikuivuutta.
+- **Samanaikaisuus:** Svk:n mukaan monet niukkuustunnit liittyvät samanaikaiseen niukkuuteen naapureissa; tuontia rajoitettiin
+  naapurien ERAA-LOLE:n mukaan.
+- **CHP:** malli yliarvioi lauhdevoiman ja CHP:n talvikäytettävyyden 390–470 MW → LOLE aliarvioituu (luku 2.1.3).
+- **Havaittu korjausmarginaali:** Kraftbalansen 2023: huipputunnilla 16.12.2022 Etelä-Ruotsissa 682 MW ylössäätötarjouksia ja
+  tehoreservi; normaalitalvella ja 9 % tuulella tilanne olisi todennäköisesti ollut kriittinen. **Svk tekee siis jälkikäteisen
+  huipputunnin marginaalimittauksen vuosittain.** Korjaa tämän tarkastuksen kohtaa 3: WEMin korjausvara ei ole ainoa havaittu
+  mittaus. WEMin oma osuus rajautuu korjausvaran kehitykseen pitkän jakson aikana (ei vain huipputunnilla) ja Suomeen.
+- FI vie Viroon yli 90 % ajasta (vrt. RAJASIIRROT § 6.2: 98 %).
+
+**Vesivoimavarastot:** ACI:n HEM-monitori seuraa jo NVE:n magasinstatistikkia ja ENTSO-E A72:ta (SE, FI) poikkeamana saman viikon
+mediaanista. WEMin SOURCE-aukko ei vaadi uutta mittaria: HEMin varastopoikkeama kirjataan WEMin tiukkojen jaksojen rinnalle.
+
 ## 3. Vertailu WEMiin
 
 | WEMin osa | Kirjallisuus | Havainto |
 |---|---|---|
 | DURATION, FREQUENCY, DEPTH | K1, K3, L1 | Muut mallintavat 35–38 säävuodella; WEM havaitsee 1–2 talvea. WEM ei anna toistuvuutta. |
-| CORRECTION / RP_margin | K1, L2 (reservi hintakattona; L2 ei mallinna reservejä) | Ei löytynyt tutkimusta, joka mittaisi havaittua korjauskykyä pitkissä jaksoissa. Mahdollisesti omaperäinen; varmistettava laajemmalla haulla. |
+| CORRECTION / RP_margin | K1, L2 (reservi hintakattona), K15 (Svk mittaa huipputunnin marginaalin jälkikäteen) | Havaittu marginaali huipputunnilla on Svk:n vakiokäytäntö. WEMin oma osuus: marginaalin kehitys pitkän jakson aikana, Suomessa. |
 | Kestotuonti, samanaikaisuus (RAJASIIRROT § 6.2) | K1, K3, L1 | K3:n alhainen korrelaatio koskee tuulikuivuutta; ACI:n havaittu samanaikaisuus (Baltian ja SE3:n kulutushuiput noin 40 % kalliista tunneista) koskee kylmän ajamaa kysyntää. Eri ilmiöt, erotettava. |
 | Kulutusjousto (dsr-2026, kuvaileva) | K1, L2 | Kulutus lämpötilamallin alapuolella keskimäärin −445 MW hinnoilla 150–250 ja −595 MW 250–500 €/MWh, talvi 2025–2026; samaa luokkaa kuin K1:n alimmat portaat. |
 | Pitkäkestoinen varastointi | L1 | WEMissä ei energiakomponenttia. Pahin tapahtuma, ei keskiarvo, mitoittaa. |
