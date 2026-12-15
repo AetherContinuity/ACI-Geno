@@ -1,0 +1,207 @@
+{
+ "skeema": "aci/datakeskukset/0",
+ "laadittu": "2026-12-15",
+ "tekija": "claude",
+ "lahteet": {
+  "hankkeet": "aci-yva-proxy ?filter=datakesk 15.12.2026 06:21 UTC (n=19/804, suodatus nimestä)",
+  "mw_tila_kehittaja": "datakeskusrekisteri.fi (yksityinen harrastusrekisteri, alustava; vain indeksi, luvut tarkistamatta), luettu 15.12.2026",
+  "kaasuluokka": "Gasgrid: kaasuverkko pääkaupunkiseudulta Kaakkois-Suomeen; Hamina ja Inkoo verkossa; Pori ja Tornio verkon ulkopuolisia teollisuusterminaaleja (S&P 2022). Kuntatason verkon ulottuvuus tarkistamatta: merkintä '?'."
+ },
+ "luokat": {
+  "K": "kaasuverkon alue",
+  "L": "LNG-terminaalin seutu, ei siirtoverkkoa",
+  "S": "ei kaasua"
+ },
+ "rivit": [
+  {
+   "slug": "fin04-datakeskuskampus-kouvola",
+   "kunta": "Kouvola",
+   "kaasu": "K",
+   "mw_rekisteri": "430",
+   "tila_rekisteri": "Rakenteilla",
+   "kehittaja_rekisteri": ""
+  },
+  {
+   "slug": "klaukkalan-sudentullin-datakeskus-nurmijarvi",
+   "kunta": "Nurmijärvi",
+   "kaasu": "K?",
+   "mw_rekisteri": "560",
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": ""
+  },
+  {
+   "slug": "espoon-datakeskusalue-espoo",
+   "kunta": "Espoo",
+   "kaasu": "K",
+   "mw_rekisteri": "173",
+   "tila_rekisteri": "Rakenteilla",
+   "kehittaja_rekisteri": "Microsoft"
+  },
+  {
+   "slug": "kirkkonummen-datakeskus",
+   "kunta": "Kirkkonummi",
+   "kaasu": "K",
+   "mw_rekisteri": "144",
+   "tila_rekisteri": "Rakenteilla",
+   "kehittaja_rekisteri": "Microsoft"
+  },
+  {
+   "slug": "vihdin-datakeskus",
+   "kunta": "Vihti",
+   "kaasu": "K?",
+   "mw_rekisteri": "192",
+   "tila_rekisteri": "Rakenteilla",
+   "kehittaja_rekisteri": "Microsoft"
+  },
+  {
+   "slug": "jokelan-datakeskushanke-tuusula-nurmijarvi",
+   "kunta": "Tuusula, Nurmijärvi",
+   "kaasu": "K?",
+   "mw_rekisteri": "96",
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": ""
+  },
+  {
+   "slug": "pispantallin-datakeskushanke-valkeakoski",
+   "kunta": "Valkeakoski",
+   "kaasu": "K",
+   "mw_rekisteri": "660",
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": "Fortum"
+  },
+  {
+   "slug": "lakarin-datakeskus-rauma",
+   "kunta": "Rauma",
+   "kaasu": "L",
+   "mw_rekisteri": "50",
+   "tila_rekisteri": "Lupamenettely",
+   "kehittaja_rekisteri": "Fortum"
+  },
+  {
+   "slug": "sarvenmaan-datakeskus-keminmaa",
+   "kunta": "Keminmaa",
+   "kaasu": "L",
+   "mw_rekisteri": "1000",
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": "Polarnode"
+  },
+  {
+   "slug": "mykanmaan-datakeskus-keminmaa-tornio",
+   "kunta": "Keminmaa, Tornio",
+   "kaasu": "L",
+   "mw_rekisteri": null,
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": "Pohjan Voima"
+  },
+  {
+   "slug": "pukinselan-datakeskus-tervola",
+   "kunta": "Tervola",
+   "kaasu": "L?",
+   "mw_rekisteri": null,
+   "tila_rekisteri": null,
+   "kehittaja_rekisteri": ""
+  },
+  {
+   "slug": "mustakorven-datakeskus-kuopio",
+   "kunta": "Kuopio",
+   "kaasu": "S",
+   "mw_rekisteri": "250",
+   "tila_rekisteri": "Kaavoitus",
+   "kehittaja_rekisteri": "Polarnode"
+  },
+  {
+   "slug": "tervamaen-datakeskus-iisalmi",
+   "kunta": "Iisalmi",
+   "kaasu": "S",
+   "mw_rekisteri": "1000",
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": "Helios 6 Blackcurrant"
+  },
+  {
+   "slug": "itaisen-seppalankankaan-datakeskushanke-jyvaskyla",
+   "kunta": "Jyväskylä",
+   "kaasu": "S",
+   "mw_rekisteri": null,
+   "tila_rekisteri": "Lupamenettely",
+   "kehittaja_rekisteri": "Fortum"
+  },
+  {
+   "slug": "mustanlahden-datakeskushanke-mantta-vilppula",
+   "kunta": "Mänttä-Vilppula",
+   "kaasu": "S",
+   "mw_rekisteri": null,
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": "Pohjan Voima"
+  },
+  {
+   "slug": "vaalan-datakeskus-vaala",
+   "kunta": "Vaala",
+   "kaasu": "S",
+   "mw_rekisteri": null,
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": ""
+  },
+  {
+   "slug": "uus-olkkolan-datakeskus-pyhajarvi-haapajarvi",
+   "kunta": "Pyhäjärvi, Haapajärvi",
+   "kaasu": "S",
+   "mw_rekisteri": "100",
+   "tila_rekisteri": "Kaavoitus",
+   "kehittaja_rekisteri": "Solano"
+  },
+  {
+   "slug": "pyhajoen-datakeskus-pyhajoki",
+   "kunta": "Pyhäjoki",
+   "kaasu": "S",
+   "mw_rekisteri": "284–680",
+   "tila_rekisteri": "Rakenteilla",
+   "kehittaja_rekisteri": "Hyperco"
+  },
+  {
+   "slug": "hervan-datakeskus-ii",
+   "kunta": "Ii",
+   "kaasu": "S",
+   "mw_rekisteri": null,
+   "tila_rekisteri": "YVA vireillä",
+   "kehittaja_rekisteri": "Valoa Networks"
+  }
+ ],
+ "yhteensa_luokittain": {
+  "K": {
+   "hankkeita": 7,
+   "mw_ilmoitettu": [
+    2255.0,
+    2255.0
+   ],
+   "mw_puuttuu": 0
+  },
+  "L": {
+   "hankkeita": 4,
+   "mw_ilmoitettu": [
+    1050.0,
+    1050.0
+   ],
+   "mw_puuttuu": 2
+  },
+  "S": {
+   "hankkeita": 8,
+   "mw_ilmoitettu": [
+    1634.0,
+    2030.0
+   ],
+   "mw_puuttuu": 4
+  }
+ },
+ "ei_rakenteilla": {
+  "hankkeita": 14,
+  "mw_ilmoitettu": [
+   3716.0,
+   3716.0
+  ],
+  "sitoumus_80pct_mw": [
+   2973,
+   2973
+  ],
+  "huom": "Rakenteilla olevilla todennäköisesti jo liittymissopimus, jolloin HE 354/2026 ei koske niitä (lain siirtymäsäännös). [?] Liittymissopimusten olemassaolo tarkistamatta."
+ }
+}

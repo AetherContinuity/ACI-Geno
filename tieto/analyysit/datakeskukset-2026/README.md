@@ -1,0 +1,30 @@
+# Datakeskushankkeet, kaasuinfrastruktuuri ja kapasiteettisitoumus (HE 354/2026)
+
+Tutkiva sarja, ei Q-mittaus. Kysymys: miten sisämaan ja kaasu-/LNG-infrastruktuurin lähellä olevien datakeskushankkeiden
+asema eroaa, kun yli 10 MW:n datakeskus nousee etusijaryhmään 2 vain 80 %:n kapasiteettisitoumuksella (HE 354/2026 vp, 20 e §)?
+Yhteistyötiedoston tehtävä 2:n rinnakkaissarja (`tn-025-scenario-lab/YHTEISTYO-MARKO-CHATGPT-CLAUDE.md`).
+
+- `yva-suodatus-raaka.json`: aci-yva-proxy `?filter=datakesk`, 15.12.2026 06:21 UTC, 19 hanketta / 804 (suodatus nimestä).
+- `taulukko.json`: hanke, kunta, kaasuluokka (K verkon alue / L LNG-terminaalin seutu / S ei kaasua), MW, tila, kehittäjä.
+
+| Luokka | Hankkeita | MW ilmoitettu | MW puuttuu |
+|---|---|---|---|
+| K kaasuverkon alue (pääkaupunkiseutu–Kaakkois-Suomi, Valkeakoski) | 7 | 2 255 | 0 |
+| L LNG-terminaalin seutu ilman siirtoverkkoa (Tornio, Pori/Rauma) | 4 | 1 050 | 2 |
+| S ei kaasua (Kuopio, Iisalmi, Jyväskylä, Pohjois-Pohjanmaa ym.) | 8 | 1 634–2 030 | 4 |
+
+Ei rakenteilla (todennäköisesti ilman liittymissopimusta, jolloin laki koskee): 14 hanketta, 3 716 MW ilmoitettu,
+80 %:n sitoumus olisi noin 2 970 MW. Vertailu: Fingridin arvio noin 1 000 MW säävarmaa kapasiteettia vuosikymmenen
+vaihteeseen; investointipäätöksiä alle 100 MW (aiemman istunnon 2.12.2026 tieto, lähde tarkistettava).
+
+## Rajaukset
+
+- **MW, tila ja kehittäjä ovat datakeskusrekisteri.fi:stä** (yksityinen harrastusrekisteri, alustava). Vain indeksi; jokainen
+  luku tarkistettava YVA-asiakirjasta ennen käyttöä. Kuusi hanketta ilman MW-lukua.
+- **Kaasuluokka on karkea.** Gasgrid kuvaa verkon ulottuvan pääkaupunkiseudulta Kaakkois-Suomeen; kuntatason ulottuvuus
+  merkitty '?' (Nurmijärvi, Vihti, Tuusula, Tervola). Pori ja Tornio ovat verkon ulkopuolisia teollisuusterminaaleja.
+- **Kapasiteettisitoumuksen voi täyttää missä tahansa Suomessa** (HE 354/2026: sama tarjousalue). Kaasuluokka ratkaisee vain
+  oman tai lähellä sijaitsevan voimalaitoksen edellytykset, ei kelpoisuutta.
+- Liittymissopimusten olemassaolo tarkistamatta; "rakenteilla" on oletus.
+- Fingridin aluejako (julkaistaan kuukauden kuluessa lain voimaantulosta) puuttuu. Kun se julkaistaan, taulukkoon lisätään
+  alue ja pullonkaula.
