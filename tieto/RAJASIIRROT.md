@@ -203,6 +203,9 @@ MARIa edeltävä vertailutaso. ENTSO-E A11 fyysiset virrat, tunnin ka, nettotuon
 
 - **Viro toi Suomeen vain vähän ja harvoin.** Suomi vei Viroon 98 % talven tunneista ja 90 % ≥ 150 €/MWh -tunneista.
   Tuontia Virosta oli 40 kalliina tuntina (ka 116 MW, enintään 356 MW).
+  Valinta ratkaisee: tunteina, joina nettotuonti oli yli 3 000 MW (47 h), EE toi Suomeen 37 tuntina (79 %), suurimpana
+  tuontituntina 30.1.2026 klo 19 Suomen aikaa 212 MW. Tämä toistaa SM-021 § 02:n havainnon (78 %). Viro tuli siis mukaan
+  juuri syvimpinä tunteina, mutta pienellä teholla; koko talvena EE→FI-virtaa oli 60 tuntina. [T]
 - Tuonti tuli Ruotsista: SE1 + SE3 enintään 3 298 MW tunnissa. Kalliina tunteina FI erosi hinnaltaan SE1:stä ja SE3:sta lähes
   aina ja kytkeytyi EE:hen (sama hinta 77 %, pisimmällä jaksolla 95 %). **Hintaero ei flow-based-kytkennässä osoita,
   että juuri tämä raja oli täynnä**: SE1→FI-virta oli ≥ 90 % talven maksimistaan (2 105 MW) vain 11 %:na kalliista tunneista,

@@ -59,12 +59,12 @@ hankkeista. [T] Listaus voi olla puutteellinen: haettu 15.12.2026 yhdellä laaja
 
 | Ajankohta | Luku | Määritelmä | Lähde | Tila |
 |---|---|---|---|---|
-| 30.6.2026 | yli 3 GW | suunniteltu lopullinen laajuus | Fingrid, puolivuosikatsaus 1–6/2026 (ogas3 Q-015 § 3) | tarkistettu (Q-015) |
-| elokuun puoliväli 2026 | lähes 5 GW | nimellisteho | Fingrid, kehitysnäkymät Q3/2026 | WebFetch-tiivistelmä; [?] tarkistettava PDF:stä |
+| 30.6.2026 | yli 3 GW | suunniteltu lopullinen kokonaislaajuus; lause ei kerro, onko jakeluverkko mukana | Fingrid, puolivuosikatsaus 1–6/2026 (ogas3 Q-015 § 3) | tarkistettu (Q-015) |
+| elokuun puoliväli 2026 | lähes 5 GW | suunniteltu lopullinen kokonaislaajuus, nimellisteho; sisältää jakeluverkon (alaviite 2) | Fingrid, kehitysnäkymät Q3/2026, s. 3 | tarkistettu 15.12.2026 (sanatarkka lause) |
 | lokakuun puoliväli 2026 | yli 5 GW | sisältää jakeluverkkoihin liittyvät | Fingrid, tiedote "Liittymissopimushakemusten käsittely ruuhkautunut" (Q-015 § 3) | tarkistettu (Q-015) |
 
-Huom. Q-015 kirjasi 14.12.2026 "lähes 5 GW (elokuu 2026)" lähteettömäksi. Jos kehitysnäkymien PDF sisältää luvun, Q-015:een
-kirjataan poikkeama (lukittu ennakkorekisteröinti, ei muuteta suoraan).
+Hyppy 3 → 5 GW (6/2026 → 8/2026) voi olla osin määritelmän muutos (jakeluverkko mukaan), ei pelkkää kasvua.
+Q-015:n lähteettömyysmerkintä korjattu poikkeamalla 1 (ogas3 `ennakkorekisteroinnit/verkko-ennakko/poikkeama_1.md`).
 
 ### 5.2 Kulutuksen liityntäkyselyt (Fingrid, kumulatiivinen)
 
@@ -87,6 +87,5 @@ Tarve (800 → 1 000 MW), ennuste (muutamia satoja MW) ja toteuma (noin 85 MW) o
 
 ## 6. Avoimet
 
-- § 5.1 elokuun rivi tarkistettava kehitysnäkymien PDF:stä.
 - Pohjoismaiden ja Baltian uusi säävarma kapasiteetti (esim. Elering 1 200 MW black start -tarjouskilpailu, Fingrid Current
   3.9.2026) puuttuu.
