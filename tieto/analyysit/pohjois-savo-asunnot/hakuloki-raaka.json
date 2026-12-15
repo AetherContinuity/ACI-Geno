@@ -1,0 +1,392 @@
+[
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fvaerak%2F11ra.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T08:55:34+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fvaerak%2F11ra.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "alue_23_20260101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS",
+"MK11",
+"KU297"
+]
+}
+},
+{
+"code": "contentscode",
+"selection": {
+"filter": "item",
+"values": [
+"vaerak-vaesto"
+]
+}
+},
+{
+"code": "timeperiod_y",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T08:55:37+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fasku%2F15gq.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T08:55:41+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fasku%2F15gq.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "alue_23_20260101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS",
+"MK11"
+]
+}
+},
+{
+"code": "hallintaperuste_14_20120101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS"
+]
+}
+},
+{
+"code": "contentscode",
+"selection": {
+"filter": "item",
+"values": [
+"asku-Lkm",
+"asku-asuntovaestoa"
+]
+}
+},
+{
+"code": "timeperiod_y",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T08:55:45+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fraku%2F156f.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T08:55:48+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fraku%2F156f.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "rakennusvaihe_1_20250101",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "alue_23_20260101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS",
+"MK11"
+]
+}
+},
+{
+"code": "timeperiod_m",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "rakennus_6_20180101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS"
+]
+}
+},
+{
+"code": "contentscode",
+"selection": {
+"filter": "item",
+"values": [
+"raku-uusiAsuntoLkm"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T08:55:52+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fraku%2F15f6.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T08:55:56+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fraku%2F15f6.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "alue_23_20260101",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "talotyyppi_4_20210101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS"
+]
+}
+},
+{
+"code": "rak_valm_v_10_20210101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS"
+]
+}
+},
+{
+"code": "asunnon_kaytolo_3_20190101",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "timeperiod_y",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "contentscode",
+"selection": {
+"filter": "item",
+"values": [
+"asunto_lkm"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T08:55:59+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fasku%2F15fh.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T08:56:02+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fasku%2F15fh.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "alue_23_20260101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS",
+"KU297"
+]
+}
+},
+{
+"code": "talotyyppi_4_20210101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS"
+]
+}
+},
+{
+"code": "timeperiod_y",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "asuntokuntakoko_3_20190101",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "huoneluku_2_20190101",
+"selection": {
+"filter": "item",
+"values": [
+"SSS"
+]
+}
+},
+{
+"code": "contentscode",
+"selection": {
+"filter": "item",
+"values": [
+"asku-Lkm"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T08:56:05+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fashi%2F13mx.px",
+"menetelma": "GET",
+"runko": null,
+"alku_utc": "2026-12-15T08:56:09+00:00",
+"http": 200,
+"ok": true
+},
+{
+"url": "https://aci-pxweb-proxy.ruotsalainen-marko.workers.dev/?up=statfin&p=StatFin%2Fashi%2F13mx.px",
+"menetelma": "POST",
+"runko": {
+"query": [
+{
+"code": "timeperiod_y",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "kunta_1_20150101",
+"selection": {
+"filter": "item",
+"values": [
+"297"
+]
+}
+},
+{
+"code": "talotyyppi_5_20111209",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+},
+{
+"code": "contentscode",
+"selection": {
+"filter": "all",
+"values": [
+"*"
+]
+}
+}
+],
+"response": {
+"format": "json-stat2"
+}
+},
+"alku_utc": "2026-12-15T08:56:12+00:00",
+"http": 200,
+"ok": true
+}
+]
