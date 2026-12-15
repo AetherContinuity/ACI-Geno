@@ -223,6 +223,31 @@ MARIa edeltävä vertailutaso. ENTSO-E A11 fyysiset virrat, tunnin ka, nettotuon
 - Tarkastettu: ChatGPT (Marko + ChatGPT, 15.12.2026, keskustelussa). Puuttuvien virtojen nollaus ja tuntien peräkkäisyys
   korjattu koodiin; ei muuttanut lukuja. Hintaero-tulkinta, EE-sanamuoto, yleistysraja ja kestotuonti korjattu tähän.
 
+### 6.3 Kotimainen korjauskyky samoina tunteina: mFRR, talvi 2025–2026 (`analysoi_saato.py`)
+
+Syöte: WEM:n lukittu kalibrointiaineisto (DS 373 tarjottu ylössäätö, DS 342 aktivoitu, DS 244 hinta, 15 min; tiiviste
+11b0dc5b68a2). Ei uutta hakua. MARIa edeltävä vertailutaso. [T: laskettu]
+
+| Tunnit | tarjottu ylös med / p10 MW | aktivoitu ylös ka MW | RP_margin < 40 % | ylössäätö ≥ 500 €/MWh (varttia) |
+|---|---|---|---|---|
+| Koko talvi (2 160 h) | 958 / 655 | 50 | 0,3 % | 52 |
+| FI ≥ 150 €/MWh (381 h) | 678 / 574 | 49 | 1,0 % | 46 |
+| Kylmin 10 % (216 h) | 921 / 644 | 43 | 0,6 % | 18 |
+| Pisin ≥ 150 €/MWh -jakso (2.2.2026, 22 h) | 632 / 499 | 74 | 5,7 % | 18 |
+| Paras 144 h tuontijakso (alk. 2.2.2026) | 788 / 615 | 41 | 0 % | 7 |
+
+- **Korjauskyky on pienimmillään juuri silloin, kun tuonti on suurimmillaan.** Tarjottu ylössäätö kalliina tunteina
+  678 MW (mediaani), 29 % vähemmän kuin koko talven 958 MW. [P] Joustava kapasiteetti on jo myyty day-ahead-markkinalle.
+- Aktivoinnit pysyivät pieninä (ka 40–75 MW), ja RP_margin oli yleensä lähes 100 %. Niukkuus oli lyhyitä piikkejä:
+  52 talven ≥ 500 €/MWh -varttia, joista 46 kalliina tunteina.
+- **Talven tiukin hetki 2.2.2026 klo 8.00 Suomen aikaa:** ylössäätöhinta 4 400 €/MWh, tarjottu 529 MW, aktivoitu 495 MW,
+  RP_margin 6,4 %. Samalla tunnilla day-ahead 407 €/MWh, kulutus 14 497 MW, nettotuonti 2 685 MW
+  (SE1 +1 679, SE3 +1 162, EE −156). Tuonti Ruotsista oli lähellä talven maksimia, ja Suomi vei Viroon.
+- Paras 144 h tuontijakso ei ollut korjauskyvyn kannalta tiukka (RP_margin ≥ 46 %, max 700 €/MWh): pitkä jakso ei ollut
+  sama kuin terävin hetki.
+- Rajaus: DS 373 sisältää vain käytettävissä olevat tarjoukset; kuvaa tarjontaa, ei fyysistä varakapasiteettia. MARIn jälkeen
+  sama sarja muuttaa merkitystään (yhteinen tarjouslista), joten vertailu tähän tasoon tehdään saman määritelmän sarjalla. [?]
+
 ## 7. Lisäkapasiteetin vuoto naapureihin [P]
 
 - Vain Suomessa niukkuutta: lisäkapasiteetin hyöty jää Suomeen.
