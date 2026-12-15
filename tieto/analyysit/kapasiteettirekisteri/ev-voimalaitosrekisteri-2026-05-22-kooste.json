@@ -1,0 +1,60 @@
+{
+ "lahde": "Energiavirasto, voimalaitosrekisteri, päivitetty 22.5.2026 (Markon toimittama xlsx)",
+ "sha256_xlsx": "c7f281baa4f3548162c9730f86fb42aa217c61ba1703bd9dafd0f1f51301d08c",
+ "huom": "Haltijoiden lakisääteiset ilmoitukset; Energiavirasto ei varmenna. Saavarma = muut kuin tuuli ja aurinko.",
+ "tyypeittain": {
+  "Vesivoima": {
+   "n": 138,
+   "maksimi_mw": 3233.8,
+   "tunti_mw": 3014.9,
+   "poistettu_mw": 1.6
+  },
+  "Teollisuus CHP": {
+   "n": 70,
+   "maksimi_mw": 3126.1,
+   "tunti_mw": 2870.1,
+   "poistettu_mw": 339.3
+  },
+  "Tuulivoima": {
+   "n": 203,
+   "maksimi_mw": 9445.2,
+   "tunti_mw": 8571.7,
+   "poistettu_mw": 1
+  },
+  "Kaukolämpö CHP": {
+   "n": 59,
+   "maksimi_mw": 3035.2,
+   "tunti_mw": 2922.7,
+   "poistettu_mw": 575
+  },
+  "Aurinko": {
+   "n": 29,
+   "maksimi_mw": 377.4,
+   "tunti_mw": 341.3,
+   "poistettu_mw": 0
+  },
+  "Erillistuotanto": {
+   "n": 29,
+   "maksimi_mw": 1869.3,
+   "tunti_mw": 1859.3,
+   "poistettu_mw": 111.0
+  },
+  "Ydinvoima": {
+   "n": 5,
+   "maksimi_mw": 4369,
+   "tunti_mw": 4369,
+   "poistettu_mw": 0
+  },
+  "tyhjä": {
+   "n": 1,
+   "maksimi_mw": 1,
+   "tunti_mw": 1,
+   "poistettu_mw": 0
+  }
+ },
+ "saavarma_yhteensa": {
+  "maksimi_mw": 15634.3,
+  "tunti_mw": 15037.0,
+  "poistettu_mw": 1026.9
+ }
+}

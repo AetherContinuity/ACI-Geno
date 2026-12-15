@@ -1,0 +1,304 @@
+nimi,yritys,laitospaikka,tyyppi,maksimi_mw,tunti_mw,kayttovalmiudesta_poistettu_mw,paapolttoaine
+Ahvenkoski,Oy Mankala Ab,Ahvenkoski,Vesivoima,24,24,0,
+Aittaluoto,Pori Energia Oy,Pori Aittaluoto,Teollisuus CHP,14,4,0,Turve
+Aittokoski,"Fortum Power & Heat , Generation",Aittokoski,Vesivoima,44.8,44.8,0,
+Alakoski,Alakoski Oy,"Alakoski, Vuolteentori 6, 33100 Tampere",Vesivoima,4.6,4.6,0,
+Alholma AK 1,Oy Alholmens Kraft Ab,AK1,Teollisuus CHP,30,20,0,Teollisuuden puutähde
+Alholma AK 2,Oy Alholmens Kraft Ab,AK2,Teollisuus CHP,240,190,0,Turve
+Anjalankoski,Stora Enso Publication Papers Oy Ltd,Inkeroinen (Kouvola),Teollisuus CHP,160.5,160.5,0,Teollisuuden puutähde
+"Anjalankoski, G1",Kemijoki Oy,Anjalankoski,Vesivoima,18,18,0,
+Askala,Koskienergia Koskivoima Oy,"Askala, Voimalantie 116, 21530 Paimio",Vesivoima,1.3,1,0,
+Atro,Savon Voima Oyj,"Lapinlahti, Voimalaitoksentie 1, Syvärinpää",Vesivoima,6.5,6.5,0,
+Billnäs,Koskienergia Koskivoima Oy,"Billnäs, Pohja",Vesivoima,1.8,1.8,0,
+Björkfors,Oy HERRFORS Ab,Björkfors,Vesivoima,1.2,0.4,0,
+Björknäs kraftvärmeverk,Raseborgs Energi,Björknäs kraftvärmeverk,Kaukolämpö CHP,3.7,3.7,0,
+Ekovoimalaitos,Oulun Energia Oy,"Oulu, Laanila",Teollisuus CHP,10,5,0,Sekapolttoaineet
+Energia-Tietola,Valkeakosken Energia Oy,Energia-Tietola,Kaukolämpö CHP,11.6,11.6,0,Maakaasu
+Finlayson ve,Tampereen Sähkölaitos,Finlayson ve,Vesivoima,4.19,3.8,0,
+Forssa kt,Fingrid Oyj,"Varavoimalantie 6, 30420 Forssa
+",Erillistuotanto,352,352,0,Keskiraskas öljy
+Haapakoski,PVO Vesivoima Oy,haapakoski,Vesivoima,32.5,32.5,0,
+Haapaniemi,Kuopion Energia Oy,Haapaniemen voimalaitos,Kaukolämpö CHP,118.1,118.1,0,Turve
+Haapavesi,Nevel Oy,Haapavesi,Teollisuus CHP,2.7,2.6,0,Teollisuuden puutähde
+Hamari,Killin Voima Oy,"Hamari, Ylivieska",Vesivoima,2.5,2.5,0,
+Haminan höyrykattilalaitos,Haminan Energia Oy,Hamina,Teollisuus CHP,1.5,1.5,0,Maakaasu
+Hanhikoski,Esse Elektro-Kraft Ab,Evijärvi / Hanhikoski,Vesivoima,1.5,1.5,0,
+Harabacka,,Harabacka,Kaukolämpö CHP,9.6,9.4,0,Maakaasu
+Harjavalta,Länsi-Suomen Voima Oy,Harjavallan voimalaitos,Vesivoima,105,102,0,
+Harjavalta,Suomen Teollisuuden Energiapalvelut - STEP Oy,Harjavalta,Erillistuotanto,6.3,2,0,Raskas öljy
+Hattarfors,Esse Elektro-Kraft Ab,Hattar kraftverk,Vesivoima,1.1,1.1,0,
+Heinola,Adven Oy,Heinola Vuorikatu 24 c,Teollisuus CHP,0,0,3,Teollisuuden puutähde
+Heinola vp,Stora Enso Oyj Heinolan Flutingtehdas,Heinolan Flutigtehdas,Teollisuus CHP,19,19,0,Turve
+Hietamankoski,Vattenfall Oy,Äänekoski / Hietamankoski,Vesivoima,6.7,6.7,0,
+Hilmonkoski,Vattenfall Oy,Kannonkoski / Hilmonkoski,Vesivoima,6.8,6.8,0,
+Hinkismäki,KSS Energia Oy,Kouvola / Hinkismäki,Teollisuus CHP,45,45,0,Maakaasu
+Hinkua,Vattenfall Oy,Haapajärvi / Hinkua,Vesivoima,6.3,6.3,0,
+Hirvikoski,Vattenfall Oy,Nurmo / Hirvikoski,Vesivoima,8.5,8.5,0,
+"Hoikankangas, Kajaanin sähkölaitos",Puolustushallinnon rakennuslaitos,"Hoikankangas, Kajaanin sähkölaitos",Erillistuotanto,1.5,1.5,0,Kevyt öljy
+Hovinsaari,Kotkan Energia Oy,Hovinsaari,Kaukolämpö CHP,45.5,45.5,0,
+Huutokoski kt,Fingrid Oyj,"Huutokoski, Joroinen",Erillistuotanto,258,258,0,Keskiraskas öljy
+Hyötyvoimalaitos,Kotkan Energia Oy,Hyötyvoimalaitos,Teollisuus CHP,7,7,0,
+Hämeenkyrö lä,Hämeenkyrön voima Oy,"Metsä Board, Kyron tehdasalue Hämeenkyrö",Teollisuus CHP,20,20,38.4,"Metsäpolttoaine, puu"
+Hämeenkyrö ve,KYRÖSKOSKEN VOIMA OY,Kyröskoski,Vesivoima,12.9,12.9,1.6,
+Hämeenlinna,Loimua Oy,Hämeenlinna,Kaukolämpö CHP,65,65,0,"Metsäpolttoaine, puu"
+Iisalmi,Savon Voima Oyj,"Iisalmi, Energiakuja 3",Kaukolämpö CHP,15,15,0,Turve
+Ikaalinen,Leppäkosken Lämpö Oy,"Ikaalinen, moottorivoimalaitos",Teollisuus CHP,6,4.5,6,Maakaasu
+Ilomantsin pellettitehdas,Vapo Oy,Ilomantsi,Teollisuus CHP,2.8,2.7,0,Turve
+Imatra,Fortum Power & Heat OY,Imatra,Vesivoima,192,192,0,
+Inkeroinen ve,Kemijoki Oy,Inkeroinen,Vesivoima,16.3,16.3,0,
+Isohaara,PVO Vesivoima Oy,isohaara,Vesivoima,106,106,0,
+Jalasjoki/Niiles,Koskienergia Koskivoima Oy,"Niiles, Myllykyläntie 440, 61300 Kurikka",Vesivoima,1,1,0,
+Joensuu,Savon Voima Oyj,"Joensuu, Iiksenvaarantie 2",Kaukolämpö CHP,47,47,0,Turve
+Joutseno,Metsä Fibre Oy,Metsä Fibre Joutsenon tehdas,Teollisuus CHP,85,70,0,Puunjalostusteolliuuden jäteliemet
+Joutseno,FC Power,Joutseno,Teollisuus CHP,3.9,1.6,0,Muut erittelemättömät energialähteet
+Juankoski,Savon Voima Oyj,"Juankoski, Juankoskentie 7A",Vesivoima,5.5,5.5,0,
+Jumisko,PVO Vesivoima Oy,jumisko,Vesivoima,26,25,0,
+Juntola,Koskienergia Koskivoima Oy,"Juntola, Kauppilantie 28, 21530 Paimio",Vesivoima,1.8,1.8,0,
+Juotas,Keski-Lapin voima Oy,Juotas,Vesivoima,3.7,3.7,0,
+Juva,Koskienergia Koskivoima Oy,"Juva, Alikulmantie 15, 21450 Tarvasjoki",Vesivoima,1.4,1.4,0,
+Jylhämä,"Fortum Power & Heat , Generation",Jylhämä,Vesivoima,55,55,0,
+Jämsänkoski bv,UPM Specialty Paper Oy,Jämsänkosken tehtaan voimalaitos,Teollisuus CHP,43,43,0,
+Järvelän vaneritehdas,Koskipower Oy,"Koskisen Oy, Järvelän levyteollisuus",Teollisuus CHP,1.6,1,0,Teollisuuden puutähde
+Järvenpää,Vantaan Energia Keski-Uusimaa Oy,"Voimalankatu, 04430 Järvenpää",Kaukolämpö CHP,23.8,23.8,0,"Metsäpolttoaine, puu"
+Kaaranneskoski,Tornionlaakson Voima Oy-,Kaaranneskoski,Vesivoima,2.8,2.2,0,
+Kaarni,Rovakairan Tuotanto Oy,Kaarni,Vesivoima,1.2,1.1,0,
+Kaihua,Rovakairan Tuotanto Oy,Kaihua I ja II,Vesivoima,5.4,5.3,0,
+Kaipola,Kaipola Recycling Oy,Kaipola VP3,Teollisuus CHP,25,25,0,Sekapolttoaineet
+Kaitfors,Oy Perhonjoki Ab,Kaitfors,Vesivoima,7.6,2.6,0,
+Kalajärvi,Seinäjoen Energia Oy,"Kalajärvi, Seinäjoki",Vesivoima,1.8,1.6,0,
+Kallioinen,UPM Energy Oy,Kallioinen,Vesivoima,12,12,0,
+Kaltimo,UPM Energy Oy,Kaltimo,Vesivoima,32,30,0,
+Kankaanpää,Vatajankosken Sähkö Oy,Kankaanpää,Erillistuotanto,7,7,0,Keskiraskas öljy
+Kantvik,Suomen Sokeri Oy,Kantvik,Erillistuotanto,1.25,1.3,4.2,Keskiraskas öljy
+Karjalankoski,Savon Voima Oyj,"Juankoski, Pohjolantie 10",Vesivoima,4.5,4.5,0,
+Karvetti,Naantalin Energia Oy,Rautakatu 7 Naantali,Erillistuotanto,1.1,1,0,Keskiraskas öljy
+Kaskinen lv ja vp,Metsä Fibre Oy,Metsä Fibre Kaskisten tehdas,Teollisuus CHP,0,0,7.5,Puunjalostusteolliuuden jäteliemet
+Katerma,UPM Energy Oy,Katerma,Vesivoima,11.5,11.5,0,
+Kattilakoski,Oy HERRFORS Ab,Kattilakoski,Vesivoima,2.1,0.5,0,
+Kaukas,UPM-Kymmene Oyj,Lappeenranta,Teollisuus CHP,67.3,67.3,0,Puunjalostusteolliuuden jäteliemet
+Kaukopää,Stora Enso Oyj,Kaukopää,Teollisuus CHP,134,105,0,Puunjalostusteolliuuden jäteliemet
+Kauttua,Adven Oy,Kauttuan voimalaitos,Teollisuus CHP,19,13.5,0,Turve
+Kavo,Kainuun Voima Oy,Kavo,Teollisuus CHP,79.2,79.2,0,Turve
+Keljonlahti,Jyväskylän Voima Oy,Keljonrannantie 276,Kaukolämpö CHP,190,140,0,Turve
+Kellosaari,Helen Oy,Kellosaari,Erillistuotanto,118,118,0,Keskiraskas öljy
+Keltti,UPM Energy Oy,Keltti,Vesivoima,19.1,18.7,0,
+Kelukoski,Kemijoki Oy,Kelukoski,Vesivoima,10.6,9.6,0,
+Kemi,Metsä Fibre Oy,Metsä Fibre Kemin tehdas,Teollisuus CHP,0,0,75,Puunjalostusteolliuuden jäteliemet
+Kemijärvi,Kemijärven Lämpö ja Vesi Oy,Kemijärvi,Kaukolämpö CHP,4,4,0,"Metsäpolttoaine, puu"
+Kemin biotuotetehdas,Metsä Fibre Oy,Kemi,Teollisuus CHP,228,228,0,Puunjalostusteolliuuden jäteliemet
+Kerava,Keravan Energia Oy,Alikeravan voimalaitos,Kaukolämpö CHP,3.7,3.7,0,Maakaasu
+Kerava,Keravan Lämpövoima Oy,"04260 Kerava, Alikeravantie 83",Kaukolämpö CHP,19.04,19.04,0,"Metsäpolttoaine, puu"
+Kierikki,PVO Vesivoima Oy,kierikki,Vesivoima,38,37,0,
+Kiimassuo,Nevel Oy,Forssa,Teollisuus CHP,13.5,13.3,0,"Metsäpolttoaine, puu"
+Killinkoski,Killin Voima Oy,Killinkoski,Vesivoima,4.5,4.5,0,
+Kilpilahden voimalaitos,Kilpilahden Voimalaitos Oy,Porvoo,Teollisuus CHP,41,40,0,Raskas öljy
+Kiltua,Savon Voima Oyj,"Sonkajärvi, Kiltuantie 1129 A, Jyrkkä",Vesivoima,5.6,5.6,0,
+Kirakkaköngäs,Inergia Oy,Kirakkaköngäs,Vesivoima,1,0.9,0,
+Kirkniemi,Sappi Finland Oy,"Kirkniemi, Kirkniemen voimalaitos",Teollisuus CHP,128,128,0,Maakaasu
+Kissakoski,SUUR-SAVON SÄHKÖ Oy,"Hirvensalmi, Kissakoski",Vesivoima,1.6,1.6,0,
+Klåsarö,Oy Mankala Ab,Klåsarö,Vesivoima,4.5,4.5,0,
+Koivukoski,Kolsin Vesivoimantuotanto Oy,Koivukosken voimalaitos Kotka,Vesivoima,1.8,1,0,
+Koivukoski 1 ja 2,Kainuun Voima Oy,Koivukoski 1 ja 2,Vesivoima,2.63,2.63,0,
+Koivukoski 3,Kainuun Voima Oy,Koivukoski 3,Vesivoima,24.3,24.3,0,
+Kokkola,Kokkolan Energia Oy,Voimalaitos Power (ent. Kokkolan voimalaitos),Teollisuus CHP,27,25,120,Turve
+Kokkola,Kokkolan Energia Oy,Voimalaitos Voima,Kaukolämpö CHP,19.5,18.5,0,Teollisuuden puutähde
+Kokkosniva,Kemijoki Oy,Kokkosniva,Vesivoima,26,22.5,0,
+Kolsi,Kolsin Vesivoimantuotanto Oy,Kolsin voimalaitos Kokemäki,Vesivoima,45,42,0,
+Koneharju kt,Lahti Energia Oy,"Koneharju Koneharjunkatu, Lahti",Kaukolämpö CHP,4.6,4.6,0,Maakaasu
+Korkeakoski,Kolsin Vesivoimantuotanto Oy,Korkeakosken voimalaitos Kotka,Vesivoima,10,6.5,0,
+Korvenmäen ekovoimalaitos,Lounavoima Oy,Korvenmäen ekovoimalaitos,Kaukolämpö CHP,9.6,8.3,0,Muut polttoaineena käytettävät sivu- ja jätetuotteet
+Koskensaari,Helsingin Rauta Oy,Koskensaaren voimalaitos,Erillistuotanto,1.2,0.8,0,Keskiraskas öljy
+Koskenvarsi,Alajärven Sähkö Oy,Koskenvarren vesivoimalaitos,Vesivoima,0.9,0.8,0,
+Kotka,Kotka Mills Oy,Kotka,Teollisuus CHP,72,72,0,Puunjalostusteolliuuden jäteliemet
+Kristiinankaupunki kt,Fingrid Oyj,"Kristiinankaupunki kt 1, 2",Erillistuotanto,60,60,0,Keskiraskas öljy
+Kuhankoski,Koskienergia Oy,"Kuhankoski, Koskentie 76, 41340 Laukaa",Vesivoima,8,7.9,0,
+Kuhmon Lämpö,Kuhmon Lämpö Oy,Kuhmo,Teollisuus CHP,4,4,0,Teollisuuden puutähde
+Kumpuniemi,Kumpuniemen Voima Oy,Vaneritehtaankatu 1 Suolahti,Teollisuus CHP,2.5,1.9,0,Teollisuuden puutähde
+Kuokkastenkoski,Pohjois-Karjalan Sähkö Oy,"Nurmes, Kuokkastenkoski",Vesivoima,2,0.7,0,
+"Kuopio, Savon Sellu",Savon Sellu OY,Savon Sellu Vastapainevoimalaitos,Teollisuus CHP,20.5,11.9,0,Puunjalostusteolliuuden jäteliemet
+Kurittukoski,Kemijoki Oy,Kurittukoski,Vesivoima,15,14.6,0,
+Kurkiaska,Kemijoki Oy,Kurkiaska,Vesivoima,26.6,23,0,
+Kuurna,Kuurnan Voima Oy,"Kontiolahti, Kuurna",Vesivoima,21.2,6.9,0,
+Kuusamo,Adven Oy,Kuusamon voimalaitos,Kaukolämpö CHP,6,5.2,0,Teollisuuden puutähde
+Kuusankoski bv,Kymin Voima Oy,Kuusankoski,Teollisuus CHP,76,76,0,Teollisuuden puutähde
+Kuusankoski ve,UPM Energy Oy,Kuusankoski,Vesivoima,30,30,0,
+Kymi,UPM-Kymmene Oyj,"Kuusankoski, Kouvola",Teollisuus CHP,87,87,0,Puunjalostusteolliuuden jäteliemet
+Kymijärvi 1,Lahti Energia Oy,"Kymijärvi Voimakatu 16, Lahti",Kaukolämpö CHP,45,45,125,Kivihiili
+Kymijärvi 2,Lahti Energia Oy,"Kymijärvi2 Voimakatu 16, Lahti",Kaukolämpö CHP,45,45,0,Tuotekaasu
+Kyrkösjärvi,Seinäjoen Energia Oy,"Kyrkösjärvi, Seinäjoki",Vesivoima,7.8,7.5,0,
+Käenkoski,Killin Voima Oy,Käenkoski,Vesivoima,2,2,0,
+Laanilan biovoimalaitos,Oulun Energia Oy,"Typpitie 3, Oulu, Laanilan biovoimalaitos",Kaukolämpö CHP,66.5,66.5,0,"Metsäpolttoaine, puu"
+"Lappeenranta, Kaukaan tehdas",Kaukaan Voima Oy,,Kaukolämpö CHP,119,119,0,Teollisuuden puutähde
+Lapua,Kiviristin Lämpö Oy,Lapua,Kaukolämpö CHP,4,4,0,Turve
+Lemene KM1,Lempäälän Energia Oy,"Ruokosmetsänkatu 11, 37550 Lempäälä",Kaukolämpö CHP,3,3,0,Maakaasu
+Lemene KM2,Lempäälän Energia Oy,"Kalliokummuntie 28, 37550 Lempäälä",Kaukolämpö CHP,2.4,2.4,0,Maakaasu
+Leppikoski,"Fortum Power & Heat , Generation",Leppikoski,Vesivoima,24,24,0,
+Lestijärvi,Verkko Korpela Oy,Lestijärvi,Erillistuotanto,1.3,1.3,0,
+Leuhunkoski,Vattenfall Oy,Saarijärvi / Leuhunkoski,Vesivoima,3.2,3.2,0,
+Lieksa Kevätniemi,Nevel Oy,Lieksa,Teollisuus CHP,7,7,0,Teollisuuden puutähde
+Lieksankoski,Kemijoki Oy,Lieksankoski,Vesivoima,16,16,0,
+Lielahti,Tampereen Energia Oy,Lielahti,Kaukolämpö CHP,142,142,0,Maakaasu
+Liunankoski,Savon Voima Oyj,"Joroinen, Liunantie 79",Vesivoima,1.2,1,0,
+Loviisa Y1,"Fortum Power & Heat , Power",Loviisa I,Ydinvoima,507,507,0,Ydinenergia
+Loviisa Y2,"Fortum Power & Heat , Power",Loviisa 2,Ydinvoima,507,507,0,Ydinenergia
+Långfors,Oy HERRFORS Ab,Långfors,Vesivoima,1.2,0.3,0,
+Maalismaa,PVO Vesivoima Oy,maalismaa,Vesivoima,38.5,38.5,0,
+Maavesi,Savon Voima Oyj,"Joroinen, Katajamäentie 1461, Maavesi",Vesivoima,2,1.9,0,
+Mankala,Oy Mankala Ab,Mankala,Vesivoima,30,25.5,0,
+Martinlaakso,Vantaan Energia Oy,Martinlaakso,Kaukolämpö CHP,37.1,34.1,157,
+Matarakoski,Kemijoki Oy,Matarakoski,Vesivoima,10.1,9.3,0,
+Melo,PVO Vesivoima Oy,melo,Vesivoima,70,70,0,
+Meri-Pori,"Fortum Power & Heat , Generation",Meri-Pori,Erillistuotanto,565,565,0,Kivihiili
+Merikoski,Oulun Energia,"Koskitie 30, Oulu, Merikosken voimalaitos",Vesivoima,42,41.5,0,
+Mertaniemi 1 ja 2 ,Lappeenrannan Lämpövoima Oy,Mertaniemi 2,Erillistuotanto,102,102,64,Keskiraskas öljy
+Montta,"Fortum Power & Heat , Generation",Montta,Vesivoima,51,51,0,
+Mustio,Koskienergia Koskivoima Oy,"Mustio, Mustion Ruukinkatu 7, 10360 Mustio",Vesivoima,1.8,1.8,0,
+Myllykosken vesivoimalaitos 1,Pato Osakeyhtiö,Myllykosken vesivoimalaitos 1,Vesivoima,6.9,6.9,0,
+Myllykosken vesivoimalaitos 2,Pato Osakeyhtiö,Myllykosken vesivoimalaitos 2,Vesivoima,23.8,23.8,0,
+Mäkipää Diesel,Vaasan Sähköverkko Oy,Mäkipää Diesel,Erillistuotanto,1,1,0,Keskiraskas öljy
+Mänttä lä,Mäntän Energia Oy,Tehtaankatu 20 Mänttä,Teollisuus CHP,12,12,0,Turve
+Mänttä ve,Mäntän Energia Oy,Mäntänkoskentie 15 Mänttä,Vesivoima,1.5,1.5,0,
+Naantali,Turun Seudun Energiantuotanto Oy,Naantalin voimalaitos,Kaukolämpö CHP,130,120,0,"Metsäpolttoaine, puu"
+Naantali kt,Fingrid Oyj,"Naantali kt 1, 2",Erillistuotanto,40,40,0,Keskiraskas öljy
+Naistenlahti 1,Tampereen Energia Oy,Naistenlahti 1,Kaukolämpö CHP,0,0,129,Maakaasu
+Naistenlahti 3,Tampereen Energia Oy,Naistenlahti 3,Kaukolämpö CHP,60,60,0,"Metsäpolttoaine, puu"
+Nikkilä,Keravan Energia Oy,Nikkilän voimalaitos,Kaukolämpö CHP,5.4,5.4,0,Maakaasu
+Nivala,Nivalan Kaukolämpö Oy,Lämpölä/Hyttitie 5 Nivala,Kaukolämpö CHP,5.3,5.3,0,"Metsäpolttoaine, puu"
+Nokia kombi,Leppäkoski Group Oy,Nokia Kombi,Teollisuus CHP,72,72,72,Maakaasu
+Nuojua,"Fortum Power & Heat , Generation",Nuojua,Vesivoima,85.2,85.2,0,
+Oksava,Vattenfall Oy,Haapajärvi / Oksava,Vesivoima,3,3,0,
+Olkiluoto 1,Teollisuuden Voima Oy,Olkiluoto 1,Ydinvoima,890,890,0,Ydinenergia
+Olkiluoto 2,Teollisuuden Voima Oyj,Olkiluoto 2,Ydinvoima,890,890,0,Ydinenergia
+Olkiluoto 3,Teollisuuden Voima Oy,Olkiluoto 3,Ydinvoima,1575,1575,0,Ydinenergia
+Olkiluoto kt,Fingrid Oyj,"Olkiluoto KT 1 ja 2, Eurajoki",Erillistuotanto,100.5,100.5,0,Keskiraskas öljy
+Ossauskoski,Kemijoki Oy,Ossauskoski,Vesivoima,120,117,0,
+Oulu,"Stora Enso Oyj, Oulun tehdas",Oulu,Teollisuus CHP,105,100,0,Puunjalostusteolliuuden jäteliemet
+Padinki,Killin Voima Oy,"Padinki, Nivala",Vesivoima,1,1,0,
+Pahkakoski,PVO Vesivoima Oy,pahkakoski,Vesivoima,42.1,42.1,0,
+Palokki,Pohjois-Karjalan Sähkö Oy,"Heinävesi, Palokki",Vesivoima,6.8,3,0,
+Pamilo,Pamilo Oy,Pamilon vesivoimalaitos,Vesivoima,85,17,0,
+Pankakoski,Kemijoki Oy,Pankakoski,Vesivoima,15.2,13.5,0,
+Parantalankoski,Koskienergia Oy,"Parantala, Hammarenintie 1, 44190 Parantala",Vesivoima,0.9,0.9,0,
+Patalankoski,UPM-Kymmene Oyj,Patala,Vesivoima,2.4,2.4,0,
+Peltokoski,Koskienergia Koskivoima Oy,"Peltokoski, Hållsnäsintie 7, 10360 Mustio",Vesivoima,2.3,2.3,0,
+Permantokoski,Kemijoki Oy,Permantokoski,Vesivoima,14.1,13,0,
+Petäjäskoski,Kemijoki Oy,Petäjäskoski,Vesivoima,169,165,0,
+Pieksämäki,Savon Voima Oyj,"Pieksämäki, Kutteritie 2A",Kaukolämpö CHP,10,10,0,Turve
+Pietarsaari (TG6),UPM-Kymmene Oyj,Pietarsaari,Teollisuus CHP,95,95,0,Puunjalostusteolliuuden jäteliemet
+Pihlava,Pori Energia Oy,Pori Pihlava,Teollisuus CHP,0,0,1.4,Teollisuuden puutähde
+Pirttikoski,Kemijoki Oy,Pirttikoski,Vesivoima,141,135,0,
+Pitkämö,Koskienergia Koskivoima Oy,"Pitkämö, Myllykyläntie 596, 61300 Kurikka",Vesivoima,6.3,6.3,0,
+Pori,Porin Prosessivoima Oy,"Titaanitie, 28840 PORI",Teollisuus CHP,81.4,76,0,
+Portimokoski,Tornionlaakson Voima Oy-,Portimokoski,Vesivoima,11,3.4,0,
+Porttipahta,Kemijoki Oy,Porttipahta,Vesivoima,40,40,0,
+Porvoo Kilpilahti,Fingrid Oyj,Kilpilahti kt vvl,Erillistuotanto,27,27,0,Keskiraskas öljy
+Porvoo Tolkkinen,Fingrid Oyj,Tolkkinen kt,Erillistuotanto,80,80,0,Keskiraskas öljy
+Porvoo kt 2,Kilpilahden Voimalaitos Oy,Porvoo kt 2,Teollisuus CHP,48,48,0,Maakaasu
+Porvoo kt 3,Kilpilahden Voimalaitos Oy,Porvoo kt 3,Teollisuus CHP,72.6,72.6,0,Maakaasu
+Posion CHP-laitos,Posion Vesi ja Lämpö Oy,Posion Voimalaitos Rantatie 3 97900 Posio,Kaukolämpö CHP,0.6,0.6,0,"Metsäpolttoaine, puu"
+Puntarikoski,Pohjois-Karjalan Sähkö Oy,"Kontiolahti, Puntarikoski",Vesivoima,6.9,4,0,
+Pursiala 1,ESE-Energia Oy,Pursiala 1 ,Kaukolämpö CHP,27,25,0,"Metsäpolttoaine, puu"
+Pursiala 2,ESE-Energia Oy,Pursiala 2,Kaukolämpö CHP,22,21,0,"Metsäpolttoaine, puu"
+Puulaakso,Puulaakson Energia Oy,Puulaakson Energia Oy  Hongantie 93,,1,1,0,"Metsäpolttoaine, puu"
+Pyhäkoski,"Fortum Power & Heat , Generation",Pyhäkoski,Vesivoima,146,146,0,
+Pyhännänkoski,Kainuun Energia Oy,Ristijärvi (Pyhännänkoski,Vesivoima,2.9,2.6,0,
+Pälli,"Fortum Power & Heat , Hydro",Pälli,Vesivoima,58,58,0,
+Raahe,Raahen Voima Oyj,Raahe,Teollisuus CHP,94,94,0,Masuunikaasu
+Raasakka,PVO Vesivoima Oy,raasakka,Vesivoima,60,60,0,
+Raisio,Raisionkaaren Teollisuuspuisto Oy,Raisio,Teollisuus CHP,0,0,0,Raskas öljy
+Rauhalahti,Jyväskylän Energiantuotanto Oy,Rauhalahti,Kaukolämpö CHP,80,80,0,Turve
+Rauma,Metsä Fibre Oy,Metsä Fibre Rauman tehdas,Teollisuus CHP,75,55,0,Puunjalostusteolliuuden jäteliemet
+Rauma,Rauman Biovoima Oy,Rauma,Teollisuus CHP,71.5,65,0,Teollisuuden puutähde
+Rengon saha,Biokraft Oy,Renko,Teollisuus CHP,1.3,1.3,0,Teollisuuden puutähde
+Riihimäki (Ekokem),EKOKEM OY AB,"Kuulojankatu 1, 11120 RIIHIMÄKI",Kaukolämpö CHP,19.6,19.6,0,Muut polttoaineena käytettävät sivu- ja jätetuotteet
+Riikinvoima,Riikinvoima Oy,Riikinvoima,Kaukolämpö CHP,11.8,11.8,0,Sekapolttoaineet
+Ristiina,Järvi-Suomen Voima Oy,Ristiina,Teollisuus CHP,8.5,8.5,0,Teollisuuden puutähde
+Ruskeakoski,Pohjois-Karjalan Sähkö Oy,"Joensuu, Ruskeakoski",Vesivoima,3.3,1.2,0,
+Ruusutarhat,Ruusutarhat Suutari Oy,Valkeala,Erillistuotanto,2.7,2.7,0,Maakaasu
+"Röyttä, Tornio",Tornion Voima Oy,Röyttä Tornio,Erillistuotanto,43,43,0,Maakaasu
+"Röyttä, Tornion tehtaat, 11 generaattoria",Outokumpu Stainless Oy,Tornion Tehtaat Röyttä,Erillistuotanto,16,12,0,Keskiraskas öljy
+Saario,Pohjois-Karjalan Sähkö Oy,"Tohmajärvi, Saario",Vesivoima,1.6,0.7,0,
+Salahmin vesivoimalaitos,Savon Voima Oyj,"Vieremä, Kiuruvedentie 31, Salahmi",Vesivoima,1.1,1.1,0,
+Sallila,Sallila Energia Oy,Sallila (Vampulan kunnassa),Vesivoima,1.2,1.2,0,
+Salo,Nevel Oy,Salo,Kaukolämpö CHP,13.5,13.5,0,"Metsäpolttoaine, puu"
+Savela,Jyväskylän Energiantuotanto Oy,Savela,Erillistuotanto,0,0,33.8,Raskas öljy
+Savio,Keravan Energia Oy,Savion voimalaitos,Kaukolämpö CHP,3.9,3.9,0,Maakaasu
+Savonlinna,Järvi-Suomen Voima Oy,Savonlinna,Kaukolämpö CHP,17.5,15.5,0,Teollisuuden puutähde
+Seinäjoki (SEVO),Seinäjoen Voima Oy,Seinäjoki Sevo,Kaukolämpö CHP,120,120,0,Turve
+Seitakorva,Kemijoki Oy,Seitakorva,Vesivoima,142.5,122,0,
+Seitenoikea,"Fortum Power & Heat , Generation",Seitenoikea,Vesivoima,37.9,37.9,0,
+Siikakoski,KSS Energia Oy,Valkeala / Siikakoski,Vesivoima,1.8,1.8,0,
+"Siilinjärvi, V1 turb. ja vp turb.",Yara Suomi Oy,Siilinjärvi,Teollisuus CHP,25.1,22,0,Teollisuuden reaktiolämpö
+Simpele,Metsä Board Oyj,Simpele,Teollisuus CHP,19.6,19.6,0,Teollisuuden puutähde
+Siuronkoski,Virolan puutarha,"Siuronkoski, Nokia",Vesivoima,0.7,0.7,0,
+Sodankylän varuskunta,Puolustushallinnon rakennuslaitos,Sodankylän varuskunta,Erillistuotanto,0.9,0.9,0,Kevyt öljy
+Soilu,Koskienergia Koskivoima Oy,"Soilu, Kurkijärventie 222, 93700 Kuusamo",Vesivoima,1.8,1.8,0,
+Soininkoski,Killin Voima Oy,Soininkoski,Vesivoima,1.42,1.4,0,
+Sopenkorpi,Lahti Energia Oy,"Sopenkorpi Mestarinkatu 11, Lahti",Erillistuotanto,14.5,13.6,0,Kevyt öljy
+Sotkamo,Nevel Oy,Sotkamo,Teollisuus CHP,1.3,1.3,0,Turve
+Stadsforsens Kraftverk,Nykarleby Kraftverk,Stadsforsens Kraftverk,Vesivoima,4.6,3,0,
+Suomenojan voimalaitos,Fortum Power and Heat Oy,Suomenojan voimalaitos,Kaukolämpö CHP,276,276,0,Maakaasu
+Suosiola,ROVANIEMEN ENERGIA OY,"Lampelankatu 24, Suosiola",Kaukolämpö CHP,30,30,0,Turve
+Säkylä,Voimavasu Oy,Säkylä,Teollisuus CHP,8.8,8.8,0,Raskas öljy
+Sälevä,Savon Voima Oyj,"Lapinlahti, Itäkoskentie 53, Paloinen",Vesivoima,3,3,0,
+Sänkiaho,Alajärven Sähkö Oy,Sänkiahon 110/ 20 kV sähköasema ,Erillistuotanto,2.1,1.8,0,Keskiraskas öljy
+Tainionkoski,Fortum Power and Heat Oy,Tainionkoski,Vesivoima,65.5,65.5,0,
+Taivalkoski,Kemijoki Oy,Taivalkoski,Vesivoima,133.2,123,0,
+Tako T2 ja T5,Metsä Board Oyj,"M-real Tako Board kartonkitehdas, Tampere",Teollisuus CHP,16.5,16.5,0,Maakaasu
+Tammerkoski,Tampereen Energia Oy,Tammerkoski,Vesivoima,8.6,7.1,0,
+Tammervoima,Tammervoima Oy,Tammervoima / Hyötyvoimankuja 1,Kaukolämpö CHP,12.3,11.5,0,Muut polttoaineena käytettävät sivu- ja jätetuotteet
+Tampella ve,Tampereen Sähkölaitos,Tampella ve,Vesivoima,3.01,2.8,0,
+Tervakoski lä,Tervakoski Oy,Tervakoski,Teollisuus CHP,11.4,11.4,0,Maakaasu
+Tervasaari vesi,UPM Specialty Papers Oy,Tervasaari vesi,Vesivoima,3,2.5,0,
+Tervasaari vp,UPM Specialty Papers Oy,Tervasaari VP,Teollisuus CHP,25,12,16,"Metsäpolttoaine, puu"
+Tiihala,Virolan puutarha,"Tiihala, Kangasala",Teollisuus CHP,1,1,0,Kevyt öljy
+Toholampi,Toholammin Energia Oy,Toholampi,Kaukolämpö CHP,1.3,1.3,0,"Metsäpolttoaine, puu"
+Toholampi,Suomen Tehokierrätys Oy,Toholampi Juustotie 2,Erillistuotanto,1,1,0,Keskiraskas öljy
+Tolkkinen 1,Porvoon Energia Oy,Tolkkinen,Kaukolämpö CHP,17.8,17.8,0,"Metsäpolttoaine, puu"
+"Tolkkinen, Biolaitos",Porvoon Energia Oy,"Tolkkinen, Biolaitos",Kaukolämpö CHP,11.3,9.5,0,"Metsäpolttoaine, puu"
+Topinojan Biokaasulaitos,Höyrytys Oy,Topinojan Biokaasulaitos,Teollisuus CHP,0.8,0.8,0,Biokaasu
+Toppila 2,Oulun Energia Oy,"Tervahovintie 10, Oulu, Toppila 2",Kaukolämpö CHP,98,98,0,Turve
+Tornio,Tornion Voima Oy,Tornio; Tornion voimalaitos,Teollisuus CHP,39.3,36.1,0,Turve
+Tyrvää,UPM Energy Oy,Tyrvää,Vesivoima,13.5,13.5,0,
+Uimaharju 2 + 1 vp/lv,Stora Enso Oyj Enocellin tehdas,Uimaharjun voimalaitos,Teollisuus CHP,105,80,0,Puunjalostusteolliuuden jäteliemet
+Uljua,Vattenfall Oy,Pulkkila / Uljua,Vesivoima,3.7,3.7,0,
+Utanen,"Fortum Power & Heat , Generation",Utanen,Vesivoima,64.8,64.8,0,
+Uusikaupunki,Yara Suomi Oy,"Uusukaupunki, Hangonsaari",Teollisuus CHP,14.2,13.5,0,Teollisuuden reaktiolämpö
+Vaaja,SUUR-SAVON SÄHKÖ Oy,"Vaajakoski, Jyväskylän mlk",Vesivoima,3.6,3.6,0,
+Vajukoski,Kemijoki Oy,Vajukoski,Vesivoima,22.4,22,0,
+Valajaskoski,Kemijoki Oy,Valajaskoski,Vesivoima,92,82,0,
+Vanaja kt 1,Fingrid Oyj,Vanaja kt,Erillistuotanto,50,50,0,Keskiraskas öljy
+Vantaan jätevoimala,Vantaan Energia Oy,Vantaan Jätevoimala,Kaukolämpö CHP,81.4,76.4,0,Sekapolttoaineet
+Vanttauskoski,Kemijoki Oy,Vanttauskoski,Vesivoima,94.4,86.5,0,
+Varissaari,Keuruun Lämpövoima Oy,Varissaari,Kaukolämpö CHP,4.5,4.5,0,"Metsäpolttoaine, puu"
+Varkaus lä ,Stora Enso Oyj,Varkaus,Teollisuus CHP,51.8,29.8,0,Puunjalostusteolliuuden jäteliemet
+Vaskiluoto 2,Vaskiluodon Voima Oy,Vaasa ( Vaskiluoto 2 ),Kaukolämpö CHP,230,230,0,Kivihiili
+Vaskiluoto 3,PVO-Huippuvoima Oy,Vaasa  ( Vaskiluoto 3 ),Kaukolämpö CHP,0,0,164,Raskas öljy
+Vatajankoski,Vatajankosken Sähkö Oy,Vatajankoski,Vesivoima,0.75,0.75,0,
+Vehmaa,Biovakka Suomi Oy,markku.ahlqvist@biovakka.fi,Teollisuus CHP,1.4,1.4,0,Biokaasu
+Veitsiluoto,Stora Enso Veitsiluoto Oy,Veitsiluoto,Teollisuus CHP,25,15,0,Puunjalostusteolliuuden jäteliemet
+Venetpalo,Vattenfall Oy,Kärsämäki / Venetpalo,Vesivoima,1.8,1.8,0,
+Verla 1 ja 2,KSS Energia Oy,Valkeala / Verla,Vesivoima,3,3,0,
+Vihtakoski,Pohjois-Karjalan Sähkö Oy,"Joensuu, Vihtakoski",Vesivoima,1.5,0.7,0,
+Viikinmäki,Helsingin Vesi,Viikinmäen jätevedenpuhdistamo,Teollisuus CHP,2.7,2.1,0,Biokaasu
+Vilppulan saha,Biokraft Oy,Vilppula,Teollisuus CHP,2.9,2.9,0,Teollisuuden puutähde
+Voikkaa ve 1,UPM Energy Oy,Voikkaa 1,Vesivoima,8.9,8.2,0,
+Voikkaa ve 2,UPM Energy Oy,Voikkaa 2,Vesivoima,24,23,0,
+Vuolenkosken vesivoimalaitos,Pato Osakeyhtiö,Vuolenkosken vesivoimalaitos,Vesivoima,9.5,9,0,
+Vuosaari A,Helen Oy,Vuosaari A-voimalaitos,Kaukolämpö CHP,163,160,0,Maakaasu
+Vuosaari B,Helen Oy,Vuosaari B-voimalaitos,Kaukolämpö CHP,485,470,0,Maakaasu
+Värnå,Esse Elektro-Kraft Ab,"Värnå 1, Värnå 2",Vesivoima,1.2,1.2,0,
+Vääräkoski,Pohjois-Karjalan Sähkö Oy,"Tohmajärvi, Vääräkoski",Vesivoima,1.8,0.7,0,
+Waskiluoto Validation Center,Wärtsilä Finland Oy,Waskiluoto Validation Center,Erillistuotanto,5.5,5.5,9,Raskas öljy
+Westenergy jätteenpolttolaitos, Vaasan Sähkö Oy (Westenergy Oy Ab),"Energiatie 37, 66530 Koivulahti",Kaukolämpö CHP,13.2,11.2,0,Sekapolttoaineet
+Wärtsilä tehdas,Wärtsilä Finland Oy,Wärtsilä Engine Laboratory,Erillistuotanto,10.4,10.4,0,Raskas öljy
+Ylivieska,Oy Perhonjoki AB,"Tulolantien voimalaitos, Ylivieska, Vieskan Voima",Kaukolämpö CHP,6.2,6.2,0,Turve
+Äetsä,UPM Energy Oy,Äetsä,Vesivoima,19.7,14.6,0,
+Ämmä,"Fortum Power & Heat , Generation",Ämmä,Vesivoima,14,14,0,
+Ämmäkoski,Kainuun Voima Oy,Ämmäkoski,Vesivoima,1.8,1.8,0,
+Ämmässuo,Helsingin seudun ympäristöpalvelut -kuntayhtymä,Ämmässuon jätteenkäsittelykeskus CHP1,Kaukolämpö CHP,15.700000000000001,3.7,0,Biokaasu
+Ämmässuo 2,Helsingin seudun ympäristöpalvelut -kuntayhtymä,Ämmässuon jätteenkäsittelykeskus CHP2,Kaukolämpö CHP,3.125,1.54,0,Biokaasu
+Äänekoski ht,Metsä Fibre Oy Äänekosken voimalaitos,Metsä Fibre Oy Äänekosken voimalaitos,Teollisuus CHP,35,35,0,Teollisuuden puutähde
+Äänekoski ve,Metsä Board Oyj,Metsä Board Äänekosken vesivoimalaitos,Vesivoima,6,6,0,
+"Äänekoski, Biotuotetehdas",Metsä Fibre,"Äänekoski, Biotuotetehdas",Teollisuus CHP,280,280,0,Puunjalostusteolliuuden jäteliemet
+Åminnefors,Koskienergia Koskivoima Oy,"Åminnefors, Pohja",Vesivoima,1,1,0,
