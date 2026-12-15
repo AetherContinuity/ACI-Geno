@@ -20,9 +20,18 @@ Varastotarve, mediaani / maksimi yli 35 säävuoden:
   maksimi ei juuri muutu (378 → 385). Selvä lasku vasta vedyllä tai kuparilevyllä. Pahin tapahtuma talvi 1996/97, monessa
   maassa yhtä aikaa, kuukausia, vuodenvaihteen yli. Rajaukset: ei vesivoimakuivuutta, täydellinen ennakointi, ei ilmastonmuutosta.
 
-**L2 Malmipuro ym.** Koko teksti estetty automaattiluennalta. "35 säävuotta" ja "2,6–9,1 h/v" ovat varmentamatta; Zenodo-aineistossa
-säävuosia on 10 (2007–2016), Aallon tiedotteessa 22.6.2026 ei lukuja. Tiedote: puutteet 2030-luvun alussa, riski alkutalven kylmissä
-vähätuulisissa jaksoissa, sähköautojen latauksen ajoitus ratkaisee paljon.
+**L2 Malmipuro ym.** Luettu koko teksti (PDF Markolta 15.12.2026, sha256 16fae2b3283255b5…, ei repossa). Vastaanotettu 22.10.2025,
+korjattu 8.6.2026. **Katselmuksen luvut pitävät:** 35 säävuotta 1982–2016 (ERAA 2022 PECD, historiallinen, ei ilmastoprojektioita),
+FI 2,6–9,1 h/a sähköautojen joustosta riippuen (EE 0,1–0,6, SE3 0–0,3; ERAA 2024 LOLE 2030: FI 6,5, SE3 7,4, EE 6,6 h/a).
+- Pahin vaje FI: noin 1 500 MW perustapauksessa, lähes 4 000 MW OL3 + Estlink 2 poissa (H25 %, säävuodet 2007, 2011). Pahimmat
+  kahden viikon jaksot tammi–helmikuussa; hinta katossa "useita peräkkäisiä tunteja tai jopa päiviä" – kestoja ei tekstissä lukuina.
+- Samat säävuodet ongelmallisia myös SE, NO, DK -alueilla; ongelma leviää siirtoyhteyksien kautta (osittainen tuki samanaikaisuudelle).
+- Herkkyys: kokonaiskysyntä ±5 % → niukkuus jopa kymmenkertaiseksi tai lähes nollaan (FI H25 %: 0,06 h).
+- **Tarjontaoletukset optimistisia:** FI 13 GW maatuulta 2030 (kirjoittajat itse: optimistinen, nyt noin 9 GW ja rakentaminen lähes
+  pysähtynyt); CHP 4 150 MW kiinteänä, ei poistumia eikä investointeja. Yhteistuotannon poistuminen pahentaisi tuloksia.
+- Reservejä ei mallinneta (keinotekoinen vajegeneraattori 3 999 €/MWh ei ole strateginen reservi).
+- Havaittu jousto: tammikuu 2024 ja marraskuu 2023 noin 1 000 MW (viitteet [29], [37]); mallin DSM FI 1 689 MW.
+- Zenodo-aineisto kattaa vain 10 säävuotta 2007–2016 (pahimmat 2007 ja 2011 mukana).
 
 L3 ja L4: ei tarkastettu.
 
@@ -46,7 +55,7 @@ kapasiteetti 2016 tasolla), 11 maata, mm. FI (EE, LV pois). Tapahtuma: tuuli ja 
 | WEMin osa | Kirjallisuus | Havainto |
 |---|---|---|
 | DURATION, FREQUENCY, DEPTH | K1, K3, L1 | Muut mallintavat 35–38 säävuodella; WEM havaitsee 1–2 talvea. WEM ei anna toistuvuutta. |
-| CORRECTION / RP_margin | K1 (reservi hintakattona) | Ei löytynyt tutkimusta, joka mittaisi havaittua korjauskykyä pitkissä jaksoissa. Mahdollisesti omaperäinen; varmistettava laajemmalla haulla. |
+| CORRECTION / RP_margin | K1, L2 (reservi hintakattona; L2 ei mallinna reservejä) | Ei löytynyt tutkimusta, joka mittaisi havaittua korjauskykyä pitkissä jaksoissa. Mahdollisesti omaperäinen; varmistettava laajemmalla haulla. |
 | Kestotuonti, samanaikaisuus (RAJASIIRROT § 6.2) | K1, K3, L1 | K3:n alhainen korrelaatio koskee tuulikuivuutta; ACI:n havaittu samanaikaisuus (Baltian ja SE3:n kulutushuiput noin 40 % kalliista tunneista) koskee kylmän ajamaa kysyntää. Eri ilmiöt, erotettava. |
 | Kulutusjousto (dsr-2026, kuvaileva) | K1, L2 | Kulutus lämpötilamallin alapuolella keskimäärin −445 MW hinnoilla 150–250 ja −595 MW 250–500 €/MWh, talvi 2025–2026; samaa luokkaa kuin K1:n alimmat portaat. |
 | Pitkäkestoinen varastointi | L1 | WEMissä ei energiakomponenttia. Pahin tapahtuma, ei keskiarvo, mitoittaa. |
@@ -78,5 +87,5 @@ asetusluonnoksesta.
 
 ## 6. Seuraavaksi
 
-L2:n koko teksti (PDF Markolta tai selaimella); K5 ja WP-001:n siteeraamat (Grams 2017, Bloomfield 2020, Olauson 2017,
+L2:n Zenodo-aineistosta vajejaksojen kestojakauma (2007–2016) WEMin DURATION-mittarilla; K5 ja WP-001:n siteeraamat (Grams 2017, Bloomfield 2020, Olauson 2017,
 Staffell & Pfenninger 2018, Jääskeläinen 2018) alkuperäisistä; haku havaitusta korjauskyvystä ja pohjoismaisesta riittävyydestä.
