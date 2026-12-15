@@ -31,16 +31,20 @@ Kartoitus: lähdekoodi (`env.*`-salaisuudet, Origin-tarkistus, ratelimit-sidonta
 | **aci-corine-proxy** | `COPERNICUS_CLIENT_ID/SECRET` (Sentinel Hub, kiintiö) | ei mitään; CORS * | 6 / 2 | **1.** |
 | **aci-nve-proxy** | `NVE_API_KEY` | ei mitään; CORS * | 6 / 3 | **2.** |
 | **aci-bem-proxy** | `FINBIF_TOKEN` | ei mitään; CORS * | 1 / 0 | **3.** |
-| aci-policy-proxy | ei (Hankeikkuna, Eduskunta, Finlex) | ei mitään; CORS * | 4 / 4 | 4. |
-| aci-pxweb-proxy | ei (Tilastokeskus, Verohallinto) | ei mitään; CORS * | 1 / 5 | 5. |
-| aci-ecb-proxy | ei | ei mitään; CORS * | 2 / 2 | 6. |
-| aci-baltic-proxy | ei (Elering, ENTSOG) | ei mitään; CORS * | 1 / 3 | 7. |
-| aci-amoc-proxy | ei | ei mitään; CORS * | 4 / 0 | 8. |
-| aci-yva-proxy | ei (ymparisto.fi, HTML) | ei mitään; CORS * | 0 / 6 | 9. (kohde estänyt 406 kuormasta 2.12.) |
-| aci-metsa-proxy | ei (Metsäkeskus WFS, AWS Open Data) | ei mitään; CORS * | 0 / 2 | 10. |
-| aci-avoimuus-proxy | ei (VTV) | ei mitään; CORS * | 0 / 2 | 11. |
+| aci-policy-proxy | ei (Hankeikkuna, Eduskunta, Finlex) | ei mitään; CORS * | 4 / 4 | 5. |
+| aci-pxweb-proxy | ei (Tilastokeskus, Verohallinto) | ei mitään; CORS * | 1 / 5 | 6. |
+| aci-ecb-proxy | ei | ei mitään; CORS * | 2 / 2 | 7. |
+| aci-baltic-proxy | ei (Elering, ENTSOG) | ei mitään; CORS * | 1 / 3 | 8. |
+| aci-amoc-proxy | ei | ei mitään; CORS * | 4 / 0 | 9. |
+| aci-yva-proxy | ei (ymparisto.fi, HTML) | ei mitään; CORS * | 0 / 6 | 10. (kohde estänyt 406 kuormasta 2.12.) |
+| aci-metsa-proxy | ei (Metsäkeskus WFS, AWS Open Data) | ei mitään; CORS * | 0 / 2 | 11. |
+| aci-avoimuus-proxy | ei (VTV) | ei mitään; CORS * | 0 / 2 | 12. |
 | aci-lausunto-proxy | ei | ei mitään; CORS * | 0 / 0 | poistettava: tarpeeton (`asiakirjat` Hankeikkunasta, 5.9.2026) |
-| aci-haka-proxy (yksityinen repo) | ? | ? | 0 / 0 | ei kartoitettu (repo ei tässä istunnossa) |
+| aci-haka-proxy (yksityinen; MCP-yhdyskäytävä, myös Corvus/Tikka-alusta) | ei suoraan; palvelusidonnat entsoe, nve, pxweb, ecb, policy ja **aci-fingrid-acquisition** (oma Fingrid-avain `FINGRID_API_KEY` [?] kumpi avain) | Bearer-tunniste (`MCP_TOKEN`, `INGEST_TOKEN`), Origin hylätään ingest-reitillä; IP-raja ja tahdistin puuttuvat (README) | MCP-asiakkaat, Actions (4 workflowta) | 4. (tunniste suojaa; lisätään raja) |
+
+Palvelusidonnan kautta tulevissa pyynnöissä ei ole `cf-connecting-ip`-otsaketta, joten IP-raja laskee ne
+yhteen avaimeen ("tuntematon"). Haka ja WEM-välimuisti jakavat siis kumpikin oman kohteensa rajan muiden
+palvelusidontakutsujien kanssa; nykyiset määrät (välimuisti ≤ 10 / min, Haka yksittäisiä vuorokausihakuja) mahtuvat.
 
 Järjestys: ensin avaimelliset (kiintiö voi kulua), sitten selaimesta kutsutut avoimet, lopuksi vain Pythonista
 kutsutut. Avoimissa riski on kohteen esto (vrt. ymparisto.fi 406), ei avaimen menetys.
