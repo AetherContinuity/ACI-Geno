@@ -175,6 +175,16 @@ tunti × arki/vkl, pyhät. Jäännös korkean hinnan tunteina: [T: laskettu; P: 
 - Vientiä ei voi rajoittaa kotimaisen niukkuuden vuoksi (EU-sähkömarkkina-asetus, 70 % -sääntö) [?] artiklaviite tarkistamatta.
 - Seuraus: toimitusvarmuus on alueellinen hyödyke. Maksaja (Suomi) ja hyötyjä (alue) eriytyvät, mikä on OGAS3-rajauksen kysymys.
 
+## 9. Svenska kraftnät KMA2025 (Kortsiktig marknadsanalys 2026–2030, maaliskuu 2026)
+
+Luettu WebFetch-tiivistelmänä 15.12.2026 (svk.se ei sallittu työtilan verkossa; PDF tallentamatta). Varmistettava PDF:stä.
+- SE1:n keskimääräinen ylijäämä laskee 14 TWh:sta (2026) −1 TWh:iin (2030); SE1 muuttuu nettoviejästä nettotuojaksi (kalvo 16). [T, varauksin]
+- 2030 SE1 nettotuo Pohjois-Suomesta (kalvo 25). SE1–FI-hintaero kapenee (kalvo 21). [T, varauksin]
+- SE1–FI sitovana rajana: noin 11,8 % ajasta 2026 → noin 19,6 % 2030 (kalvo 26, taulukko vaikealukuinen). [T, likimääräinen]
+- Ruotsin teollisuuden kulutus noin 48 → 62 TWh ja vety 0 → 13 TWh 2026–2030 (kalvo 9); alueittain ei eritelty. [T, varauksin]
+- Ei erillistä Suomen tai Baltian riittävyyslukua. [T]
+- Seuraus tuontivarmuudelle: pohjoinen apu (SE1) on tällä hetkellä ainoa naapuri, jolla on pelivaraa (ERAA § 6), ja KMA2025 ennakoi sen kuihtuvan vuoteen 2030 mennessä. [P]
+
 ## 8. Kytkennät ACI:n työhön
 
 - **WEM § 12 (BCI)** mittaa FI–SE1-hintaeron sitovuutta, koska flow-based-laskennassa ei ole kahdenvälistä NTC:tä.
