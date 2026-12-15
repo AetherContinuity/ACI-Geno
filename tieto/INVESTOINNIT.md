@@ -20,6 +20,7 @@ Tila-asteikko: **käytössä** > **rakenteilla** > **FID** (lopullinen investoin
 | Verohyvityshankkeet (P2X, teollisuus, varastot) | sivuston repo `tools/data/ekasvu/hankkeet-2026-11-17.md` | 40 hanketta, teho, tila, lähde rivikohtaisesti | 17.11.2026 |
 | YVA-hankkeet | ogas3 `snapshots/yva-rekisteri.json` (kuukausikaappaus) | 785 hanketta (1.10.2026); päivittyy 1.1.2027 | 1.10.2026 |
 | Datakeskushankkeet | `tieto/analyysit/datakeskukset-2026/` | 19 YVA-datakeskusta, MW, kaasuluokka, sitoumustarve HE 354/2026 | 15.12.2026 |
+| Tuotantokapasiteetti yksiköittäin (≥ 100 MW) | `tieto/analyysit/kapasiteettirekisteri/` (ENTSO-E A71, neljännesvuosittain) | FI 52 yksikköä, 14 168 MW (2026); ei näytä sulkemisia | 15.12.2026 |
 | Kuopion hankkeet (Satama, SMR, VolagHy, Mustakorpi) | `tn-025-scenario-lab/S0-*`, `S1-*` | nimellistehot, YVA-tila, polttoainevarastot | 12/2026 |
 
 ## 2. Säävarma tuotanto Suomessa (uusi kapasiteetti)
@@ -40,6 +41,7 @@ hankkeista. [T] Listaus voi olla puutteellinen: haettu 15.12.2026 yhdellä laaja
 | Laitos | Muutos | Päivä | Lähde | Tarkistettu |
 |---|---|---|---|---|
 | Meri-Pori (Fortum, hiili) | tilapäinen paluu markkinoille alkuvuonna 2027; ei päättymispäivää; ollut Huoltovarmuuskeskuksen kriisireservissä 2026 loppuun | – | Fingrid, sähkön riittävyys talvikaudella 2026–2027; ACER ERAA 2025 Annex Ig (FI-kommentti) | 15.12.2026 |
+| ENTSO-E A71 -rekisteri | listaa 2026 yhä suljetut Hanasaaren (210), Salmisaaren (155) ja Martinlaakson (167) = vähintään 532 MW | 15.12.2026 | `tieto/analyysit/kapasiteettirekisteri/README.md` | 15.12.2026 |
 | Haapaniemi 2 (Kuopion Energia) | poistuma noin 2035; käyttöiän jatko skenaariomuuttuja | – | `tn-025-scenario-lab/S0-baseline.md` | 12/2026 |
 
 ## 4. Tarve ja ennusteet (vertailuluvut)

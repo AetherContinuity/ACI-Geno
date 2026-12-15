@@ -1,0 +1,1059 @@
+{
+ "lahde": "ENTSO-E Transparency Platform A71 (14.1.B) aci-entsoe-proxyn kautta",
+ "haettu_utc": "2026-12-15T15:31:13Z",
+ "huom": "Vain >= 100 MW yksiköt. Puuttuminen ei tarkoita nollaa.",
+ "vuodet": {
+  "2025": {
+   "source": "ENTSO-E Transparency Platform",
+   "documentType": "A71 (Installed generation capacity per unit, 14.1.B)",
+   "bzn": "FI",
+   "year": 2025,
+   "n_total": 51,
+   "n": 51,
+   "units": [
+    {
+     "resource_mrid": "44W-00000000006L",
+     "resource_name": "Raahen Voima",
+     "psrType": "B20",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 125
+    },
+    {
+     "resource_mrid": "44W-00000000011S",
+     "resource_name": "Paskoonharju",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 124
+    },
+    {
+     "resource_mrid": "44W-00000000014M",
+     "resource_name": "Metsä Fibre Kemi",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 250
+    },
+    {
+     "resource_mrid": "44W-00000000020R",
+     "resource_name": "Piiparinmäki tuulipuisto",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 211
+    },
+    {
+     "resource_mrid": "44W-00000000021P",
+     "resource_name": "Mutkalampi North",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 200
+    },
+    {
+     "resource_mrid": "44W-00000000022N",
+     "resource_name": "Mutkalampi South",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 200
+    },
+    {
+     "resource_mrid": "44W-00000000027D",
+     "resource_name": "Pjelax Windfarm",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 380
+    },
+    {
+     "resource_mrid": "44W-00000000036C",
+     "resource_name": "Norrskogenin tuulipuisto",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 102
+    },
+    {
+     "resource_mrid": "44W-00000000043F",
+     "resource_name": "Louhukangas ja Möksy",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 221
+    },
+    {
+     "resource_mrid": "44W-00000000054A",
+     "resource_name": "Karhukangas-Navettakangas",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 211
+    },
+    {
+     "resource_mrid": "44W-00000000088U",
+     "resource_name": "Mikonkeitaan tuulipuisto",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 105.6
+    },
+    {
+     "resource_mrid": "44W-000000000299",
+     "resource_name": "Wind Farm Lappfjärd Oy",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 238
+    },
+    {
+     "resource_mrid": "44W-K-LV-000000Q",
+     "resource_name": "Haapavesi",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 150
+    },
+    {
+     "resource_mrid": "44W-T-KT-000001I",
+     "resource_name": "Forssa",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 326
+    },
+    {
+     "resource_mrid": "44W-T-KT-000002G",
+     "resource_name": "Huutokoski kt",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 180
+    },
+    {
+     "resource_mrid": "44W-T-KT-000003E",
+     "resource_name": "Olkiluoto kt",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 125
+    },
+    {
+     "resource_mrid": "44W-T-LV-000002P",
+     "resource_name": "Kristiina",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 450
+    },
+    {
+     "resource_mrid": "44W-T-LV-000003N",
+     "resource_name": "Meri-Pori",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 565
+    },
+    {
+     "resource_mrid": "44W-T-LV-000004L",
+     "resource_name": "Tahkoluoto",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 240
+    },
+    {
+     "resource_mrid": "44W-T-LV-000005J",
+     "resource_name": "Kellosaari",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 128
+    },
+    {
+     "resource_mrid": "44W-T-TV-000000N",
+     "resource_name": "Metsälä",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 117
+    },
+    {
+     "resource_mrid": "44W-T-VV-000003Y",
+     "resource_name": "Imatra",
+     "psrType": "B11",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 192
+    },
+    {
+     "resource_mrid": "44W-T-VV-000004W",
+     "resource_name": "Isohaara",
+     "psrType": "B11",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 128
+    },
+    {
+     "resource_mrid": "44W-T-VV-000005U",
+     "resource_name": "Ossauskoski",
+     "psrType": "B11",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 138
+    },
+    {
+     "resource_mrid": "44W-T-VV-000012X",
+     "resource_name": "Haapaniemi",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 145
+    },
+    {
+     "resource_mrid": "44W-T-YT-000000S",
+     "resource_name": "Alholmens Kraft",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 240
+    },
+    {
+     "resource_mrid": "44W-T-YT-000001Q",
+     "resource_name": "Hanasaari",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 210
+    },
+    {
+     "resource_mrid": "44W-T-YT-000002O",
+     "resource_name": "Kaukaan Voima",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 125
+    },
+    {
+     "resource_mrid": "44W-T-YT-000003M",
+     "resource_name": "Keljonlahti",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 190
+    },
+    {
+     "resource_mrid": "44W-T-YT-000004K",
+     "resource_name": "Kymijärvi",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 170
+    },
+    {
+     "resource_mrid": "44W-T-YT-000005I",
+     "resource_name": "Lielahti",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 142
+    },
+    {
+     "resource_mrid": "44W-T-YT-000006G",
+     "resource_name": "Naantali",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 146
+    },
+    {
+     "resource_mrid": "44W-T-YT-000007E",
+     "resource_name": "Naistenlahti 1",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 129
+    },
+    {
+     "resource_mrid": "44W-T-YT-000008C",
+     "resource_name": "Salmisaari",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 155
+    },
+    {
+     "resource_mrid": "44W-T-YT-000009A",
+     "resource_name": "Seinäjoki",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 120
+    },
+    {
+     "resource_mrid": "44W-T-YT-000010P",
+     "resource_name": "Suomenoja",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 354
+    },
+    {
+     "resource_mrid": "44W-T-YT-000011N",
+     "resource_name": "Toppila",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 120
+    },
+    {
+     "resource_mrid": "44W-T-YT-000012L",
+     "resource_name": "Vaskiluoto",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 383
+    },
+    {
+     "resource_mrid": "44W-T-YT-000013J",
+     "resource_name": "Vuosaari",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 480
+    },
+    {
+     "resource_mrid": "44W-T-YT-000014H",
+     "resource_name": "Kuusaanniemi",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 100
+    },
+    {
+     "resource_mrid": "44W-T-YT-000015F",
+     "resource_name": "Uimaharju",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 107
+    },
+    {
+     "resource_mrid": "44W-T-YT-000016D",
+     "resource_name": "Pietarsaari",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 143
+    },
+    {
+     "resource_mrid": "44W-T-YT-000017B",
+     "resource_name": "Äänekoski",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 260
+    },
+    {
+     "resource_mrid": "44W-T-YT-000020M",
+     "resource_name": "Martinlaakso",
+     "psrType": "B20",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 167
+    },
+    {
+     "resource_mrid": "44W-T-YT-0000189",
+     "resource_name": "Kaukopää",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 185
+    },
+    {
+     "resource_mrid": "44W-T-YV-000000A",
+     "resource_name": "Loviisa 1",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 496
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000018",
+     "resource_name": "Loviisa 2",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 496
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000026",
+     "resource_name": "Olkiluoto 1",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 890
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000034",
+     "resource_name": "Olkiluoto 2",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 890
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000042",
+     "resource_name": "Olkiluoto 3",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 1600
+    },
+    {
+     "resource_mrid": "44Y-000000005612",
+     "resource_name": "Karhunnevankankaan Tuulipuisto Oy",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 188.1
+    }
+   ],
+   "caveat": "Vain >= 100 MW:n tuotantoyksiköt. Pienempi laitos ei ole mukana — puuttuminen ei ole nolla."
+  },
+  "2026": {
+   "source": "ENTSO-E Transparency Platform",
+   "documentType": "A71 (Installed generation capacity per unit, 14.1.B)",
+   "bzn": "FI",
+   "year": 2026,
+   "n_total": 52,
+   "n": 52,
+   "units": [
+    {
+     "resource_mrid": "44W-00000000006L",
+     "resource_name": "Raahen Voima",
+     "psrType": "B20",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 125
+    },
+    {
+     "resource_mrid": "44W-00000000011S",
+     "resource_name": "Paskoonharju",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 124
+    },
+    {
+     "resource_mrid": "44W-00000000014M",
+     "resource_name": "Metsä Fibre Kemi",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 250
+    },
+    {
+     "resource_mrid": "44W-00000000020R",
+     "resource_name": "Piiparinmäki tuulipuisto",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 211
+    },
+    {
+     "resource_mrid": "44W-00000000021P",
+     "resource_name": "Mutkalampi North",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 200
+    },
+    {
+     "resource_mrid": "44W-00000000022N",
+     "resource_name": "Mutkalampi South",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 200
+    },
+    {
+     "resource_mrid": "44W-00000000027D",
+     "resource_name": "Pjelax Windfarm",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 380
+    },
+    {
+     "resource_mrid": "44W-00000000036C",
+     "resource_name": "Norrskogenin tuulipuisto",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 102
+    },
+    {
+     "resource_mrid": "44W-00000000043F",
+     "resource_name": "Louhukangas ja Möksy",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 221
+    },
+    {
+     "resource_mrid": "44W-00000000054A",
+     "resource_name": "Karhukangas-Navettakangas",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 211
+    },
+    {
+     "resource_mrid": "44W-00000000088U",
+     "resource_name": "Mikonkeitaan tuulipuisto",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 105.6
+    },
+    {
+     "resource_mrid": "44W-000000000299",
+     "resource_name": "Wind Farm Lappfjärd Oy",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 238
+    },
+    {
+     "resource_mrid": "44W-000000000388",
+     "resource_name": "Kosolankankaan tuulivoimapuisto",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 430
+    },
+    {
+     "resource_mrid": "44W-K-LV-000000Q",
+     "resource_name": "Haapavesi",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 150
+    },
+    {
+     "resource_mrid": "44W-T-KT-000001I",
+     "resource_name": "Forssa",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 326
+    },
+    {
+     "resource_mrid": "44W-T-KT-000002G",
+     "resource_name": "Huutokoski kt",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 180
+    },
+    {
+     "resource_mrid": "44W-T-KT-000003E",
+     "resource_name": "Olkiluoto kt",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 125
+    },
+    {
+     "resource_mrid": "44W-T-LV-000002P",
+     "resource_name": "Kristiina",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 450
+    },
+    {
+     "resource_mrid": "44W-T-LV-000003N",
+     "resource_name": "Meri-Pori",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 565
+    },
+    {
+     "resource_mrid": "44W-T-LV-000004L",
+     "resource_name": "Tahkoluoto",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 240
+    },
+    {
+     "resource_mrid": "44W-T-LV-000005J",
+     "resource_name": "Kellosaari",
+     "psrType": "B06",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 128
+    },
+    {
+     "resource_mrid": "44W-T-TV-000000N",
+     "resource_name": "Metsälä",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 117
+    },
+    {
+     "resource_mrid": "44W-T-VV-000003Y",
+     "resource_name": "Imatra",
+     "psrType": "B11",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 192
+    },
+    {
+     "resource_mrid": "44W-T-VV-000004W",
+     "resource_name": "Isohaara",
+     "psrType": "B11",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 128
+    },
+    {
+     "resource_mrid": "44W-T-VV-000005U",
+     "resource_name": "Ossauskoski",
+     "psrType": "B11",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 138
+    },
+    {
+     "resource_mrid": "44W-T-VV-000012X",
+     "resource_name": "Haapaniemi",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 145
+    },
+    {
+     "resource_mrid": "44W-T-YT-000000S",
+     "resource_name": "Alholmens Kraft",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 240
+    },
+    {
+     "resource_mrid": "44W-T-YT-000001Q",
+     "resource_name": "Hanasaari",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 210
+    },
+    {
+     "resource_mrid": "44W-T-YT-000002O",
+     "resource_name": "Kaukaan Voima",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 125
+    },
+    {
+     "resource_mrid": "44W-T-YT-000003M",
+     "resource_name": "Keljonlahti",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 190
+    },
+    {
+     "resource_mrid": "44W-T-YT-000004K",
+     "resource_name": "Kymijärvi",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 170
+    },
+    {
+     "resource_mrid": "44W-T-YT-000005I",
+     "resource_name": "Lielahti",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 142
+    },
+    {
+     "resource_mrid": "44W-T-YT-000006G",
+     "resource_name": "Naantali",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 146
+    },
+    {
+     "resource_mrid": "44W-T-YT-000007E",
+     "resource_name": "Naistenlahti 1",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 129
+    },
+    {
+     "resource_mrid": "44W-T-YT-000008C",
+     "resource_name": "Salmisaari",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 155
+    },
+    {
+     "resource_mrid": "44W-T-YT-000009A",
+     "resource_name": "Seinäjoki",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 120
+    },
+    {
+     "resource_mrid": "44W-T-YT-000010P",
+     "resource_name": "Suomenoja",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 354
+    },
+    {
+     "resource_mrid": "44W-T-YT-000011N",
+     "resource_name": "Toppila",
+     "psrType": "B08",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 120
+    },
+    {
+     "resource_mrid": "44W-T-YT-000012L",
+     "resource_name": "Vaskiluoto",
+     "psrType": "B05",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 383
+    },
+    {
+     "resource_mrid": "44W-T-YT-000013J",
+     "resource_name": "Vuosaari",
+     "psrType": "B04",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 480
+    },
+    {
+     "resource_mrid": "44W-T-YT-000014H",
+     "resource_name": "Kuusaanniemi",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 100
+    },
+    {
+     "resource_mrid": "44W-T-YT-000015F",
+     "resource_name": "Uimaharju",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 107
+    },
+    {
+     "resource_mrid": "44W-T-YT-000016D",
+     "resource_name": "Pietarsaari",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 143
+    },
+    {
+     "resource_mrid": "44W-T-YT-000017B",
+     "resource_name": "Äänekoski",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 260
+    },
+    {
+     "resource_mrid": "44W-T-YT-000020M",
+     "resource_name": "Martinlaakso",
+     "psrType": "B20",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 167
+    },
+    {
+     "resource_mrid": "44W-T-YT-0000189",
+     "resource_name": "Kaukopää",
+     "psrType": "B01",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 185
+    },
+    {
+     "resource_mrid": "44W-T-YV-000000A",
+     "resource_name": "Loviisa 1",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 496
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000018",
+     "resource_name": "Loviisa 2",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 496
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000026",
+     "resource_name": "Olkiluoto 1",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 890
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000034",
+     "resource_name": "Olkiluoto 2",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 890
+    },
+    {
+     "resource_mrid": "44W-T-YV-0000042",
+     "resource_name": "Olkiluoto 3",
+     "psrType": "B14",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 1600
+    },
+    {
+     "resource_mrid": "44Y-000000005612",
+     "resource_name": "Karhunnevankankaan Tuulipuisto Oy",
+     "psrType": "B19",
+     "unit_mrid": null,
+     "unit_name": null,
+     "nominal_mw": null,
+     "voltage_kv": null,
+     "installed_mw": 188.1
+    }
+   ],
+   "caveat": "Vain >= 100 MW:n tuotantoyksiköt. Pienempi laitos ei ole mukana — puuttuminen ei ole nolla."
+  }
+ }
+}
