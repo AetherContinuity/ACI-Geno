@@ -1,0 +1,296 @@
+[
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=SE1&to=FI&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:14:15+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1306100
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=SE3&to=FI&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:14:29+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1307535
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=EE&to=FI&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:14:44+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1304155
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=NO4&to=FI&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:14:57+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1306314
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE1&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:15:12+00:00",
+"http": 200,
+"ok": true,
+"tavua": 631494
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE3&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:15:35+00:00",
+"http": 200,
+"ok": true,
+"tavua": 631989
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE4&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:15:57+00:00",
+"http": 200,
+"ok": true,
+"tavua": 632323
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=EE&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:16:14+00:00",
+"http": 200,
+"ok": true,
+"tavua": 632400
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=LT&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:16:29+00:00",
+"http": 200,
+"ok": true,
+"tavua": 632815
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=SE1&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:16:44+00:00",
+"http": 200,
+"ok": true,
+"tavua": 597927
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=SE3&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:17:02+00:00",
+"http": 200,
+"ok": true,
+"tavua": 600058
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=EE&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:17:19+00:00",
+"http": 200,
+"ok": true,
+"tavua": 616458
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=LV&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:17:37+00:00",
+"http": 200,
+"ok": true,
+"tavua": 157340
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=LT&periodStart=2025-12-01T00%3A00Z&periodEnd=2026-01-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:17:53+00:00",
+"http": 200,
+"ok": true,
+"tavua": 629765
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=SE1&to=FI&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:18:07+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1304293
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=SE3&to=FI&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:18:23+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1305778
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=EE&to=FI&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:18:43+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1304159
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=NO4&to=FI&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:19:02+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1305906
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE1&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:19:20+00:00",
+"http": 200,
+"ok": true,
+"tavua": 633515
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE3&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:19:33+00:00",
+"http": 200,
+"ok": true,
+"tavua": 633619
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE4&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:19:47+00:00",
+"http": 200,
+"ok": true,
+"tavua": 633910
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=EE&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:20:06+00:00",
+"http": 200,
+"ok": true,
+"tavua": 634261
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=LT&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:20:22+00:00",
+"http": 200,
+"ok": true,
+"tavua": 634239
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=SE1&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:20:47+00:00",
+"http": 200,
+"ok": true,
+"tavua": 612234
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=SE3&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:21:03+00:00",
+"http": 200,
+"ok": true,
+"tavua": 615157
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=EE&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:21:19+00:00",
+"http": 200,
+"ok": true,
+"tavua": 617471
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=LV&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:21:41+00:00",
+"http": 200,
+"ok": true,
+"tavua": 157519
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=LT&periodStart=2026-01-01T00%3A00Z&periodEnd=2026-02-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:21:54+00:00",
+"http": 200,
+"ok": true,
+"tavua": 629780
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=SE1&to=FI&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:22:09+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1177693
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=SE3&to=FI&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:22:34+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1178644
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=EE&to=FI&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:22:57+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1177900
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/cross-border-flow?from=NO4&to=FI&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:23:20+00:00",
+"http": 200,
+"ok": true,
+"tavua": 1179565
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE1&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:23:34+00:00",
+"http": 200,
+"ok": true,
+"tavua": 574296
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE3&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:23:45+00:00",
+"http": 200,
+"ok": true,
+"tavua": 574417
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=SE4&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:24:07+00:00",
+"http": 200,
+"ok": true,
+"tavua": 574563
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=EE&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:24:20+00:00",
+"http": 200,
+"ok": true,
+"tavua": 574676
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/day-ahead-price?bzn=LT&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:24:41+00:00",
+"http": 200,
+"ok": true,
+"tavua": 574718
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=SE1&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:25:04+00:00",
+"http": 200,
+"ok": true,
+"tavua": 552872
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=SE3&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:25:17+00:00",
+"http": 200,
+"ok": true,
+"tavua": 555542
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=EE&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:25:31+00:00",
+"http": 200,
+"ok": true,
+"tavua": 557704
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=LV&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:25:52+00:00",
+"http": 200,
+"ok": true,
+"tavua": 142300
+},
+{
+"url": "https://aci-entsoe-proxy.ruotsalainen-marko.workers.dev/load?bzn=LT&periodStart=2026-02-01T00%3A00Z&periodEnd=2026-03-01T00%3A00Z",
+"alku_utc": "2026-12-15T05:26:02+00:00",
+"http": 200,
+"ok": true,
+"tavua": 568703
+}
+]

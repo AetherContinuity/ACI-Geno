@@ -189,6 +189,31 @@ tunti × arki/vkl, pyhät. Jäännös korkean hinnan tunteina: [T: laskettu; P: 
 - Varaukset: tuntihavainnot eivät ole riippumattomia (autokorrelaatio), joten keskivirheet ovat liian pieniä;
   hinta ja kulutus määräytyvät yhdessä.
 
+### 6.2 Toteutunut tuonti tiukkoina tunteina, talvi 2025–2026 (`tieto/analyysit/tuontivarmuus-2026/`)
+
+MARIa edeltävä vertailutaso. ENTSO-E A11 fyysiset virrat, tunnin ka, nettotuonti Suomeen (+). [T: laskettu]
+
+| Tunnit | h | nettotuonti ka / max MW | SE1 | SE3 | EE | FI–EE hinta sama |
+|---|---|---|---|---|---|---|
+| Koko talvi | 2 160 | 1 232 / 3 421 | +1 413 | +615 | −824 | 44 % |
+| FI ≥ 150 €/MWh | 381 | 2 104 / 3 421 | +1 719 | +947 | −595 | 77 % |
+| FI-kulutus ylin 5 % (≥ 14 323 MW) | 108 | 1 554 / 3 375 | +1 605 | +718 | −803 | 54 % |
+| Kylmin 10 % (≤ −18,1 °C) | 216 | 2 025 / 3 375 | +1 716 | +873 | −603 | 74 % |
+| Pisin ≥ 150 €/MWh -jakso (2.2.2026, 22 h) | 22 | 2 897 / 3 375 | +1 773 | +1 115 | −53 | 95 % |
+
+- **Viro ei tuonut Suomeen tiukkoina tunteina.** Suomi vei Viroon 98 % talven tunneista ja 90 % ≥ 150 €/MWh -tunneista.
+  Suurin tunnin tuonti Virosta oli 356 MW; yli 0 MW 50 tuntina koko talvena.
+- Tuonti tuli Ruotsista: SE1 + SE3 enintään 3 298 MW. Kalliina tunteina FI–SE1/SE3 erosivat hinnaltaan lähes aina
+  (raja täynnä), FI ja EE kytkeytyivät (sama hinta 77 %, pisimmällä jaksolla 95 %).
+- Baltia oli samaan aikaan omassa kulutushuipussaan: ≥ 150 €/MWh -tunneista EE 40 %, LV 40 %, LT 37 %, SE3 42 %
+  (odotus ilman samanaikaisuutta 10 %). SE1 vain 8 %.
+- Fingridin talviarvion tuontikapasiteetti (Ruotsista 2 400 MW, Ruotsista ja Virosta 3 400 MW, talvi 2025–2026) on
+  siirtokapasiteetti. Toteutunut Viro-osuus tiukkoina tunteina oli negatiivinen. [P] Laskelma, jossa EE tuo ~1 000 MW
+  Suomeen samanaikaisessa pakkasjaksossa, ei saa tukea talvesta 2025–2026.
+- Rajaus: yksi talvi, ei niukkuustilannetta (FI max 330 €/MWh jaksolla). Virta seuraa hintaeroa; todellisessa Suomen
+  niukkuudessa EE-suunta voisi kääntyä, jos Virossa on ylijäämää. ERAA:n EE LOLE 13–44 h/a viittaa siihen, ettei sitä
+  ole varmasti.
+
 ## 7. Lisäkapasiteetin vuoto naapureihin [P]
 
 - Vain Suomessa niukkuutta: lisäkapasiteetin hyöty jää Suomeen.

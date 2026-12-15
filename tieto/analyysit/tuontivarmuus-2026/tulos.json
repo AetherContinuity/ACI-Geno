@@ -1,0 +1,231 @@
+{
+ "menetelma": "Tuontivarmuus, vaihe 1 (kuvaileva, ei lukittu Q-mittaus). Talvi 2025-2026, MARIa edeltävä vertailutaso.\n\nKysymys: paljonko tuontia Suomeen todella tuli tiukkoina tunteina, miltä rajoilta, ja missä tilassa\nnaapurit olivat samaan aikaan?\n\nTiukat tunnit (UTC-tunti, 1.12.2025-1.3.2026):\n  A = FI day-ahead >= 150 EUR/MWh (sama raja kuin dsr-2026)\n  B = FI-kulutuksen ylin 5 % (DS 124)\n  C = kylmin 10 % (FMI Helsinki, Jyväskylä, Kuopio, Oulu ka.)\nNettotuonti rajalta X = virta X->FI - virta FI->X (ENTSO-E A11, tunnin ka.). Positiivinen = tuontia Suomeen.\nNaapurin samanaikaisuus = naapurin kulutus omassa talven ylimmässä 10 %:ssa samalla tunnilla.\nHintakytkentä = |FI - naapuri| < 0,5 EUR/MWh (raja ei ollut pullonkaula).\nVain vakiokirjasto.",
+ "rajat": {
+  "kulutus_p95_mw": 14323,
+  "lampo_p10_c": -18.1,
+  "naapurin_kulutus_p90_mw": {
+   "SE1": 1833,
+   "SE3": 14443,
+   "EE": 1442,
+   "LV": 1253,
+   "LT": 2253
+  }
+ },
+ "joukot": {
+  "kaikki": {
+   "tunteja": 2160,
+   "fi_kulutus_mw": 12299.1,
+   "fi_hinta": 95.5,
+   "nettotuonti_yht_mw": {
+    "ka": 1231.6,
+    "min": -2423,
+    "max": 3421,
+    "p90": 2565
+   },
+   "nettotuonti_rajoittain_mw": {
+    "SE1": 1413.2,
+    "SE3": 614.7,
+    "EE": -824.3,
+    "NO4": 28.0
+   },
+   "vienti_viroon_osuus_tunneista": 0.977,
+   "naapurin_hinta": {
+    "SE1": 69.2,
+    "SE3": 83.6,
+    "SE4": 90.1,
+    "EE": 126.7,
+    "LT": 129.8
+   },
+   "hintakytkenta_osuus": {
+    "SE1": 0.31,
+    "SE3": 0.175,
+    "EE": 0.438
+   },
+   "naapuri_omassa_huipussa_osuus": {
+    "SE1": 0.1,
+    "SE3": 0.1,
+    "EE": 0.1,
+    "LV": 0.1,
+    "LT": 0.1
+   }
+  },
+  "A_hinta_ge150": {
+   "tunteja": 381,
+   "fi_kulutus_mw": 13313.2,
+   "fi_hinta": 223.6,
+   "nettotuonti_yht_mw": {
+    "ka": 2104.2,
+    "min": -941,
+    "max": 3421,
+    "p90": 3003
+   },
+   "nettotuonti_rajoittain_mw": {
+    "SE1": 1718.9,
+    "SE3": 946.6,
+    "EE": -594.6,
+    "NO4": 33.4
+   },
+   "vienti_viroon_osuus_tunneista": 0.895,
+   "naapurin_hinta": {
+    "SE1": 139.8,
+    "SE3": 144.0,
+    "SE4": 145.0,
+    "EE": 237.7,
+    "LT": 234.1
+   },
+   "hintakytkenta_osuus": {
+    "SE1": 0.092,
+    "SE3": 0.126,
+    "EE": 0.766
+   },
+   "naapuri_omassa_huipussa_osuus": {
+    "SE1": 0.076,
+    "SE3": 0.417,
+    "EE": 0.399,
+    "LV": 0.402,
+    "LT": 0.373
+   }
+  },
+  "B_kulutus_ylin5pct": {
+   "tunteja": 108,
+   "fi_kulutus_mw": 14732.5,
+   "fi_hinta": 163.3,
+   "nettotuonti_yht_mw": {
+    "ka": 1553.8,
+    "min": -1058,
+    "max": 3375,
+    "p90": 2711
+   },
+   "nettotuonti_rajoittain_mw": {
+    "SE1": 1605.3,
+    "SE3": 717.9,
+    "EE": -802.6,
+    "NO4": 33.2
+   },
+   "vienti_viroon_osuus_tunneista": 0.944,
+   "naapurin_hinta": {
+    "SE1": 73.1,
+    "SE3": 105.6,
+    "SE4": 111.5,
+    "EE": 204.4,
+    "LT": 205.0
+   },
+   "hintakytkenta_osuus": {
+    "SE1": 0.065,
+    "SE3": 0.111,
+    "EE": 0.537
+   },
+   "naapuri_omassa_huipussa_osuus": {
+    "SE1": 0.426,
+    "SE3": 0.185,
+    "EE": 0.333,
+    "LV": 0.241,
+    "LT": 0.333
+   }
+  },
+  "C_kylmin10pct": {
+   "tunteja": 216,
+   "fi_kulutus_mw": 14067.2,
+   "fi_hinta": 145.8,
+   "nettotuonti_yht_mw": {
+    "ka": 2025.0,
+    "min": 169,
+    "max": 3375,
+    "p90": 2930
+   },
+   "nettotuonti_rajoittain_mw": {
+    "SE1": 1716.3,
+    "SE3": 872.7,
+    "EE": -602.5,
+    "NO4": 38.5
+   },
+   "vienti_viroon_osuus_tunneista": 0.931,
+   "naapurin_hinta": {
+    "SE1": 82.0,
+    "SE3": 101.1,
+    "SE4": 103.5,
+    "EE": 163.0,
+    "LT": 162.5
+   },
+   "hintakytkenta_osuus": {
+    "SE1": 0.106,
+    "SE3": 0.134,
+    "EE": 0.741
+   },
+   "naapuri_omassa_huipussa_osuus": {
+    "SE1": 0.19,
+    "SE3": 0.139,
+    "EE": 0.171,
+    "LV": 0.102,
+    "LT": 0.144
+   }
+  }
+ },
+ "pisin_A_jakso": {
+  "alku": "2026-02-02T04",
+  "tunteja": 22,
+  "fi_kulutus_mw": 14252.5,
+  "fi_hinta": 330.3,
+  "nettotuonti_yht_mw": {
+   "ka": 2896.8,
+   "min": 2165,
+   "max": 3375,
+   "p90": 3296
+  },
+  "nettotuonti_rajoittain_mw": {
+   "SE1": 1772.6,
+   "SE3": 1115.4,
+   "EE": -52.5,
+   "NO4": 61.3
+  },
+  "vienti_viroon_osuus_tunneista": 0.455,
+  "naapurin_hinta": {
+   "SE1": 95.3,
+   "SE3": 110.5,
+   "SE4": 110.9,
+   "EE": 329.2,
+   "LT": 330.6
+  },
+  "hintakytkenta_osuus": {
+   "SE1": 0.0,
+   "SE3": 0.0,
+   "EE": 0.955
+  },
+  "naapuri_omassa_huipussa_osuus": {
+   "SE1": 0.0,
+   "SE3": 0.545,
+   "EE": 0.364,
+   "LV": 0.409,
+   "LT": 0.636
+  }
+ },
+ "suurin_havaittu_nettotuonti_mw": 3421,
+ "kattavuus": {
+  "tunteja": 2160,
+  "virrat": {
+   "SE1_to_FI": 2160,
+   "FI_to_SE1": 2160,
+   "SE3_to_FI": 2160,
+   "FI_to_SE3": 2160,
+   "EE_to_FI": 2160,
+   "FI_to_EE": 2160,
+   "NO4_to_FI": 2160,
+   "FI_to_NO4": 2160
+  },
+  "hinnat": {
+   "FI": 2160,
+   "SE1": 2160,
+   "SE3": 2160,
+   "SE4": 2160,
+   "EE": 2160,
+   "LT": 2160
+  },
+  "kulutus": {
+   "SE1": 2160,
+   "SE3": 2160,
+   "EE": 2160,
+   "LV": 2160,
+   "LT": 2160
+  }
+ }
+}
