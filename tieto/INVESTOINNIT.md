@@ -1,0 +1,57 @@
+# Investoinnit: hakemisto ja säävarman tuotannon rekisteri
+
+**Perustettu 15.12.2026** (Marko: "olemme varsin monta kertaa hakeneet tulevat investoinnit"). Ylläpitäjä: Claude-istunnot.
+
+**Sääntö:** investointeja, kapasiteettia tai hankkeita koskevassa kysymyksessä luetaan ensin tämä tiedosto. Uusi löydös
+kirjataan tänne lähteineen ja tarkistuspäivineen samassa PR:ssä, jossa sitä käytetään. Keskusteluun jäävä luku ei ole
+tallennettu. Lähteetön luku merkitään [?] eikä sitä käytetä johtopäätöksessä.
+
+Tila-asteikko: **käytössä** > **rakenteilla** > **FID** (lopullinen investointipäätös) > **luvitus/YVA** > **esisuunnittelu** > **lopetettu**.
+
+## 1. Hakemisto: missä muu investointitieto on
+
+| Aineisto | Paikka | Sisältö | Päivitetty |
+|---|---|---|---|
+| Kulutuksen liityntäsuppilo (Fingrid) | ogas3 `data/q015/` (+ `ennakkorekisteroinnit/verkko-ennakko/q015.md`) | liityntäkyselyt, liittymissopimukset, toteutuneet liitynnät 2022–2026; lukittu Q-015 | 14.12.2026 |
+| Verohyvityshankkeet (P2X, teollisuus, varastot) | sivuston repo `tools/data/ekasvu/hankkeet-2026-11-17.md` | 40 hanketta, teho, tila, lähde rivikohtaisesti | 17.11.2026 |
+| YVA-hankkeet | ogas3 `snapshots/yva-rekisteri.json` (kuukausikaappaus) | 785 hanketta (1.10.2026); päivittyy 1.1.2027 | 1.10.2026 |
+| Datakeskushankkeet | `tieto/analyysit/datakeskukset-2026/` | 19 YVA-datakeskusta, MW, kaasuluokka, sitoumustarve HE 354/2026 | 15.12.2026 |
+| Kuopion hankkeet (Satama, SMR, VolagHy, Mustakorpi) | `tn-025-scenario-lab/S0-*`, `S1-*` | nimellistehot, YVA-tila, polttoainevarastot | 12/2026 |
+
+## 2. Säävarma tuotanto Suomessa (uusi kapasiteetti)
+
+| Hanke | Sijainti | MW | Tila | Päivä | Lähde | Tarkistettu |
+|---|---|---|---|---|---|---|
+| Tornion Voima / EPV, kaasumoottorit | Tornio, Röyttä (Outokummun tehdasalue) | 43 | **käytössä** | aloitti 4/2026 | Yle 74-20220675; Yle 74-20234287; Vaasan Sähkö (FID-tiedote) | 15.12.2026 |
+| EPV Energia, kaasumoottorit | Lappeenranta, Mertaniemi | 40–45 (Wärtsilä: 43, 4 × 34SG) | **FID** 7/2026; Wärtsilä-tilaus Q4/2026 | – | Lappeenrannan Energia; Äänekosken Energia 25.9.2026; Wärtsilä 12.11.2026 | 15.12.2026 |
+| Suomen Voima, kaasumoottorit | Kotka, Mussalo | noin 40 (laajennus noin 80) | esisuunnittelu → luvitus; FID luvituksen jälkeen | 15.6.2026 | suomenvoima.fi | 15.12.2026 |
+| Kuopion Energia, Satama (moottorit) | Kuopio | 200 (nimellinen) | YVA; LNG-varasto noin 49–54 h | – | `tn-025-scenario-lab/S1-kolme-testiä.md` | 12/2026 |
+
+**Summa:** uusi säävarma kapasiteetti, jolla on FID tai joka on käytössä: **noin 83–88 MW** (Tornio + Lappeenranta). Tämä on
+yhdenmukainen Keskisuomalaisen pääkirjoituksen (27.11.2026) lähteettömän luvun "alle 100 MW" kanssa; luku on nyt johdettu
+hankkeista. [T] Listaus voi olla puutteellinen: haettu 15.12.2026 yhdellä laajalla haulla; puuttuvat hankkeet lisätään.
+
+## 3. Olemassa olevan kapasiteetin muutokset
+
+| Laitos | Muutos | Päivä | Lähde | Tarkistettu |
+|---|---|---|---|---|
+| Meri-Pori (Fortum, hiili) | tilapäinen paluu markkinoille alkuvuonna 2027; ei päättymispäivää; ollut Huoltovarmuuskeskuksen kriisireservissä 2026 loppuun | – | Fingrid, sähkön riittävyys talvikaudella 2026–2027; ACER ERAA 2025 Annex Ig (FI-kommentti) | 15.12.2026 |
+| Haapaniemi 2 (Kuopion Energia) | poistuma noin 2035; käyttöiän jatko skenaariomuuttuja | – | `tn-025-scenario-lab/S0-baseline.md` | 12/2026 |
+
+## 4. Tarve ja ennusteet (vertailuluvut)
+
+| Luku | Lähde | Taso |
+|---|---|---|
+| Noin 1 000 MW säävarmaa kapasiteettia vuosikymmenen vaihteeseen | Fingrid, johdon katsaus 1.1.–30.9.2026 | ensisijainen |
+| Aiempi arvio noin 800 MW uutta säätövoimaa vuoteen 2030 | Fingrid, kehitysnäkymät Q3/2026, s. 13 (alaviite 19: TEM:n työryhmän loppuraportti) | ensisijainen |
+| Toteutuvaksi arvioitu uusi säätövoima vuoteen 2030: "vain muutamia satoja megawatteja"; joustava kapasiteetti 2030-luvulla sääntelyn tukemana | Fingrid, kehitysnäkymät Q3/2026, s. 13 | ensisijainen (ennuste) |
+| Sähkövarastot yli 1 000 MW (purkuaika 1–2 h; ei viikon kestävyyttä) | Fingrid, uutinen 2026 | ensisijainen; luku ja päivä tarkistettava |
+| Talvienergiatuki: investointitukeen 8 M€ (talousarvio 2027); Bioenergia ry: asetus rajannee 8 + 8 M€ vuosille 2027–2028 | Energiateollisuus, lausunto TA 2027; bioenergia.fi 7.11.2026 | ensisijainen / järjestön arvio |
+| TEM072:00/2026 asetus alkuvuodesta 2027 (tarjouskilpailu, GBER, Energiavirasto); TEM039 HE syksyllä 2027 | Hankeikkuna | ensisijainen |
+
+## 5. Avoimet
+
+- Datakeskusten liittymissopimukset "lähes 5 GW (elokuu 2026)": Fingridin kehitysnäkymät Q3/2026 näyttää sisältävän luvun
+  (WebFetch-tiivistelmä), mutta Q-015 kirjasi 14.12. sen lähteettömäksi. Tarkistettava PDF:stä; jos pitää, Q-015:een poikkeama.
+- Pohjoismaiden ja Baltian uusi säävarma kapasiteetti (esim. Elering 1 200 MW black start -tarjouskilpailu, Fingrid Current
+  3.9.2026) puuttuu.
