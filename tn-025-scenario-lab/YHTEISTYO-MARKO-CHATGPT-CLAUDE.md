@@ -26,7 +26,11 @@ t3 fyysisen kapasiteetin käyttöönotto.
    riippumattomasta näytöstä.
 5. **Vastanäyttö kirjataan.** Institutionaalisen viiveen hypoteesi on helppo vahvistaa ja vaikea kumota. Jokaisen tulkinnan
    viereen kirjataan, mikä sen kumoaisi ja onko sellaista löytynyt (esim. jatko 02: korjausprosessi on käynnissä).
-6. **Lukittuja ennakkokirjauksia ei muuteta** (K-TALVI, K-PÄÄTÖS, S2, OGAS3 Q:t). Muutos = poikkeama.
+6. **Uusi aihe vain rajauksen kautta (15.12.2026).** Aihe otetaan työn alle vain, jos se vastaa OGAS3-rajauksen kysymykseen
+   ("kenelle energiamurroksen riski siirtyy, ja näkyykö se maksajalle") ja liittyy johonkin kolmesta: WEM (fyysinen kestävyys),
+   Satama/K-PÄÄTÖS (Kuopion paikallinen ratkaisu), OGAS3:n kalenterin mittaukset. Muuten se kirjataan ideana yhdelle riville
+   (`tn-025-scenario-lab/README.md` § 19 tai vastaava), ei muistiinpanosarjaksi. Peruste: 17 jatkomuistiota 15.12.2026.
+7. **Lukittuja ennakkokirjauksia ei muuteta** (K-TALVI, K-PÄÄTÖS, S2, OGAS3 Q:t). Muutos = poikkeama.
 
 ## Kolme yhteistä tehtävää
 
