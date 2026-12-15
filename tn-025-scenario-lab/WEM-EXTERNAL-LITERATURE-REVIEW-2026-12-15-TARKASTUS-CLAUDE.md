@@ -67,6 +67,25 @@ Tapahtuma: tuuli ja aurinko molemmat alle 30. persentiilin ≥ 2 vrk. Vain tarjo
 ei käytetä sellaisenaan: projektiot validoidaan ensin reanalyysiä vasten, ja monipäiväiset (144 h) tapahtumat ovat juuri se, mitä
 ilmastomallit toistavat heikoimmin. Kesto ja toistuvuus ERA5-reanalyysistä; projektiot vain tarinalinjoina.
 
+**K12 ACER, Security of EU electricity supply – 2026 Monitoring Report, 19.11.2026.** Koko teksti (PDF Markolta, sha256 98d3d9feeace719f…,
+ei repossa). Viranomaisraportti; mallitulokset ERAA 2025 -aineistosta (2028, 36 säävuotta × 15 vikanäytettä).
+- **Kesto (s. 24):** ERAA 2025:n niukkuustapahtumat 2028 kestävät tunnista enintään kahteen vuorokauteen; noin 3 % ≥ 10 h; 4 h akku kattaa
+  75 %. Alaviite: tapahtumien odotetaan harvenevan mutta pitenevän (viittaa ACER 2025 -raporttiin).
+- **Baltia poikkeaa:** 4 h akun derating-kerroin EE 21 %, LT 27 % (EU:n alhaisimmat; ES 94 %) eli tapahtumat Baltiassa pitkiä (s. 47).
+  FI ei taulukossa (alle 3 h LOLE:n alueet rajattu pois).
+- **Koko (s. 28):** 60 % niukkuustunneista ENS alle 5 % huippukuormasta, 20 % alle 1 %.
+- **Korreloidut shokit (s. 3, 23):** riippumattomiin keskimääräisiin vikataajuuksiin perustuvat arviot eivät tavoita harvinaisia
+  korreloituneita tapahtumia; historialliset tapahtumat pitäisi ottaa käytettävyysoletuksiin. Esimerkki: elokuu 2026, Tonavan kuivuus,
+  lähes 3 GW ydinvoimaa yhtä aikaa poissa.
+- **Kestovaatimukset (s. 4, 23):** ACER suosii derating-kertoimia kiinteiden kestovaatimusten sijaan (vrt. TEM-työryhmän 18 + 4 × 15 h).
+- **Suomi (s. 46, 49):** luotettavuusstandardi 2,1 h/a, VOLL 8 000 €/MWh, CONE-marginaaliteknologia käyttöiän pidennys (17 000 €/MW);
+  KJV2026: yli 30 MW kuormat −30 % 15 minuutissa pyydettäessä.
+- **Viro (s. 14):** Estlink 2 -katko 25.12.2024–20.6.2025; Viro nojasi palavakiveen; ERAA-perusteinen 750 M€ strateginen reservi.
+
+**Seuraus WEMille:** ERAA:n "niukkuustapahtuma" on ENS-tunti; WEMin 144 h on tiukkuusjakso (kotimainen vaje), jonka sisällä tuonti ja jousto
+kattavat valtaosan. Kesto ei siis ole ristiriidassa, mutta WEMin on raportoitava erikseen (1) tiukkuusjakson kesto ja (2) sen sisällä
+toteutuneet katteettomat tunnit. ACER:n korreloitujen shokkien huomio tukee havaintopohjaista käytettävyyttä.
+
 ## 3. Vertailu WEMiin
 
 | WEMin osa | Kirjallisuus | Havainto |
