@@ -76,8 +76,16 @@ Elering on ajoittain lyhytaikaisesti rajoittanut EstLink 1:n kapasiteettia. [T: 
   energiaa, ei kapasiteettia.
 - Mimosa korvaa VAKSI-järjestelmän; energiamarkkinat (mFRR, aFRR) syys–lokakuu 2027 MARI-liittymisen kanssa,
   kapasiteettimarkkinat 2028.
-- [?] Väite "Suomen ja Viron välinen mFRR-energian kauppa käynnistyy" (ulkoisen mallin teksti 15.12.2026) ei löydy
-  Fingridin MARI- tai Mimosa-sivuilta. Tarkistamatta.
+- Fingridin sähkömarkkinaseminaari 17.11.2026 (Markon toimittama PDF, 133 s., sha256 `138dd429f9912c43…`, ei repossa):
+  s. 116: "mFRR-energian vaihto Pohjoismaiden välisillä yhteyksillä jatkuu ja käynnistyy Suomen ja Viron välisellä
+  yhteydellä"; aikajana 11/2026 ehdot vahvistettu → 3–4/2027 Mimosa testattavaksi → 8/2027 ehdot julkaistaan →
+  9–10/2027 MARI. s. 115: vaihto Estlinkillä markkinapaikan kautta, "alkuun vain ajastettu aktivointi"; erilliset hinnat
+  ajastetulle ja suoralle aktivoinnille; tarjousten jättöaika qh−25 min. Suunnitelma, ei vahvistettu päivä. [T]
+- Sama aineisto s. 22: Fingrid ja Elering ovat ehdottaneet FI–EE-rajan FTR-kapasiteetin pienentämistä kaapelirikkoihin
+  liittyvän riskin hallitsemiseksi; FI–SE-markkinatakausjärjestelyn toteutuminen ja aikataulu avoinna. [T]
+- Baltian TSO:t liittyivät MARIin 10.10.2024 (Eesti Energia tarjosi 9.10. alkaen); Fingrid PICASSOon 3/2025 (26.3.);
+  Elering PICASSOon 9.4.2025. FI–EE aFRR-energiavaihdon odotettiin alkavan 16.4.2025 (AST); toteutunutta
+  alkamispäivää ei varmistettu. [T]
 - Tuontivarmuuden kannalta: MARI käyttää vain sitä rajakapasiteettia, joka jää vuorokausi- ja päivänsisäisen
   markkinan jälkeen. Samanaikaisessa niukkuudessa rajat ovat jo täynnä ja naapureilla vajetta, joten MARI ei tuo
   lisää tehoa; se optimoi olemassa olevaa. [P]
