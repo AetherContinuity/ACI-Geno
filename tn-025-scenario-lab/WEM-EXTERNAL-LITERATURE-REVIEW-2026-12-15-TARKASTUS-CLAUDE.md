@@ -51,6 +51,16 @@ kapasiteetti 2016 tasolla), 11 maata, mm. FI (EE, LV pois). Tapahtuma: tuuli ja 
 | Kulutusjousto (dsr-2026, kuvaileva) | K1, L2 | Kulutus lämpötilamallin alapuolella keskimäärin −445 MW hinnoilla 150–250 ja −595 MW 250–500 €/MWh, talvi 2025–2026; samaa luokkaa kuin K1:n alimmat portaat. |
 | Pitkäkestoinen varastointi | L1 | WEMissä ei energiakomponenttia. Pahin tapahtuma, ei keskiarvo, mitoittaa. |
 
+**Kestovaatimus vertailukohtana (tarkistettu 15.12.2026).** TEM:n fossiilittoman jouston työryhmä (loppuraportti 27.5.2025)
+esitti tarjousvelvoitteen: vuorokausimarkkinoille vähintään 18 h klo 05–23 ja hyväksytyn tarjouksen jälkeen neljänä päivänä vähintään
+15 h; rytmi 5 + 2 lepopäivää (SFW:n ja WWF:n lausunnot VN/20253/2024). Tarjousvelvoite, ei toimitusvelvoite; yöt ja 6. vuorokausi
+puuttuvat, joten "78 h vs 144 h" ei ole suora vertailu. Attribuutiota Fingridin toimitusjohtajan kalvoon 5.6.2025 ei varmennettu;
+neuvottelukunnan muistiossa (13.6.2025) Fingridin eriävä mielipide: vain talvitarjonta ja aktivoitumisaikavaatimuksen puute.
+Työryhmä: tehovajeen odotusarvo 2030 ilman uutta kapasiteettia 9 h/a (tavoite 2,1 h), uutta kapasiteettia 800 MW.
+Komission kannan vuoksi pitkäkestoiseen joustoon kohdistus pudotettiin; nykyinen talvienergiatuki (TEM 12.5.2026) perustuu
+ryhmäpoikkeusasetukseen (bioenergia, CHP:n käyttöiän pidennys), rahoitus 8 + 8 M€ (2027–2028). Kestoehto avoin; tarkistetaan
+asetusluonnoksesta.
+
 ## 4. WEMin puutteet
 
 1. **Kaksi akselia sekaisin.** Järjestelmän tila (mitä on käytettävissä, geopolitiikka mukaan lukien) mitataan havainnoista – WEMin
