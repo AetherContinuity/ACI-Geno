@@ -1,0 +1,2 @@
+# FI reporting 2023 — re-verification 2026-12-15
+User re-uploaded FI-Reporting data.zip. Python read actual bytes: 6986 bytes, SHA256 35dc6a2d71ad69091685cb5036d2e441fb125b5214bc10b220ce6de0dcb69cbd, matches SHA256SUMS.txt. zipfile.testzip() returned None. Workbook opened using openpyxl. Seven sheets. Extraction logic from scripts/extract_fi_reporting.py tested against actual Table3 headers and rows: 7 records, sum 592175 kEUR. Original binary not uploaded; this verification does not establish original publication URL or redistribution rights.
