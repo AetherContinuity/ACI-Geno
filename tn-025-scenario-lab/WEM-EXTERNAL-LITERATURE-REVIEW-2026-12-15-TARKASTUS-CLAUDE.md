@@ -86,6 +86,19 @@ ei repossa). Viranomaisraportti; mallitulokset ERAA 2025 -aineistosta (2028, 36 
 kattavat valtaosan. Kesto ei siis ole ristiriidassa, mutta WEMin on raportoitava erikseen (1) tiukkuusjakson kesto ja (2) sen sisällä
 toteutuneet katteettomat tunnit. ACER:n korreloitujen shokkien huomio tukee havaintopohjaista käytettävyyttä.
 
+**K13 ENTSO-E, ERAA 2025 Executive Report** (ACER Decision 06/2026, Annex Ia). Koko teksti, kuvat s. 8 ja 15 tarkistettu (PDF Markolta,
+sha256 07121416e1745545…, ei repossa).
+- **Suomi (kuva 3, s. 8; kuva 7, s. 15):** LOLE 2030 2–3 h/a; standardi 2,1 h "riskivälin sisällä" 2028 ja 2030, ylittyy 2033 ja 2035.
+  Vertailu: EE 13–14, LT 16–17, SE3 3–7 (standardi 1,0), SE4 8–13 h/a (2030). ERAA 2024:ssä FI 2030 oli 6,5 h/a (L2:n mukaan).
+  CISAF-pikamenettely nojaa viimeisimpään ACER:n hyväksymään ERAA:han, joten Suomen raja 2030 on ERAA 2025:n mukaan rajatapaus.
+- **Mallioletukset (s. 24):** täydellinen ennakointi (tuotanto, jousto, verkko ja viat tiedetään etukäteen), vain energiamarkkina
+  (strategiset reservit vain tasapainon kannalta, ei stabiiliuden tai resilienssin), säävuodet ilmastoprojektioista.
+- **EVA:n tulokatto 1 000 €/MWh (s. 25):** sijoittajat eivät laske harvinaisten äärihintojen varaan; FI00 mukana kaasun ja kivihiilen
+  poistumisalueissa ja DSR-lisäyksessä (taulukko 1).
+
+**Seuraus WEMille:** ERAA olettaa täydellisen ennakoinnin, joten ennuste- ja vikapoikkeamien korjaus (mFRR) on mallin ulkopuolella.
+RP_margin mittaa juuri tätä. Tämä on WEMin selkein ero ERAA:han, ei kilpaileva riittävyysarvio.
+
 ## 3. Vertailu WEMiin
 
 | WEMin osa | Kirjallisuus | Havainto |
