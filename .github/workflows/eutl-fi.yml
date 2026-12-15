@@ -1,0 +1,32 @@
+name: EUTL FI -poiminta
+
+on:
+  push:
+    branches: [eutl-poiminta]
+    paths:
+      - 'tieto/analyysit/ets-eutl/poimi.py'
+      - '.github/workflows/eutl-fi.yml'
+  workflow_dispatch:
+    inputs:
+      tietueet:
+        description: 'Zenodo-tietueet välilyönnein (v2 21414185, v4 24013118)'
+        default: '21414185 24013118'
+
+permissions:
+  contents: write
+
+jobs:
+  poimi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poimi Suomen rivit
+        run: python3 tieto/analyysit/ets-eutl/poimi.py ${{ github.event.inputs.tietueet || '21414185 24013118' }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tieto/analyysit/ets-eutl/
+          git commit -m "EUTL FI -poiminta (ajo ${{ github.run_id }}) [skip ci]" || echo "Ei muutoksia"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
