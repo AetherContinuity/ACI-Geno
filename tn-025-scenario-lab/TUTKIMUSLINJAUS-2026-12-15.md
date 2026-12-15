@@ -27,6 +27,14 @@ Tarkastelutilanne: kuuden vuorokauden kylmä ja vähätuulinen jakso Itämeren a
 - Erotetaan mitattu historiallinen käyttäytyminen, tulevaisuuden skenaariot ja tekniset kapasiteettirajat toisistaan.
 - Ei uusia instrumentteja eikä rinnakkaisia tutkimusprojekteja ilman perusteltua tarvetta.
 
+## Täydennys 15.12.2026 (Marko): aktiivinen vaihe
+
+Seurantatila koskee sivupolkuja, ei tutkimusta. Seuraava työvaihe on **WEMin ulkoinen arviointi kirjallisuutta vasten**:
+löydetyt tutkimukset alkuperäislähteistä; kysymysten, menetelmien ja mittareiden vertailu WEMiin; mitä on osoitettu
+empiirisesti ja mitä vain mallinnettu; WEMin puutteet ja mahdollisesti omaperäiset havainnot; ACI:n oletuksia haastavat
+tutkimukset. Painopiste: pitkäkestoinen varastointi, alueellisesti samanaikainen sähköpula, pohjoismainen riittävyys.
+Työ: `tieto/kirjallisuus/WEM-VERTAILU.md`.
+
 ## Seurantatila
 
 Kartoitus on tehty, eikä sitä aloiteta uudelleen. Tutkimus jätetään seurantatilaan, ja siihen palataan, kun jokin seuraavista
