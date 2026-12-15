@@ -297,3 +297,23 @@ Energiavirasto 4.4.2025, yrityskohtaiset päästötiedot 2013–2024, PDF s.1, K
 | 2024 | 85894 |
 
 Summa 2585662 t; muutos 2013–24 -75.96 %. Erillinen toiminnanharjoittajarivi Kuopion Energia (ilman Oy) 2013 6638 t, ei yhdistetty ilman toiminnanharjoittaja- ja laitosrajan varmennusta. Laitoskohtainen PDF ei avautunut. Ilmaisjako, palautukset, 2025 ETS-rivi ja todelliset hankintakulut avoinna. Ei päätellä päästömuutoksen kausaalisuutta. Lähde https://valtioneuvosto.fi/documents/11120570/237497286/Yrityskohtaiset%20p%C3%A4%C3%A4st%C3%B6tiedot%202013-2024.pdf/ab2c48a5-1730-8249-50e5-1a4e08fa39a0?t=1743768318793 . Ei uusia malliajoja.
+
+### Laitoskohtainen täsmäytys 15.12.2026 (Marko + ChatGPT)
+Markon toimittamat Energiaviraston alkuperäiset tiedostot: Yrityskohtaiset päästötiedot 2013-2024.xlsx ja Laitoskohtaiset tiedot vuosien 2013-2024 päästöistä.pdf, s.2–3. Luettu ohjelmallisesti. Kymmenen Kuopion Energia Oy:n laitosriviä. 
+
+| Vuosi | Haapaniemi t CO2 | 9 lämpökeskusta t CO2 | Yhteensä |
+|---|---:|---:|---:|
+| 2013 | 357329 | 6638 | 363967 |
+| 2014 | 270835 | 4325 | 275160 |
+| 2015 | 260490 | 3579 | 264069 |
+| 2016 | 249143 | 3286 | 252429 |
+| 2017 | 199011 | 3550 | 202561 |
+| 2018 | 247919 | 604 | 248523 |
+| 2019 | 203178 | 5037 | 208215 |
+| 2020 | 174177 | 255 | 174432 |
+| 2021 | 187449 | 1621 | 189070 |
+| 2022 | 187162 | 445 | 187607 |
+| 2023 | 140004 | 369 | 140373 |
+| 2024 | 81189 | 4705 | 85894 |
+
+Haapaniemi yhteensä 2557886 t, kaikki 2592300 t. Yrityskohtainen Oy-rivi 2585662 t; ero 6638 t vuonna 2013 vastaa täsmälleen erillistä Kuopion Energia -riviä ja yhdeksän lämpökeskuksen summaa. Vuosina 2014–24 täsmää. Kyse tilastollisesta täsmäytyksestä, ei oikeudellisen toiminnanharjoittajavaihdoksen varmennuksesta. Aiempi Oy-aikasarja säilytetään alkuperäisenä. Haapaniemi 2023–24 140004→81189 t, lämpökeskukset 369→4705 t; syy avoin. Ei oleteta polttoainejakaumaa tai kausaalisuutta. Kansallinen tiedote 4.4.2025: turve −33 %, kivihiili −47 %, maakaasu +6 % energiamäärinä 2024 vs 2023, kestävä uusiutuva ennallaan; ei Kuopion laitoskohtaisia kulutuksia. Ilmaisjako ja todelliset ETS-kulut edelleen avoimia. Ei mallimuutoksia.
