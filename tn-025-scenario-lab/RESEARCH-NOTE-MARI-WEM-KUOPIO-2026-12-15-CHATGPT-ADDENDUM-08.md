@@ -1,0 +1,13 @@
+# Jatko 08 — energia-avustuksen kohdentuminen ja CHP-asetus
+Marko + ChatGPT, 15.12.2026. Tila: säädöskohdat lähteestä tarkistettu, tulkinta alustava. Ei uusi Q eikä muutos lukittuihin asetelmiin.
+
+S1 https://www.finlex.fi/fi/lainsaadanto/2026/845 : 5 § luonnolliset henkilöt eivät kelpaa avustukseen; omistava yhteisö, rajoitetut poikkeukset taloudellista toimintaa harjoittaville valtion tukemien asuntojen yhteisöille. 3 § laskennallinen energiatehokkuus vähintään 10 % säädettyä vähimmäistasoa parempi. 6 § 4000 EUR/asunto enintään 50 % hyväksytyistä toteutuneista kustannuksista. 8 § maksu valmistuttua. 7 § 4 kohta lämmitysmuodon vaihdon erityisehto fossiilisesta rakennuskohtaisesta lämmityksestä luopuminen. Ei yleistä päätelmää muiden tukien puuttumisesta.
+S2 https://valtioneuvosto.fi/-/1410903/asuinrakennusten-korjausrakentamisen-avustus-haettavissa-28.9.2026 : 110 MEUR 2026–27 sisältäen hallinnon, noin 25 MEUR 2026, arvio 7200 henkilötyövuotta, 212–364 GWh säästö. Arvioita, ei toteumia. Tavoitteet energiatehokkuus, remontit, työllisyys. 
+S3 https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/773 : 1297/2015 kumottu 10.9.2026.
+S4 https://valtioneuvosto.fi/paatokset/paatos?decisionId=6930 : direktiivi EU 2023/1791, laki 1382/2025 voimaan 1.1.2026. Liite 7 perustelumuistio löydetty, sisältö vielä lukematta.
+S5 https://valtioneuvosto.fi/-/1410877/energiatehokkuuslakia-tarkentavat-asetukset-hyvaksytty : TEM kuvaa muutoksia teknisluonteisiksi ja asetusta tarpeettomaksi. Ei näyttöä arviointivelvollisuuden poistumisesta.
+S6 https://valtioneuvosto.fi/hanke?tunnus=YM021%3A00%2F2026 : lausuntokierros 29.5.–26.6.2026, mm. Omakotiliitto, Kuluttajaliitto, Fortum, Energiateollisuus. Lausuntojen sisältö tarkistamatta.
+
+Havainnollistus: 5000 kWh/v tasainen säästö *168/8760 = 95,9 kWh; vaihtoehtoinen 2 kW säästö 168 h =336 kWh, suhde 3,50. Ei mitattu vaikutus eikä oletus todellisesta rakennuksesta. Sama vuosienergia ei määrää pakkastehon muutosta. WEM olemassa oleva ikkuna, ei uutta mittaria.
+
+Johtopäätös: kyseisen avustuksen kelpoisuus riippuu omistusmuodosta, ei yksin energiantarpeesta. Ei näyttöä perusoikeusrikkomuksesta, yleisestä tukien puuttumisesta tai riskinsiirron määrästä. Vastanäyttö: muut kotitaloustuet, taloyhtiöiden säästöjen järjestelmähyödyt, kohdentamisen perusteltu tehokkuus. Seuraavaksi liite 7 ja energiatehokkuuslain ajantasaiset pykälät, YM perustelumuistio ja lausunnot, toteutuneet myönnöt. Claude mittaustyö ennallaan.
