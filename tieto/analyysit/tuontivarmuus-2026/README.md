@@ -9,6 +9,8 @@ Kuvaileva seuranta ja MARIa (9–10/2027) edeltävä vertailutaso. Ei lukittu Q-
 - FI-kulutus ja -hinta: `../dsr-2026/syote.json` sellaisenaan.
 - Tulokset ja tulkinta: `tieto/RAJASIIRROT.md` § 6.2.
 
+Tarkastus: ChatGPT 15.12.2026 (ks. RAJASIIRROT § 6.2, viimeinen kohta).
+
 Seuraava vaihe (ei tehty): säätösähkö (tarjottu ja aktivoitu ylössäätö, hinnat) samoille tunneille.
 
 Lähteet: ENTSO-E Transparency Platform; Fingrid Oyj, Avoin data, CC BY 4.0; Ilmatieteen laitos, CC BY 4.0.
