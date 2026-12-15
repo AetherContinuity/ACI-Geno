@@ -1,0 +1,162 @@
+# Mittarista markkinarakenteeksi
+## Eurooppalaisen sähkön riittävyysarvioinnin institutionaaliset vaikutukset pitkäkestoiseen energiaturvallisuuteen — Suomi ja Kuopion Energia tapauksina
+
+Aether Continuity Institute | 15.12.2026 | v0.4 | Marko Ruotsalainen ja ChatGPT. Työpaperi, ei vertaisarvioitu eikä julkaisuvalmis. Claude on keskustelussa esittänyt lähtöhavaintoja, mutta ei ole tämän tekstin tekijä. Ei uutta Q-tunnusta eikä muutoksia lukittuihin tutkimusasetelmiin.
+
+## Tiivistelmä
+Tutkimus tarkastelee arviointimenetelmän, sääntelyn ja investointien välistä takaisinkytkentää. Eurooppalainen riittävyysarvio ERAA tunnistaa ennakoituja energiavajeita ja taloudellisesti uhanalaista tuotantoa. Sen kasvava merkitys kapasiteettimekanismien hyväksymisessä tekee arvioinnin oletuksista myös institutionaalisesti merkittäviä. Pitkä kuormitusjakso, jonka aikana kysyntä katetaan mutta korjausvara vähenee, ei välttämättä näy LOLE- tai EENS-tuloksessa. Tutkielma ei osoita ERAA:n virheellisyyttä, vaan määrittelee testattavan mekanismin ja kansallisen täydentämisen mahdollisuudet. Kuopio toimii sovelluskohteena, ei vielä empiirisesti osoitettuna tapauksena.
+
+## 1. Kysymys ja rajaus
+Voiko niukkuuden arvioinnin ajallinen rakenne vaikuttaa pitkäkestoisen tuotannon taloudelliseen arvoon siten, että järjestelmän korjauskyky heikkenee? Miten kansallinen harkintavalta ja kunnallisen tuottajan investointiedellytykset liittyvät tähän? Tarkastelujakso 2022–2026 institutionaaliselle historialle, 2028–2035 mallinnetulle tulevaisuudelle. Aiempi MARI-WEM-Kuopio-synteesi ja tuottajan institutionaalisen toimintakyvyn muistio ovat tausta, eivät riippumattomia lähteitä.
+
+## 2. Menetelmä ja näyttöhierarkia
+Oikeudellinen dokumenttianalyysi, arviointimenetelmän analyysi, prosessinjäljitys t0–t3 sekä ehdollinen tapaussovellus. Erotetaan oikeudellinen mahdollisuus, viranomaisen suositus, mallinnettu tulos, toteutunut havainto ja tutkimushypoteesi. Tässä versiossa verkkolähteiden relevantit kohdat on tarkastettu hakutulosten tekstistä; kokonaisia raportteja, laskentakoodia ja raaka-aineistoja ei ole auditoitu. Ei uutta malliajoa. Claude tarkastaa erikseen dataväitteet ja menetelmäkohdat.
+
+## 3. Oikeudellinen arkkitehtuuri
+Asetuksen 2019/943 artiklat 20–25 muodostavat riittävyyden arvioinnin ja kapasiteettitoimien kehyksen. Artikla 23 edellyttää myös investointien ja poistumisen taloudellista arviointia sekä sää- ja hydrologiaherkkyyksiä. Artikla 24 sallii kansallisia täydentäviä oletuksia ja välineitä yhteisen menetelmän puitteissa. ERAA:sta poikkeava riittävyysongelma perustellaan ACERille, joka antaa lausunnon kahdessa kuukaudessa. Artikla 25:n mukaan luotettavuusstandardin asettaa jäsenvaltio tai sen toimivaltainen viranomainen yhteisen menetelmän perusteella. Keskitetty laskenta nopeutetussa menettelyssä ei sellaisenaan tarkoita kansallisen päätösvallan poistumista. [1–3]
+ACER kertoo hyväksyneensä uudistetun ERAA-menetelmän 17.3.2026; käyttöönotto alkaa ERAA 2026:sta asteittain. Tarkoitus on tukea kapasiteettimekanismien nopeutettua hyväksyntää. ACERin mukaan ERAA 2025:n hyväksyntään liittyi edelleen menetelmällisiä huolia. [2] CISAF:n tarkat kelpoisuusehdot ja poikkeukset tarkastettava alkuperäisestä liitteestä [7]. ERAA ei ole kaikkien energiatukien ainoa portti.
+
+## 4. Mittaus ja ajallinen rakenne
+LOLE = E[summa_t 1(U_t > 0) * dt], EENS = E[summa_t U_t * dt], jossa U_t on kattamaton teho. Kumpikaan aggregaatti ei yksin yksilöi tapahtumien järjestystä, pisintä kestoa eikä jäljellä olevaa reserviä. Esimerkiksi 6 erillistä yhden tunnin 100 MW vajetta ja yksi kuuden tunnin 100 MW vaje tuottavat samassa deterministisessä esimerkissä 6 h ja 600 MWh. Neljän tunnin 100 MW / 400 MWh varasto voi kattaa erilliset tapahtumat vain, jos lataus onnistuu niiden välillä; yhtäjaksoisesta tapahtumasta se kattaa enintään neljä tuntia ilman lisälatausta. Tämä ei ole ERAA:n simulaatiotulos. ERAA:n kronologinen mallinnus voi erottaa nämä tapaukset, vaikka aggregaatit eivät erota. Tarkastelun kohteena on päätöksenteossa käytettävä tiivistys, ei väite kronologian puuttumisesta mallista.
+Pitkä kuormitusjakso voi sisältää useita lyhyitä kattamattomia jaksoja tai ei yhtään. Korjausvara, polttoaineen ja varastojen tila, tuonnin samanaikainen saatavuus ja ennustevirheet ovat erillisiä tilamuuttujia.
+
+## 5. ACERin tapahtumajakauma ja kapasiteettiarvo
+ACER 2026 s. 24 käyttää ERAA 2025:n vuoden 2028 EU-tapahtumia. Neljän tunnin täyteen ladattu akku kattaisi kestonsa puolesta 75 % tapahtumista; 70 % tapahtumaväleistä mahdollistaisi täyden latauksen, jos energiaa on saatavilla; noin 3 % tapahtumista kestää vähintään 10 h. Alaviite 2 ennakoi tapahtumien harvenemista ja pitenemistä ja mainitsee monipäiväisen vähätuulisuuden. [4] EU-jakauma ei ole Suomen jakauma eikä tapahtumien lukumääräosuus ole niiden energia- tai kustannusosuus. Kestokertoimet voivat huomioida pitkät tapahtumat ja lataustilan. Ei näyttöä, että kertoimet olisi laskettu yksinomaan lyhyistä tapahtumista tai että ne automaattisesti syrjisivät pitkäkestoista kapasiteettia.
+Hypoteesi H1: kapasiteettiarvon herkkyys tapahtumajakaumalle voi olla merkittävä, jos tulevaisuuden pitkät tapahtumat poikkeavat kalibrointijakaumasta. Testi: vertaa saman teknologian kapasiteettiarvoa eri kohdevuosien, säävuosien ja alueiden jakaumilla sekä lataus- ja polttoainerajoitteilla. Vastanäyttö: kertoimet säilyttävät riittävän pitkäkestoisuuden arvon tai hankintaehtojen muu osa korjaa eron.
+
+## 6. Institutionaalinen takaisinkytkentä
+Arviointioletukset -> mallinnetut tapahtumat -> hyväksyntä ja kapasiteetin arvotus -> investointien tulovirrat -> tuotantorakenne -> seuraava arvio. ERAA:n EVA arvioi taloudellista elinkelpoisuutta; ENTSO-E tunnistaa lämpövoiman poistumisriskin ja investointien toteutumisen epävarmuuden. [5] Hypoteesi H2: päätösperusteiden ajallinen painotus voi muuttaa investointivalintoja. Mekanismi vaatii näyttöä todellisista hankintaehdoista, rahoituksesta ja investointipäätöksistä. Teknologianeutraalius ei itsessään osoita ongelmaa; suorituskykyperusteinen hankinta voi myös ratkaista sen.
+
+## 7. Suomen kansallinen harkintavalta
+Fingrid tunnistaa pitkän kylmän vähätuulisen jakson, rajasiirtoriippuvuuden ja pitkäkestoisen jouston markkinaehtoisen investointivajeen. [6] FNA 2026 on eri instrumentti kuin NRAA. ACERin NRAA-lausuntoluettelossa ei tarkastushetkellä ole Suomea [3]; tästä ei voi päätellä, ettei kansallista arviota olisi tehty. Lausunto tarvitaan nimenomaan poikkeavan ongelman ilmoittamisen yhteydessä.
+Prosessinjäljitys: t0 tekninen tunnistaminen (aiemmat muistiot, Fingrid 2023–2026); t1 tiedon välittyminen TEM:lle ja komissiolle; t2 sitovat tukiehdot; t3 fyysisesti käyttöön saatu kapasiteetti. Tässä versiossa t1:n komissiokirjeenvaihto ja t2/t3 ovat avoimia. Suomen ERAA 2024 -standardiksi 2,1 h/a on tarkastettu raportin taulukosta [8]. Keskustelussa esitetty 2030 LOLE 6,5 h/a on vielä tarkistettava tulostaulukosta ja skenaariosta; sitä ei käytetä oikeudellisena johtopäätöksenä. Väite komission hylkäämästä kestovaatimuksesta vaatii alkuperäisen perustelun. Erota investointituki, kapasiteettimekanismi ja ei-fossiilisen jouston tuki.
+H3: kansallinen täydentämisreitti voisi tehdä pitkän jakson näkyvämmäksi. Vastanäyttö: reittiä on jo käytetty, se ei oikeudellisesti sovellu ehdotettuun tukeen, tai täydentävä arvio ei muuta hankintatarvetta.
+
+## 7.1 Suomen institutionaalinen vaste 2022–2026
+
+Tämä empiirinen osa kokoaa aiemmin repoissa dokumentoidun aineiston. Lähdeketjut [9–15] ovat ACI:n omia muistiinpanoja, eivät riippumattomia vahvistuksia. Niiden alkuperäislähteitä ei tässä päivityksessä tarkastettu uudelleen. Päivämäärät ja väitteet säilyttävät aiemman varmennustasonsa.
+
+| Ajankohta | Toimija ja tapahtuma | Näyttö ja rajoite |
+|---|---|---|
+| Loppuvuosi 2022 | Fingridin keskipitkän aikavälin analyysi | Vuoden 2023 toimikuntamuistion mukaan; t0:n alustava ajoitus [9] |
+| 27.4.2023 | Fingrid käynnistää AFRY-selvityksen; TEM, Energiavirasto ja HVK tarkkailijoina | Institutionaalinen tiedonsaantikanava, ei näyttö yksittäisten henkilöiden tiedosta [9] |
+| 19.5.–9.6.2023 | Fingrid tunnistaa kylmät tyynet jaksot, viat ja kulutuskasvun; julkinen arvio useiden päivien tai viikkojen joustotarpeesta | t1 julkisen tiedon osalta viimeistään kesäkuu 2023; ehdollinen kehitysskenaario [9] |
+| 2023 | Hallitusohjelman kapasiteettimekanismitavoite | Poliittinen tavoite, ei sitova hankinta [10] |
+| Kevät–syksy 2024 | Ministeri Mykkäsen linjaus fossiilittomasta joustosta; TEM-työryhmä 10.9. | Valmistelun käynnistyminen [10] |
+| 25.9.2024 | HE:n arvioitu eteneminen keväällä 2026 notifikaation jälkeen | Suunnitelma, ei määräaika [10] |
+| 24.10.2024 | VN 568/2024: huoltovarmuuden tavoitteet | CHP, säävarma tuotanto, varastoitavat polttoaineet ja kunnallinen omistajaohjaus; toimeenpano erikseen [14] |
+| 2.12.2024 | Fingrid esittää nopeaa, ympärivuotista ja pitkäkestoista kotimaista kapasiteettia | 1–2 viikon vähätuulisuus ja pidemmät vikatilanteet tunnistettu [10] |
+| 28.5.–2.6.2025 | Fingridin eriävä mielipide ja TEM:n työryhmäraportti | Ympärivuotisen toimitusvelvoitteen ja nopean aktivoitumisen puute; kilpailutettu investointituki [10] |
+| 6.8.2026 | TEM039:00/2026 | Valmisteluhanke; pysyvän rahoituksen HE-tavoite siirtynyt syksyyn 2027, välivaihe 2027–28 [10] |
+| 9.9.2026 | Fortum–Google PPA | Sitova kaupallinen sopimus ilmoitetuin ehdoin, ei fyysinen toimitusetuoikeus eikä kokonaan uusi kapasiteetti [11–13] |
+| 24.–30.9.2026 | Fingridin talviarvio 15,2 GW kulutus, 12 GW kotimainen tuotanto, 3,2 GW tuontitarve; nimellinen tuontikapasiteetti 4,1 GW | Ehdollinen tuntimallinnus, ei pitkäkestoisen tuonnin takuu [9,11] |
+| 12.11.2026 | TEM072:00/2026 hankesivun toimikauden alku | Asetus suunniteltu alkuvuoteen 2027; ei erillisen asettamispäätöksen varmennettua päivää eikä myönnettyä tukea [10,11] |
+| Marraskuu 2026 | Fingrid tunnistaa pitkäkestoisen jouston investointisignaalien puutteen | Julkinen riskitieto; Meri-Porin tilapäinen paluu vastanäyttöä täydelliselle toimettomuudelle [9,10] |
+
+### Toimivalta ja tiedon välittyminen
+Fingrid tuottaa järjestelmätietoa ja esittää teknisiä tarpeita; TEM valmistelee kansallisia tukivälineitä; Energiaviraston ja HVK:n osallistuminen AFRY-työhön osoittaa tiedonsaantikanavan, ei niiden hyväksyntää kaikille johtopäätöksille. Energiaviraston omat riittävyys-, luotettavuusstandardi- ja tukitoimet on vielä yksilöitävä alkuperäisasiakirjoista. HVK:n polttoaine- ja varautumisroolia tarkastellaan erillään sähkömarkkinan kapasiteettihankinnasta. Komission ja ACERin tehtävät erotetaan kansallisesta valmistelusta; komission nimenomaista Suomen kestovaatimusta koskevaa perustelua ei ole varmennettu.
+
+Valtioneuvoston huoltovarmuustavoitteet muodostavat vertailuperustan, eivät näyttöä oikeudellisesta laiminlyönnistä. Omistajapoliittinen periaatepäätös 23.5.2024 ja TrVM 10/2026 vp:n Fortumia koskeva strateginen omistajaintressi tuovat mukaan VNK:n omistajaohjauksen. Valtakunnallista 568/2024 toimeenpanosuunnitelmaa ei aiemmassa haussa löydetty; sen puuttumista ei ole osoitettu. [14,15]
+
+### Sitoumusten eritahtisuus
+Fortumin Loviisan käyttöiän jatko oli käynnissä ennen Google-sopimusta: lupahakemus 18.3.2022, lupa 16.2.2023 ja turbiinien modernisointisopimus 29.5.2024. PPA voi pienentää jäljellä olevien investointien riskiä; sen välttämättömyyttä koko ohjelmalle ei ole osoitettu. Kahdenvälisen suojaamisen strategia edelsi Googlea. [11–13] Kaupallisen sopimuksen ja julkisen tukivalmistelun aikajärjestys on havainto, ei näyttö siitä, että toinen aiheutti toisen tai että sähkö olisi fyysisesti varattu ostajalle.
+
+### Prosessinjäljityksen tulos ja avoimet kohdat
+t0: alustavasti loppuvuosi 2022; t1: julkinen pitkäkestoisen jouston tarve viimeistään 9.6.2023. TEM:n, Energiaviraston ja HVK:n tiedonsaantikanava on dokumentoitu aiemmassa aineistossa. t2: sitovat hankintaehdot ja myönnetty tuki vielä yksilöimättä; t3: uuden kapasiteetin käyttöönotto avoin. Kevään 2026 HE-arvion ja syksyn 2027 pysyvän HE-tavoitteen ero ei ole sellaisenaan fyysisen korjauksen viive, koska toteutuspolku muuttui kaksivaiheiseksi. Julkinen varoitus, työryhmä, budjettivaraus, asetus, tukipäätös, FID ja käyttöönotto ovat eri tapahtumia.
+
+Tutkimuksen kannalta ratkaiseva vertailu on Fingridin teknisten vaatimusten säilyminen lopullisissa tukiehdoissa: kesto, ympärivuotisuus, aktivointinopeus, polttoaine ja käytettävyys. Vastanäyttöä institutionaaliselle katveelle ovat toteutuneet korjaavat toimet, riittävä pitkäkestoinen kapasiteetti, toimiva kansallinen täydentämisreitti ja hankintaehtojen kyky arvottaa kesto. Ei väitettä tietoisesta viivyttelystä. Kuopion konserniohjauksen asiakirjat ja yhtiön sopimukset ovat edelleen avoimia. Kotitalouksien ja YM:n energiatehokkuustoimien laajempi aineisto [15] säilyy taustana, ei laajenneta tässä uuteen tutkimushaaraan.
+
+## 7.2 Pohjoismainen vertailu: Ruotsi ja Norja
+
+Vertailu täydentää Suomen prosessinjäljitystä, ei muodosta uutta tutkimushaaraa. Alla olevat havainnot perustuvat 15.12.2026 keskustelun kohdennettuun lähdehakuun; alkuperäisten päätösten ja raporttien täydellinen uudelleentarkastus on vielä tekemättä. Vertailu ei ole maiden paremmuusjärjestys.
+
+### Ruotsi: arvioinnista hankintaan
+Svenska kraftnätin kansallinen riittävyysarvio 2024, taulukko 24, s. 51, raportoi ehjän verkon skenaariossa LOLE-arvot 2024–2028: 1,36; 1,85; 3,40; 3,70; 2,95 h/a. Tuolloinen standardi 1 h/a. Nämä ovat mallinnettuja eivätkä toteutuneita vajetunteja. [16] Energimarknadsinspektionenin vuoden 2023 KMA 2022 -lausunto on jatkotarkastettava: keskustelussa tunnistettu menetelmän EU-vaatimusten mukaisuutta koskeva kritiikki.
+Komission strategisen reservin hyväksyntä SA.112968 heinäkuussa 2025 ja Ruotsin asetus 2025:835 muodostavat oikeudellisen päätösketjun; päätöstekstit tarkistettava. Svenska kraftnät keskeytti vuonna 2025 hankinnan, koska hyväksyttävän hintakaton sisällä ei ollut tarjouksia. Sen tiedotteen mukaan CONE-referenssiteknologia oli kotitalouksien lämmityksen kulutusjousto, jonka soveltuvuutta reserviin se epäili. [17] Tämä on mahdollinen konkreettinen esimerkki arviointiparametrin ja hankinnan toteutettavuuden välisestä ristiriidasta. Ei näyttöä, että ERAA:n LOLE tai kestojakauma olisi yksin aiheuttanut epäonnistumisen.
+Keskustelussa tunnistettiin myöhempi 330 MW Sydkraft-reservisopimus sekä Ei:n 15.10.2026 ehdotus standardin muuttamisesta 1:stä 3 h/a: molempien alkuperäisasiakirjat, sopimuskausi, hankintaehdot ja standardin päätöstila tarkistettava. Myöhempi hankinta on vastanäyttöä pysyvälle institutionaaliselle esteelle. Sopimus ei yksin osoita toteutunutta käytettävyyttä kaikissa stressitilanteissa.
+KMA 2025:n 19.3.2026 esityksestä aiemmin poimittu pohjoismainen vuosiylijäämä 53 TWh (2026) ja 29 TWh (2030), muutos −45,3 %, tarkistettava alkuperäisestä taulukosta. KMA 2026 ei löytynyt aiemmassa haussa; LMA 2026 julkaistu 17.6.2026, eri instrumentti. [18] Vuosienergia ei ole pakkasjakson tuontitakuu.
+
+### Norja: energiavaraston ennakoiva ohjaus
+Vuoden 2022 energiakriisin jälkeen Norja kehitti vesivarastojen toimitusvarmuuden ohjausmekanismia. Hallituksen esitys 27.1.2023, lausuntovaihe 29.6.2023 ja voimaantulo 1.7.2024 muodostavat alustavan aikajanan. [19–20] Tuottajien varautumisstrategiat ja vesivarastojen käytön toimitusvarmuusnäkökulma ovat keskeinen vertailukohde. NVE:n ilmoitettu strategioiden määräaika 1.10.2024 tarkistettava. Voimassa olevat pykälät, valvonta, puuttumiskynnykset ja mahdollisten vientirajoitusten ehdot tarkistettava erikseen; ei oleteta yleistä oikeutta rajoittaa vientiä. Norjan ETA-asema ja EU-säädösten kansallinen voimaansaattaminen erotettava Ruotsin ja Suomen EU-jäsenyydestä.
+Statnettin LMA 2026–2060:n yhteenvedosta aiemmin poimitut noin 50 TWh varattua uutta kulutusta ja yli 20–30 TWh pysyvän energiavajeen vaikeudet kuivina vuosina ovat tarkistettavia lähdehavaintoja. [21] Varattu verkkokapasiteetti ei ole toteutunut kulutus. Norjan vesivoiman teho ja vesivarastojen energia ovat eri suureita. Norjan oma kuivuusriski voi vaikuttaa Suomen tuontioletuksiin, mutta vaikutusta ei tässä lasketa.
+
+### Vertailun tulos ja testit
+| Ulottuvuus | Suomi | Ruotsi | Norja |
+|---|---|---|---|
+| Tekninen riski | Pitkä kylmä vähätuulinen jakso, CHP-poistuma | Alueellinen tehovaje ja kulutuskasvu | Vesivarastojen energian riittävyys kuivina vuosina |
+| Institutionaalinen väline | Jouston tukivalmistelu | Strateginen reservi | Vesivarastojen ohjaus ja varautumisstrategiat |
+| Tutkittava katkos | Teknisen tarpeen säilyminen tukiehdoissa | CONE-hintakatto ja tarjouskelpoisuus | Ennakoivan ohjauksen toimeenpano ja vaikutus |
+| t3 | Uuden kapasiteetin käyttöönotto avoin | Sopimus ja todellinen käytettävyys erotettava | Strategian toteutus ja fyysinen energiavara erotettava |
+
+Ruotsin tapauksessa testataan H2:ta vertaamalla hyväksyttyä mekanismia, hintakaton perustetta, epäonnistunutta hankintaa ja myöhempää sopimusta. Norjan tapauksessa testataan H3/H4:n institutionaalista sovellusta: voidaanko korjaavia toimia käynnistää ennen kattamatonta kysyntää. Ei väitetä Norjan mekanismin validoivan RP_marginia. Yhteinen kysymys on, säilyykö pitkäkestoisen fyysisen riskin informaatio arvioinnista toimivaltaan, hankintaan ja toteutukseen. Vastanäyttö: toimivat kertoimet, onnistuneet hankinnat, riittävä tuonti ja varautumisen osoitettu vaikuttavuus. Ei uutta mallia eikä muutoksia lukittuihin asetelmiin.
+
+## 7.3 KMA 2025: pohjoismaisten tuontioletusten vertailuaineisto
+
+Svenska kraftnätin 19.3.2026 esittelemä KMA 2025 on vuosien 2026–2030 suunnitteluskenaario, ei ennuste. Alkuperäinen 62-sivuinen esitysaineisto avattu 15.12.2026 [22–23]. Sivut 3–5: EMPS/Samnett, yksityiskohtainen pohjoismainen vesivoima, flow-based-siirtomallinnus, 35 historiallista säävuotta kutakin analyysivuotta kohti. Pohjoismaat ja Baltia mallinnetaan sisäisesti; manner-Eurooppa ja Britannia ulkoisina tuntihintasarjoina, joiden hintaan Pohjola ei vaikuta. Tämä rajaus on merkittävä yhteisen laaja-alaisen stressin tarkastelussa, mutta ei itsessään osoita tulosten harhaa.
+
+| Suure | 2026 | 2030 |
+|---|---:|---:|
+| Ruotsin kulutus TWh | 137 | 177 |
+| Norjan kulutus TWh | 144 | 163 |
+| Suomen kulutus TWh | 88 | 116 |
+| Tanskan kulutus TWh | 47 | 61 |
+| Pohjoismaiden kulutus yhteensä TWh (laskettu) | 416 | 517 |
+| Pohjoismainen keskimääräinen vuosiylijäämä TWh | 53 | 29 |
+| Ruotsin keskimääräinen vuosiylijäämä TWh | 34 | 12 |
+| SE1:n keskimääräinen vuositase TWh | 14 | −1 |
+| Tuuli- ja aurinkovoiman osuus pohjoismaisesta vuosituotannosta | 32 % | 43 % |
+
+Lähde [22], s. 10, 15–16. Laskettu kulutuskasvu 24,3 %, Suomen 31,8 %, pohjoismaisen ylijäämän supistuminen 45,3 %. Joillakin säävuosilla pohjoismainen vuositase on alijäämäinen. SE1:n alueellinen nettotuonti ei tarkoita automaattisesti nettotuontia juuri Suomesta. Kahdenvälisen vuosivirran tarkat luvut ja aiemmassa keskustelussa esitetyt SE1-hinnat jätetään pois, koska niitä ei tässä tarkastuksessa varmennettu kuvioista.
+
+S. 9–10: kulutusoletuksia alennettiin KMA 2024:stä, Suomen osalta 2026–2029 vastaavasti 6, 9, 11 ja 9 TWh. Ruotsissa datakeskushankkeita lisättiin mutta muun muassa teollisuuden ja vedyn kysyntää siirrettiin myöhemmäksi. S. 19: SE1:n yli 100 EUR/MWh hintatuntien osuus 1 % -> 10 %. Hinta ei ole kattamattoman kysynnän mittari. S. 25–28: verkon vahvistukset vähentävät rajoitteita, mutta SE1:n ja SE2:n sisäiset rajoitteet korostuvat jakson lopulla; tuonti- ja vientitehot voivat kasvaa samalla kun nettovuosivirrat pienenevät. S. 62: SE1–FI:n CNEC-rivejä ei summata fyysiseksi rajasiirtorajoitukseksi.
+
+### Vertailu ERAA:han ja WEM:iin
+KMA:n tulokset ovat peruste tarkastaa ERAA:n yhteisen vuoden 2030 kulutus-, tuotanto-, hydrologia- ja siirto-oletusten yhdenmukaisuus. Ne eivät todista ERAA:n tuontioletuksia vääriksi. Vuosienergia ei määritä 144/168 tunnin ehdollista tuontienergiaa. KMA:n ulkoiset hintasarjat ja ERAA:n maantieteellinen mallinnus on erotettava. RAJASIIRROT §9 ja §6.2 ovat olemassa oleva analyysipohja; ei rinnakkaista mallia. KMA:n 35 säävuoden kronologisia tuloksia ei tässä auditoitu. Vastanäyttö: verkon vahvistuminen, alempi kulutuskasvu, riittävä vesivoima ja Suomen suhteellisen energiataseen vahvistuminen. KMA ei yksin osoita kapasiteettituen tarvetta eikä 2029 stressiskenaarion toteutumista.
+
+## 8. WEM ja korjausvara
+RP_margin on Clauden esittämä täydentävä havaintomittari. Keskustelussa ilmoitettu 2.2.2026 arvo 6,4 % ei ole tässä itsenäisesti varmennettu. Tarkistettava määritelmä, nimittäjä, tarjotun ja aktivoidun reservin erot, aikaleima, puuttuvat arvot ja fyysinen aktivointikelpoisuus. Reservitehon marginaali ei yksin mittaa pitkäkestoista energiaa. H4: korjausvaran oheneminen voi näkyä ennen kattamatonta kysyntää. Testi edellyttää vertailujaksoja, väärien hälytysten arviointia ja riippumatonta validointia. Ei kattamattomia tunteja ei todista järjestelmää hauraaksi eikä turvalliseksi kaikissa vaihtoehtoisissa oloissa. Ei muutoksia WEM:n mittareihin tässä paperissa.
+
+## 9. Kuopio tapauksena
+Yhtiön tekninen kyky, taloudellinen kannattavuus ja institutionaalinen toimintakyky erotetaan. CHP:n säilyttäminen, lämpöpainotteinen ratkaisu, sähkökattila ja moottorituotanto ovat erilaisia sähköjärjestelmän kannalta. Havainnollistava 65 MW * 144 h = 9,36 GWh, jos nimellisteho on käytettävissä koko ajan; ei todellinen HP2-ajotulos eikä lämpöpalvelultaan tasavertainen vaihtoehto. Sataman aiemmissa aineistoissa esiintyy myös 70 MW oletus, joka on sovitettava ennen laskentakäyttöä. Tarkastellaan omistajan tuloutusta, pääomakustannusta, lämpövelvoitteita, liittymistä, tasevastuuta, reservien kelpoisuutta, polttoaineita ja kapasiteettituloja. Ei yhtiön sopimusten auditointia eikä päätelmää omistusjärjestelyn vaikutuksesta. PPA:t, reservitulot ja kapasiteettikorvaus voivat myös parantaa investointikykyä.
+H5: paikallisen tuottajan kannattavuus ja kansallinen pitkäkestoinen toimitusvarmuus voivat eriytyä, jos jälkimmäisen arvo ei välity tulovirtoihin. Testi vaatii todelliset kustannukset, sopimusehdot ja vaihtoehtoisen tuotannon järjestelmävaikutukset.
+
+## 10. Johtopäätökset ja falsifiointi
+Varmennettu lähtökohta: arviointimenetelmän institutionaalinen merkitys kasvaa; pitkän jouston tarve on Fingridin tunnistama; kansallinen täydentämisreitti on olemassa. Ei vielä osoitettu: Suomen reitin käyttämättä jättäminen, ERAA:n systemaattinen pitkäkestoisuuden aliarvostus, tukimuodon muuttamisen syy tai Kuopion investointien kausaalinen riippuvuus menetelmästä. Vaihtoehtoiset selitykset: kustannustehokkuus, vesivoiman ja tuonnin todellinen saatavuus, jouston kehitys, kertoimien asianmukainen kalibrointi, hankintojen muut ehdot. Tutkimus voi päätyä siihen, ettei väitettyä katvetta ole.
+Seuraava versio: alkuperäisen ACER-menetelmäpäätöksen ja CISAF-liitteen pykälävertailu; Suomen NRAA/FNA ja tukivalmistelun dokumenttiketju; Claude tarkastaa ERAA-tapahtumajakaumat ja RP_marginin. Ei rinnakkaista mallia, ei uutta aineistopyyntöä ilman Markon päätöstä. Katselmointi erilliseen tiedostoon yhteistyöprotokollan mukaisesti.
+
+## Lähteet
+[1] EU 2019/943, artiklat 20–25, konsolidoitu 16.7.2024: https://eur-lex.europa.eu/eli/reg/2019/943/2024-07-16/eng
+[2] ACER, European Resource Adequacy Assessment, menetelmäuudistus ja hyväksyntähistoria: https://www.acer.europa.eu/electricity/security-of-supply/european-resource-adequacy-assessment
+[3] ACER, National Resource Adequacy Assessments: https://www.acer.europa.eu/electricity/security-of-supply/national-resource-adequacy-assessments
+[4] ACER, 2026 Monitoring Report on security of EU electricity supply, s. 24 ja alaviite 2: https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-Security-of-EU-electricity-supply.pdf#page=24
+[5] ENTSO-E, ERAA 2025, Key takeaways ja Further remarks: https://www.entsoe.eu/eraa/2025/
+[6] Fingrid, Sähkön riittävyys pidemmällä aikavälillä: https://www.fingrid.fi/kantaverkko/tietoa-sahkon-riittavyydesta/sahkon-riittavyys-pidemmalla-aikavalilla/
+[7] CISAF, jatkotarkastettava: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52025XC03602
+[8] ENTSO-E, ERAA 2024 Executive Report, taulukko 2 s. 19: https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/sdc-documents/ERAA/2024/report/ERAA_2024_Executive_Report.pdf#page=19
+Verkkolähteiden kohdennettu tarkastus 15.12.2026. Aiemmat ACI-muistiot ja Markon 7.2.2026 EU-kuulemisvastaus ovat tutkimushistoriaa, eivät ulkoista validointia.
+
+## Aiemman institutionaalisen aineiston lähdeketjut (v0.2)
+[9] [MARI–WEM–Kuopio, jatko 01](RESEARCH-NOTE-MARI-WEM-KUOPIO-2026-12-15-CHATGPT-ADDENDUM-01.md), alkuperäislähteet kyseisessä dokumentissa.
+[10] [MARI–WEM–Kuopio, jatko 02](RESEARCH-NOTE-MARI-WEM-KUOPIO-2026-12-15-CHATGPT-ADDENDUM-02.md), alkuperäislähteet kyseisessä dokumentissa.
+[11] [MARI–WEM–Kuopio, jatko 03](RESEARCH-NOTE-MARI-WEM-KUOPIO-2026-12-15-CHATGPT-ADDENDUM-03.md), alkuperäislähteet kyseisessä dokumentissa.
+[12] [MARI–WEM–Kuopio, jatko 04](RESEARCH-NOTE-MARI-WEM-KUOPIO-2026-12-15-CHATGPT-ADDENDUM-04.md), alkuperäislähteet kyseisessä dokumentissa.
+[13] [MARI–WEM–Kuopio, jatko 05](RESEARCH-NOTE-MARI-WEM-KUOPIO-2026-12-15-CHATGPT-ADDENDUM-05.md), alkuperäislähteet kyseisessä dokumentissa.
+[14] [MARI–WEM–Kuopio, jatko 06](RESEARCH-NOTE-MARI-WEM-KUOPIO-2026-12-15-CHATGPT-ADDENDUM-06.md), alkuperäislähteet kyseisessä dokumentissa.
+[15] [MARI–WEM–Kuopio, jatko 07](RESEARCH-NOTE-MARI-WEM-KUOPIO-2026-12-15-CHATGPT-ADDENDUM-07.md), alkuperäislähteet kyseisessä dokumentissa.
+
+Versiomuutos: v0.2 lisää §7.1:n aiemmin kirjattujen toimien synteesinä. v0.1 säilytetään. Ei uutta lähdevarmennusta, malliajoa tai lukittujen asetelmien muutosta. Marko + ChatGPT; Claude katselmoi erikseen.
+
+## Pohjoismaisen vertailun lähteet (v0.3)
+[16] Svenska kraftnät, kansallinen riittävyysarvio 2024, s. 51: https://www.svk.se/491ea2/siteassets/om-oss/rapporter/2024/en-bedomning-av-resurstillrackligheten-for-svensk-elforsorjning_slutrapport.pdf#page=51
+[17] Svenska kraftnät, strategisen reservin hankinnan keskeytys 2025: https://www.svk.se/press-och-nyheter/nyheter/elmarknad-allmant/2025/svenska-kraftnat-avslutar-upphandlingen-av-strategisk-reserv--inga-anbud-inom-tillatet-takpris/
+[18] Svenska kraftnät, LMA: https://www.svk.se/om-oss/rapporter-och-remissvar/langsiktig-marknadsanalys/
+[19] Norjan hallitus, Bedre styring av forsyningssikkerheten: https://www.regjeringen.no/no/aktuelt/bedre-styring-av-forsyningssikkerheten/id2960788/
+[20] NVE, ohjausmekanismin voimaantulo: https://www.nve.no/nytt-fra-nve/nyheter-energi/styringsmekanisme-for-aa-sikre-forsyningssikkerheten-trer-i-kraft-1-juli/
+[21] Statnett, LMA 2026–2060, lähdepolku tarkistettava: https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2026/new-page/
+Versiomuutos v0.3: lisätty §7.2. Aiemmat versiot säilyvät. Lähteitä ei tässä tallennusvaiheessa avattu uudelleen; tarkistamattomat havainnot merkitty. Marko + ChatGPT, Claude erillinen katselmointi.
+
+## KMA-lähteet ja katselmointipyyntö (v0.4)
+[22] Svenska kraftnät, Aktuella tendenser i kraftsystemet, KMA2025, maaliskuu 2026, s. 3–5, 9–10, 15–19, 25–28, 62: https://www.svk.se/494e46/contentassets/15b86ea1af674859867243761471c6ca/aktuella-tendenser-i-kraftsystemet--kortsiktig-marknadsanalys-2025.pdf
+[23] Svenska kraftnät, 19.3.2026: https://www.svk.se/press-och-nyheter/nyheter/elmarknad-allmant/2026/de-svenska-elpriserna-utjamnas---det-visar-var-kortsiktiga-marknadsanalys-2025/
+
+Claude: pyydetään koko v0.4:n riippumatonta katselmointia yhteistyöprotokollan mukaisesti erilliseen TARKASTUS-CLAUDE-tiedostoon. Tarkista lähdekohtaisesti pitää / ei pidä / tarkistamatta, erityisesti ERAA/CISAF oikeudelliset väitteet, LOLE ja standardi, Ruotsin CONE ja reservisopimus, Norjan voimassa olevat velvoitteet, KMA:n luvut ja ERAA-vertailukelpoisuus, RP_margin sekä Kuopion oletukset. Erota jo tarkistetut alkuperäislähteet aiemmista muistiinpanoista. Tunnista vastanäyttö, kausaalipäättelyn aukot ja olennaiset puuttuvat lähteet. Ei uusia malliajoja, Q-tunnuksia, rinnakkaisia tutkimuksia tai lukittujen asetelmien muutoksia. Katselmointia ei ole vielä tehty eikä Claudea kutsuttu suoraan; tämä on repossa oleva pyyntö. v0.4 säilyttää aiemmat versiot. KMA:n tekstikohdat tarkistettu, kuvioiden kaikkia arvoja ei tarkistettu.
