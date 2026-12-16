@@ -47,4 +47,12 @@ ERAA 2024 kivihiili: 170 (2028), 44 (2030), 0 (2035).
    monipäiväistä jaksoa.
 3. **Kulutus alapäässä.** Jos kulutus seuraa KMA:ta (116 TWh), ERAA 2030:n riskitaso on aliarvio.
 
+4. **Huippukulutus alittaa toteutuneen (selvitettävä).** ERAA 2025:n suurin tuntikulutus 36 säävuodesta on 13,7 GW
+   (2028) ja 15,2 GW (2030); ERAA 2024:ssä 14,3 GW (2028). Toteutunut: 15 105 MWh/h 7.1.2016 klo 17–18 (−25 °C,
+   Fingrid); 15 279 MW 8.1.2026 klo 11–11.15 ja 15 553 MW samana iltana (varttiarvoja; Verkkouutiset, Kaleva 10.1.2026).
+   Ero vuoden 2028 oletukseen 1,4–1,8 GW. Mahdolliset syyt: (a) sähkölämmitys on mallinnettu joustoksi eikä
+   kulutukseksi (FI 2030: "Power to heat" 4 166 MW varastoluokassa, lisäksi "HP - iDSR"), jolloin malli olettaa
+   lämmityskuorman joustavan kovimmalla pakkasella; (b) säävuosien lämpötilavaste on liian loiva. Ratkaistaan ERAA:n
+   kulutusmenetelmästä (Annex 2) ennen johtopäätöstä.
+
 Johtopäätös vaatii EVA:n jälkeiset kapasiteetit (ERAA 2025 Annex 5 / Annex 3), ei vain syöttöä.

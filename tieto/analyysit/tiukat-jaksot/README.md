@@ -39,6 +39,19 @@ Pisimmät tapahtumat olivat 13.10. ja 17.10.2025 sekä 30.1.2026. Lokakuun syy o
    näkynyt korjauskyvyn katoamisena.
 4. **Yksi talvi.** DS 373 alkaa 3/2025, joten aiempia talvia ei voi mitata RP_marginilla.
 
+## Täydennys 16.12.2026 (tulokseen ei kosketa)
+
+- **Talvi ei ollut pelkkää keskitasoa.** Lämpötilan keskiarvo oli keskitasoa, mutta 8.1.2026 Suomen kulutus nousi
+  kaikkien aikojen ennätykseen (15 279 MW aamupäivällä, 15 553 MW illalla; varttiarvoja). Lähtötaso sisältää siis
+  yhden ennätyshuipun, jonka aikana säätöreservin niukkuus jäi lyhyeksi.
+- **Syvin niukkuus ei ole pakkasilmiö.** 9.9.2026 RP_margin kävi 0 %:ssa (tarjottu 592 MW, aktivoitu 593 MW klo 17.15),
+  syvemmällä kuin kertaakaan talvella 2025–26 (0/17 470 varttia miinuksella). Kalibrointitiedoston `_september_comparison`
+  mukaan syy oli ydinvoiman huoltojen päällekkäisyys ja se, että kaukolämpö-CHP ei aja kesällä (CHP:n osuus
+  kulutuksesta talvella 17–20 %, syyskuussa 9,5 %). Myös tämän talven syvimmät tapahtumat olivat lokakuussa.
+- **Tulkinta (hypoteesi, ei mittaus):** käynnissä oleva CHP on talven korjauskyvyn puskuri. Kun CHP-kapasiteetti
+  vähenee, talven tarjouskirja voi alkaa muistuttaa syksyn ohutta kirjaa. 9.9. ei ole talven ennakkokoe, mutta se
+  näyttää, miltä korjauskyky näyttää ilman käynnissä olevaa CHP:tä. Talven 2026–27 mittaus samalla menetelmällä on testi.
+
 ## Ajurit: mihin muutoksen pitäisi näkyä
 
 Teho-ajurit tekevät tapahtumista tiheämpiä ja syvempiä. Pituutta tapahtumat saavat vasta, kun rajoitteena on energia
