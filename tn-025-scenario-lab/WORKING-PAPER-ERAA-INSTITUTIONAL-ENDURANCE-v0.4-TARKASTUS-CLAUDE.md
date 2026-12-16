@@ -96,3 +96,15 @@ Lähde: Svenska kraftnät, Kortsiktig marknadsanalys 2026–2030, Planeringsråd
 - s. 17: SE1–FI on rajoittavien ulkomaanyhteyksien joukossa koko analyysijaksolla.
 - s. 2 ja 7: KMA ei ole ennuste vaan suunnittelun haastava (korkean kysynnän) skenaario.
 - Liite B:n tuntiosuudet (87 → 43 %, "s. 60") eivät ole tässä esityksessä; ne vaativat koko raportin.
+
+### Täydennys: koko KMA 2025 -raportti (Aktuella tendenser i kraftsystemet, mars 2026, 62 s., sha256 e03ed2554475…)
+
+- **s. 60, pysyvyyskäyrä SE1→FI:** tuontituntien osuus (käyrä nollan yläpuolella) noin 87 / 77 / 61 / 53 / 43 % vuosina
+  2026–2030 (luettu kuvasta, ±3 %-yks.). **Liite B:n kuvan 2b luvut pitävät.** Lisäksi: täyttä tuontia (~1 900 MW) on vielä
+  2030 noin 1 000 h/v (2026 noin 3 000 h). Tuonti ei katoa, vaan polarisoituu.
+- **s. 62, rajoittavat verkkoelementit:** SE1–FI-elementti rajoittaa 2030 19,6 % ajasta (2026: ei listalla); RAM < 70 % Fmax
+  25 % ajasta 2030. SE1–FI muuttuu pullonkaulaksi.
+- **s. 35, Suomen asennettu kapasiteetti (lähde Fingrid):** "Övr. termisk" 6 305 → 5 699 MW (2026–2030), eli KMA:n syöttö
+  sisältää noin 600 MW lämpövoiman vähenemän.
+- **s. 17 (vastanäyttö):** Suomen hinta laskee jakson lopulla suhteessa SE1:een, koska Suomen energiatase vahvistuu.
+- **s. 25:** SE1 tuo nettona Pohjois-Suomesta 2030; raportin mukaan vienti- ja tuontimäärät lähenevät, eikä SE1 vain tuo.
