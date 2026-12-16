@@ -30,10 +30,18 @@ ERAA 2024 kivihiili: 170 (2028), 44 (2030), 0 (2035).
 
 ## Havainnot (selvitettävä, ei vielä johtopäätöksiä)
 
-1. **Kivihiili 688 MW markkinoilla 2030.** Laki 416/2019 kieltää hiilen energiakäytön 1.5.2029 alkaen. Poikkeuksia ovat
-   vakavat häiriötilanteet ja tehoreserviin hyväksytyt laitokset, mutta ERAA:n maakommentin mukaan reserviin ei ole
-   sopimuskapasiteettia. Kivihiili myös kasvoi ERAA 2024:stä (44 MW 2030) ERAA 2025:een (688 MW). Selvitettävä:
-   Meri-Porin paluu, polttoaineluokittelu (monipolttoainelaitos?) ja EVA:n jälkeinen tila.
+1. **Kivihiili 688 MW markkinoilla 2030: yksiköitä ei voi tunnistaa julkisesta datasta (selvitys 16.12.2026).**
+   - Luku on sama ERAA 2025:n konsultaatiota edeltävässä (pre-CfE) ja lopullisessa versiossa, joten se on tullut
+     kansallisesta syötteestä (Fingridin PEMMDB) eikä muuttunut kuulemisessa.
+   - ERAA:n teknologialuokissa ei ole turvetta. EV:n rekisterissä (22.5.2026) turvetta on 1 172 MW (kaukolämpö-CHP
+     718 MW, teollisuus-CHP 454 MW) ja kivihiiltä 840 MW (Meri-Pori 565, Vaskiluoto 2 230, Kymijärvi 1 45).
+   - ENTSO-E:n yksikkölista (A71) luettelee kivihiileksi myös suljettuja yksiköitä (Hanasaari, Salmisaari), joten
+     sekään ei ratkaise jakoa.
+   - **Kaksi selitystä, kumpaakaan ei ole vahvistettu:** (a) jäljellä olevat hiilivoimalat (silloin 2030 luku on
+     ristiriidassa lain 416/2019 kanssa, ellei kyse ole reservistä); (b) turve tai sekapolttoaine on luokiteltu
+     "Hard coal" -luokkaan (silloin lakiristiriitaa ei ole). Hyppy 44 MW:sta (ERAA 2024) 688 MW:iin ilman uusia
+     hiilivoimaloita viittaa luokittelumuutokseen, mutta se on päättely, ei näyttö.
+   - Ratkaisu vaatisi ERAA:n polttoaineluokittelun (PEMMDB-ohje) tai Fingridin syötteen. **Ei käytetä johtopäätöksessä.**
 2. **Jousto kantaa tuloksen.** Vuonna 2030 akkuja 3,1 GW ja sähköautojen joustoa 2,8 GW. Malmipuro ym. 2026 sai Suomen
    LOLE:ksi 2,6–9,1 h/a juuri sähköautojen joustosta riippuen. Akut ovat 1–2 tunnin resursseja: ne eivät kata
    monipäiväistä jaksoa.
