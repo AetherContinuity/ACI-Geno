@@ -1,0 +1,5 @@
+{"query":[{"code":"sektoriluokitus_7_20230101","selection":{"filter":"item","values":["S1"]}},
+{"code":"taloustoimi_1_20180101","selection":{"filter":"item","values":["P1R","P2K","D1K","B1GPH"]}},
+{"code":"toimiala_79_20180101","selection":{"filter":"item","values":["C17","C16"]}},
+{"code":"timeperiod_y","selection":{"filter":"item","values":["2010","2015","2019","2020","2022","2023","2024"]}},
+{"code":"contentscode","selection":{"filter":"item","values":["ntp-cp"]}}],"response":{"format":"json-stat2"}}
