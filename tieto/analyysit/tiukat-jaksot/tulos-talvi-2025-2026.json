@@ -1,0 +1,270 @@
+{
+ "_schema": "aci/tiukat-jaksot/v1",
+ "_syote": {
+  "tiedosto": "aethercontinuity.github.io:tools/data/rp-margin-talvi-2025-2026.json",
+  "content_hash": "11b0dc5b68a2",
+  "jakso": {
+   "from": "2025-10-01T00:00:00.000Z",
+   "to": "2026-03-31T23:45:00.000Z"
+  },
+  "n": 17470
+ },
+ "_huom": "RP_margin mittaa saatoreservin (mFRR) jaljella olevaa korjauskykya, ei energiavajetta. Tuonnilla katettu monipaivainen niukkuus ei nay tassa mittarissa.",
+ "rajat": [
+  {
+   "raja": 0.6,
+   "tapahtumia": 116,
+   "tunteja_yht": 70.75,
+   "kesto_h": {
+    "max": 2.75,
+    "mediaani": 0.25,
+    "osuus_enint_2h": 0.957,
+    "osuus_enint_4h": 1.0
+   },
+   "pisimmat": [
+    {
+     "alku_hki": "2025-10-17 06:00",
+     "kesto_h": 2.75,
+     "min_margin": 0.032
+    },
+    {
+     "alku_hki": "2026-01-14 03:30",
+     "kesto_h": 2.5,
+     "min_margin": 0.427
+    },
+    {
+     "alku_hki": "2026-01-30 09:30",
+     "kesto_h": 2.5,
+     "min_margin": 0.164
+    },
+    {
+     "alku_hki": "2025-10-13 18:15",
+     "kesto_h": 2.25,
+     "min_margin": 0.0
+    },
+    {
+     "alku_hki": "2026-01-30 06:45",
+     "kesto_h": 2.25,
+     "min_margin": 0.142
+    }
+   ],
+   "paivia": 44,
+   "vrk_tunnit_max": 7.25,
+   "vrk_tunnit_top5": [
+    [
+     "2026-01-14",
+     7.25
+    ],
+    [
+     "2026-01-30",
+     6.25
+    ],
+    [
+     "2025-10-17",
+     5.75
+    ],
+    [
+     "2025-10-13",
+     4.0
+    ],
+    [
+     "2025-12-15",
+     3.5
+    ]
+   ],
+   "palautuminen_h": {
+    "n": 72,
+    "min": 0.25,
+    "max": 10.25
+   },
+   "pisin_perakkaisten_paivien_putki": 3
+  },
+  {
+   "raja": 0.4,
+   "tapahtumia": 25,
+   "tunteja_yht": 14.0,
+   "kesto_h": {
+    "max": 2.25,
+    "mediaani": 0.5,
+    "osuus_enint_2h": 0.96,
+    "osuus_enint_4h": 1.0
+   },
+   "pisimmat": [
+    {
+     "alku_hki": "2025-10-17 06:15",
+     "kesto_h": 2.25,
+     "min_margin": 0.032
+    },
+    {
+     "alku_hki": "2025-10-13 19:00",
+     "kesto_h": 1.25,
+     "min_margin": 0.0
+    },
+    {
+     "alku_hki": "2026-01-30 07:45",
+     "kesto_h": 1.25,
+     "min_margin": 0.142
+    },
+    {
+     "alku_hki": "2025-12-15 12:00",
+     "kesto_h": 0.75,
+     "min_margin": 0.31
+    },
+    {
+     "alku_hki": "2026-01-21 17:00",
+     "kesto_h": 0.75,
+     "min_margin": 0.218
+    }
+   ],
+   "paivia": 14,
+   "vrk_tunnit_max": 2.75,
+   "vrk_tunnit_top5": [
+    [
+     "2025-10-17",
+     2.75
+    ],
+    [
+     "2026-01-30",
+     2.25
+    ],
+    [
+     "2025-10-13",
+     2.0
+    ],
+    [
+     "2026-01-21",
+     1.5
+    ],
+    [
+     "2025-12-15",
+     1.25
+    ]
+   ],
+   "palautuminen_h": {
+    "n": 11,
+    "min": 0.25,
+    "max": 7.5
+   },
+   "pisin_perakkaisten_paivien_putki": 1
+  },
+  {
+   "raja": 0.2,
+   "tapahtumia": 9,
+   "tunteja_yht": 4.0,
+   "kesto_h": {
+    "max": 1.25,
+    "mediaani": 0.25,
+    "osuus_enint_2h": 1.0,
+    "osuus_enint_4h": 1.0
+   },
+   "pisimmat": [
+    {
+     "alku_hki": "2025-10-17 07:00",
+     "kesto_h": 1.25,
+     "min_margin": 0.032
+    },
+    {
+     "alku_hki": "2025-10-13 19:00",
+     "kesto_h": 0.75,
+     "min_margin": 0.0
+    },
+    {
+     "alku_hki": "2026-02-02 08:00",
+     "kesto_h": 0.5,
+     "min_margin": 0.064
+    },
+    {
+     "alku_hki": "2025-10-17 06:15",
+     "kesto_h": 0.25,
+     "min_margin": 0.169
+    },
+    {
+     "alku_hki": "2025-10-17 09:15",
+     "kesto_h": 0.25,
+     "min_margin": 0.006
+    }
+   ],
+   "paivia": 6,
+   "vrk_tunnit_max": 1.75,
+   "vrk_tunnit_top5": [
+    [
+     "2025-10-17",
+     1.75
+    ],
+    [
+     "2025-10-13",
+     0.75
+    ],
+    [
+     "2026-01-30",
+     0.5
+    ],
+    [
+     "2026-02-02",
+     0.5
+    ],
+    [
+     "2026-01-02",
+     0.25
+    ]
+   ],
+   "palautuminen_h": {
+    "n": 3,
+    "min": 0.5,
+    "max": 2.75
+   },
+   "pisin_perakkaisten_paivien_putki": 1
+  },
+  {
+   "raja": 0.05,
+   "tapahtumia": 4,
+   "tunteja_yht": 1.5,
+   "kesto_h": {
+    "max": 0.75,
+    "mediaani": 0.25,
+    "osuus_enint_2h": 1.0,
+    "osuus_enint_4h": 1.0
+   },
+   "pisimmat": [
+    {
+     "alku_hki": "2025-10-13 19:00",
+     "kesto_h": 0.75,
+     "min_margin": 0.0
+    },
+    {
+     "alku_hki": "2025-10-17 07:00",
+     "kesto_h": 0.25,
+     "min_margin": 0.033
+    },
+    {
+     "alku_hki": "2025-10-17 08:00",
+     "kesto_h": 0.25,
+     "min_margin": 0.032
+    },
+    {
+     "alku_hki": "2025-10-17 09:15",
+     "kesto_h": 0.25,
+     "min_margin": 0.006
+    }
+   ],
+   "paivia": 2,
+   "vrk_tunnit_max": 0.75,
+   "vrk_tunnit_top5": [
+    [
+     "2025-10-13",
+     0.75
+    ],
+    [
+     "2025-10-17",
+     0.75
+    ]
+   ],
+   "palautuminen_h": {
+    "n": 2,
+    "min": 0.75,
+    "max": 1.0
+   },
+   "pisin_perakkaisten_paivien_putki": 1
+  }
+ ]
+}
