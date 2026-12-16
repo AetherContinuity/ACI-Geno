@@ -1,0 +1,1087 @@
+{
+ "lahde": "tieto/analyysit/ets-eutl/v24013118/fi-installations.csv, fi-compliance.csv",
+ "viimeinen_raportoitu_vuosi": 2025,
+ "n": 120,
+ "laitokset": [
+  {
+   "id": "FI_204381",
+   "nimi": "Ahlstrom Tampere Oy Kauttuan tehdas",
+   "paikkakunta": "Kauttua",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": null,
+   "lupa_peruttu": "2016-01-14",
+   "huippupaasto_t": null
+  },
+  {
+   "id": "FI_401",
+   "nimi": "Kajaani",
+   "paikkakunta": "Kajaani",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": null,
+   "lupa_peruttu": "2011-08-31",
+   "huippupaasto_t": null
+  },
+  {
+   "id": "FI_213",
+   "nimi": "Myllytullin lämpökeskus",
+   "paikkakunta": "Oulu",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": null,
+   "lupa_peruttu": "2010-03-26",
+   "huippupaasto_t": null
+  },
+  {
+   "id": "FI_604",
+   "nimi": "Oulun yliopistosairaalan lämpökeskus",
+   "paikkakunta": "OYS",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": null,
+   "lupa_peruttu": "2010-03-26",
+   "huippupaasto_t": null
+  },
+  {
+   "id": "FI_645",
+   "nimi": "Pansion Lämpö Ky",
+   "paikkakunta": "Turku",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": null,
+   "lupa_peruttu": "2021-06-18",
+   "huippupaasto_t": null
+  },
+  {
+   "id": "FI_335",
+   "nimi": "Pähkinärinteen lämpökeskus",
+   "paikkakunta": "Vantaa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": null,
+   "lupa_peruttu": "2012-11-16",
+   "huippupaasto_t": null
+  },
+  {
+   "id": "FI_430",
+   "nimi": "Äänekoski Paper",
+   "paikkakunta": "Äänekoski",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": null,
+   "lupa_peruttu": "2012-06-26",
+   "huippupaasto_t": null
+  },
+  {
+   "id": "FI_505",
+   "nimi": "Kuopion vaneritehdas",
+   "paikkakunta": "Kuopio",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2005,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 214.0
+  },
+  {
+   "id": "FI_62",
+   "nimi": "Tuusulan lämpölaitos",
+   "paikkakunta": "Tuusula",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2005,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 3390.0
+  },
+  {
+   "id": "FI_515",
+   "nimi": "Seinäjoen Stal-Laval -kaasuturbiini",
+   "paikkakunta": "Seinäjoki",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2006,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 679.0
+  },
+  {
+   "id": "FI_409",
+   "nimi": "Sunila",
+   "paikkakunta": "Sunila",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2006,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 5480.0
+  },
+  {
+   "id": "FI_516",
+   "nimi": "Vaskiluodon Stal-Laval -kaasuturbiini",
+   "paikkakunta": "Vaasa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2006,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 1286.0
+  },
+  {
+   "id": "FI_37",
+   "nimi": "Vuorikatu",
+   "paikkakunta": "Mikkeli",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2006,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 1.0
+  },
+  {
+   "id": "FI_439",
+   "nimi": "Jämsänkoski",
+   "paikkakunta": "Jämsänkoski",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 3704.0
+  },
+  {
+   "id": "FI_419",
+   "nimi": "Kauttuan tehtaat",
+   "paikkakunta": "Kauttua",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 1487.0
+  },
+  {
+   "id": "FI_427",
+   "nimi": "M-real Kyro",
+   "paikkakunta": "Kyröskoski",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 4721.0
+  },
+  {
+   "id": "FI_528",
+   "nimi": "Mäntsälän kompressoriasema",
+   "paikkakunta": "Hirvihaara",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 7331.0
+  },
+  {
+   "id": "FI_214",
+   "nimi": "Oulun yliopistosairaalan lämpökeskus",
+   "paikkakunta": "Oulu",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 3236.0
+  },
+  {
+   "id": "FI_305",
+   "nimi": "Pyynikin lämpökeskus",
+   "paikkakunta": "Tampere",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": "2010-08-10",
+   "huippupaasto_t": 50.0
+  },
+  {
+   "id": "FI_59",
+   "nimi": "Riihimäen voimalaitos",
+   "paikkakunta": "Riihimäki",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 11192.0
+  },
+  {
+   "id": "FI_441",
+   "nimi": "Voikkaan paperitehdas",
+   "paikkakunta": "Voikkaa",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2007,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 68819.0
+  },
+  {
+   "id": "FI_77",
+   "nimi": "Helsinki - Vantaan lentoasema",
+   "paikkakunta": "Vantaa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2008,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 1570.0
+  },
+  {
+   "id": "FI_52",
+   "nimi": "Hyvinkään voimalaitos",
+   "paikkakunta": "Hyvinkää",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2008,
+   "lupa_peruttu": "2010-03-26",
+   "huippupaasto_t": 111968.0
+  },
+  {
+   "id": "FI_408",
+   "nimi": "Kemijärven tehtaat",
+   "paikkakunta": "Kemijärvi",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2008,
+   "lupa_peruttu": "2009-11-11",
+   "huippupaasto_t": 42763.0
+  },
+  {
+   "id": "FI_411",
+   "nimi": "Lielahden tehtaat",
+   "paikkakunta": "Tampere",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2008,
+   "lupa_peruttu": "2009-12-23",
+   "huippupaasto_t": 26342.0
+  },
+  {
+   "id": "FI_497",
+   "nimi": "Pihlavan Voimalaitos",
+   "paikkakunta": "Pori",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2008,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 19192.0
+  },
+  {
+   "id": "FI_535",
+   "nimi": "Pihlavan höyrykeskus",
+   "paikkakunta": "Pori",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2008,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 5145.0
+  },
+  {
+   "id": "FI_436",
+   "nimi": "Summan tehtaat",
+   "paikkakunta": "Hamina",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2008,
+   "lupa_peruttu": "2010-03-26",
+   "huippupaasto_t": 17306.0
+  },
+  {
+   "id": "FI_192",
+   "nimi": "Mussalo 1 -voimalaitos",
+   "paikkakunta": "Kotka",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2009,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 451123.0
+  },
+  {
+   "id": "FI_425",
+   "nimi": "M-real Oyj, M-real Kangas",
+   "paikkakunta": "Jyväskylä",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2010,
+   "lupa_peruttu": "2010-12-29",
+   "huippupaasto_t": 14476.0
+  },
+  {
+   "id": "FI_466",
+   "nimi": "Avilon Oy voimalaitos",
+   "paikkakunta": "Valkeakoski",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2011,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 183768.0
+  },
+  {
+   "id": "FI_520",
+   "nimi": "Loviisan kaasuturbiinilaitos",
+   "paikkakunta": "Loviisa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2011,
+   "lupa_peruttu": "2011-07-01",
+   "huippupaasto_t": 197.0
+  },
+  {
+   "id": "FI_503",
+   "nimi": "Hankkion tehdas",
+   "paikkakunta": "Tampere",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 6867.0
+  },
+  {
+   "id": "FI_597",
+   "nimi": "Karstulan voimalaitos",
+   "paikkakunta": "Karstula",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 497.0
+  },
+  {
+   "id": "FI_426",
+   "nimi": "Kirkniemen tehtaat",
+   "paikkakunta": "Lohja",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2014-03-05",
+   "huippupaasto_t": 27341.0
+  },
+  {
+   "id": "FI_202891",
+   "nimi": "Lapinlahden lämpölaitos Lk 298",
+   "paikkakunta": "Vantaa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 299.0
+  },
+  {
+   "id": "FI_423",
+   "nimi": "Lohjan tehdas",
+   "paikkakunta": "Lohja",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2018-03-02",
+   "huippupaasto_t": 1879.0
+  },
+  {
+   "id": "FI_469",
+   "nimi": "Meilahden voimakeskus",
+   "paikkakunta": "HUS",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2014-03-11",
+   "huippupaasto_t": 3445.0
+  },
+  {
+   "id": "FI_554",
+   "nimi": "Metsä Board Kaskinen BCTMP",
+   "paikkakunta": "Metsä",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2014-03-07",
+   "huippupaasto_t": 11284.0
+  },
+  {
+   "id": "FI_134",
+   "nimi": "Nikkilän voimalaitos",
+   "paikkakunta": "Sipoo",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 12413.0
+  },
+  {
+   "id": "FI_394",
+   "nimi": "Porin kartonkitehdas",
+   "paikkakunta": "Pori",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 1021.0
+  },
+  {
+   "id": "FI_449",
+   "nimi": "Rajamäen tehdas",
+   "paikkakunta": "Rajamäki",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 1.0
+  },
+  {
+   "id": "FI_272",
+   "nimi": "Tievakatu",
+   "paikkakunta": "Rovaniemi",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2021-02-08",
+   "huippupaasto_t": 2745.0
+  },
+  {
+   "id": "FI_470",
+   "nimi": "Turku",
+   "paikkakunta": "Turku",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2012-10-01",
+   "huippupaasto_t": 12783.0
+  },
+  {
+   "id": "FI_507",
+   "nimi": "Vierumäki",
+   "paikkakunta": "Vierumäki",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2012,
+   "lupa_peruttu": "2012-12-31",
+   "huippupaasto_t": 2109.0
+  },
+  {
+   "id": "FI_552",
+   "nimi": "Bio- ja varahuippukattilalaitos",
+   "paikkakunta": "Juankoski",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2013,
+   "lupa_peruttu": "2022-05-09",
+   "huippupaasto_t": 24192.0
+  },
+  {
+   "id": "FI_570",
+   "nimi": "Kauhavan kaukolämpö Oy",
+   "paikkakunta": "Kauhava",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2013,
+   "lupa_peruttu": "2014-03-04",
+   "huippupaasto_t": 2862.0
+  },
+  {
+   "id": "FI_370",
+   "nimi": "Keinusaaren lämpökeskus",
+   "paikkakunta": "Hämeenlinna",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2013,
+   "lupa_peruttu": "2021-05-07",
+   "huippupaasto_t": 1061.0
+  },
+  {
+   "id": "FI_207",
+   "nimi": "Mussalon voimalaitos",
+   "paikkakunta": "Kotka",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2013,
+   "lupa_peruttu": "2013-12-31",
+   "huippupaasto_t": 198899.0
+  },
+  {
+   "id": "FI_433",
+   "nimi": "Myllykosken Paperitehdas",
+   "paikkakunta": "Anjalankoski",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2013,
+   "lupa_peruttu": "2017-03-31",
+   "huippupaasto_t": 126296.0
+  },
+  {
+   "id": "FI_172",
+   "nimi": "Möysän lämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2013,
+   "lupa_peruttu": "2021-09-30",
+   "huippupaasto_t": 480.0
+  },
+  {
+   "id": "FI_177",
+   "nimi": "Päijät-Hämeen keskussairaalan lämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2013,
+   "lupa_peruttu": "2014-06-09",
+   "huippupaasto_t": 13.0
+  },
+  {
+   "id": "FI_55",
+   "nimi": "Kaskitien lämpökeskus",
+   "paikkakunta": "Tuusula",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2014,
+   "lupa_peruttu": "2021-02-11",
+   "huippupaasto_t": 10125.0
+  },
+  {
+   "id": "FI_546",
+   "nimi": "Urakoitsijantien lämpökeskus",
+   "paikkakunta": "Porvoo",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2014,
+   "lupa_peruttu": "2014-12-19",
+   "huippupaasto_t": 2729.0
+  },
+  {
+   "id": "FI_4",
+   "nimi": "Vaskiluoto 3-voimalaitos",
+   "paikkakunta": "Vaasa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2014,
+   "lupa_peruttu": "2015-12-31",
+   "huippupaasto_t": 1549.0
+  },
+  {
+   "id": "FI_485",
+   "nimi": "Hartwallin lämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2015,
+   "lupa_peruttu": "2015-12-31",
+   "huippupaasto_t": 9186.0
+  },
+  {
+   "id": "FI_95",
+   "nimi": "Kortepohjan lämpökeskus",
+   "paikkakunta": "Jyväskylä",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2015,
+   "lupa_peruttu": "2018-08-24",
+   "huippupaasto_t": 296.0
+  },
+  {
+   "id": "FI_98",
+   "nimi": "Nisulan lämpökeskus",
+   "paikkakunta": "Jyväskylä",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2015,
+   "lupa_peruttu": "2018-10-03",
+   "huippupaasto_t": 4805.0
+  },
+  {
+   "id": "FI_341",
+   "nimi": "Sotkamon voimalaitos",
+   "paikkakunta": "Sotkamo",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2015,
+   "lupa_peruttu": "2016-02-08",
+   "huippupaasto_t": 36041.0
+  },
+  {
+   "id": "FI_206187",
+   "nimi": "Summan kattilalaitos ja ilmalämmittimet",
+   "paikkakunta": "Hamina",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2015,
+   "lupa_peruttu": "2016-02-08",
+   "huippupaasto_t": 1043.0
+  },
+  {
+   "id": "FI_656",
+   "nimi": "Varissaaren voimalaitos",
+   "paikkakunta": "Keuruu",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2015,
+   "lupa_peruttu": "2016-04-29",
+   "huippupaasto_t": 4422.0
+  },
+  {
+   "id": "FI_208402",
+   "nimi": "Harjavallan pellettihöyrylaitos",
+   "paikkakunta": "Harjavalta",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": "2016-12-31",
+   "huippupaasto_t": 1442.0
+  },
+  {
+   "id": "FI_2",
+   "nimi": "Inkoon voimalaitos",
+   "paikkakunta": "Inkoo",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": "2017-07-05",
+   "huippupaasto_t": 1599549.0
+  },
+  {
+   "id": "FI_82",
+   "nimi": "Kaasuturpiinivoimalaitos",
+   "paikkakunta": "Imatra",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": "2017-03-15",
+   "huippupaasto_t": 31807.0
+  },
+  {
+   "id": "FI_493",
+   "nimi": "Polttimon lämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": "2017-06-20",
+   "huippupaasto_t": 13522.0
+  },
+  {
+   "id": "FI_452",
+   "nimi": "Puhoksen tehdas",
+   "paikkakunta": "Puhos",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": "2018-02-05",
+   "huippupaasto_t": 4863.0
+  },
+  {
+   "id": "FI_499",
+   "nimi": "Raision voimalaitos",
+   "paikkakunta": "Raisio",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": "2018-03-26",
+   "huippupaasto_t": 1843.0
+  },
+  {
+   "id": "FI_181",
+   "nimi": "Sammonkadun lämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": "2021-09-30",
+   "huippupaasto_t": 648.0
+  },
+  {
+   "id": "FI_203116",
+   "nimi": "Suojastontien lämpökeskus",
+   "paikkakunta": "Loimaa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2016,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 4.0
+  },
+  {
+   "id": "FI_501",
+   "nimi": "Honkalahden saha",
+   "paikkakunta": "Joutseno",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2017,
+   "lupa_peruttu": "2017-12-05",
+   "huippupaasto_t": 4867.0
+  },
+  {
+   "id": "FI_480",
+   "nimi": "Järvelän sahateollisuus",
+   "paikkakunta": "Järvelä",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2017,
+   "lupa_peruttu": "2018-02-02",
+   "huippupaasto_t": 1330.0
+  },
+  {
+   "id": "FI_578",
+   "nimi": "Keitele Timber Oy",
+   "paikkakunta": "Haukkala",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2017,
+   "lupa_peruttu": "2018-03-02",
+   "huippupaasto_t": 446.0
+  },
+  {
+   "id": "FI_465",
+   "nimi": "Lohjan lämpölaitos",
+   "paikkakunta": "Lohja",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2017,
+   "lupa_peruttu": "2018-03-02",
+   "huippupaasto_t": 77896.0
+  },
+  {
+   "id": "FI_198",
+   "nimi": "Nuhlajantie",
+   "paikkakunta": "Naantali",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2017,
+   "lupa_peruttu": "2017-12-05",
+   "huippupaasto_t": 16.0
+  },
+  {
+   "id": "FI_6",
+   "nimi": "Tahkoluodon voimalaitos",
+   "paikkakunta": "Pori",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2017,
+   "lupa_peruttu": "2020-12-18",
+   "huippupaasto_t": 1233427.0
+  },
+  {
+   "id": "FI_206135",
+   "nimi": "Titaanidioksiditehdas",
+   "paikkakunta": "Pori",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2018,
+   "lupa_peruttu": "2019-09-23",
+   "huippupaasto_t": 97472.0
+  },
+  {
+   "id": "FI_437",
+   "nimi": "Juankosken kartonkitehdas",
+   "paikkakunta": "Juankoski",
+   "luokka": "sellu ja paperi",
+   "viimeinen_paastovuosi": 2019,
+   "lupa_peruttu": "2021-06-18",
+   "huippupaasto_t": 27969.0
+  },
+  {
+   "id": "FI_1",
+   "nimi": "Haapaveden voimalaitos",
+   "paikkakunta": "Haapavesi",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-05-07",
+   "huippupaasto_t": 989090.0
+  },
+  {
+   "id": "FI_205966",
+   "nimi": "Keskussairaala lämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-02-11",
+   "huippupaasto_t": 1354.0
+  },
+  {
+   "id": "FI_5",
+   "nimi": "Kristiinan voimalaitos",
+   "paikkakunta": "Kristiinankaupunki",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-03-12",
+   "huippupaasto_t": 1393806.0
+  },
+  {
+   "id": "FI_205939",
+   "nimi": "Lk 280 Siilinjärvi",
+   "paikkakunta": "Vantaa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2022-03-16",
+   "huippupaasto_t": 124.0
+  },
+  {
+   "id": "FI_506",
+   "nimi": "Lämpökeskus Valmet",
+   "paikkakunta": "Uusikaupunki",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-01-21",
+   "huippupaasto_t": 21420.0
+  },
+  {
+   "id": "FI_477",
+   "nimi": "Porin tehdas",
+   "paikkakunta": "Pori",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2022-03-08",
+   "huippupaasto_t": 270092.0
+  },
+  {
+   "id": "FI_487",
+   "nimi": "Sotkamon tehdas",
+   "paikkakunta": "Kajaani",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-01-29",
+   "huippupaasto_t": 39838.0
+  },
+  {
+   "id": "FI_205888",
+   "nimi": "Säkylän tehdas",
+   "paikkakunta": "Säkylä",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-02-17",
+   "huippupaasto_t": 13252.0
+  },
+  {
+   "id": "FI_467",
+   "nimi": "Säynätsalon lämpölaitos",
+   "paikkakunta": "Jyväskylä",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-03-12",
+   "huippupaasto_t": 1555.0
+  },
+  {
+   "id": "FI_488",
+   "nimi": "Vuonoksen tehdas",
+   "paikkakunta": "Outokumpu",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2020,
+   "lupa_peruttu": "2021-01-29",
+   "huippupaasto_t": 31659.0
+  },
+  {
+   "id": "FI_328",
+   "nimi": "Energia-Tietola moottorivoimalaitos ja lk",
+   "paikkakunta": "Valkeakoski",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": "2021-09-29",
+   "huippupaasto_t": 31429.0
+  },
+  {
+   "id": "FI_605",
+   "nimi": "Halikko",
+   "paikkakunta": "Halikko",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 7.0
+  },
+  {
+   "id": "FI_215340",
+   "nimi": "Ilomantsin aktiivihiilitehdas",
+   "paikkakunta": "Ilomantsi",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": "2021-12-20",
+   "huippupaasto_t": 7700.0
+  },
+  {
+   "id": "FI_440",
+   "nimi": "Kaipolan paperitehdas",
+   "paikkakunta": "Jämsä",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": "2022-03-04",
+   "huippupaasto_t": 139060.0
+  },
+  {
+   "id": "FI_202807",
+   "nimi": "Laitaatsilta",
+   "paikkakunta": "Savonlinna",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 246.0
+  },
+  {
+   "id": "FI_451",
+   "nimi": "Nurmon tehtaat",
+   "paikkakunta": "Atria",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": "2021-10-28",
+   "huippupaasto_t": 32434.0
+  },
+  {
+   "id": "FI_525",
+   "nimi": "Vaskiluodon kaasuturbiinilaitos",
+   "paikkakunta": "Vaasa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": "2021-10-14",
+   "huippupaasto_t": 357.0
+  },
+  {
+   "id": "FI_74",
+   "nimi": "Vuosaaren A-voimalaitos",
+   "paikkakunta": "HELEN",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2021,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 425105.0
+  },
+  {
+   "id": "FI_400",
+   "nimi": "Veitsiluodon tehtaat",
+   "paikkakunta": "Kemi",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2022,
+   "lupa_peruttu": "2023-04-25",
+   "huippupaasto_t": 433313.0
+  },
+  {
+   "id": "FI_48",
+   "nimi": "lk209,  Tornio",
+   "paikkakunta": "Tornio",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2022,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 39873.0
+  },
+  {
+   "id": "FI_491",
+   "nimi": "Artukaisten lämpökeskus",
+   "paikkakunta": "Turku",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2023,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 11320.0
+  },
+  {
+   "id": "FI_65",
+   "nimi": "Hanasaari B",
+   "paikkakunta": "HELEN",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2023,
+   "lupa_peruttu": "2023-05-16",
+   "huippupaasto_t": 1501492.0
+  },
+  {
+   "id": "FI_217940",
+   "nimi": "Ilomantsin aktiivihiilitehdas",
+   "paikkakunta": "Ilomantsi",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2023,
+   "lupa_peruttu": "2023-12-14",
+   "huippupaasto_t": 28501.0
+  },
+  {
+   "id": "FI_450",
+   "nimi": "Kaipiaisten höyrylämpökeskus",
+   "paikkakunta": "Kaipiainen",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2023,
+   "lupa_peruttu": "2024-01-10",
+   "huippupaasto_t": 7489.0
+  },
+  {
+   "id": "FI_252",
+   "nimi": "Kemppilä",
+   "paikkakunta": "Raisio",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2023,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 767.0
+  },
+  {
+   "id": "FI_85",
+   "nimi": "Linnalan lämpökeskus",
+   "paikkakunta": "Imatra",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2023,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 183.0
+  },
+  {
+   "id": "FI_330",
+   "nimi": "Hakunilan lämpökeskus",
+   "paikkakunta": "Vantaa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 22074.0
+  },
+  {
+   "id": "FI_63",
+   "nimi": "Höyrykattilalaitos",
+   "paikkakunta": "Hamina",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": "2025-02-03",
+   "huippupaasto_t": 10912.0
+  },
+  {
+   "id": "FI_162",
+   "nimi": "Ilmarisentien lämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 10273.0
+  },
+  {
+   "id": "FI_216300",
+   "nimi": "Kellokosken lämpökeskus",
+   "paikkakunta": "Kellokoski",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 134.0
+  },
+  {
+   "id": "FI_655",
+   "nimi": "Lamminperän lämpökeskus",
+   "paikkakunta": "Loimaa",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 587.0
+  },
+  {
+   "id": "FI_646",
+   "nimi": "Luolala",
+   "paikkakunta": "Naantali",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 55.0
+  },
+  {
+   "id": "FI_565",
+   "nimi": "Mustaniemen lämpökeskus",
+   "paikkakunta": "Viitasaari",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 106.0
+  },
+  {
+   "id": "FI_219880",
+   "nimi": "Mustolan lämpölaitos",
+   "paikkakunta": "Lappeenranta",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 28.0
+  },
+  {
+   "id": "FI_587",
+   "nimi": "PC Fabriksgatan",
+   "paikkakunta": "Mariehamn",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 438.0
+  },
+  {
+   "id": "FI_218380",
+   "nimi": "Pansion Lämpö",
+   "paikkakunta": "Turku",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 52.0
+  },
+  {
+   "id": "FI_232",
+   "nimi": "Pernon siirrettävä lämpökeskus",
+   "paikkakunta": "Turku",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 105.0
+  },
+  {
+   "id": "FI_216341",
+   "nimi": "Polttimon prosessilämpökeskus",
+   "paikkakunta": "Lahti",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": "2024-06-10",
+   "huippupaasto_t": 5266.0
+  },
+  {
+   "id": "FI_180",
+   "nimi": "Ruokotien lämpökeskus, Nastola",
+   "paikkakunta": "Nastola",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 10214.0
+  },
+  {
+   "id": "FI_217921",
+   "nimi": "SRN29 siirrettävä lämpökeskus",
+   "paikkakunta": "Tampere",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 19.0
+  },
+  {
+   "id": "FI_580",
+   "nimi": "Taatilan lämpökeskus",
+   "paikkakunta": "Lieto",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 2452.0
+  },
+  {
+   "id": "FI_566",
+   "nimi": "Teollisuuskylän lämpökeskus",
+   "paikkakunta": "Viitasaari",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 124.0
+  },
+  {
+   "id": "FI_207730",
+   "nimi": "Virasojan biolämpökeskus",
+   "paikkakunta": "Imatra",
+   "luokka": "poltto",
+   "viimeinen_paastovuosi": 2024,
+   "lupa_peruttu": null,
+   "huippupaasto_t": 1892.0
+  }
+ ]
+}
