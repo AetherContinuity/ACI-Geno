@@ -65,9 +65,8 @@ Teho-ajurit tekevät tapahtumista tiheämpiä ja syvempiä. Pituutta tapahtumat 
 | 2031 | Horisontin loppu | – |
 | 2033 | Standardi ylittyy: LOLE 8–13 h/a; niukkuustapahtumat 1–4 GW, kesto tunneista 56 tuntiin ja **pitenee 2030-luvulla** | ERAA 2025 Annex Ig, s. 11; Executive |
 
-**Puuttuu:** (1) kulutuksen verkkoon tulo vuosittain; (2) CHP-sulkemiset 2027–2031 laitoksittain; (3) ERAA 2025:n Suomen
-kulutusoletus 2030 (julkaistu ERAA 2025 downloads -sivulla, ei vielä luettu). Vertailukohdat: KMA 2025 116 TWh,
-Fingrid Q3/2024 106–123 TWh.
+**Puuttuu:** (1) kulutuksen verkkoon tulo vuosittain; (2) CHP-sulkemiset 2027–2031 laitoksittain; (3) ERAA 2025:n EVA:n jälkeiset
+kapasiteetit. ERAA 2025:n Suomen kulutusoletus 2030 on 106,3 TWh (`../eraa-2025/`), noin 10 TWh alle KMA 2025:n 116 TWh:n.
 
 **Havainto:** ERAA 2025 itse toteaa niukkuustapahtumien pitenevän 2030-luvulla (enintään 56 h). WEM:n kuuden vuorokauden
 (144 h) jakso on siis ERAA:n pisintä mallinnettua tapahtumaa yli kaksi kertaa pidempi. Ero on perusteltava tai kirjattava

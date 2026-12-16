@@ -1,0 +1,1927 @@
+{
+ "_lahde": "ENTSO-E ERAA 2025 Dashboard Raw Data (ERAA_2025_Dashboard_RawData.zip)",
+ "_zip_sha256": "45e16e952b2548fd3a8f337f30c3662247ed921ad2d36d250c5bc3098865f636",
+ "_huom": "Syoteoletuksia (National Trends), ei EVA:n jalkeisia kapasiteetteja.",
+ "kulutus": [
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 96.3
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 105.61
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 118.69
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 98.68
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 108.05
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 121.04
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 94.65
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 103.93
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 117.06
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 10.99
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 12.06
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 13.55
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 14.33
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 15.53
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 17.15
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 6.33
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 7.22
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 8.58
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 93.5
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 106.3
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 122.25
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 129.41
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 95.91
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 108.63
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 124.45
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 131.52
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 91.73
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 104.58
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 120.62
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 127.85
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 10.67
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 12.14
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 13.96
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 14.77
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 13.74
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 15.23
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 17.21
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 18.21
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 6.45
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 7.94
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 9.84
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 10.71
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 93.5
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 106.3
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 122.25
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "AVG",
+   "arvo": 129.41
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 95.91
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 108.63
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 124.45
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MAX",
+   "arvo": 131.52
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 91.73
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 104.58
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 120.62
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "suure": "Annual Demand (TWh)",
+   "tyyppi": "MIN",
+   "arvo": 127.85
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 10.67
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 12.14
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 13.96
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "AVG",
+   "arvo": 14.77
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 13.74
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 15.23
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 17.21
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MAX",
+   "arvo": 18.21
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 6.45
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 7.94
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 9.84
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "suure": "Hourly Demand (GW)",
+   "tyyppi": "MIN",
+   "arvo": 10.71
+  }
+ ],
+ "kapasiteetti_mw": [
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "NA",
+   "mw": 1411.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "NA",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Others (non-RES)",
+   "ryhma": "Other non-RES",
+   "tila": "NA",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "NA",
+   "mw": 1729.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Solar roof-top PV",
+   "ryhma": "Solar",
+   "tila": "Market",
+   "mw": 0.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Solar (PV)",
+   "ryhma": "Solar",
+   "tila": "NA",
+   "mw": 5298.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Battery",
+   "ryhma": "Storage",
+   "tila": "NA",
+   "mw": 1649.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Non-market batteries",
+   "ryhma": "Storage",
+   "tila": "Non-market",
+   "mw": 0.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1596.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1407.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 170.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4394.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Oil",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 41.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2028,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "NA",
+   "mw": 16977.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "NA",
+   "mw": 1664.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "NA",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Others (non-RES)",
+   "ryhma": "Other non-RES",
+   "tila": "NA",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "NA",
+   "mw": 1729.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Solar roof-top PV",
+   "ryhma": "Solar",
+   "tila": "Market",
+   "mw": 0.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Solar (PV)",
+   "ryhma": "Solar",
+   "tila": "NA",
+   "mw": 7598.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Battery",
+   "ryhma": "Storage",
+   "tila": "NA",
+   "mw": 1739.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Non-market batteries",
+   "ryhma": "Storage",
+   "tila": "Non-market",
+   "mw": 0.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1282.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1231.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 44.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4394.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Wind offshore",
+   "ryhma": "Wind",
+   "tila": "NA",
+   "mw": 1000.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2030,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "NA",
+   "mw": 23312.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "NA",
+   "mw": 2083.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "NA",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Others (non-RES)",
+   "ryhma": "Other non-RES",
+   "tila": "NA",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "NA",
+   "mw": 1729.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Solar roof-top PV",
+   "ryhma": "Solar",
+   "tila": "Market",
+   "mw": 0.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Solar (PV)",
+   "ryhma": "Solar",
+   "tila": "NA",
+   "mw": 10995.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Battery",
+   "ryhma": "Storage",
+   "tila": "NA",
+   "mw": 1889.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Non-market batteries",
+   "ryhma": "Storage",
+   "tila": "Non-market",
+   "mw": 0.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1178.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1046.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 0.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4394.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Wind offshore",
+   "ryhma": "Wind",
+   "tila": "NA",
+   "mw": 3600.0
+  },
+  {
+   "versio": "ERAA 2024",
+   "vuosi": 2035,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "NA",
+   "mw": 39806.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 1332.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 1543.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 329.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1683.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 2118.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 4731.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 1911.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 453.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 3965.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1308.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 688.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Heavy oil",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 41.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1265.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Mothballed",
+   "mw": 45.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2028,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 12841.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 1679.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 2825.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 414.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1683.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 2718.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 6731.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 3111.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 1400.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4166.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1228.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 688.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1148.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Mothballed",
+   "mw": 45.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2030,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 19640.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 2132.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 5446.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 538.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1683.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 3618.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 9731.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4111.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 2281.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4275.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1228.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 458.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1023.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Mothballed",
+   "mw": 45.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Wind offshore fixed",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 2000.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2033,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 26402.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 2490.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 7715.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 615.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1565.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 4218.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 11731.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4711.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 2943.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4351.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1178.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 240.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 964.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Wind offshore fixed",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 3300.0
+  },
+  {
+   "versio": "ERAA 2025 final",
+   "vuosi": 2035,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 30879.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 1332.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 1543.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 329.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1683.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 2118.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 4731.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 1911.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 453.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 3965.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1308.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 688.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Heavy oil",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 41.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1265.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Mothballed",
+   "mw": 45.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2028,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 12841.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 1679.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 2825.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 414.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1683.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 2718.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 6731.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 3111.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 1440.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4166.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1228.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 688.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1148.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Mothballed",
+   "mw": 45.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2030,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 19640.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 2132.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 5446.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 538.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1683.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 3618.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 9731.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4111.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 2281.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4275.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1228.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 458.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1023.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Mothballed",
+   "mw": 45.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Wind offshore fixed",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 2000.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2033,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 26402.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "DSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 2490.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "EV - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 7715.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "HP - iDSR",
+   "ryhma": "DSR",
+   "tila": "Available on market",
+   "mw": 615.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Reservoir",
+   "ryhma": "Hydro",
+   "tila": "Available on market",
+   "mw": 3237.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Small biomass",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 1565.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Waste",
+   "ryhma": "Others RES",
+   "tila": "Available on market",
+   "mw": 153.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Solar PV rooftop residential",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 4218.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Solar PV utility non-tracking",
+   "ryhma": "Solar",
+   "tila": "Available on market",
+   "mw": 11731.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Battery utility scale",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4711.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Electrolyser",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 2943.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Power to heat",
+   "ryhma": "Storage",
+   "tila": "Available on market",
+   "mw": 4351.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Biofuel",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 1178.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Hard coal",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 240.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Natural gas",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 964.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Nuclear",
+   "ryhma": "Thermal",
+   "tila": "Available on market",
+   "mw": 4572.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Wind offshore fixed",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 3300.0
+  },
+  {
+   "versio": "ERAA 2025 pre-CfE",
+   "vuosi": 2035,
+   "tekniikka": "Wind onshore",
+   "ryhma": "Wind",
+   "tila": "Available on market",
+   "mw": 30879.0
+  }
+ ]
+}
