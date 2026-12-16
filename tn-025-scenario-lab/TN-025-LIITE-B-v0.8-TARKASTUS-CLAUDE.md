@@ -8,22 +8,39 @@ ensisijaisista lähteistä. Lähteitä, joita en avannut, ei ole merkitty pitäv
 ## Arvio julkaisuvalmiudesta
 
 **Ei vielä julkaisuvalmis. Yksi estävä puute, seitsemän tarpeellista korjausta.** Aritmetiikka on virheetön ja rajaukset
-ovat huolellisia. Estävä puute on näytön tasapaino: liite jättää pois ACI:n oman mittauksen ja ACER:n havainnon, jotka
-puoltavat sopeutumishypoteesia, mutta esittää viikon akkulaskelman (2,18 mrd €). Korjattavissa yhdellä kierroksella
-laajentamatta aihepiiriä.
+ovat huolellisia. Estävä puute on lähtötason ja mallinnetun tulevaisuuden erottelu: liite ei kerro, että ainoa mitattu
+näyttö koskee nykyjärjestelmää ja että kummankin hypoteesin näyttö tulevasta on mallinnettua. Korjattavissa yhdellä
+kierroksella laajentamatta aihepiiriä.
 
 ## A. Julkaisun estävä
 
-**A1. Sopeutumishypoteesia tukeva havaittu näyttö puuttuu, vaikka liite lupaa arvioida molemmat hypoteesit samalla näytöllä (§ 09).**
-- WEM, talvi 2025–26 (lukittu RP_margin, 17 470 varttia): korjauskyvyn niukkuus kesti enintään 2,25 h (raja 40 %),
-  96 % tapahtumista ≤ 2 h, ei peräkkäisinä päivinä. ACI-Geno `tieto/analyysit/tiukat-jaksot/` (PR #127).
-- ACER SoS Monitoring Report 19.11.2026: noin 3 % niukkuustapahtumista ≥ 10 h; 4 h akku kattaa 75 %.
-- Svk vuosikertomus 2025 (20.2.2026): kylmästä alkuvuodesta huolimatta strateginen reservi ei ollut tarvittu.
-- Liitteen § 05 viikon akkuesimerkki on rajattu oikein mittakaavaesimerkiksi, mutta ilman yllä olevaa se johdattaa
-  kunnallista lukijaa päätelmään, jota liite itse ei tee.
+**A1. Mitattu lähtötaso ja mallinnettu tulevaisuus on erotettava (§ 05, § 08, § 09).**
 
-**Korjaus:** lisätään § 05:een tai § 08:aan 2–3 lausetta havaitusta tapahtumarakenteesta ja ACER:n luvusta. Rajaus:
-talvi oli keskilämpöinen, eikä RP_margin näe tuonnilla katettua energiavajetta. Aihepiiri ei laajene.
+*Päivitetty 16.12.2026 Markon täsmennyksen jälkeen. Alkuperäinen muotoilu esitti WEM:n, ACER:n ja Svk:n havainnot
+sopeutumishypoteesin tukena. Se oli liian vahva.*
+
+- **WEM, talvi 2025–26** (lukittu RP_margin, 17 470 varttia): säätöreservin niukkuus kesti enintään 2,25 h (raja 40 %),
+  96 % tapahtumista ≤ 2 h, ei peräkkäisinä päivinä. ACI-Geno `tieto/analyysit/tiukat-jaksot/`. Tämä on **lähtötaso**
+  järjestelmästä, jossa SE1:n ylijäämä ja nykyinen CHP ovat vielä käytössä ja uusi tasainen kulutus ei ole kytketty.
+  Talvi oli lämpötilaltaan keskitasoa. Se kuvaa nykyjärjestelmän toimintakykyä, ei tulevan järjestelmän sopeutumiskykyä.
+- **ACER SoS Monitoring Report 19.11.2026** ("4 h akku kattaa 75 %", noin 3 % ≥ 10 h) on **mallitulos** ERAA 2025:n
+  vuodesta 2028 (36 säävuotta × 15 vikanäytettä). Suomi ei ole kestotaulukossa (alle 3 h LOLE:n alueet rajattu pois).
+  ERAA 2025:n vuoden 2028 Suomi-oletukset: kulutus 93,5 TWh, kivihiiltä 688 MW, akkuja 1,9 GW, sähköautojen joustoa
+  1,5 GW (`tieto/analyysit/eraa-2025/`). **Ei tue kumpaakaan hypoteesia Suomen osalta.**
+- **Svk vuosikertomus 2025:** reserviä ei tarvittu kylmästä alkuvuodesta 2026 huolimatta. Havainto nykyjärjestelmästä, sama rajaus kuin WEM:llä.
+- **Aukkohypoteesin näyttö tulevasta on samoin mallinnettua:** Svk:n 750–1 100 MW vs. 350 MW, ERAA 2025:n CHP-kommentti
+  vuodelle 2028, KMA 2025:n SE1-tase. Liite käyttää näitä, mutta ei sano niiden olevan malleja samalla tavalla kuin
+  sopeutumishypoteesia tukevan aineiston kohdalla.
+
+**Korjaus:** lisätään § 08:aan tai § 09:ään kappale (Markon muotoilu, tarkennettu):
+
+> WEM:n talven 2025–2026 havainnot muodostavat empiirisen lähtötason ennen ennakoituja tuotanto-, kulutus- ja
+> tuontirakenteen muutoksia. Havaittu säätöreservin niukkuus oli lyhytkestoista. Se ei osoita pitkäkestoisen
+> energiavajeen toteutumista, mutta ei myöskään validoi tulevan järjestelmän riittävyyttä muuttuneissa olosuhteissa.
+> Talvi oli lämpötilaltaan keskitasoa. Tulevaa järjestelmää koskeva näyttö on toistaiseksi mallinnettua kummankin
+> hypoteesin osalta: ACER:n kestojakauma kuvaa ERAA 2025:n vuoden 2028 oletuksia eikä sisällä Suomea.
+
+§ 05:n viikon akkuesimerkki voi jäädä, kun tämä kappale on mukana.
 
 ## B. Tarpeelliset korjaukset
 
@@ -72,7 +89,9 @@ kuulu liitteeseen ennen selvitystä.
 | KN2025/00292 s. 4: 12 h aamu- ja iltahuipun välillä; ≤ 7 h yhtäjaksoinen; 10–15 h yhteensä vuorokaudessa; palautuminen | pitää | promemoria s. 4 |
 | SFS 2025:835 § 6 vähimmäiskesto 2 h | pitää | asetusteksti |
 | Svk 6/2026: tarve 750–1 100 MW, hankittavissa noin 350 MW, LOLE noin 6 → 3 h | tarkistamatta | nähty vain toissijaisesta tiivistelmästä; alkuperäinen Svk 2026/3159 olemassa |
-| ERAA 2025, Suomi: CHP-poistumat voivat ylittää normin 2028; 1–4 GW; enintään 56 h | pitää (asema väärin, B2) | ACER päätös 06/2026 liite Ig s. 11 |
+| ERAA 2025, Suomi: CHP-poistumat voivat ylittää normin 2028; 1–4 GW; enintään 56 h | pitää (asema väärin, B2) | ACER päätös 06/2026 liite Ig s. 11; mallitulos |
+| (katselmoinnin oma) ACER: 4 h akku kattaa 75 %, noin 3 % ≥ 10 h | pitää lähteenä, ei sovellu Suomeen | mallitulos ERAA 2025 vuosi 2028; Suomi rajattu pois taulukosta |
+| (katselmoinnin oma) WEM: tapahtumat ≤ 2,25 h, ei peräkkäisiä päiviä | pitää lähtötasona | mitattu talvi 2025–26; ei kuvaa tulevaa järjestelmää |
 | Meri-Pori paluu alkuvuonna 2027 | pitää | Fingrid talvikausi 2026–27 (ACI-Geno INVESTOINNIT § 3) |
 | HP2 poistuma noin 2035 | pitää (arvio) | TN-025 S0 |
 | CHP 2,4 GW tammikuussa 2026 | pitää | Fingrid DS 201, 30.1.2026 |
@@ -99,7 +118,7 @@ kuulu liitteeseen ennen selvitystä.
 ## F. Yhteensopivuus
 
 - **WEM:** 168 h on merkitty Sataman stressi-ikkunaksi eikä hankintavaatimukseksi, ja ERAA:n 56 h:ta varotaan
-  yhdistämästä viikon vajeeksi. Oikein. Ristiriita syntyy vain A1:n puutteesta.
+  yhdistämästä viikon vajeeksi. Oikein. Puuttuu WEM:n rooli lähtötason mittaajana (A1).
 - **TN-025:** viittaukset v0.6:een (§ 01–04) ovat sisäisiä. HP2 2035 ja moottorivoimalan energiatase vastaavat TN-025:tä.
 - **Liite A:** ei luettu tässä katselmoinnissa (tarkistamatta). § 09:n työnjako on selkeä.
 
