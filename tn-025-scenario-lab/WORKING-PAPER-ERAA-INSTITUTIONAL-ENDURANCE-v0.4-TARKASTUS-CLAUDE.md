@@ -108,3 +108,9 @@ Lähde: Svenska kraftnät, Kortsiktig marknadsanalys 2026–2030, Planeringsråd
   sisältää noin 600 MW lämpövoiman vähenemän.
 - **s. 17 (vastanäyttö):** Suomen hinta laskee jakson lopulla suhteessa SE1:een, koska Suomen energiatase vahvistuu.
 - **s. 25:** SE1 tuo nettona Pohjois-Suomesta 2030; raportin mukaan vienti- ja tuontimäärät lähenevät, eikä SE1 vain tuo.
+- **s. 35, Suomen tuulivoimaoletus (lähde Fingrid), MW:** 7 095 / 7 688 / 10 307 / 14 263 / 18 827 (2026–2030); aurinko
+  2 804 → 10 578. Toteutunut: 9 433 MW 31.12.2025 ja 1–6/2026 +106 MW, vuoden 2026 arvio noin 180 MW (Suomen uusiutuvat;
+  Yle). KMA:n lähtötaso on toteutunutta pienempi (määritelmä tai syötteen ikä selvittämättä), joten verrataan kasvua:
+  2027–2030 noin +11,1 GW eli noin 3,7 GW/v, kun 2025 rakennettiin 1 023 MW ja 2026 noin 180 MW. **KMA:n jakson lopun
+  Suomen energiataseen vahvistuminen (s. 17) nojaa tuulivoiman rakentamiseen, joka on noin 3,5-kertainen vuoden 2025 ja
+  noin 20-kertainen vuoden 2026 tahtiin nähden.**
