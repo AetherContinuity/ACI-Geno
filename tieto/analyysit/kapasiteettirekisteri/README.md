@@ -44,3 +44,19 @@ Energiaviraston rekisteri on näissä ajan tasalla. Seuraus: A71 kelpaa lisäyst
 seurattava luku (rekisterissä oleva mutta toteutuneesti suljettu MW).
 
 Lisenssi: ENTSO-E Transparency Platform -data, käyttöehtojen mukaan; vain koosteet ja yksikköluettelo.
+
+## CHP-erittely (16.12.2026)
+
+`chp.py` erittelee kaukolämpö- ja teollisuus-CHP:n pääpolttoaineittain. Ajetaan jokaisesta uudesta rekisteriversiosta;
+tulokset rinnakkain päivän mukaan (`chp-<päivä>.json`). Peruste: säätöreservin niukkuus 9.9.2026 johtui osin siitä, että
+kaukolämpö-CHP ei ajanut (`../tiukat-jaksot/`); CHP:n väheneminen on WEM:n ajuri.
+
+Lähtötaso, rekisteri 22.5.2026 (maksimi MW, säävarma; käyttövalmiudesta poistettu erikseen):
+
+| Tyyppi | Yhteensä | Suurimmat polttoaineet | Poistettu |
+|---|---|---|---|
+| Kaukolämpö-CHP | 3 035 | maakaasu 1 110, turve 718, puu 472, kivihiili 275 | 575 |
+| Teollisuus-CHP | 3 126 | jäteliemet 1 431, turve 454, puutähde 423, maakaasu 401 | 339 |
+
+Rekisteri kertoo ilmoitetun kapasiteetin, ei ajoa. Laitos voi olla rekisterissä, vaikka se ei aja (esim. kesä, tehtaan seisokki).
+Seuraava ajo: tammikuun 2027 rekisteriversio.
