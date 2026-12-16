@@ -58,5 +58,11 @@ Lähtötaso, rekisteri 22.5.2026 (maksimi MW, säävarma; käyttövalmiudesta po
 | Kaukolämpö-CHP | 3 035 | maakaasu 1 110, turve 718, puu 472, kivihiili 275 | 575 |
 | Teollisuus-CHP | 3 126 | jäteliemet 1 431, turve 454, puutähde 423, maakaasu 401 | 339 |
 
+**Pääpolttoaine on haltijan ilmoitus, ja se voi olla vanhentunut.** Esim. Haapaniemi on rekisterissä turpeella, mutta
+laitos polttaa pääosin haketta (Marko 16.12.2026). EUTL:n mukaan Haapaniemen todennetut päästöt olivat 2025 yhä 47 963 t
+CO₂ (FI_147, `../ets-eutl/`), eli fossiilista polttoainetta käytetään edelleen jonkin verran, mutta päästöt eivät kerro
+osuutta kokonaispolttoaineesta. Polttoainejakoa ei siksi käytetä johtopäätöksessä ilman laitoskohtaista tarkistusta;
+EUTL:n päästösarja on parempi mittari fossiilisen osuuden muutokselle kuin rekisterin pääpolttoaine.
+
 Rekisteri kertoo ilmoitetun kapasiteetin, ei ajoa. Laitos voi olla rekisterissä, vaikka se ei aja (esim. kesä, tehtaan seisokki).
 Seuraava ajo: tammikuun 2027 rekisteriversio.
