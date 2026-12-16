@@ -1,0 +1,11 @@
+{
+ "_schema": "aci/wem-huipputunti/v1",
+ "talvi": "2025-2026",
+ "huippu_utc": "2026-01-08T15:00:00+00:00",
+ "kulutus_mw": 15553.1,
+ "se1_siirto_mw": -1791.2,
+ "se1_tuonti_mw": 1791.2,
+ "aurora_kapasiteetti_mw": 1900,
+ "lahde": "aci-fingrid-proxy, DS 124 ja DS 60 8.1.2026 06–18 UTC (15 min), haettu 16.12.2026; huippu vastaa Fingridin ilmoittamaa ennätystä 15 553 MW",
+ "huom": "Lähtötaso haettu proxysta, koska välimuisti alkoi 16.12.2026. Huippu on haetun ikkunan maksimi; koko talven maksimiksi se on tunnistettu julkisesta ennätystiedosta."
+}
