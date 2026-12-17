@@ -1,0 +1,61 @@
+{
+ "_schema": "aci/tiukat-jaksot/v1",
+ "_syote": {
+  "tiedosto": "aci-wem-cache /wem/sarja/{373,342}",
+  "jakso": "2026-10..2027-03",
+  "n": 285,
+  "puuttuvat_vartit": 2
+ },
+ "_huom": "RP_margin mittaa saatoreservin (mFRR) jaljella olevaa korjauskykya, ei energiavajetta. Tuonnilla katettu monipaivainen niukkuus ei nay tassa mittarissa.",
+ "rajat": [
+  {
+   "raja": 0.6,
+   "tapahtumia": 2,
+   "tunteja_yht": 0.75,
+   "kesto_h": {
+    "max": 0.5,
+    "mediaani": 0.5,
+    "osuus_enint_2h": 1.0,
+    "osuus_enint_4h": 1.0
+   },
+   "pisimmat": [
+    {
+     "alku_hki": "2026-12-14 12:30",
+     "kesto_h": 0.5,
+     "min_margin": 0.553
+    },
+    {
+     "alku_hki": "2026-12-14 15:00",
+     "kesto_h": 0.25,
+     "min_margin": 0.581
+    }
+   ],
+   "paivia": 1,
+   "vrk_tunnit_max": 0.75,
+   "vrk_tunnit_top5": [
+    [
+     "2026-12-14",
+     0.75
+    ]
+   ],
+   "palautuminen_h": {
+    "n": 1,
+    "min": 2.0,
+    "max": 2.0
+   },
+   "pisin_perakkaisten_paivien_putki": 1
+  },
+  {
+   "raja": 0.4,
+   "tapahtumia": 0
+  },
+  {
+   "raja": 0.2,
+   "tapahtumia": 0
+  },
+  {
+   "raja": 0.05,
+   "tapahtumia": 0
+  }
+ ]
+}

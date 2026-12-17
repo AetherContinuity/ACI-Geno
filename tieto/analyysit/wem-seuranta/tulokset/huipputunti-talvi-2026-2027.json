@@ -1,0 +1,13 @@
+{
+ "_schema": "aci/wem-huipputunti/v1",
+ "talvi": "2026-2027",
+ "kuukaudet_datassa": [
+  "2026-12"
+ ],
+ "huippu_utc": "2026-12-15T14:15:00+00:00",
+ "kulutus_mw": 13999.5,
+ "se1_siirto_mw": -1929.7,
+ "se1_tuonti_mw": 1929.7,
+ "aurora_kapasiteetti_mw": 1900,
+ "lahde": "aci-wem-cache /wem/sarja (DS 124, DS 60; 15 min keskiarvot)"
+}
