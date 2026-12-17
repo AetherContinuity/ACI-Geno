@@ -44,6 +44,35 @@ hankkeista. [T] Listaus voi olla puutteellinen: haettu 15.12.2026 yhdellä laaja
 | ENTSO-E A71 -rekisteri | listaa 2026 yhä suljetut Hanasaaren (210), Salmisaaren (155) ja Martinlaakson (167) = vähintään 532 MW | 15.12.2026 | `tieto/analyysit/kapasiteettirekisteri/README.md` | 15.12.2026 |
 | Haapaniemi 2 (Kuopion Energia) | poistuma noin 2035; käyttöiän jatko skenaariomuuttuja | – | `tn-025-scenario-lab/S0-baseline.md` | 12/2026 |
 
+### 3.1 Päästökaupan laitokset, joiden päästöt ovat loppuneet (ehdokaslista, 16.12.2026)
+
+`tieto/analyysit/ets-eutl/sulkemiset.py` → `sulkemiset-fi.json`: EUTL-paketin (Zenodo 24013118) suomalaiset sellu-, paperi- ja
+polttolaitokset, joiden lupa on peruttu tai todennetut päästöt loppuneet ennen vuotta 2025. 120 laitosta (poltto 102,
+sellu ja paperi 18).
+
+**Tämä ei ole sulkemisrekisteri.** Tunnuksen päästöjen loppuminen voi tarkoittaa sulkemista, lupien yhdistämistä toiseen
+tunnukseen tai siirtymää biopolttoaineeseen (biopolttoaineen päästöt eivät näy). Esim. listalla on toiminnassa olevia
+tehtaita, joiden luvat on ilmeisesti yhdistetty. Jokainen rivi tarkistetaan laitoskohtaisesta lähteestä ennen käyttöä.
+
+Suurimmat ehdokkaat 2018 jälkeen (huippupäästö ≥ 50 000 t CO₂); kuusi suurinta tarkistettu 16.12.2026:
+
+| Laitos | Paikkakunta | Viimeinen päästövuosi | Lupa peruttu | Huippupäästö t | Tarkistus |
+|---|---|---|---|---|---|
+| Hanasaari B | Helsinki | 2023 | 16.5.2023 | 1 501 492 | **suljettu** 1.4.2023 (Helsingin kaupunki; Helen 31.3.2023) |
+| Kristiinan voimalaitos | Kristiinankaupunki | 2020 | 12.3.2021 | 1 393 806 | **suljettu**, hiili- ja öljylauhdelaitosten purku alkoi 6/2020 (PVO 2.6.2020) |
+| Haapaveden voimalaitos | Haapavesi | 2020 | 7.5.2021 | 989 090 | **suljettu**: turvelauhdelaitos, tehoreservissä 7/2017–6/2020; alueesta käytetään nimeä "entinen turvevoimalaitos" (Kaleva, NordFuel) |
+| Veitsiluodon tehtaat | Kemi | 2022 | 25.4.2023 | 433 313 | **suljettu**: sellu- ja paperitehdas, viimeinen paperikone pysäytettiin 2021 (Yle); saha suljettu myöhemmin (Kaleva) |
+| Vuosaaren A-voimalaitos | Helsinki | 2021 | – | 425 105 | **ei vahvistettu**: Helenin sivu listaa yhä A- (1991) ja B-laitoksen (maakaasu); tunnus todennäköisesti yhdistetty |
+| Kaipolan paperitehdas | Jämsä | 2021 | 4.3.2022 | 139 060 | **suljettu** joulukuun puoliväliin 2020 mennessä (UPM 15.10.2020); tehdasalueella oma voimalaitos |
+| Porin tehdas | Pori | 2020 | 8.3.2022 | 270 092 | tarkistamatta |
+| Titaanidioksiditehdas | Pori | 2018 | 23.9.2019 | 97 472 | tarkistamatta |
+
+Kaksi seitsemästä tarkistetusta ei ole sulkemisia (Vuosaari A; aiemmin havaittu Kirkniemi, Jämsänkoski). Ehdokaslistaa ei siksi
+käytetä sellaisenaan.
+
+Tontin uusi käyttö: Summan tehdas (Hamina; päästöt loppuivat 2008, lupa peruttu 26.3.2010) → Googlen datakeskus 2009
+(ACI, Beyond Investment, viite 44). Muita ei ole tarkistettu.
+
 ## 4. Tarve ja ennusteet (vertailuluvut)
 
 | Luku | Lähde | Taso |
