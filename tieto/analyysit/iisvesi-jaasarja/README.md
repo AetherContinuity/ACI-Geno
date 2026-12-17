@@ -87,3 +87,32 @@ Tarkastus: `README-TARKASTUS-CHATGPT-2026-12-17.md` (ChatGPT, alustava). Kohdat 
 - Jään paksuus, Iisvesi Suonenjoki (Paikka 450), 1912→ (`Jaanpaksuus`).
 - Pintaveden lämpötila, Pielavesi Säviä (Paikka 1672), 1935–2026 (`LampoPintavesi`).
 - Riippumaton jääsarja samalta alueelta mittauskäytäntöportaan tarkistamiseksi.
+
+## Säviän vertailukoe (17.12.2026)
+
+Menetelmä ja päätössäännöt lukittiin ennen datan hakua: `ENNAKKOKIRJAUS-SAVIA-2026-12-17.md` (commit a75a992).
+Skripti `vertailu_savia.py`, tulokset `tulokset/savia_jaatrendit.csv` ja `tulokset/savia_vertailu_pettitt.csv`.
+
+**Aineisto:** SYKE `JaatJaanlahto`, Paikka 275 Pielavesi Säviä (Nilakka). Talvet 1887–2027, puuttuu 1888–1890;
+jäänlähtö puuttuu 1895, 1912, 1917, 1973; jäätyminen puuttuu 1887, 1891, 1918, 1974, 1999. x5 kirjattu 1926→, b5 satunnaisesti 1931–1999.
+
+**Säviän trendit (Sen pv/10 v, Hamed–Rao):** jäätyminen +1,1 (p 0,0002), jäänlähtö −1,0 (p < 0,001), jääkausi −2,0 (p < 0,001) koko jaksolla.
+Jaksolla 1995–2025 mikään ei merkitsevä (kausi −5,7, p 0,21). Pitkän jakson kulmakertoimet ovat käytännössä samat kuin Iisvedellä.
+
+**Pettitt yhteisillä talvilla** (talvi = jäänlähtövuosi; "uusi taso" = ensimmäinen talvi muutoksen jälkeen):
+
+| Suure | Iisvesi | Säviä | Erotus Iisvesi − Säviä |
+|---|---|---|---|
+| Jäätyminen (n 113) | 2004, p 0,010 | 2004, p 0,038 | 2002, p 0,25 |
+| Jäänlähtö (n 110) | 1989, p 0,0002 | 1989, p < 0,001 | 1972, p 0,22 |
+| Jääkausi (n 106) | 2000, p 0,0003 | 2000, p 0,0009 | 2002, p 0,87 |
+
+**Päätös ennakkokirjauksen säännöillä:** molemmilla järvillä merkitsevä muutoskohta samana talvena, erotussarjassa ei merkitsevää muutoskohtaa →
+*muutos on alueellinen eikä selity yhden havaintopaikan käytännöllä.* Ilmastollinen alkuperä on edelleen hypoteesi.
+
+**Rajoitteet tulokselle:**
+- Muutoskohdat eroavat suureittain (jäänlähtö 1989, kausi 2000, jäätyminen 2004). Yksi selvä porras ei sovi tähän; tulos on yhteensopiva myös
+  vähittäisen muutoksen ja vaihtelun kanssa, jonka Pettitt pakottaa yhteen kohtaan. Tasomuutoksen muotoa ei tällä ole osoitettu.
+- Koe sulkee pois vain *toisen paikan* havaintomuutoksen. Valtakunnallinen ohjeistuksen muutos koskisi molempia paikkoja samana vuonna eikä näkyisi erotuksessa.
+- Paikat ovat 60 km päässä samalla reitillä; ne eivät ole riippumattomia säästä, mikä on tässä tarkoitus.
+- Pettitt olettaa riippumattomat havainnot; autokorrelaatio voi liioitella merkitsevyyttä.

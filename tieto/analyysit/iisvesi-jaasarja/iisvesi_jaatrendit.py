@@ -35,17 +35,18 @@ B4_JAA_KADONNUT = 28       # "Jään katoaminen koko näköpiiristä"
 B5_SELKAVESI = 27          # "Jään katoaminen ulkopuolisilta selkävesiltä", vain 1991-1999
 
 
-def fetch():
-    q = urllib.parse.urlencode({'entity': 'JaatJaanlahto', '$filter': 'Paikka_Id eq 277',
+def fetch(paikka=277, path=None):
+    path = path or RAW
+    q = urllib.parse.urlencode({'entity': 'JaatJaanlahto', '$filter': f'Paikka_Id eq {paikka}',
                                 '$orderby': 'Arvo asc', '$top': '1000'})
     req = urllib.request.Request(f'{PROXY}?{q}', headers={'User-Agent': 'ACI-research/1.0 (aethercontinuity.org)'})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.load(r)
     data['_haettu'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     data['_lahde'] = f'{PROXY}?{q}'
-    RAW.parent.mkdir(parents=True, exist_ok=True)
-    RAW.write_text(json.dumps(data, ensure_ascii=False, indent=1))
-    print('tallennettu', RAW, len(data['value']), 'riviä')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    print('tallennettu', path, len(data['value']), 'riviä')
 
 
 # ── sarjan rakentaminen ──
