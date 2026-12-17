@@ -1,0 +1,48 @@
+name: wem-seuranta
+on:
+  schedule:
+    - cron: "23 5 5 * *"
+  workflow_dispatch:
+    inputs:
+      talvi:
+        description: "talvi, esim. 2026-2027"
+        default: "2026-2027"
+permissions:
+  contents: write
+concurrency: wem-seuranta
+jobs:
+  aja:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Laske
+        env:
+          TALVI: ${{ github.event.inputs.talvi || '2026-2027' }}
+        run: |
+          set -euo pipefail
+          a=${TALVI%-*}; b=${TALVI#*-}
+          kk="$a-10 $a-11 $a-12 $b-01 $b-02 $b-03"
+          d=tieto/analyysit/wem-seuranta
+          mkdir -p /tmp/out
+          (cd $d && python3 -I kokoa.py $kk > /tmp/out/syote.json)
+          python3 -I tieto/analyysit/tiukat-jaksot/kuvaa.py /tmp/out/syote.json > /tmp/out/tulos.json
+          python3 -I - "$TALVI" <<'PY'
+          import json,sys
+          t=json.load(open('/tmp/out/tulos.json')); s=json.load(open('/tmp/out/syote.json'))
+          t['_syote']={'tiedosto':'aci-wem-cache /wem/sarja/{373,342}','jakso':s['period'],'n':len(s['data']),'puuttuvat_vartit':s['_puuttuvat_vartit']}
+          json.dump(t,open(f'/tmp/out/tulos-talvi-{sys.argv[1]}.json','w'),ensure_ascii=False,indent=1)
+          PY
+          (cd $d && python3 -I huipputunti.py "$TALVI" > /tmp/out/huipputunti-talvi-$TALVI.json)
+      - name: Kirjaa haaraan wem-seuranta
+        env:
+          TALVI: ${{ github.event.inputs.talvi || '2026-2027' }}
+        run: |
+          set -euo pipefail
+          git config user.name "wem-seuranta"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin wem-seuranta || true
+          if git rev-parse --verify origin/wem-seuranta >/dev/null 2>&1; then git checkout -B wem-seuranta origin/wem-seuranta; else git checkout -B wem-seuranta; fi
+          d=tieto/analyysit/wem-seuranta/tulokset; mkdir -p $d
+          cp /tmp/out/tulos-talvi-$TALVI.json /tmp/out/huipputunti-talvi-$TALVI.json $d/
+          git add $d
+          git diff --cached --quiet || git commit -m "wem-seuranta: talvi $TALVI ($(date -u +%F)) [skip ci]"
+          git push origin wem-seuranta

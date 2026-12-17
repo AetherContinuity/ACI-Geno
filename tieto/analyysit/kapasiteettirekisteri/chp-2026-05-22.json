@@ -1,0 +1,168 @@
+{
+ "rekisteri": "2026-05-22",
+ "lahde": "ev-voimalaitosrekisteri-2026-05-22-saavarma.csv",
+ "tyypeittain": {
+  "Kaukolämpö CHP": {
+   "yhteensa": {
+    "maksimi_mw": 3035.1,
+    "tunti_mw": 2922.6,
+    "poistettu_mw": 575.0
+   },
+   "polttoaineittain": {
+    "Maakaasu": {
+     "n": 13,
+     "maksimi_mw": 1110.2,
+     "tunti_mw": 1092.0,
+     "poistettu_mw": 129.0
+    },
+    "Turve": {
+     "n": 11,
+     "maksimi_mw": 718.3,
+     "tunti_mw": 668.3,
+     "poistettu_mw": 0.0
+    },
+    "Metsäpolttoaine, puu": {
+     "n": 16,
+     "maksimi_mw": 471.6,
+     "tunti_mw": 456.8,
+     "poistettu_mw": 0.0
+    },
+    "Kivihiili": {
+     "n": 2,
+     "maksimi_mw": 275.0,
+     "tunti_mw": 275.0,
+     "poistettu_mw": 125.0
+    },
+    "Teollisuuden puutähde": {
+     "n": 4,
+     "maksimi_mw": 162.0,
+     "tunti_mw": 158.2,
+     "poistettu_mw": 0.0
+    },
+    "Sekapolttoaineet": {
+     "n": 3,
+     "maksimi_mw": 106.4,
+     "tunti_mw": 99.4,
+     "poistettu_mw": 0.0
+    },
+    "(ei ilmoitettu)": {
+     "n": 3,
+     "maksimi_mw": 86.3,
+     "tunti_mw": 83.3,
+     "poistettu_mw": 157.0
+    },
+    "Tuotekaasu": {
+     "n": 1,
+     "maksimi_mw": 45.0,
+     "tunti_mw": 45.0,
+     "poistettu_mw": 0.0
+    },
+    "Muut polttoaineena käytettävät sivu- ja jätetuotteet": {
+     "n": 3,
+     "maksimi_mw": 41.5,
+     "tunti_mw": 39.4,
+     "poistettu_mw": 0.0
+    },
+    "Biokaasu": {
+     "n": 2,
+     "maksimi_mw": 18.8,
+     "tunti_mw": 5.2,
+     "poistettu_mw": 0.0
+    },
+    "Raskas öljy": {
+     "n": 1,
+     "maksimi_mw": 0.0,
+     "tunti_mw": 0.0,
+     "poistettu_mw": 164.0
+    }
+   }
+  },
+  "Teollisuus CHP": {
+   "yhteensa": {
+    "maksimi_mw": 3126.1,
+    "tunti_mw": 2870.1,
+    "poistettu_mw": 339.3
+   },
+   "polttoaineittain": {
+    "Puunjalostusteolliuuden jäteliemet": {
+     "n": 16,
+     "maksimi_mw": 1430.6,
+     "tunti_mw": 1296.0,
+     "poistettu_mw": 82.5
+    },
+    "Turve": {
+     "n": 10,
+     "maksimi_mw": 453.6,
+     "tunti_mw": 382.8,
+     "poistettu_mw": 120.0
+    },
+    "Teollisuuden puutähde": {
+     "n": 16,
+     "maksimi_mw": 423.1,
+     "tunti_mw": 405.3,
+     "poistettu_mw": 4.4
+    },
+    "Maakaasu": {
+     "n": 9,
+     "maksimi_mw": 401.0,
+     "tunti_mw": 399.5,
+     "poistettu_mw": 78.0
+    },
+    "(ei ilmoitettu)": {
+     "n": 3,
+     "maksimi_mw": 131.4,
+     "tunti_mw": 126.0,
+     "poistettu_mw": 0.0
+    },
+    "Masuunikaasu": {
+     "n": 1,
+     "maksimi_mw": 94.0,
+     "tunti_mw": 94.0,
+     "poistettu_mw": 0.0
+    },
+    "Metsäpolttoaine, puu": {
+     "n": 3,
+     "maksimi_mw": 58.5,
+     "tunti_mw": 45.3,
+     "poistettu_mw": 54.4
+    },
+    "Raskas öljy": {
+     "n": 3,
+     "maksimi_mw": 49.8,
+     "tunti_mw": 48.8,
+     "poistettu_mw": 0.0
+    },
+    "Teollisuuden reaktiolämpö": {
+     "n": 2,
+     "maksimi_mw": 39.3,
+     "tunti_mw": 35.5,
+     "poistettu_mw": 0.0
+    },
+    "Sekapolttoaineet": {
+     "n": 2,
+     "maksimi_mw": 35.0,
+     "tunti_mw": 30.0,
+     "poistettu_mw": 0.0
+    },
+    "Biokaasu": {
+     "n": 3,
+     "maksimi_mw": 4.9,
+     "tunti_mw": 4.3,
+     "poistettu_mw": 0.0
+    },
+    "Muut erittelemättömät energialähteet": {
+     "n": 1,
+     "maksimi_mw": 3.9,
+     "tunti_mw": 1.6,
+     "poistettu_mw": 0.0
+    },
+    "Kevyt öljy": {
+     "n": 1,
+     "maksimi_mw": 1.0,
+     "tunti_mw": 1.0,
+     "poistettu_mw": 0.0
+    }
+   }
+  }
+ }
+}
