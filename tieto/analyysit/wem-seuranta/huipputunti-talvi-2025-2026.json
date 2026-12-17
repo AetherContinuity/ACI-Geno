@@ -7,5 +7,10 @@
  "se1_tuonti_mw": 1791.2,
  "aurora_kapasiteetti_mw": 1900,
  "lahde": "aci-fingrid-proxy, DS 124 ja DS 60 8.1.2026 06–18 UTC (15 min), haettu 16.12.2026; huippu vastaa Fingridin ilmoittamaa ennätystä 15 553 MW",
- "huom": "Lähtötaso haettu proxysta, koska välimuisti alkoi 16.12.2026. Huippu on haetun ikkunan maksimi; koko talven maksimiksi se on tunnistettu julkisesta ennätystiedosta."
+ "huom": "Lähtötaso haettu proxysta, koska välimuisti alkoi 16.12.2026. Huippu on haetun ikkunan maksimi; koko talven maksimiksi se on tunnistettu julkisesta ennätystiedosta.",
+ "kaupallinen_siirto_mw_DS31": -1865.8,
+ "hinta_fi_eur_mwh": 92.39,
+ "hinta_se1_eur_mwh": 32.09,
+ "sitova": true,
+ "kapasiteetin_luonne": "1 900 MW on Fingridin ilmoittama rajan enimmäiskapasiteetti; flow-based-laskennassa tunnin käytettävissä olevaa kahdenvälistä kapasiteettia ei julkaista. Sitovuus todettu hintaerosta (ENTSO-E A44, 15 min) ja kaupallisesta siirrosta (Fingrid DS 31)."
 }
