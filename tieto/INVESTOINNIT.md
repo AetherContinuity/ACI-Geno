@@ -87,6 +87,14 @@ Q-015:n lähteettömyysmerkintä korjattu poikkeamalla 1 (ogas3 `ennakkorekister
 
 Tarve (800 → 1 000 MW), ennuste (muutamia satoja MW) ja toteuma (noin 85 MW) ovat eri kysymyksiä; ne eivät ole ristiriidassa.
 
+### 5.4 Datakeskusinvestoinnit (yhtiöiden ilmoitukset)
+
+| Ajankohta | Luku | Määritelmä | Lähde | Tila |
+|---|---|---|---|---|
+| 9.9.2026 | 13 mrd € | Googlen investointi datakeskuksiin ja tukevaan infrastruktuuriin Suomessa 2027–2028; Hamina, Muhos, Vaala, Kajaani | World Nuclear News 9.9.2026; Fortum tiedote 9.9.2026 | ilmoitettu; ei sähkötehoa eikä kytkentävuosia |
+
+Investointisumma ei kerro sähkötehoa eikä verkkoon tuloa. Rivi ei korvaa § 5.1:n liittymissopimuksia.
+
 ## 6. Avoimet
 
 - Pohjoismaiden ja Baltian uusi säävarma kapasiteetti (esim. Elering 1 200 MW black start -tarjouskilpailu, Fingrid Current
@@ -94,3 +102,13 @@ Tarve (800 → 1 000 MW), ennuste (muutamia satoja MW) ja toteuma (noin 85 MW) o
 - Datakeskusten toteutunut sähkönkulutus: VTT kokoaa Datakeskusyhdistyksen kanssa alan vaikutusten kokonaiskuvaa, myös sähkönkulutusta
   (Huomo, VTT, 8.12.2026, "AI investment is flowing – Through Finland or to Finland's benefit?"). Ei vielä julkaistu; kirjataan § 5:n
   aikasarjaan, kun julkaistaan. Nyt tiedossa vain liittymäsopimukset ja nimellistehot.
+
+## 7. Sähkönostosopimukset (PPA)
+
+**Perustettu 16.12.2026.** PPA ei siirrä fyysistä sähköä markkinan ohi: laitos myy edelleen pörssiin, sopimus siirtää
+hintariskiä. WEM:n kannalta olennaista on sopimukseen liittyvä uusi kulutus ja jousto; OGAS3:n kannalta kuka kantaa
+hintariskin. Kirjataan: osapuolet, laitos, osuus, kausi, tyyppi, lähde.
+
+| Allekirjoitettu | Myyjä → ostaja | Laitos | Osuus / teho | Kausi | Tyyppi ja liitännäiset | Lähde |
+|---|---|---|---|---|---|---|
+| 9.9.2026 | Fortum → Google | Loviisa (ydinvoima) | alkaa 2028 pienemmällä osuudella; enintään 50 % kapasiteetista 2030–2049 | 22 v (elinikäjatko 2050 asti) | mahdollistaa elinikäjatkon ja noin 10 MWe tehonkorotuksen; MoU uudesta tuotannosta; Fortum optimoi Googlen 94 MW akun Kajaanissa | Fortum, sisäpiiritieto 9.9.2026; World Nuclear News 9.9.2026 |
