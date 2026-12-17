@@ -48,7 +48,7 @@ ennen v0.5:tä:
 | §7.3 | KMA 2025 taulukon luvut | **pitää** | KMA 2025 s. 10, 15, 17; summat 416 ja 517 TWh, +24,3 %, FI +31,8 %, −45,3 % laskettu oikein |
 | §7.3 | 35 säävuotta, ulkoiset hintasarjat, osassa säävuosia alijäämä | **pitää** | s. 4, 5, 15 |
 | §7.3 | FI-kulutuksen alennus 6, 9, 11, 9 TWh | **pitää** | s. 10 |
-| §7.3 | SE1 yli 100 €/MWh tunnit 1 % → 10 % | **ei vahvistu** | luenta s. 19–20 antaa 5, 6, 6, 7, 7 % (2026–2030); taulukon otsikko epäselvä. Tarkistettava kuviosta ennen käyttöä |
+| §7.3 | SE1 yli 100 €/MWh tunnit 1 % → 10 % | **pitää (oikaisu 16.12.2026)** | Alkuperäinen arvioni "ei vahvistu" oli väärä: luin viereistä taulukkoa (alle 1 €/MWh: 5, 6, 6, 7, 7 %). KMA 2025 -esitys (Planeringsråd 6/2026, s. 14): yli 100 €/MWh SE1 1, 1, 3, 6, 10 % (2026–2030). |
 | §8 | 2.2.2026 RP_margin 6,4 % | **pitää** | RAJASIIRROT § 6.3 ja `tieto/analyysit/tuontivarmuus-2026/tulos-saato.json`: tarjottu 529 MW, aktivoitu 495 MW, (529 − 495) / 529 = 6,4 %; lähde lukittu WEM-tiedosto (hash 11b0dc5b68a2) |
 | §9 | HP2 65 vs 70 MW | **tunnettu ristiriita** | S0-baseline: noin 65 MW; S1 s. 252: vuoden 2016 tietokortti 70 MW vastapaineturbiinille. Energiaviraston rekisteri (22.5.2026): Haapaniemi koko laitos 118,1 MW |
 
@@ -82,3 +82,35 @@ loppuraportti 27.5.2025 (alkuperäinen, ei lausuntojen kautta). Kaikki paitsi vi
 
 v0.4 meni suoraan mainiin (commit a0be591e) kuten v0.1–v0.3 ja kirjallisuuskatselmus. Sisältöä ei tarvitse perua; yhteistyöprotokollan
 mukaan muutokset tulevat PR:nä.
+
+## Oikaisu 16.12.2026: KMA 2025 -esitys (Markon toimittama PDF)
+
+Lähde: Svenska kraftnät, Kortsiktig marknadsanalys 2026–2030, Planeringsråd juni 2026 (19 s., sha256 e135917b…; ei kopiota repossa).
+
+- s. 14: SE1:n tunnit yli 100 €/MWh 1 → 10 % (2026–2030). Vahvistaa ChatGPT:n luvun; yllä oleva rivi oikaistu.
+- s. 16: nettosiirto SE1→FI 10, 8, 4, 1, −1 TWh/v (2026–2030) **pitää**. Samassa kuvassa SE3→FI −5, −4, −3, −4, −4 TWh/v,
+  eli Suomi on nettoviejä SE3:een. Ruotsin ja Suomen välinen kokonaissiirto kääntyy siis 2026 noin +5 TWh tuonnista
+  2030 noin −5 TWh vientiin (laskettu kuvan luvuista).
+- s. 16: nettoenergia rajojen yli pienenee, mutta tuonti- ja vientivirtojen tehotasot kasvavat (esim. SE1←SE2 tuonti
+  P5 1 267 → 2 364 MW). Vuosienergia peittää kasvavan tuntivaihtelun.
+- s. 17: SE1–FI on rajoittavien ulkomaanyhteyksien joukossa koko analyysijaksolla.
+- s. 2 ja 7: KMA ei ole ennuste vaan suunnittelun haastava (korkean kysynnän) skenaario.
+- Liite B:n tuntiosuudet (87 → 43 %, "s. 60") eivät ole tässä esityksessä; ne vaativat koko raportin.
+
+### Täydennys: koko KMA 2025 -raportti (Aktuella tendenser i kraftsystemet, mars 2026, 62 s., sha256 e03ed2554475…)
+
+- **s. 60, pysyvyyskäyrä SE1→FI:** tuontituntien osuus (käyrä nollan yläpuolella) noin 87 / 77 / 61 / 53 / 43 % vuosina
+  2026–2030 (luettu kuvasta, ±3 %-yks.). **Liite B:n kuvan 2b luvut pitävät.** Lisäksi: täyttä tuontia (~1 900 MW) on vielä
+  2030 noin 1 000 h/v (2026 noin 3 000 h). Tuonti ei katoa, vaan polarisoituu.
+- **s. 62, rajoittavat verkkoelementit:** SE1–FI-elementti rajoittaa 2030 19,6 % ajasta (2026: ei listalla); RAM < 70 % Fmax
+  25 % ajasta 2030. SE1–FI muuttuu pullonkaulaksi.
+- **s. 35, Suomen asennettu kapasiteetti (lähde Fingrid):** "Övr. termisk" 6 305 → 5 699 MW (2026–2030), eli KMA:n syöttö
+  sisältää noin 600 MW lämpövoiman vähenemän.
+- **s. 17 (vastanäyttö):** Suomen hinta laskee jakson lopulla suhteessa SE1:een, koska Suomen energiatase vahvistuu.
+- **s. 25:** SE1 tuo nettona Pohjois-Suomesta 2030; raportin mukaan vienti- ja tuontimäärät lähenevät, eikä SE1 vain tuo.
+- **s. 35, Suomen tuulivoimaoletus (lähde Fingrid), MW:** 7 095 / 7 688 / 10 307 / 14 263 / 18 827 (2026–2030); aurinko
+  2 804 → 10 578. Toteutunut: 9 433 MW 31.12.2025 ja 1–6/2026 +106 MW, vuoden 2026 arvio noin 180 MW (Suomen uusiutuvat;
+  Yle). KMA:n lähtötaso on toteutunutta pienempi (määritelmä tai syötteen ikä selvittämättä), joten verrataan kasvua:
+  2027–2030 noin +11,1 GW eli noin 3,7 GW/v, kun 2025 rakennettiin 1 023 MW ja 2026 noin 180 MW. **KMA:n jakson lopun
+  Suomen energiataseen vahvistuminen (s. 17) nojaa tuulivoiman rakentamiseen, joka on noin 3,5-kertainen vuoden 2025 ja
+  noin 20-kertainen vuoden 2026 tahtiin nähden.**
