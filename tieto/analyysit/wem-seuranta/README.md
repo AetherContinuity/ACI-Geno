@@ -12,3 +12,13 @@ WEM-monitori lukee tulokset sieltä. Laskenta ei tapahdu selaimessa, joten menet
 (94 % Aurora Line -kapasiteetista 1 900 MW). Haettu proxysta, koska välimuisti alkoi 16.12.2026.
 
 Talven 2026–27 RP_margin-sarja on vajaa ennen 16.12.2026 (lokakuu–joulukuun puoliväli puuttuu); se kirjataan tulokseen.
+
+## Havainto 17.12.2026: 1 900 MW ei ole fyysinen katto
+
+Ensimmäinen kuukausiajo (run 49959399125, haara `wem-seuranta`): talven 2026–27 tähänastinen kulutushuippu 15.12.2026
+klo 16.15 Suomen aikaa, 14 000 MW, tuonti SE1:stä **1 930 MW** (DS 60, 15 min keskiarvo). Fingridin 1 900 MW on rajan
+enimmäiskapasiteetti, mutta flow-based-laskennassa fyysinen siirto voi ylittää sen. Prosenttiosuus 1 900 MW:sta ei siksi
+ole käyttöaste kiinteästä katosta; sitovuus todennetaan hintaerosta (FI vs SE1). Kentän `aurora_kapasiteetti_mw` nimi on
+harhaanjohtava (arvo on koko rajan enimmäiskapasiteetti, ei Aurora Line); nimetään uudelleen seuraavassa skriptimuutoksessa.
+Liite B v1.1:n "94 % enimmäiskapasiteetista" on laskettu oikein Fingridin luvusta; tämä täsmennys viedään liitteeseen vain,
+jos liitettä päivitetään muusta syystä.
