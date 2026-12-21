@@ -23,17 +23,24 @@ harhaanjohtava (arvo on koko rajan enimmäiskapasiteetti, ei Aurora Line); nimet
 Liite B v1.1:n "94 % enimmäiskapasiteetista" on laskettu oikein Fingridin luvusta; tämä täsmennys viedään liitteeseen vain,
 jos liitettä päivitetään muusta syystä.
 
-## Rakennemuutos: MARI-liittymä Q1 2027 (kirjattu 21.12.2026, ennen vaikutusta)
+## Rakennemuutos: MARI-liittymä (kirjattu 21.12.2026, ennen vaikutusta; aikataulu korjattu samana päivänä)
 
 Pohjoismaiset kantaverkkoyhtiöt aikovat liittyä eurooppalaiseen mFRR-energian MARI-alustaan Q1 2027 (Svk, Balancing market
 outlook 2030, päivitys 9.6.2026, s. 45). MARI:ssa mFRR-energiatarjousten hintarajat ovat ±15 000 €/MWh (Svk, konsultaatio
 tasehallinnan ehtojen muutoksesta). Muutos osuu kesken talven 2026–27 mittauskauden.
 
+**Korjaus 21.12.2026:** Svk:n raportin Q1 2027 on vanhentunut. Fingridin tiedotteen (2.9.2026) mukaan pohjoismaiset
+kantaverkkoyhtiöt siirsivät liittymistä, koska MARI-alustalle tarvittava kriittinen muutospyyntö ei valmistu aiemmassa
+aikataulussa; todennäköisin ajankohta on syys–lokakuu 2027, ja päivä vahvistetaan myöhemmin. Fingridin uusi
+markkinajärjestelmä Mimosa otetaan käyttöön samassa yhteydessä. Talvi 2026–27 mitataan siis kokonaan nykyisellä
+pohjoismaisella mFRR-energiamarkkinalla; rakennemuutos osuu talven 2027–28 alkuun. Alla oleva jako ennen/jälkeen koskee
+sitä talvea.
+
 Vaikutus WEM:n mittareihin:
 
 - **RP_margin** (DS 373, DS 342) on määräpohjainen. Se ei riipu hintakatosta, mutta tarjousten ja aktivointien määrä voi
-  muuttua, kun tarjouksia aktivoidaan Euroopan laajuisesti. Talven 2026–27 tulos raportoidaan erikseen ennen ja jälkeen
-  liittymäpäivän; lukittu menetelmä (`kuvaa.py`) ei muutu.
+  muuttua, kun tarjouksia aktivoidaan Euroopan laajuisesti. Talven 2027–28 tulos raportoidaan erikseen ennen ja jälkeen
+  liittymäpäivän, jos liittymä osuu mittauskaudelle; lukittu menetelmä (`kuvaa.py`) ei muutu.
 - **Ylössäätöhinta** (DS 244, §14:n hintapiikit) ei ole vertailukelpoinen yli liittymäpäivän, koska hintakatto ja
   hinnanmuodostus muuttuvat.
 
