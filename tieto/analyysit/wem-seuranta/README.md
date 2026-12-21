@@ -22,3 +22,20 @@ ole käyttöaste kiinteästä katosta; sitovuus todennetaan hintaerosta (FI vs S
 harhaanjohtava (arvo on koko rajan enimmäiskapasiteetti, ei Aurora Line); nimetään uudelleen seuraavassa skriptimuutoksessa.
 Liite B v1.1:n "94 % enimmäiskapasiteetista" on laskettu oikein Fingridin luvusta; tämä täsmennys viedään liitteeseen vain,
 jos liitettä päivitetään muusta syystä.
+
+## Rakennemuutos: MARI-liittymä Q1 2027 (kirjattu 21.12.2026, ennen vaikutusta)
+
+Pohjoismaiset kantaverkkoyhtiöt aikovat liittyä eurooppalaiseen mFRR-energian MARI-alustaan Q1 2027 (Svk, Balancing market
+outlook 2030, päivitys 9.6.2026, s. 45). MARI:ssa mFRR-energiatarjousten hintarajat ovat ±15 000 €/MWh (Svk, konsultaatio
+tasehallinnan ehtojen muutoksesta). Muutos osuu kesken talven 2026–27 mittauskauden.
+
+Vaikutus WEM:n mittareihin:
+
+- **RP_margin** (DS 373, DS 342) on määräpohjainen. Se ei riipu hintakatosta, mutta tarjousten ja aktivointien määrä voi
+  muuttua, kun tarjouksia aktivoidaan Euroopan laajuisesti. Talven 2026–27 tulos raportoidaan erikseen ennen ja jälkeen
+  liittymäpäivän; lukittu menetelmä (`kuvaa.py`) ei muutu.
+- **Ylössäätöhinta** (DS 244, §14:n hintapiikit) ei ole vertailukelpoinen yli liittymäpäivän, koska hintakatto ja
+  hinnanmuodostus muuttuvat.
+
+Liittymäpäivä kirjataan tähän, kun se on vahvistettu. Svk:n raportissa ei ole SE1–FI-kohtaista tarjousniukkuuden sarjaa;
+Ruotsin mFRR-kapasiteettimarkkinan enimmäismäärä on 1 300 MW ylös ja 1 155 MW alas (s. 42).
