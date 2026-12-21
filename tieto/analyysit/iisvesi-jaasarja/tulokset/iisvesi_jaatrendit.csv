@@ -1,0 +1,9 @@
+suure,jakso,vuodet,aika-akseli,n,S,sen_pv_per_10v,sen_ci95_ala,sen_ci95_yla,z_mk,p_mk,hr_korjauskerroin,hr_merkitsevat_viiveet,z_hr,p_hr,muutos_koko_jaksolla_pv
+"jäätyminen (x7, pysyvä jääpeite)",koko jakso,1909–2025,jäätymisvuosi,116,1120,1.13,0.27,1.95,2.67,0.0075,1.047,5 18 27,2.61,0.009,13.1
+"jäätyminen (x7, pysyvä jääpeite)",1995–2025,1995–2025,jäätymisvuosi,31,116,6.67,0.0,12.22,1.96,0.0503,1.0,-,1.96,0.0503,20.0
+"jäätyminen (x5, ensijäätyminen) – herkkyys",koko jakso,1939–2025,jäätymisvuosi,65,317,1.43,0.0,3.03,1.79,0.0733,1.0,-,1.79,0.0733,12.3
+"jäätyminen (x5, ensijäätyminen) – herkkyys",1995–2025,1995–2025,jäätymisvuosi,30,110,6.67,0.0,12.5,1.95,0.0514,1.0,-,1.95,0.0514,20.0
+jäänlähtö (b4),koko jakso,1912–2026,lähtövuosi,113,-1656,-1.0,-1.43,-0.53,-4.11,0.0,1.0,-,-4.11,0.0,-11.4
+jäänlähtö (b4),1995–2025,1995–2025,lähtövuosi,31,-86,-2.5,-6.0,1.54,-1.45,0.1461,1.637,1,-1.14,0.2559,-7.5
+jääkauden pituus (x7 → b4),koko jakso,1912–2026,lähtövuosi,112,-1577,-2.04,-3.42,-0.79,-3.96,0.0001,1.648,7 14,-3.09,0.002,-23.2
+jääkauden pituus (x7 → b4),1995–2025,1995–2025,lähtövuosi,31,-128,-8.42,-17.39,-0.91,-2.16,0.0307,1.0,-,-2.16,0.0307,-25.3

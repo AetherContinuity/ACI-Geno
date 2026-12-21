@@ -1,0 +1,1517 @@
+{
+ "odata.metadata": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/$metadata#JaatJaanlahto",
+ "value": [
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1909-11-20T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1910-11-06T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1911-11-24T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1912-05-15T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1912-11-17T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1913-05-12T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1913-12-05T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1914-05-09T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1914-12-12T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1915-05-12T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1915-11-07T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1916-05-02T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1916-11-16T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1917-05-25T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1917-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1918-05-16T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1918-12-06T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1919-11-08T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1920-05-01T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1920-12-01T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1921-04-24T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1921-10-31T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1922-05-17T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1922-11-19T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1923-05-25T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1923-11-26T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1925-04-23T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1925-11-09T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1926-05-22T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1926-11-30T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1927-05-23T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1927-11-10T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1928-05-17T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1928-12-05T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1929-05-19T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1929-12-21T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1930-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1930-11-17T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1931-05-10T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1931-11-27T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1932-05-18T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1932-11-18T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1933-05-15T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1933-11-11T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1934-05-11T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1934-12-04T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1935-05-20T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1935-12-15T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1936-05-07T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1936-12-25T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1937-05-01T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1937-12-01T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1938-05-17T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1938-12-17T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1939-05-18T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1939-11-22T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1939-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1940-05-15T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1940-11-29T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1941-05-30T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1941-10-29T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1942-05-29T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1942-11-23T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1943-05-06T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1943-12-09T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1944-05-20T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1944-11-28T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1944-11-28T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1945-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1945-11-10T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1946-05-15T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1946-11-16T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1947-05-11T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1947-11-19T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1948-05-01T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1948-11-11T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1949-05-06T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1949-11-30T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1949-12-12T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1950-04-29T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1950-12-01T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1951-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1951-11-15T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1951-12-03T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1952-05-09T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1952-11-06T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1953-05-03T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1953-12-09T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1954-05-12T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1954-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1955-05-24T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1955-11-22T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1955-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1956-05-18T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1956-11-08T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1957-05-17T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1957-11-28T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1958-05-19T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1958-11-30T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1959-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1959-11-23T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1960-05-13T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1960-11-21T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1961-05-11T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1961-12-04T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1961-12-04T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1962-05-10T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1962-12-02T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1962-12-02T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1963-05-12T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1963-11-25T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1963-11-25T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1964-05-14T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1964-11-21T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1964-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1965-05-09T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1965-11-13T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1965-11-13T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1966-05-18T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1966-12-08T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1966-12-08T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1967-05-14T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1967-12-04T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1968-05-06T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1968-11-07T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1968-11-07T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1969-05-16T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1969-11-30T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1969-11-30T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1970-05-16T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1970-11-07T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1970-11-07T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1971-05-14T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1971-11-19T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1972-05-18T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1972-11-25T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1972-12-19T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1973-05-07T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1973-11-16T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1973-11-16T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1974-05-18T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1974-12-30T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1974-12-30T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1975-05-10T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1975-11-23T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1976-05-14T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1976-11-23T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1976-11-23T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1977-05-11T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1977-11-28T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1978-05-17T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1978-11-24T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1978-11-24T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1979-05-15T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1979-12-09T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1979-12-09T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1980-05-08T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1980-11-14T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1980-11-14T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1981-05-23T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1981-11-28T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1981-11-28T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1982-05-05T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1982-12-09T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1982-12-09T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1983-05-10T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1983-11-15T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1983-11-15T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1984-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1984-11-26T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1984-11-26T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1985-05-20T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1985-11-21T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1985-11-21T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1986-05-08T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1986-12-03T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1986-12-03T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1987-05-16T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1987-11-22T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1987-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1988-05-15T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1988-11-08T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1988-11-08T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1989-04-30T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1989-11-25T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1989-11-25T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1990-04-30T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1990-11-15T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1990-11-15T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1991-05-14T00:00:00",
+   "Lippu_id": 27
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1991-05-14T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1991-12-06T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1991-12-06T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1992-05-10T00:00:00",
+   "Lippu_id": 27
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1992-05-10T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1992-10-31T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1992-10-31T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1993-05-07T00:00:00",
+   "Lippu_id": 27
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1993-05-07T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1993-11-15T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1993-11-15T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1994-05-08T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1994-05-10T00:00:00",
+   "Lippu_id": 27
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1994-11-20T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1994-11-20T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1995-05-18T00:00:00",
+   "Lippu_id": 27
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1995-05-18T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1995-11-18T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1995-11-18T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1996-05-15T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1996-12-12T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1996-12-12T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1997-05-16T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1997-11-05T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1997-11-05T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1998-05-11T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1998-11-13T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1998-11-13T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1999-05-01T00:00:00",
+   "Lippu_id": 27
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1999-05-01T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1999-11-22T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "1999-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2000-04-29T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2000-12-23T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2001-05-02T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2001-11-20T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2001-11-20T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2002-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2002-11-11T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2002-11-11T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2003-05-13T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2003-12-08T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2003-12-08T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2004-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2004-11-22T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2004-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2005-05-09T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2005-12-12T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2005-12-12T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2006-05-09T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2006-11-05T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2006-12-28T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2007-04-26T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2007-12-01T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2007-12-01T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2008-05-02T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2008-12-25T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2008-12-25T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2009-05-09T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2009-11-09T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2009-11-09T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2010-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2010-11-22T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2010-11-22T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2011-05-07T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2011-12-31T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2011-12-31T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2012-05-06T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2012-12-02T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2012-12-02T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2013-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2013-12-01T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2013-12-02T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2014-04-22T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2014-12-23T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2014-12-23T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2015-04-23T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2015-12-17T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2015-12-29T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2016-05-01T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2016-11-30T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2016-11-30T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2017-05-20T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2017-12-18T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2017-12-18T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2018-05-06T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2018-11-29T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2018-11-29T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2019-05-01T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2019-11-07T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2019-12-03T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2019-12-26T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2019-12-26T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2020-05-02T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2020-12-12T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2020-12-12T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2021-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2021-11-29T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2021-11-29T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2022-05-12T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2022-12-04T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2022-12-04T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2023-05-11T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2023-11-23T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2023-11-23T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2024-05-04T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2024-12-13T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2024-12-13T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2025-04-29T00:00:00",
+   "Lippu_id": 28
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2025-12-14T00:00:00",
+   "Lippu_id": 29
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2025-12-14T00:00:00",
+   "Lippu_id": 30
+  },
+  {
+   "Paikka_Id": 277,
+   "Arvo": "2026-04-14T00:00:00",
+   "Lippu_id": 28
+  }
+ ],
+ "_haettu": "2026-12-17T16:18:10+00:00",
+ "_lahde": "https://aci-nve-proxy.ruotsalainen-marko.workers.dev/syke?entity=JaatJaanlahto&%24filter=Paikka_Id+eq+277&%24orderby=Arvo+asc&%24top=1000"
+}
