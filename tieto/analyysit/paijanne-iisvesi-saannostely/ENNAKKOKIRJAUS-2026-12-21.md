@@ -2,7 +2,7 @@
 
 **Kirjattu:** 21.12.2026 ennen havaintoarvojen hakua (Claude). Asemien tunnisteet ja havaintojaksojen alku- ja loppupäivät on tarkistettu; arvoja ei ole katsottu.
 **Linja:** Kymijoki 2050, ideointivaihe. Kysymys: vesivarastot ja säännöstely muuttuvassa ilmastossa (datakartoitus PR #138).
-**Tila:** luonnos tarkastettavaksi. Lukitaan, kun Marko on hyväksynyt; muutokset sen jälkeen kirjataan poikkeamina.
+**Tila:** lukittu 21.12.2026 (Marko hyväksyi). Muutokset tämän jälkeen kirjataan poikkeamina, ei muokata tätä tiedostoa.
 
 ## Kysymys
 
