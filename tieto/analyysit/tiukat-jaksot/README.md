@@ -51,6 +51,11 @@ Pisimmät tapahtumat olivat 13.10. ja 17.10.2025 sekä 30.1.2026. Lokakuun syy o
 - **Tulkinta (hypoteesi, ei mittaus):** käynnissä oleva CHP on talven korjauskyvyn puskuri. Kun CHP-kapasiteetti
   vähenee, talven tarjouskirja voi alkaa muistuttaa syksyn ohutta kirjaa. 9.9. ei ole talven ennakkokoe, mutta se
   näyttää, miltä korjauskyky näyttää ilman käynnissä olevaa CHP:tä. Talven 2026–27 mittaus samalla menetelmällä on testi.
+- **Vastanäyttö (kirjattu 21.12.2026):** WEM §14:n K5-mittauksen (11.9.2026) mukaan suomalaisten osapuolten tarjouskirjan
+  mediaani oli kesällä 1 010 MW ja talvella 1 059 MW (suhde 0,95), vaikka CHP ajoi kesällä 6–78 MW, ja RP_margin ei
+  kesällä alittanut 40 %:a. Jos käynnissä oleva CHP olisi tarjonnan päälähde, kesän kirjan pitäisi ohentua selvästi.
+  9.9.2026:n nollamarginaalin pääselitys voi siksi olla ydinvoiman huoltojen päällekkäisyys, ei CHP:n puuttuminen.
+  Hypoteesia ei hylätä eikä vahvisteta ennen talven 2026–27 tulosta; tulos luetaan tätä vastanäyttöä vasten.
 
 ## Ajurit: mihin muutoksen pitäisi näkyä
 
