@@ -30,7 +30,7 @@ Iisvedellä kevätminimi +1,7 cm/10 v (p 0,01) ja syksyn taso −2,2 cm/10 v (p 
 ## Tulkinta ennakkosääntöjen mukaan
 
 1. **Vuoden 1964 muutos näkyy neljässä muuttujassa** ja ajoittuu säännöstelyn alkuun: Päijänteen kevät painui noin 20–25 cm alemmaksi suhteessa Iisveteen
-   (kevätkuoppa), talvivirtaama nousi noin 13 % ja kesävirtaama laski noin 15 % jakson A tasosta. Tämä on yhteensopiva säännöstelyn kanssa: vettä juoksutetaan talvella ja kerätään kesäksi.
+   (kevätkuoppa). Talvivirtaama nousi Iisveteen verrattuna noin 13 ja kesävirtaama laski noin 15 prosenttiyksikköä (osuutena oman jakson A keskivirtaamasta). Tämä on yhteensopiva säännöstelyn kanssa: vettä juoksutetaan talvella ja kerätään kesäksi.
 2. **Vuoden 2005 tienoilla muutos näkyy vedenkorkeuksissa:** kevätkuoppa lähes poistui (−21 → −2,5 cm) ja kesä- ja syystaso nousivat 10–15 cm. Yhteensopiva
    käytäntömuutoksen kanssa, jonka lähteet ajoittavat vuoteen 2005. Virtaamissa vastaavaa eroa ei ole.
 3. **Vuoden 2005 muutos on osin trendiä, ei vain porrasta.** Kesän, syksyn ja talven Pettitt-kohdat ovat 1977–1985, eli ero kasvoi jo ennen 2005.
