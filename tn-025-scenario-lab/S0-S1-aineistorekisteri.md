@@ -146,3 +146,19 @@ Tarkkoja verkon turvallisuuteen liittyviä yksityiskohtia ei tarvita julkiseen r
 Ensimmäiseksi valitaan E1–E3-jaksot SM-020:n ja SP-001:n valmiista tuloksista ja täydennetään ne säädatalla. Paikallinen lämpökuorma mallinnetaan ulkolämpötilasta, vuoden 2024 vuosienergiasta (1 015,6 GWh) ja 300 MW:n huipusta; muoto voidaan tarkistaa DS 201:n kansallisesta CHP-profiilista. Tulos on [A]-tasoinen, ja se merkitään sellaiseksi.
 
 Paikallinen lämpö- ja liittymävaikutus jää tällöin arvioksi eikä laskelmaksi. Ero kirjataan tuloksiin.
+
+## Täydennys 21.12.2026: lämpöakku ja verkon vesitilavuus
+
+| Suure | Arvo | Lähde | Taso |
+|---|---|---|---|
+| Kaukolämpöakun tilavuus | 15 000 m³ (keskimäärin noin 13 500 m³ 75–98-asteista vettä) | Kuopion Energia 7/2019; Lämpö kiertoon -sivusto | yhtiö / toissijainen |
+| Akun energia ja teho | 800 MWh, lataus ja purku 85 MW | Lämpö kiertoon -sivusto | toissijainen; ristiintarkastus alla |
+| Verkon vesitilavuus | noin 15 000 m³ ("vastaa koko verkoston vesimäärää") | Yle 2018, Isover-referenssi, Lämpö kiertoon | toissijainen, pyöristetty |
+| Akun tarkoitus | sähköntuotannon ajoitus kalleimmille tunneille, öljyn korvaus pakkashuipuissa, häiriövarmuus, suuren verkostovuodon varalta | Kuopion Energia 7/2019 ja tuotantosivu | yhtiö |
+| Lämmön tuntihuippu 2020 | 264 MW, −12,5 °C | Kuopion Energia, vuosikertomus 2020 | yhtiö |
+
+Ristiintarkastus: 15 000 m³ × 1,16 kWh/(m³·K) × ΔT = 800 MWh, kun ΔT ≈ 46 K. Tämä sopii 98 °C:n latauslämpötilaan ja noin 50 °C:n paluuveteen. 800 MWh / 85 MW ≈ 9,4 h.
+
+Verkko varastona: 15 000 m³ × 1,16 kWh/(m³·K) × 10 K ≈ 170 MWh, kun menovettä nostetaan 10 astetta. Tämä on noin viidesosa akun energiasta, eikä se kaikki ole käytettävissä: menoveden nosto pienentää vastapaine-CHP:n sähkötehoa, ja putkiston rajat rajaavat nostoa.
+
+S1-mallin varastoarvot 800 MWh / 85 MW vastaavat näitä lähteitä. Seisontahäviöt ja todellinen nettokapasiteetti ovat edelleen vahvistamatta.
