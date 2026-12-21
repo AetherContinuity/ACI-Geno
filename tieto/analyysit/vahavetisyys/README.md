@@ -51,3 +51,14 @@ Kuivuus 2025–2026 oli kuitenkin alivirtaamaltaan lievempi kuin 1940–1942, jo
 - Päijänteen hitaus (iso valuma-alue) vaikuttaa alivirtaamaan säännöstelystä riippumatta.
 - Päijännetunnelin vedenotto sisältyy Kalkkisten virtaamaan jaksoilla B ja C.
 - Kaksi järveä; Iisveden kesätason lasku 1964–2025 on yhden aseman tulos.
+
+## Onko 1939–1942-kuivuutta simuloitu Kymijoelle nykysäännöstelyllä? (tarkistettu 21.12.2026)
+
+- **Valtakunnallinen simulointi** (Veijalainen ym. 2019, Sustainability 11(8):2450, doi:10.3390/su11082450): 1939–1942 sää nykyolosuhteissa.
+  Kymijoelta vain Anjala, taulukko 2: havaittu keskivirtaama 1939–1942 136 m³/s, simuloitu nykyolosuhteissa 150 m³/s (+10 %).
+  Säännöstelyoletusta ei kerrota; Päijänteen vedenkorkeuksia ei taulukoida (vain karttakuvat).
+- **Päijänteen tulva- ja kuivuusriskiselvitys** on Kymijoen tulvariskien hallintasuunnitelman 2022–2027 toimenpide (ELY + SYKE; loppuraportti aikataulutettu 2024–2025).
+  Tulvakartoitus alkoi 2023. Julkaistua kuivuusosaa ei löytynyt.
+- **Saimaalle** vastaava simulointi on julkaistu (Veijalainen 2019, Saimaan ja Vuoksen kuivuussimuloinnit), mikä osoittaa menetelmän olevan SYKE:llä käytössä.
+
+Johtopäätös: Kymijoelle ja Päijänteelle ei ole julkisesti saatavilla 1939–1942-tyyppisen kuivuuden simulointia nykysäännöstelyllä. Kysymys säännöstelyvaran riittävyydestä 1940-luvun mittakaavassa jää avoimeksi.
