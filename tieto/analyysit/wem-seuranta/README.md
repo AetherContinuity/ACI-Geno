@@ -56,3 +56,27 @@ välimuistiin 21.12.2026, joten sen kuukausisarja alkaa joulukuusta 2026.
 Talven 2026–27 tuloksen yhteydessä raportoidaan tiukoilta varteilta (RP_margin < 0,4) mFRR-nettotuonti ja se, oliko
 SE1–FI-yhteys sitova (hintaero). Tämä on **selittävä jälkikäteinen analyysi**, ei osa lukittua menetelmää (`kuvaa.py`
 ei muutu). Kysymys: paikkasiko tuonti matalan kotimaisen marginaalin, vai osuiko se sitovaan yhteyteen.
+
+## Rakenneriskit Ruotsin politiikasta (kirjattu 21.12.2026; seurataan, ei mitata)
+
+Suomen tiukkojen tuntien tuonti tulee SE1:stä, ja suomalainen RP_margin voi nojata myös rajan yli tuotuun mFRR:ään (DS 381).
+Kaksi Ruotsin poliittista linjaa voi muuttaa tätä. Kumpikaan ei ole päätös.
+
+1. **Vienti ja pullonkaulatulot.** Energiaministeri Busch uhkasi 16.3.2026 rajoittaa vientiä naapurimaihin, jos EU:n
+   verkkopaketti ohjaisi 25 % pullonkaulatuloista EU-hankkeisiin (Reuters; hallituksen puhe Energiarådetissa 16.3.2026).
+   Toukokuussa uusien vientikaapelien suunnittelu keskeytettiin ja Tanskan-yhteyden uusiminen pantiin tauolle
+   (regeringen.se 8.5.2026). Kesäkuussa jäsenmaat lievensivät ehdotusta (Reuters 17.6.2026). Uhka kohdistui pääosin
+   Manner-Euroopan kaapeleihin; SE1–FI-yhteyttä ei mainittu erikseen. Svk:n pullonkaulatulot 2025: 30,5 mrd SEK, josta
+   22,6 mrd sisäisistä pullonkauloista ja 2,0 mrd SE–FI-rajalta (Ei PM2026:01).
+2. **Tarjousaluejako.** Hallituksen tavoite on vähemmän tarjousalueita, pitkällä aikavälillä yksi. Svk:n tehtävää
+   laajennettiin 5/2026: raportti rakenteellisesta ylikuormituksesta (EU-prosessin käynnistämiseksi) ja arvio erillisistä
+   vientialueista (regeringen.se). ENTSO-E:n tarjousaluetarkastelu (4/2025) ei löytänyt Ruotsille nykyistä tehokkaampaa
+   jakoa. Jos SE1 yhdistetään etelään, SE1:n hinta nousee ja SE1–FI-hintaero, joka ohjaa tuontia Suomeen, kapenee.
+
+**Tilanne 21.12.2026:** uusi hallitus (M, C, KD, L; pääministeri Kristersson, energiaministeri Carl-Oskar Bohlin)
+4.12.2026. Hallitusohjelmassa ei mainita vientiä, kaapeleita eikä tarjousalueita; talven sähkön hintojen todetaan voivan
+olla ennätyskorkeita.
+
+**Vaikutus WEM:iin:** ei mittarimuutosta. Jos jompikumpi toteutuu, se kirjataan rakennemuutokseksi kuten MARI, ja
+SE1-tuonnin ja mFRR-tuonnin sarjat (DS 60, DS 381) jaetaan ennen/jälkeen. Vesivoiman ympäristölupien uudelleenarviointi
+(kansallinen suunnitelma, enintään 1,5 TWh, säätökyky ei saa heikentyä) seurataan samalla periaatteella.
