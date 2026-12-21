@@ -1,6 +1,6 @@
 # Ennakkokirjaus: kesän vähävetisyys, Iisvesi (luonnontila) ja Päijänne (säännöstelty)
 
-**Kirjattu:** 21.12.2026 (Claude). **Tila:** luonnos tarkastettavaksi; lukitaan Markon hyväksynnällä.
+**Kirjattu:** 21.12.2026 (Claude). **Tila:** lukittu 21.12.2026 (Marko hyväksyi). Muutokset tämän jälkeen poikkeamina.
 **Linja:** Kymijoki 2050, vesivarastot. Jatkoa: `../paijanne-iisvesi-saannostely/` (PR #146), skenaariovertailu SYKE 30/2026 (kesä −11…−15 %, syksy −11…−17 %).
 
 ## Mitä on jo nähty ennen kirjausta
