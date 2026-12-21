@@ -42,3 +42,15 @@ Raportti ei kerro, oletetaanko Kymijoen simuloinnissa nykyinen säännöstelykä
 3. **Vertailukelpoisuus on rajallinen.** Eri mittauspaikat (Kalkkinen vs Anjalankoski), eri vertailutasot (oma 1929–1963 suhteessa säännöstelemättömään järveen vs 1991–2020), eri talven määritelmät, ja mallitaulukon skenaario on ilmoittamatta.
 
 **Avoin kysymys, jota tämä ei ratkaise:** jos mallin oletuksena on nykyinen säännöstely, ennustettu kesävirtaaman lasku tulee jo säännöstellyn järjestelmän päälle. Silloin kesän vähävetisyys ja kevään säännöstelyvara ovat Kymijoki 2050:n kannalta keskeinen vesivarastokysymys. Tätä ei voi päätellä raportista; se vaatisi mallin oletusten tarkistamisen.
+
+## Mallin säännöstelyoletus (tarkistettu 21.12.2026)
+
+Raportti ei kerro suoraan. Mitä siitä löytyy:
+- Menetelmäosa (s. 15–16) ei käsittele järvien säännöstelyä.
+- S. 31: simuloidut vertailujakson virtaamat voivat poiketa havaituista, ja järvien säännöstely eroaa ajoittain havaitusta. Säännöstely on siis mallissa mukana jossain muodossa, ei luonnontila.
+- S. 37–38: simuloinneissa ei ole erikseen pyritty välttämään talven suuria virtaamia säännöstelyn avulla.
+- Päijännettä ei mainita; Kymijoelta vain Anjalankosken mittauspaikka.
+
+Epäsuora tuki: SYKE:n aiemmassa säännöstelytarkastelussa (doria 10024/103585) skenaariot ajettiin nykyisillä lupaehdoilla.
+
+**Johtopäätös:** todennäköisesti malli sisältää jonkinlaisen nykykäytäntöä muistuttavan säännöstelyn, mutta Päijänteen säännöstelysääntöä ei voi tarkistaa julkisista lähteistä. Kysymys jää avoimeksi; sitä ei kysytä SYKE:ltä (ei kirjeitä virastoille).
