@@ -48,6 +48,8 @@ tuottaa aidosti uutta näyttöä:
 | WEM:n mittaukset talvella 2026–2027, erityisesti pitkä kylmä ja vähätuulinen jakso | WEM (aci-wem-cache) |
 | MARIn käyttöönotto 9–10/2027 | RAJASIIRROT § 4 ja § 6.2–6.3 (MARIa edeltävä vertailutaso) |
 | OGAS3:n kalenterimittaukset: Q-015 2/2027, Q-001 H3 3/2027, Q-011 ja Q-012 4/2027 | ogas3 `ennakkorekisteroinnit/TULOSTAULU.md` |
+| mFRR-tuonti tiukoilla varteilla (DS 381; lisätty 21.12.2026) | WEM §14; `tieto/analyysit/wem-seuranta/README.md` |
+| Ruotsin vientirajoitukset tai tarjousaluejaon muutos (lisätty 21.12.2026) | `tieto/analyysit/wem-seuranta/README.md` (rakenneriskit) |
 
 Kokoava tilannekuva: `RESEARCH-SYNTHESIS-MARI-WEM-KUOPIO-2026-12-15-CHATGPT.md` ja sen tarkastus
 `RESEARCH-SYNTHESIS-MARI-WEM-KUOPIO-2026-12-15-TARKASTUS-CLAUDE.md`.
