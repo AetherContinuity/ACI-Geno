@@ -12,6 +12,11 @@ https://www.vantaanenergia.fi/tietoa-meista/hankkeet/varanto/
 ## Kytkentä TN-025:een
 Ks. S1-SMR-lahteet.md ja S1-Satama-varastoarkkitehtuuri.md. Nykyinen hankekehys enintään 150 MWth, teknologiavalinta avoin. Ei oleteta CHP:n poistamista. LDR-50 50 MWth on skenaariomoduuli; todelliset käyttörajat, kustannukset, käytettävyys ja lämpötilatasot varmennettava. CHP:n sähköntuotanto, polttoaine ja lämpö ovat kytkettyjä; tasainen käyttö ei aina ole optimaalista.
 
+## Bufferi joustona (lisäys 21.12.2026, Marko ja Claude)
+Varasto irrottaa jokaisen yksikön ajon lämmön kulutushetkestä: CHP voi ajaa sähkön hinnan mukaan, sähkökattilat ladata halvoilla tunneilla, lämpöpumput ja kattilat kytkeytyä pois tiukkoina tunteina ja SMR ajaa tasaisesti. Kaksi rajausta:
+1. Jousto on yhteistä, ei kertautuvaa. Kaikki käyttävät samoja gigawattitunteja. Pitkässä kylmäjaksossa varasto purkautuu samalla kun CHP ajaa täydellä teholla ja kattilat ovat pois päältä. Kun varasto tyhjenee, kaikkien jousto loppuu yhtä aikaa. Kylmäjakson alun täyttöaste ratkaisee enemmän kuin koko. Kääntöpuoli: sähkökattiloiden lataus kylmäjaksolla lisää huippukuormaa.
+2. Sähkö- ja lämpöjärjestelmä mitoittavat bufferin eri tavoin. WEM:n talven 2025–2026 tiukat jaksot (RP_margin < 0,6) kestivät enintään 2,75 h ja kertyivät enintään 7,25 h vuorokaudessa (`tieto/analyysit/tiukat-jaksot/tulos-talvi-2025-2026.json`). Sähköjärjestelmän jouston turvaamiseen riittää tuntien tai muutaman vuorokauden varasto. Kausivaraston kokoluokka (Varanto 90 GWh) tarvitaan, kun tasaisesti ajavan SMR:n lämpöä siirretään kesästä talveen. Ne ovat eri peruste ja eri investointi. Talven 2025–2026 kestot ovat lähtötaso, eivät tulevan järjestelmän mitoitusarvo.
+
 ## Myöhempi koe
 Sama tuntikuorma ja sää/sähköhintasarja, sama toimitusvarmuus: vertaile CHP-painotteista vertailua, SMR ilman suurta varastoa, CHP + varasto, SMR + varasto sekä CHP + SMR + varasto. Sähkökattila ja hukkalämpö yhteismitallisesti. Herkkyys esimerkiksi 0, 1, 5, 15, 30, 90 GWhth ja erilliset lataus/purkutehot; ei paikallisia toteutettavuusväitteitä.
 Tuntitase: E(t+1)=E(t)+eta_c*Q_c*dt-Q_d*dt/eta_d-loss(t)*dt. Rajaa E, lataus ja purku, lämpötilan käyttökelpoisuus, alkutila/lopputila sekä suojattu reservi. Ei ilmaista energiaa alkutilasta. Monivuotinen tarkastelu ja kylmä/tyyni jakso; häiriössä apusähkö, pumput ja verkon toimintakyky erikseen.
