@@ -35,7 +35,7 @@ Säännöstely on pitänyt järven kesätasoa yllä ja jaksolla B pidättänyt v
 
 ## 3. Monivuotinen kuivuus (kuvaileva)
 
-| Talvi/kesä | Iisvesi W30min | Päijänne W30min | Iisvesi Q30min | Päijänne Q30min |
+| Vuosi | Iisvesi W30min | Päijänne W30min | Iisvesi Q30min | Päijänne Q30min |
 |---|---|---|---|---|
 | 1940 | −33 cm | −56 cm | 0,34 | 0,35 |
 | 1941 | −38 cm | −63 cm | 0,28 | 0,32 |
