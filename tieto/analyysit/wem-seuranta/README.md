@@ -46,3 +46,13 @@ Vaikutus WEM:n mittareihin:
 
 Liittymäpäivä kirjataan tähän, kun se on vahvistettu. Svk:n raportissa ei ole SE1–FI-kohtaista tarjousniukkuuden sarjaa;
 Ruotsin mFRR-kapasiteettimarkkinan enimmäismäärä on 1 300 MW ylös ja 1 155 MW alas (s. 42).
+
+## Selittävä muuttuja: mFRR-tuonti (kirjattu 21.12.2026, ennen talven 2026–27 tulosta)
+
+RP_margin (DS 373, DS 342) mittaa vain suomalaisten osapuolten mFRR-tarjouksia (Fingridin datasettikuvaukset). Rajan yli
+tuotu säätöenergia näkyy erikseen sarjassa DS 381 (mFRR-energian nettovienti +, tuonti −; 15 min). DS 381 lisättiin
+välimuistiin 21.12.2026, joten sen kuukausisarja alkaa joulukuusta 2026.
+
+Talven 2026–27 tuloksen yhteydessä raportoidaan tiukoilta varteilta (RP_margin < 0,4) mFRR-nettotuonti ja se, oliko
+SE1–FI-yhteys sitova (hintaero). Tämä on **selittävä jälkikäteinen analyysi**, ei osa lukittua menetelmää (`kuvaa.py`
+ei muutu). Kysymys: paikkasiko tuonti matalan kotimaisen marginaalin, vai osuiko se sitovaan yhteyteen.
