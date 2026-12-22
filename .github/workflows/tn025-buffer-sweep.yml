@@ -1,0 +1,41 @@
+name: tn025-buffer-sweep
+# Lämpövaraston kokosarja Kuopio 2024: s1_annual_buffer, hintaohjaus, kausitavoite, polttoainesääntö, tasapainotila.
+on:
+  workflow_dispatch:
+  push:
+    branches: [tn025-bufferi-ajo]
+    paths:
+      - '.github/workflows/tn025-buffer-sweep.yml'
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testit
+        working-directory: tn-025-scenario-lab/malli
+        run: python -m unittest -q test_s1_annual_buffer
+      # Hake 2024 36,2 €/MWh (Tilastokeskus 12gb). Herkkyys 66,0 = 36,2 + 0,403 t/MWh x 74 €/t (EUA 2025),
+      # jos puun nollaluokitus päästökaupassa poistuisi.
+      - name: A ilman SMR, hake
+        working-directory: tn-025-scenario-lab/malli
+        run: python run_buffer_2024.py "$RUNNER_TEMP/smr0-fuel36.json" --smr 0
+      - name: B SMR 95 MW, hake
+        working-directory: tn-025-scenario-lab/malli
+        run: python run_buffer_2024.py "$RUNNER_TEMP/smr95-fuel36.json" --smr 95
+      - name: C ilman SMR, hake + EUA
+        working-directory: tn-025-scenario-lab/malli
+        run: python run_buffer_2024.py "$RUNNER_TEMP/smr0-fuel66.json" --smr 0 --chp-fuel 66.0
+      - name: D SMR 95 MW, hake + EUA
+        working-directory: tn-025-scenario-lab/malli
+        run: python run_buffer_2024.py "$RUNNER_TEMP/smr95-fuel66.json" --smr 95 --chp-fuel 66.0
+      - name: Tiivisteet
+        run: sha256sum "$RUNNER_TEMP"/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tn025-buffer-sweep
+          path: ${{ runner.temp }}/*.json
