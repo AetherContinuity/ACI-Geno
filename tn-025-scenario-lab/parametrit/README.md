@@ -31,3 +31,4 @@ Avoimet (`?`): HP2:n modernisoinnin CAPEX ja läpimenoaika, SMR:n rakentamislupa
 - Workflow `saantely-finlex` ajaa tarkistuksen kuun 12. päivä. Muutos kirjataan haaraan `saantely-finlex` ja siitä avataan issue; rekisterin arvot päivitetään käsin PR:nä.
 - Finlex-ansa: `statute-consolidated/VVVV/N/fin@` palauttaa 404; ilman `/fin@` tulee versioluettelo, jonka jokaisessa versiossa on sama `amendedBy`.
 - EU-säädökset ja Fingridin hinnasto eivät ole tarkistuksessa. Ne tarkistetaan käsin.
+- `finlex-tila.json` on elävä tila, jota `--paivita` ja workflow muuttavat. Työtilan haut kirjataan hakulokiin muuttumattomina kopioina hakemistoon `finlex-tilat/<aika>.json`, jotta lokin tiiviste pysyy oikeana.

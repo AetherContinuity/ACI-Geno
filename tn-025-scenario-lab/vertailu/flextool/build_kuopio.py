@@ -28,6 +28,8 @@ PTX_PRICES = [60, 100, 140, 200]   # €/MWh CH4, herkkyys: tuotteen hinta on re
 PTX_EL_MW = reg.get("satama_electrolysis_mw")
 PTX_CH4 = reg.get("ptx_chain_eff_ch4_per_el")
 PTX_HEAT = reg.get("methanation_heat_per_el")
+# Oma käyttö: e-metaani korvaa maakaasun päästöoikeuksineen (RFNBO nollataan päästökaupassa, säädösrekisteri rfnbo_ets_nollaus)
+CH4_OWN_USE = reg.get("natural_gas_eur_mwh_2024") + reg.get("eua_eur_t_2024") * reg.get("natural_gas_co2_t_per_mwh")
 
 out = Path(sys.argv[2]); shutil.copy(sys.argv[1], out)
 db = DatabaseMapping(f"sqlite:///{out}")
@@ -49,7 +51,7 @@ def tmap(vals, name="time"):
     return Map(T, [float(x) for x in vals], index_name=name)
 
 alts = (["kuopio"] + [f"varasto_{s:g}" for s in SIZES] + ["invest_uusi", "invest_vanha", "smr", "ptx"]
-        + [f"ch4_{p}" for p in PTX_PRICES])
+        + [f"ch4_{p}" for p in PTX_PRICES] + ["ch4_kaasu", "ptx_luokka_i"])
 for a in alts: db.add_alternative(name=a)
 A = "kuopio"
 # aika
@@ -116,11 +118,15 @@ ent("node", "ch4"); active("ptx", "node", "ch4"); pv("ptx", "node", "ch4", "node
 ent("commodity", "biomethane"); ent("commodity__node", byname=("biomethane", "ch4"))
 for p in PTX_PRICES:
     pv(f"ch4_{p}", "commodity", "biomethane", "price", float(p))
+pv("ch4_kaasu", "commodity", "biomethane", "price", CH4_OWN_USE)
 ent("unit", "ptx"); active("ptx", "unit", "ptx")
 pv("ptx", "unit", "ptx", "conversion_method", "constant_efficiency"); pv("ptx", "unit", "ptx", "efficiency", PTX_CH4 + PTX_HEAT)
 pv("ptx", "unit", "ptx", "existing", PTX_EL_MW * (PTX_CH4 + PTX_HEAT))  # kapasiteetti = lähtöjen summa
 ent("unit__inputNode", byname=("ptx", "elec")); ent("unit__outputNode", byname=("ptx", "ch4")); ent("unit__outputNode", byname=("ptx", "heat"))
-pv("ptx", "unit__inputNode", ("ptx", "elec"), "other_operational_cost", tmap(adder))  # elektrolyysin veroluokka varmentamatta [H]
+pv("ptx", "unit__inputNode", ("ptx", "elec"), "other_operational_cost", tmap(adder))  # veroluokka II (säädösrekisteri sahkovero_elektrolyysi [H])
+adder_i = sa.sahkokattila_lisa([p.step.start_utc for p in year], verkko_talviarkipaiva_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "high"),
+                               verkko_muu_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "low"), luokka_i=True)
+pv("ptx_luokka_i", "unit__inputNode", ("ptx", "elec"), "other_operational_cost", tmap(adder_i))
 ent("constraint", "ptx_lampo"); pv("ptx", "constraint", "ptx_lampo", "sense", "equal"); pv("ptx", "constraint", "ptx_lampo", "constant", 0.0)
 pv("ptx", "unit__outputNode", ("ptx", "heat"), "constraint_flow_coeff", Map(["ptx_lampo"], [1.0], index_name="constraint"))
 pv("ptx", "unit__outputNode", ("ptx", "ch4"), "constraint_flow_coeff", Map(["ptx_lampo"], [-PTX_HEAT / PTX_CH4], index_name="constraint"))
@@ -141,5 +147,11 @@ for v in (0.8, 6):
                 continue  # = koko_0.8 / koko_6
             db.add_scenario(name=name)
             for r, a in enumerate(chain, 1): db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
+for name, chain in (("v0.8_s0_pkaasu", [A, "varasto_0.8", "ptx", "ch4_kaasu"]),
+                    ("v0.8_s95_pkaasu", [A, "varasto_0.8", "smr", "ptx", "ch4_kaasu"]),
+                    ("v0.8_s0_p140_tI", [A, "varasto_0.8", "ptx", "ch4_140", "ptx_luokka_i"]),
+                    ("v0.8_s0_p200_tI", [A, "varasto_0.8", "ptx", "ch4_200", "ptx_luokka_i"])):
+    db.add_scenario(name=name)
+    for r, a in enumerate(chain, 1): db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
 db.commit_session("Kuopio 2024 TN-025 vertailu"); db.close()
-print("ok", N, "tuntia; öljy", round(oil_fuel_price, 2), "€/MWh polttoainetta; r", R)
+print("ok", N, "tuntia; öljy", round(oil_fuel_price, 2), "€/MWh polttoainetta; r", R, "; CH4 oma käyttö", round(CH4_OWN_USE, 2))
