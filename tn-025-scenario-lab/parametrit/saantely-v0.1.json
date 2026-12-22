@@ -2,7 +2,12 @@
   "schema": "aci/tn025-saantely/v0.1",
   "date": "2026-12-22",
   "rajaus": "Vain säädökset, joita WEM-seuranta ei kata. Sähkömarkkinan säännöt (MARI, tarjousalueet, säätömarkkinat) ovat tieto/analyysit/wem-seuranta/README.md:ssä; tähän tulee niistä vain viite.",
-  "tilat": ["voimassa", "päätetty", "ehdotus", "neuvottelussa"],
+  "tilat": [
+    "voimassa",
+    "päätetty",
+    "ehdotus",
+    "neuvottelussa"
+  ],
   "saadokset": [
     {
       "id": "sahkovero_luokka_ii",
@@ -12,11 +17,29 @@
       "sisalto": "Kaukolämpöverkkoon lämpöä tuottavien sähkökattiloiden ja lämpöpumppujen sähkö kuuluu veroluokkaan II. Veroluokan II sähkö on valtiontukea; tuensaajan on rekisteröidyttävä.",
       "tila": "voimassa",
       "arvot": [
-        {"alku": "2021-01-01", "loppu": "2026-03-31", "arvo": 0.63, "yksikko": "EUR/MWh", "erittely": "energiavero 0,05 + huoltovarmuusmaksu 0,013 snt/kWh"},
-        {"alku": "2026-04-01", "loppu": null, "arvo": 1.35, "yksikko": "EUR/MWh", "erittely": "energiavero 0,05 + huoltovarmuusmaksu 0,085 snt/kWh"}
+        {
+          "alku": "2021-01-01",
+          "loppu": "2026-03-31",
+          "arvo": 0.63,
+          "yksikko": "EUR/MWh",
+          "erittely": "energiavero 0,05 + huoltovarmuusmaksu 0,013 snt/kWh"
+        },
+        {
+          "alku": "2026-04-01",
+          "loppu": null,
+          "arvo": 1.35,
+          "yksikko": "EUR/MWh",
+          "erittely": "energiavero 0,05 + huoltovarmuusmaksu 0,085 snt/kWh"
+        }
       ],
-      "mallivaikutus": {"parametri": "electric_boiler_adder_eur_mwh", "kaava": "sähkökattilan sähkö: spot + vero + verkon energiamaksu"},
-      "lahde": ["https://vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/valmisteverotus/sahkovero/verotaulukot/", "https://vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/107822/s%C3%A4hk%C3%B6n-veroluokat-ja-verotuksen-korjaaminen/"],
+      "mallivaikutus": {
+        "parametri": "electric_boiler_adder_eur_mwh",
+        "kaava": "sähkökattilan sähkö: spot + vero + verkon energiamaksu"
+      },
+      "lahde": [
+        "https://vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/valmisteverotus/sahkovero/verotaulukot/",
+        "https://vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/107822/s%C3%A4hk%C3%B6n-veroluokat-ja-verotuksen-korjaaminen/"
+      ],
       "tarkistettu": "2026-12-22",
       "huomio": "parametrit/rekisteri-v0.1.json electricity_tax_class2_eur_mwh = 0,63 pätee vain 31.3.2026 asti. K-PÄÄTÖKSEN rekisteriä ei muuteta tässä; korjaus sinne poikkeamana, jos K-PÄÄTÖS ajetaan 1.4.2026 jälkeiselle jaksolle."
     },
@@ -28,11 +51,29 @@
       "sisalto": "Yleinen veroluokka. Konesalit siirtyivät luokkaan I 1.7.2026 (HE 156/2025). Mallissa vain herkkyys: sähkökattila menettää luokan II.",
       "tila": "voimassa",
       "arvot": [
-        {"alku": "2021-01-01", "loppu": "2026-03-31", "arvo": 22.53, "yksikko": "EUR/MWh", "erittely": "energiavero 2,24 + huoltovarmuusmaksu 0,013 snt/kWh"},
-        {"alku": "2026-04-01", "loppu": null, "arvo": 23.25, "yksikko": "EUR/MWh", "erittely": "energiavero 2,24 + huoltovarmuusmaksu 0,085 snt/kWh"}
+        {
+          "alku": "2021-01-01",
+          "loppu": "2026-03-31",
+          "arvo": 22.53,
+          "yksikko": "EUR/MWh",
+          "erittely": "energiavero 2,24 + huoltovarmuusmaksu 0,013 snt/kWh"
+        },
+        {
+          "alku": "2026-04-01",
+          "loppu": null,
+          "arvo": 23.25,
+          "yksikko": "EUR/MWh",
+          "erittely": "energiavero 2,24 + huoltovarmuusmaksu 0,085 snt/kWh"
+        }
       ],
-      "mallivaikutus": {"parametri": "electric_boiler_adder_eur_mwh", "kaava": "vain kytkimellä sahkokattila_luokka_i"},
-      "lahde": ["https://vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/valmisteverotus/sahkovero/verotaulukot/", "https://www.eduskunta.fi/pdf/HE+156/2025+vp?lang=fi"],
+      "mallivaikutus": {
+        "parametri": "electric_boiler_adder_eur_mwh",
+        "kaava": "vain kytkimellä sahkokattila_luokka_i"
+      },
+      "lahde": [
+        "https://vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/valmisteverotus/sahkovero/verotaulukot/",
+        "https://www.eduskunta.fi/pdf/HE+156/2025+vp?lang=fi"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -43,13 +84,44 @@
       "sisalto": "Energiaperusteinen kulutusmaksu. Talviarkipäivä = 1.12.–28.2. ma–pe klo 7–21. Sisältyy jakeluverkon siirtomaksuun; Kuopion sähkökattila on Savon Voiman 110 kV -verkossa, joten mallin verkkomaksu on jakeluverkon hinnasto (rekisteri-v0.1 grid_energy_fee_eur_mwh), ei tämä.",
       "tila": "voimassa",
       "arvot": [
-        {"alku": "2024-01-01", "loppu": "2024-12-31", "arvo": {"talviarkipaiva": 8.96, "muu": 2.55, "ottomaksu": 0.92}, "yksikko": "EUR/MWh"},
-        {"alku": "2025-01-01", "loppu": "2025-12-31", "arvo": {"talviarkipaiva": 9.69, "muu": 2.75, "ottomaksu": 0.99}, "yksikko": "EUR/MWh"},
-        {"alku": "2026-01-01", "loppu": "2026-12-31", "arvo": {"talviarkipaiva": 10.47, "muu": 2.97, "ottomaksu": 1.07}, "yksikko": "EUR/MWh"}
+        {
+          "alku": "2024-01-01",
+          "loppu": "2024-12-31",
+          "arvo": {
+            "talviarkipaiva": 8.96,
+            "muu": 2.55,
+            "ottomaksu": 0.92
+          },
+          "yksikko": "EUR/MWh"
+        },
+        {
+          "alku": "2025-01-01",
+          "loppu": "2025-12-31",
+          "arvo": {
+            "talviarkipaiva": 9.69,
+            "muu": 2.75,
+            "ottomaksu": 0.99
+          },
+          "yksikko": "EUR/MWh"
+        },
+        {
+          "alku": "2026-01-01",
+          "loppu": "2026-12-31",
+          "arvo": {
+            "talviarkipaiva": 10.47,
+            "muu": 2.97,
+            "ottomaksu": 1.07
+          },
+          "yksikko": "EUR/MWh"
+        }
       ],
       "mallivaikutus": null,
       "mallivaikutus_peruste": "Viite. Talviarkipäivän määritelmä käytetään jakeluverkon maksun aikajaossa.",
-      "lahde": ["https://www.fingrid.fi/globalassets/dokumentit/fi/palvelut/kulutuksen-ja-tuotannon-liittaminen-kantaverkkoon/kantaverkkopalvelumaksut-2026.pdf", "https://fingrid.fi/globalassets/dokumentit/fi/kantaverkko/sahkonsiirto/kantaverkkopalvelumaksut-2025.pdf", "https://www.fingrid.fi/globalassets/dokumentit/fi/palvelut/kulutuksen-ja-tuotannon-liittaminen-kantaverkkoon/vaikutusarvio-kantaverkkopalvelumaksurakenteen-uudistuksesta_loppuraportti_julkaistava.pdf"],
+      "lahde": [
+        "https://www.fingrid.fi/globalassets/dokumentit/fi/palvelut/kulutuksen-ja-tuotannon-liittaminen-kantaverkkoon/kantaverkkopalvelumaksut-2026.pdf",
+        "https://fingrid.fi/globalassets/dokumentit/fi/kantaverkko/sahkonsiirto/kantaverkkopalvelumaksut-2025.pdf",
+        "https://www.fingrid.fi/globalassets/dokumentit/fi/palvelut/kulutuksen-ja-tuotannon-liittaminen-kantaverkkoon/vaikutusarvio-kantaverkkopalvelumaksurakenteen-uudistuksesta_loppuraportti_julkaistava.pdf"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -62,7 +134,9 @@
       "arvot": [],
       "mallivaikutus": null,
       "mallivaikutus_peruste": "Ei mallissa ennen kuin maksut julkaistaan. Tarkistus tammikuussa 2027.",
-      "lahde": ["https://www.sttinfo.fi/tiedote/72072432/vaikutusarvioselvitys-kantaverkkopalvelun-maksurakenteen-uudistuksesta-valmistunut-kuuleminen-kaynnissa-148-saakka?lang=fi"],
+      "lahde": [
+        "https://www.sttinfo.fi/tiedote/72072432/vaikutusarvioselvitys-kantaverkkopalvelun-maksurakenteen-uudistuksesta-valmistunut-kuuleminen-kaynnissa-148-saakka?lang=fi"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -73,8 +147,14 @@
       "sisalto": "Biomassan päästökerroin on päästökaupassa nolla vain, jos biomassa täyttää RED II:n kestävyys- ja kasvihuonekaasukriteerit. Ilman kestävyysnäyttöä puun päästöt lasketaan.",
       "tila": "voimassa",
       "arvot": [],
-      "mallivaikutus": {"parametri": "chp_fuel_eur_mwh", "kaava": "nollaluokitus päällä: hake; pois: hake + EUA × wood_co2_t_per_mwh_fuel (rekisteri-v0.1)"},
-      "lahde": ["https://eur-lex.europa.eu/eli/reg_impl/2024/2493/oj/eng", "https://climate.ec.europa.eu/system/files/2022-10/gd3_biomass_issues_en.pdf"],
+      "mallivaikutus": {
+        "parametri": "chp_fuel_eur_mwh",
+        "kaava": "nollaluokitus päällä: hake; pois: hake + EUA × wood_co2_t_per_mwh_fuel (rekisteri-v0.1)"
+      },
+      "lahde": [
+        "https://eur-lex.europa.eu/eli/reg_impl/2024/2493/oj/eng",
+        "https://climate.ec.europa.eu/system/files/2022-10/gd3_biomass_issues_en.pdf"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -87,7 +167,10 @@
       "arvot": [],
       "mallivaikutus": null,
       "mallivaikutus_peruste": "Haapaniemi pysyy päästökaupassa (turve ja öljy edeltävällä jaksolla). Ei vaikuta mallin kustannukseen, koska kestävä puu on joka tapauksessa nollaluokiteltu.",
-      "lahde": ["https://cosmos.gnest.org/cest2025/p/cest202500102", "https://climate.ec.europa.eu/system/files/2023-12/GD0 - Annex I to EU-ETS Directive.2024.pdf"],
+      "lahde": [
+        "https://cosmos.gnest.org/cest2025/p/cest202500102",
+        "https://climate.ec.europa.eu/system/files/2023-12/GD0 - Annex I to EU-ETS Directive.2024.pdf"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -100,7 +183,11 @@
       "arvot": [],
       "mallivaikutus": null,
       "mallivaikutus_peruste": "BECCS-tulo ei ole mallissa. Jos ostohinta tai menettely tarkentuu, lisätään CHP:n hiilidioksidin talteenoton tuloterminä.",
-      "lahde": ["https://data.consilium.europa.eu/doc/document/ST-12073-2026-INIT/en/pdf", "https://data.consilium.europa.eu/doc/document/WK-10833-2026-INIT/en/pdf", "https://sustainablefutures.linklaters.com/post/102nelm/eu-ets-commission-publishes-proposal-for-the-revised-emissions-trading-system"],
+      "lahde": [
+        "https://data.consilium.europa.eu/doc/document/ST-12073-2026-INIT/en/pdf",
+        "https://data.consilium.europa.eu/doc/document/WK-10833-2026-INIT/en/pdf",
+        "https://sustainablefutures.linklaters.com/post/102nelm/eu-ets-commission-publishes-proposal-for-the-revised-emissions-trading-system"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -113,7 +200,10 @@
       "arvot": [],
       "mallivaikutus": null,
       "mallivaikutus_peruste": "Lämpökeskusten polttoainekustannus ei ole mallissa. Merkitsee, kun lämpökeskuksille lisätään kustannus.",
-      "lahde": ["https://build-up.ec.europa.eu/mt/node/68581", "https://www.iru.org/node/18676"],
+      "lahde": [
+        "https://build-up.ec.europa.eu/mt/node/68581",
+        "https://www.iru.org/node/18676"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -126,7 +216,10 @@
       "arvot": [],
       "mallivaikutus": null,
       "mallivaikutus_peruste": "PtX-ketju ei ole lämpövarastomallissa. Haapaniemen CO2 on biogeenistä, jos puu täyttää kestävyyskriteerit.",
-      "lahde": ["https://eur-lex.europa.eu/eli/reg_del/2023/1185/oj/eng", "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/juni/minimumsterskel-for-reduksjon-i-klimagassutslipp-for-resirkulert-karbondrivstoff-og-metodikk-for-klimagassberegning-for-fornybare-drivstoff-av-ikke/id3170962/"],
+      "lahde": [
+        "https://eur-lex.europa.eu/eli/reg_del/2023/1185/oj/eng",
+        "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/juni/minimumsterskel-for-reduksjon-i-klimagassutslipp-for-resirkulert-karbondrivstoff-og-metodikk-for-klimagassberegning-for-fornybare-drivstoff-av-ikke/id3170962/"
+      ],
       "tarkistettu": "2026-12-22"
     },
     {
@@ -139,13 +232,102 @@
       "arvot": [],
       "mallivaikutus": null,
       "mallivaikutus_peruste": "WEM-seurannan alue.",
-      "lahde": ["tieto/analyysit/wem-seuranta/README.md"],
+      "lahde": [
+        "tieto/analyysit/wem-seuranta/README.md"
+      ],
+      "tarkistettu": "2026-12-22"
+    },
+    {
+      "id": "rfnbo_sahkon_alkupera",
+      "taso": "EU",
+      "saados": "Delegoitu asetus (EU) 2023/1184, muutettu asetuksella (EU) 2024/1408",
+      "tunniste": "CELEX:32023R1184",
+      "sisalto": "Verkkosähkö lasketaan RFNBO-tuotannossa täysin uusiutuvaksi, jos tarjousalueen uusiutuvan osuus ylittää 90 % (tuntiraja osuuden mukaan) tai verkon päästöintensiteetti on alle 18 gCO2e/MJ (noin 65 g/kWh) ja uusiutuvalla PPA:lla on ajallinen ja maantieteellinen vastaavuus; muuten tarvitaan PPA lisäisyys- ja vastaavuusehdoin. Suomen uusiutuvan osuus 57 % (2024) ei täytä 90 %:n ehtoa. Fingridin kulutetun sähkön reaaliaikainen kerroin 26 gCO2/kWh (2025) viittaa intensiteettiehdon täyttymiseen, mutta laskentatapa poikkeaa asetuksen menetelmästä [H].",
+      "tila": "voimassa",
+      "arvot": [],
+      "mallivaikutus": null,
+      "mallivaikutus_peruste": "FlexTool-ajon PtX-tunnit valitaan spot-hinnalla, ei PPA-vastaavuudella; RFNBO-kelpoinen tuotanto voi olla pienempi. Rajoitetta ei ole mallissa.",
+      "lahde": [
+        "https://eur-lex.europa.eu/eli/reg_del/2023/1184/oj/eng",
+        "https://cm.twobirds.com/en/insights/2023/global/new-eu-legislation-sets-out-what-is-counted-as-green-hydrogen-in-the-eu",
+        "https://stat.fi/fi/julkaisu/cm1hs1qfy32tf07w5nzls9o0b",
+        "https://www.fingrid.fi/en/grid/land-use-and-environment/environmental-impacts-of-transmission-lines/climate-impact/"
+      ],
+      "tarkistettu": "2026-12-22"
+    },
+    {
+      "id": "rfnbo_ets_nollaus",
+      "taso": "EU",
+      "saados": "Direktiivi 2003/87/EY ja täytäntöönpanoasetus (EU) 2018/2066 (muutettu (EU) 2024/2493): RFNBO:n nollaluokitus",
+      "tunniste": "CELEX:32024R2493",
+      "sisalto": "RFNBO voidaan nollata päästökaupassa, kun se täyttää asetusten 2023/1185 ja 2023/1184 vaatimukset. Ilman RFNBO-statusta synteettisen polttoaineen päästöt lasketaan.",
+      "tila": "voimassa",
+      "arvot": [],
+      "mallivaikutus": {
+        "parametri": "PtX CH4 -hinta (oma käyttö)",
+        "kaava": "korvattava maakaasu + EUA × 0,2016 t/MWh = natural_gas_eur_mwh_2024 + eua_eur_t_2024 × natural_gas_co2_t_per_mwh"
+      },
+      "lahde": [
+        "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/juni/minimumsterskel-for-reduksjon-i-klimagassutslipp-for-resirkulert-karbondrivstoff-og-metodikk-for-klimagassberegning-for-fornybare-drivstoff-av-ikke/id3170962/",
+        "https://eur-lex.europa.eu/eli/reg_impl/2024/2493/oj/eng"
+      ],
+      "tarkistettu": "2026-12-22"
+    },
+    {
+      "id": "jakeluvelvoite_rfnbo",
+      "taso": "FI",
+      "saados": "Laki uusiutuvien polttoaineiden käytön edistämisestä liikenteessä 446/2007, 5 § 4 mom (muutettu lailla 841/2024)",
+      "tunniste": "finlex:2007/446",
+      "sisalto": "RFNBO-polttoaineiden vähimmäisosuus jakeluvelvoitteen lisävelvoitteesta. Koskee myös kaasumaisia liikennepolttoaineita. Ei kerrointa vähimmäisosuuteen. Vaatimusta ei sovelleta lain 3 § 3 momentin jakelijaan.",
+      "tila": "voimassa",
+      "arvot": [
+        {
+          "alku": "2028-01-01",
+          "loppu": "2029-12-31",
+          "arvo": 1.5,
+          "yksikko": "prosenttiyksikköä"
+        },
+        {
+          "alku": "2030-01-01",
+          "loppu": null,
+          "arvo": 4.0,
+          "yksikko": "prosenttiyksikköä"
+        }
+      ],
+      "mallivaikutus": {
+        "parametri": "PtX CH4 -hinta (liikenne)",
+        "kaava": "RFNBO-metaanin myyntihinta jakelijalle; markkinahinta avoin [?], herkkyys 100–200 €/MWh"
+      },
+      "lahde": [
+        "https://finlex.fi/api/media/statute/1080/mainPdf/main.pdf",
+        "https://valtioneuvosto.fi/-/1410877/jakeluvelvoitetasojen-nousua-loiventava-lakiesitys-eduskuntaan"
+      ],
+      "tarkistettu": "2026-12-22"
+    },
+    {
+      "id": "sahkovero_elektrolyysi",
+      "taso": "FI",
+      "saados": "Laki sähkön ja eräiden polttoaineiden valmisteverosta 1260/1996, 4 § 2 mom (teollisuus = TOL 2008 pääluokka C)",
+      "tunniste": "finlex:1996/1260",
+      "sisalto": "Elektrolyysiä ei mainita erikseen. Vedyn valmistus on TOL 20.11 (teollisuuskaasut, pääluokka C) → veroluokka II. Kaasun valmistus kaasunjakelua varten on TOL 35.21 (pääluokka D) → veroluokka I. Kuopion e-metaanin luokka riippuu toiminnan luokittelusta [H].",
+      "tila": "voimassa",
+      "arvot": [],
+      "mallivaikutus": {
+        "parametri": "PtX:n sähkön lisäkustannus",
+        "kaava": "luokka II (sahkovero_luokka_ii) perus; luokka I (sahkovero_luokka_i) herkkyys"
+      },
+      "lahde": [
+        "https://vero.fi/tietoa-verohallinnosta/yhteystiedot-ja-asiointi/lomakkeet/tayttoohjeet/s%C3%A4hk%C3%B6veron-palautushakemus-t%C3%A4ytt%C3%B6ohje/",
+        "https://www.kubb-tool.bfs.admin.ch/en/noga/2008/2011",
+        "https://stat.fi/en/luokitukset/toimiala/toimiala_1_20080101/code/3521/"
+      ],
       "tarkistettu": "2026-12-22"
     }
   ],
   "avoimet": [
     "Tehoreservilaki (117/2011): ei tarkistettu tähän versioon.",
     "Lämmityspolttoaineiden verot ovat rekisteri-v0.1:ssä (gas_heat_tax_eur_mwh, gas_chp_tax_eur_mwh, lfo_heat_tax_eur_mwh); ei kopioida.",
-    "Jakeluverkon (Savon Voima) talviarkipäivän aikaraja on oletettu samaksi kuin Fingridin [H]."
+    "Jakeluverkon (Savon Voima) talviarkipäivän aikaraja on oletettu samaksi kuin Fingridin [H].",
+    "RFNBO-metaanin markkinahinta liikenteessä [?]."
   ]
 }

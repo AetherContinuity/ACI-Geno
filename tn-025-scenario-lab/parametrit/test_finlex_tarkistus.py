@@ -17,7 +17,7 @@ XML = """<AknXmlList><Results>
 
 class Finlex(unittest.TestCase):
     def test_register_statutes(self):
-        self.assertEqual(finlex_saadokset(json.loads(REKISTERI.read_text(encoding="utf-8"))), ["1996/1260"])
+        self.assertEqual(finlex_saadokset(json.loads(REKISTERI.read_text(encoding="utf-8"))), ["1996/1260", "2007/446"])
 
     def test_parse_sorts_by_year_then_number(self):
         t = jasenna(XML)
