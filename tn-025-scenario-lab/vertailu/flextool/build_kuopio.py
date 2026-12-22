@@ -59,7 +59,8 @@ def tmap(vals, name="time"):
     return Map(T, [float(x) for x in vals], index_name=name)
 
 alts = (["kuopio"] + [f"varasto_{s:g}" for s in SIZES] + ["invest_uusi", "invest_vanha", "smr", "ptx"]
-        + [f"ch4_{p}" for p in PTX_PRICES + PTX_PRICES_LIIKENNE] + ["ch4_kaasu", "ptx_luokka_i", "volaghy"] + list(VH_PRICES))
+        + [f"ch4_{p}" for p in PTX_PRICES + PTX_PRICES_LIIKENNE] + ["ch4_kaasu", "ptx_luokka_i", "volaghy"] + list(VH_PRICES)
+        + ["ilman_hp2", "puu_ets", "smr_inv", "smr_foak", "hob_inv"])
 for a in alts: db.add_alternative(name=a)
 A = "kuopio"
 # aika
@@ -186,5 +187,41 @@ for vh in VH_PRICES:
         db.add_scenario(name=name)
         for r, a in enumerate([A] + chain + ["volaghy", vh], 1):
             db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
+# SMR:lle suotuisin tila: HP2 suljettu (jäljelle HP3 100 MWth / 50 MWe), puun nollaluokitus pois, ei VolagHyta.
+# Investointivaihtoehdot: yksi LDR-50 (enintään 50 MW), biomassalämpökattila, lämpövarasto (uusi louhinta).
+HP3_HEAT, HP3_EL, HP3_FUEL = reg.get("hp3_rated_heat_mwth"), reg.get("hp3_rated_electric_mw"), reg.get("hp3_rated_fuel_mw")
+pv("ilman_hp2", "unit", "haapaniemi", "existing", HP3_HEAT + HP3_EL)
+pv("ilman_hp2", "unit", "haapaniemi", "efficiency", (HP3_HEAT + HP3_EL) / HP3_FUEL)
+pv("ilman_hp2", "unit__outputNode", ("haapaniemi", "heat"), "constraint_flow_coeff",
+   Map(["vastapaine"], [-HP3_EL / HP3_HEAT], index_name="constraint"))
+pv("puu_ets", "commodity", "woodchip", "price",
+   sa.chp_polttoaine(reg.get("woodchip_eur_mwh_2024"), nollaluokitus_pois=True, eua_eur_t=reg.get("eua_eur_t_2024"),
+                     puu_co2_t_per_mwh=reg.get("wood_co2_t_per_mwh_fuel")))
+r, life_smr = reg.get("discount_rate"), float(reg.get("smr_lifetime_y"))
+pv("smr_inv", "unit", "smr", "existing", 0.0)
+pv("smr_inv", "unit", "smr", "invest_method", "invest_total"); pv("smr_inv", "unit", "smr", "invest_max_total", 50.0)
+pv("smr_inv", "unit", "smr", "invest_cost", reg.get("smr_series_capex_eur", "low") / 50e3)  # €/kW, sarjayksikön alaraja
+pv("smr_inv", "unit", "smr", "lifetime_technical", life_smr); pv("smr_inv", "unit", "smr", "discount_rate", r)
+pv("smr_inv", "unit", "smr", "lifetime_method", "reinvest_automatic")
+pv("smr_inv", "unit__outputNode", ("smr", "heat"), "other_operational_cost", reg.get("smr_om_eur_mwh", "low"))
+pv("smr_foak", "unit", "smr", "invest_cost", reg.get("smr_foak_capex_eur", "low") / 50e3)
+ent("unit", "hob"); active("hob_inv", "unit", "hob")
+ent("unit__inputNode", byname=("hob", "wood")); ent("unit__outputNode", byname=("hob", "heat"))
+pv("hob_inv", "unit", "hob", "conversion_method", "constant_efficiency"); pv("hob_inv", "unit", "hob", "efficiency", reg.get("biomass_hob_eff"))
+pv("hob_inv", "unit", "hob", "existing", 0.0); pv("hob_inv", "unit", "hob", "invest_method", "invest_no_limit")
+pv("hob_inv", "unit", "hob", "invest_cost", reg.get("biomass_hob_capex_eur_per_mwth") / 1e3)
+pv("hob_inv", "unit", "hob", "fixed_cost", reg.get("biomass_hob_fom_eur_per_mwth_y") / 1e3)
+pv("hob_inv", "unit", "hob", "lifetime_technical", float(reg.get("chp_lifetime_y"))); pv("hob_inv", "unit", "hob", "discount_rate", r)
+pv("hob_inv", "unit", "hob", "lifetime_method", "reinvest_automatic")
+pv("hob_inv", "unit__outputNode", ("hob", "heat"), "other_operational_cost", reg.get("biomass_hob_vom_eur_mwh"))
+base_chain = [A, "invest_uusi", "ilman_hp2", "hob_inv"]
+for name, extra in (("smr50_suotuisa", ["smr", "smr_inv", "puu_ets"]),
+                    ("smr50_suotuisa_foak", ["smr", "smr_inv", "smr_foak", "puu_ets"]),
+                    ("smr50_nollaluok", ["smr", "smr_inv"]),
+                    ("ilman_smr_puu_ets", ["puu_ets"]),
+                    ("ilman_smr_nollaluok", [])):
+    db.add_scenario(name=name)
+    for rr, a in enumerate(base_chain + extra, 1):
+        db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=rr)
 db.commit_session("Kuopio 2024 TN-025 vertailu"); db.close()
 print("ok", N, "tuntia; öljy", round(oil_fuel_price, 2), "€/MWh polttoainetta; r", R, "; CH4 oma käyttö", round(CH4_OWN_USE, 2))
