@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 KUSTANNUKSET = ("investment", "commodity_cost", "commodity_sales", "other operational",
-                "upward slack penalty", "downward slack penalty")
+                "upward slack penalty", "downward slack penalty", "fixed cost pre-existing", "fixed cost invested")
 
 
 def lue(p: Path) -> list[list[str]]:
@@ -26,11 +26,15 @@ def kokoa(juuri: Path, skenaario: str) -> dict:
     r = lue(d / "unit__inputNode__d.csv")
     otto = {f"{a}:{b}": round(float(x), 1) for a, b, x in zip(r[0][2:], r[1][2:], r[2][2:])}
     st = dict(zip(*lue(d / "storage_capacity__d.csv")[:2]))
+    kap = {r[0]: {"olemassa": float(r[3] or 0), "investoitu": float(r[4] or 0)}
+           for r in lue(d / "unit_capacity__d.csv")[1:] if r}
     return {
         "kustannukset_meur_v": c,
         "kayttokulu_meur_v": c["commodity_cost"] + c["commodity_sales"] + c["other operational"],
         "lampo_mwh": lampo,
         "otto_mwh": otto,
+        "yksikot_mw": kap,
+        "kokonaiskulu_meur_v": sum(c.get(k, 0.0) for k in KUSTANNUKSET if "slack" not in k),
         "varasto_mwh": {"olemassa": float(st["existing"] or 0), "investoitu": float(st["invested"] or 0),
                         "yht": float(st["total"] or 0)},
         "sha256_annualized_costs": hashlib.sha256((d / "annualized_costs__d.csv").read_bytes()).hexdigest(),
