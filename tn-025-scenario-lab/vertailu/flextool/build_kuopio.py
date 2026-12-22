@@ -25,6 +25,10 @@ oil_fuel_price = reg.get("lfo_eur_mwh_2024") + reg.get("eua_eur_t_2024") * reg.g
 SIZES = [0.8, 2.5, 6, 12.5, 30]
 SMR_MW = 95.0                      # 2 × LDR-50, verkko-osuus 0,95 (kuten run_buffer_2024 --smr 95)
 PTX_PRICES = [60, 100, 140, 200]   # €/MWh CH4, herkkyys: tuotteen hinta on rekisterissä avoin [?]
+# Liikenteen RFNBO-arvo Suomessa (laki 446/2007, 11 § 1 mom 3 k, muutos 841/2024): vähimmäisosuusvelvoitteen
+# seuraamusmaksu 0,055 €/MJ = 198 €/MWh. 255 = maakaasu 2024 (57,44) + 198. 450 = jos jakelu-, lisä- ja
+# vähimmäisosuusvelvoitteen maksut (0,04 + 0,03 + 0,055 €/MJ) kertyvät samasta vajeesta [H].
+PTX_PRICES_LIIKENNE = [255, 450]
 PTX_EL_MW = reg.get("satama_electrolysis_mw")
 PTX_CH4 = reg.get("ptx_chain_eff_ch4_per_el")
 PTX_HEAT = reg.get("methanation_heat_per_el")
@@ -51,7 +55,7 @@ def tmap(vals, name="time"):
     return Map(T, [float(x) for x in vals], index_name=name)
 
 alts = (["kuopio"] + [f"varasto_{s:g}" for s in SIZES] + ["invest_uusi", "invest_vanha", "smr", "ptx"]
-        + [f"ch4_{p}" for p in PTX_PRICES] + ["ch4_kaasu", "ptx_luokka_i"])
+        + [f"ch4_{p}" for p in PTX_PRICES + PTX_PRICES_LIIKENNE] + ["ch4_kaasu", "ptx_luokka_i"])
 for a in alts: db.add_alternative(name=a)
 A = "kuopio"
 # aika
@@ -119,6 +123,8 @@ ent("commodity", "biomethane"); ent("commodity__node", byname=("biomethane", "ch
 for p in PTX_PRICES:
     pv(f"ch4_{p}", "commodity", "biomethane", "price", float(p))
 pv("ch4_kaasu", "commodity", "biomethane", "price", CH4_OWN_USE)
+for p in PTX_PRICES_LIIKENNE:
+    pv(f"ch4_{p}", "commodity", "biomethane", "price", float(p))
 ent("unit", "ptx"); active("ptx", "unit", "ptx")
 pv("ptx", "unit", "ptx", "conversion_method", "constant_efficiency"); pv("ptx", "unit", "ptx", "efficiency", PTX_CH4 + PTX_HEAT)
 pv("ptx", "unit", "ptx", "existing", PTX_EL_MW * (PTX_CH4 + PTX_HEAT))  # kapasiteetti = lähtöjen summa
@@ -150,7 +156,11 @@ for v in (0.8, 6):
 for name, chain in (("v0.8_s0_pkaasu", [A, "varasto_0.8", "ptx", "ch4_kaasu"]),
                     ("v0.8_s95_pkaasu", [A, "varasto_0.8", "smr", "ptx", "ch4_kaasu"]),
                     ("v0.8_s0_p140_tI", [A, "varasto_0.8", "ptx", "ch4_140", "ptx_luokka_i"]),
-                    ("v0.8_s0_p200_tI", [A, "varasto_0.8", "ptx", "ch4_200", "ptx_luokka_i"])):
+                    ("v0.8_s0_p200_tI", [A, "varasto_0.8", "ptx", "ch4_200", "ptx_luokka_i"]),
+                    ("v0.8_s0_p255", [A, "varasto_0.8", "ptx", "ch4_255"]),
+                    ("v0.8_s0_p255_tI", [A, "varasto_0.8", "ptx", "ch4_255", "ptx_luokka_i"]),
+                    ("v0.8_s0_p450", [A, "varasto_0.8", "ptx", "ch4_450"]),
+                    ("v0.8_s0_p450_tI", [A, "varasto_0.8", "ptx", "ch4_450", "ptx_luokka_i"])):
     db.add_scenario(name=name)
     for r, a in enumerate(chain, 1): db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
 db.commit_session("Kuopio 2024 TN-025 vertailu"); db.close()
