@@ -163,6 +163,21 @@ class PriceControl(unittest.TestCase):
                                   **self.base)
         self.assertEqual(s2.high_price_hours, 1)
 
+    def test_electric_boiler_adder_is_cost_only(self):
+        kw = dict(electricity_price_eur_mwh=[5.0, 300.0], price_high_eur_mwh=150.0, price_low_eur_mwh=10.0,
+                  electric_boiler_mwth=20.0, **self.base)
+        plain = run_annual_s1_buffer(points([50.0] * 2), **kw)
+        added = run_annual_s1_buffer(points([50.0] * 2), electric_boiler_adder_eur_mwh=[7.0, 99.0], **kw)
+        self.assertAlmostEqual(added.electric_boiler_adder_cost_eur, 140.0, places=6)
+        self.assertAlmostEqual(added.electric_boiler_cost_eur, plain.electric_boiler_cost_eur, places=9)
+        self.assertAlmostEqual(added.electric_boiler_electricity_mwhe, plain.electric_boiler_electricity_mwhe, places=9)
+        flat = run_annual_s1_buffer(points([50.0] * 2), electric_boiler_adder_eur_mwh=7.0, **kw)
+        self.assertAlmostEqual(flat.electric_boiler_adder_cost_eur, 140.0, places=6)
+        with self.assertRaises(ValueError):
+            run_annual_s1_buffer(points([50.0] * 2), electric_boiler_adder_eur_mwh=[7.0], **kw)
+        with self.assertRaises(ValueError):
+            run_annual_s1_buffer(points([50.0] * 2), electric_boiler_adder_eur_mwh=1.0)
+
     def test_price_series_length_checked(self):
         with self.assertRaises(ValueError):
             run_annual_s1_buffer(points([50.0] * 3), electricity_price_eur_mwh=[1.0, 2.0])

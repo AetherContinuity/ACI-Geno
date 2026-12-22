@@ -153,3 +153,9 @@ vuodenvaihteen täyttöaste raportoidaan.
 Rajoitukset, jotka pysyvät: ohjaus on kausaalinen sääntö eikä optimointi, ja CHP-sähkö on vakiosuhde ilman
 osakuormaa tai menoveden lämpötilaa. Kausivarastolle raportoidaan aina alku- ja lopputila; loppuun jäävä energia
 ei ole varaston hyöty.
+
+### Säädöstermit (22.12.2026)
+
+`run_annual_s1_buffer(..., electric_boiler_adder_eur_mwh=...)` lisää sähkökattilan sähköön veron ja verkon energiamaksun (luku tai sarja). Termi on vain kustannuslaskentaa: ajojärjestys seuraa edelleen spot-hinnan persentiilejä. Tulos on kentässä `electric_boiler_adder_cost_eur`; `electric_boiler_cost_eur` pysyy pelkkänä spot-kustannuksena.
+
+`run_buffer_2024.py --saantely` laskee termin `parametrit/saantely.py`:llä (vero päivän mukaan, jakeluverkon maksu Savon Voiman 110 kV -hinnastosta) ja kirjaa säädöstilan tulokseen. `--luokka-i` ja `--nollaluokitus-pois` ovat herkkyyskytkimiä. Ilman `--saantely`-valintaa ajo on sama kuin kokosarjassa 51022859045; tulokseen tulee vain uusi nollakenttä `electric_boiler_adder_cost_eur`, joten tiedoston SHA256 toistuu vain commitista af74b47.

@@ -95,6 +95,8 @@ class AnnualBufferSummary:
     chp_fuel_cost_eur: float = 0.0
     target_charge_mwhth: float = 0.0
     soc_on_target_date_mwhth: float = 0.0
+    # Säädöstermit (22.12.2026, parametrit/saantely.py): vero + verkkomaksu sähkökattilan sähkölle.
+    electric_boiler_adder_cost_eur: float = 0.0
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -155,6 +157,7 @@ def run_annual_s1_buffer(
     chp_fuel_eur_mwh: float | None = None,
     chp_total_efficiency: float = CHP_TOTAL_EFFICIENCY_ASSUMED,
     spring_drain_month: int | None = None,
+    electric_boiler_adder_eur_mwh: float | Sequence[float] | None = None,
 ) -> AnnualBufferSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -203,6 +206,11 @@ def run_annual_s1_buffer(
       reserve on the 1st of spring_drain_month and stays at the reserve until
       the seasonal target ramp starts. Above the ceiling CHP does not charge
       at high prices; SMR and target charging are not affected.
+    - electric_boiler_adder_eur_mwh: electricity tax and grid energy fee on
+      top of spot, one value or one per interval (parametrit/saantely.py
+      sahkokattila_lisa). Cost accounting only: it does not change dispatch,
+      which follows spot price percentiles. Reported separately in
+      electric_boiler_adder_cost_eur; electric_boiler_cost_eur stays spot only.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
@@ -262,6 +270,16 @@ def run_annual_s1_buffer(
             raise ValueError("price_window_h must be an integer >= 24")
     elif electric_boiler_mwth > 0:
         raise ValueError("electric_boiler_mwth requires electricity_price_eur_mwh")
+    adders = None
+    if electric_boiler_adder_eur_mwh is not None:
+        if prices is None:
+            raise ValueError("electric_boiler_adder_eur_mwh requires electricity_price_eur_mwh")
+        if isinstance(electric_boiler_adder_eur_mwh, (int, float)) and not isinstance(electric_boiler_adder_eur_mwh, bool):
+            adders = [float(electric_boiler_adder_eur_mwh)] * len(demand_points)
+        else:
+            adders = [float(x) for x in electric_boiler_adder_eur_mwh]
+        if len(adders) != len(demand_points) or not all(math.isfinite(x) and x >= 0 for x in adders):
+            raise ValueError("electric_boiler_adder_eur_mwh must be finite, non-negative and match demand_points")
     if not isinstance(seasonal_target, bool):
         raise ValueError("seasonal_target must be a boolean")
     if seasonal_target:
@@ -360,7 +378,7 @@ def run_annual_s1_buffer(
     min_soc = opening_soc
     extra = {k: 0.0 for k in ("haapaniemi_charge", "smr_delivered", "smr_charge", "smr_rejected",
                                "rejected", "loss", "displacement", "haap_displaced", "eb_heat",
-                               "eb_el", "chp_value", "eb_cost", "eb_direct")}
+                               "eb_el", "chp_value", "eb_cost", "eb_direct", "eb_adder")}
     hourly = []  # (price, chp_mw, discharge_mw, duration) for ex-post price-decile reporting
     target_charge = 0.0
     soc_on_target = None
@@ -594,6 +612,8 @@ def run_annual_s1_buffer(
         if price is not None:
             extra["chp_value"] += haap_mw * chp_power_to_heat * duration * price
             extra["eb_cost"] += eb_mw * duration * price
+            if adders is not None:
+                extra["eb_adder"] += eb_mw * duration * adders[index]
             hourly.append((price, haap_mw * chp_power_to_heat, result.storage_discharge_mwth, duration))
             if chp_fuel_eur_mwh is not None:
                 fuel_cost += haap_mw * (1 + chp_power_to_heat) / chp_total_efficiency * duration * chp_fuel_eur_mwh
@@ -671,4 +691,5 @@ def run_annual_s1_buffer(
         chp_fuel_cost_eur=fuel_cost,
         target_charge_mwhth=target_charge,
         soc_on_target_date_mwhth=soc_on_target if soc_on_target is not None else 0.0,
+        electric_boiler_adder_cost_eur=extra["eb_adder"],
     )
