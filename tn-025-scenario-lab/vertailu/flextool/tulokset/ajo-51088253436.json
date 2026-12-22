@@ -1,0 +1,492 @@
+{
+ "ajo": {
+  "run_id": "51088253436",
+  "attempt": "1",
+  "commit": "2d07aa7cd24329075e5c870e8c053a6c0341c918",
+  "versiot": [
+   "flextool==4.8.0",
+   "highspy==1.15.1",
+   "pandas==3.1.2",
+   "polars==2.2.0",
+   "spinedb_api==0.36.8"
+  ]
+ },
+ "skenaariot": {
+  "koko_0.8": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 39.202495,
+    "commodity_sales": -13.555244,
+    "other operational": 1.8164013,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 27.463652299999996,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 2290.1,
+    "sahkokattila:heat": 258824.5,
+    "haapaniemi:elec": 149357.0,
+    "haapaniemi:heat": 751745.7
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": -2544.6,
+    "sahkokattila:elec": -258824.5,
+    "haapaniemi:wood": -1001225.2
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 0.0,
+    "yht": 800.0
+   },
+   "sha256_annualized_costs": "7c5fce7e365cda9e8c3c4f7ace23d0fd2a96565c77fc7f00e413bafaf647f301"
+  },
+  "koko_6": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 38.820254,
+    "commodity_sales": -14.86951,
+    "other operational": 1.7746926,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 25.725436600000002,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 253372.6,
+    "haapaniemi:elec": 150939.4,
+    "haapaniemi:heat": 759710.3
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -253372.6,
+    "haapaniemi:wood": -1011832.9
+   },
+   "varasto_mwh": {
+    "olemassa": 6000.0,
+    "investoitu": 0.0,
+    "yht": 6000.0
+   },
+   "sha256_annualized_costs": "d3e1877ef64efe2554c07df528cb5a43fdba1ef63d40046f5958a7c049cf9a5d"
+  },
+  "v0.8_s95_p0": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 13.904232,
+    "commodity_sales": -7.5094682,
+    "other operational": 0.66072263,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 7.05548643,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 87884.2,
+    "smr:heat": 652425.1,
+    "haapaniemi:elec": 54147.8,
+    "haapaniemi:heat": 272537.5
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -87884.2,
+    "smr:smr_fuel": -652425.1,
+    "haapaniemi:wood": -362983.7
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 0.0,
+    "yht": 800.0
+   },
+   "sha256_annualized_costs": "12db1c6ef240b44621326f5dd271e24daa209c5527183f9d8ac47cc73e6c9245"
+  },
+  "v6_s95_p0": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 13.411735,
+    "commodity_sales": -7.8263707,
+    "other operational": 0.67714253,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 6.26250683,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 90745.5,
+    "smr:heat": 657560.4,
+    "haapaniemi:elec": 52589.8,
+    "haapaniemi:heat": 264695.7
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -90745.5,
+    "smr:smr_fuel": -657560.4,
+    "haapaniemi:wood": -352539.4
+   },
+   "varasto_mwh": {
+    "olemassa": 6000.0,
+    "investoitu": 0.0,
+    "yht": 6000.0
+   },
+   "sha256_annualized_costs": "b969b0a5fe204dae8cd000a46d214c7c38ad9c1131994404f1acfa4b60a0ff49"
+  },
+  "invest_uusi": {
+   "kustannukset_meur_v": {
+    "investment": 0.64917348,
+    "commodity_cost": 38.819679,
+    "commodity_sales": -14.698199,
+    "other operational": 1.7852995,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 25.9067795,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 254918.5,
+    "haapaniemi:elec": 150618.9,
+    "haapaniemi:heat": 758097.3
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -254918.5,
+    "haapaniemi:wood": -1009684.7
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 3512.3679,
+    "yht": 4312.3679
+   },
+   "sha256_annualized_costs": "10b6240184589ad4998768981eb7d4c18e5dd2808d573a3d52866b968c89bbef"
+  },
+  "invest_vanha": {
+   "kustannukset_meur_v": {
+    "investment": 0.41261291,
+    "commodity_cost": 38.820743,
+    "commodity_sales": -14.912437,
+    "other operational": 1.7743374,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 25.6826434,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 253319.0,
+    "haapaniemi:elec": 150954.4,
+    "haapaniemi:heat": 759786.0
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -253319.0,
+    "haapaniemi:wood": -1011933.9
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 5762.84,
+    "yht": 6562.84
+   },
+   "sha256_annualized_costs": "5ec24750c02acacafeb604b04a0c243a1051449c7a6d78a9ef9a1efc91431a12"
+  },
+  "vh15_v0.8_s0": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 25.881422,
+    "commodity_sales": -9.2874151,
+    "other operational": 1.3844681,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 17.978475,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 194289.9,
+    "volaghy:heat": 444427.8,
+    "haapaniemi:elec": 74333.0,
+    "haapaniemi:heat": 374133.7
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -194289.9,
+    "volaghy:vh_source": -444427.8,
+    "haapaniemi:wood": -498296.2
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 0.0,
+    "yht": 800.0
+   },
+   "sha256_annualized_costs": "3fbc9f0e6224c0452c87574b08f9696d23caa38646d810b7e22241a3f066d7c5"
+  },
+  "vh15_v6_s0": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 25.704258,
+    "commodity_sales": -9.8532491,
+    "other operational": 1.3618695,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 17.2128784,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 192295.5,
+    "volaghy:heat": 448185.5,
+    "haapaniemi:elec": 74011.9,
+    "haapaniemi:heat": 372517.6
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -192295.5,
+    "volaghy:vh_source": -448185.5,
+    "haapaniemi:wood": -496143.8
+   },
+   "varasto_mwh": {
+    "olemassa": 6000.0,
+    "investoitu": 0.0,
+    "yht": 6000.0
+   },
+   "sha256_annualized_costs": "3c23c3f21d7cf75586a8736c32ed8a8500d493ce97895cea60cd99ffa2eb0816"
+  },
+  "vh15_v0.8_s95": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 8.2346891,
+    "commodity_sales": -4.6384438,
+    "other operational": 0.35644826,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 3.9526935600000006,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 52065.3,
+    "smr:heat": 652425.1,
+    "volaghy:heat": 203324.4,
+    "haapaniemi:elec": 20866.2,
+    "haapaniemi:heat": 105024.1
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -52065.3,
+    "smr:smr_fuel": -652425.1,
+    "volaghy:vh_source": -203324.4,
+    "haapaniemi:wood": -139878.1
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 0.0,
+    "yht": 800.0
+   },
+   "sha256_annualized_costs": "2c0607b27efd599289c9bc7ae836d5951df2523839a522777414b2686779bcfe"
+  },
+  "vh15_v6_s95": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 7.5736576,
+    "commodity_sales": -4.4850022,
+    "other operational": 0.37031789,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 3.4589732899999994,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 54374.4,
+    "smr:heat": 657560.4,
+    "volaghy:heat": 211410.1,
+    "haapaniemi:elec": 17799.4,
+    "haapaniemi:heat": 89588.3
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -54374.4,
+    "smr:smr_fuel": -657560.4,
+    "volaghy:vh_source": -211410.1,
+    "haapaniemi:wood": -119319.6
+   },
+   "varasto_mwh": {
+    "olemassa": 6000.0,
+    "investoitu": 0.0,
+    "yht": 6000.0
+   },
+   "sha256_annualized_costs": "8dc6ae54c5e53b5bc291688d8d2c83a75e7f2498e058e9e364be9994f286017e"
+  },
+  "vh15_invest_uusi": {
+   "kustannukset_meur_v": {
+    "investment": 0.21631256,
+    "commodity_cost": 25.844985,
+    "commodity_sales": -9.680249,
+    "other operational": 1.3859132,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 17.550649200000002,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 195171.7,
+    "volaghy:heat": 442374.6,
+    "haapaniemi:elec": 74572.3,
+    "haapaniemi:heat": 375338.4
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -195171.7,
+    "volaghy:vh_source": -442374.6,
+    "haapaniemi:wood": -499900.8
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 1170.364,
+    "yht": 1970.364
+   },
+   "sha256_annualized_costs": "dd77a1b0fa65907110e67e3c5de9c909d885f358258983b2be692c34a46a3c1e"
+  },
+  "vh15_invest_vanha": {
+   "kustannukset_meur_v": {
+    "investment": 0.23032514,
+    "commodity_cost": 25.785611,
+    "commodity_sales": -9.831244,
+    "other operational": 1.3711306,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 17.3254976,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 193260.6,
+    "volaghy:heat": 444822.5,
+    "haapaniemi:elec": 74476.8,
+    "haapaniemi:heat": 374857.8
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -193260.6,
+    "volaghy:vh_source": -444822.5,
+    "haapaniemi:wood": -499260.7
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 3216.8817,
+    "yht": 4016.8817
+   },
+   "sha256_annualized_costs": "88619e8fbd30ca5be9df299cc48449a33c86b232efcdce7ccfa547b6dfd42ade"
+  },
+  "vh5_v0.8_s0": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 21.241447,
+    "commodity_sales": -8.9510302,
+    "other operational": 0.91928879,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 13.20970559,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 124127.1,
+    "volaghy:heat": 523569.8,
+    "haapaniemi:elec": 72548.3,
+    "haapaniemi:heat": 365151.3
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -124127.1,
+    "volaghy:vh_source": -523569.8,
+    "haapaniemi:wood": -486332.9
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 0.0,
+    "yht": 800.0
+   },
+   "sha256_annualized_costs": "168981aa9fe0e06c7c4cded80b41679da395e0b0e26a282f25139bc09aec77fa"
+  },
+  "vh5_invest_uusi": {
+   "kustannukset_meur_v": {
+    "investment": 0.23061134,
+    "commodity_cost": 21.150724,
+    "commodity_sales": -9.2878468,
+    "other operational": 0.90332724,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 12.76620444,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 122432.2,
+    "volaghy:heat": 525725.0,
+    "haapaniemi:elec": 72463.5,
+    "haapaniemi:heat": 364724.3
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -122432.2,
+    "volaghy:vh_source": -525725.0,
+    "haapaniemi:wood": -485764.2
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 1247.7279,
+    "yht": 2047.7279
+   },
+   "sha256_annualized_costs": "a533488edef6ed724d5f40154799bcec4510cf5791ab5521aa7cfc91ca37b9ad"
+  },
+  "vh25_v0.8_s0": {
+   "kustannukset_meur_v": {
+    "investment": 0.0,
+    "commodity_cost": 30.737406,
+    "commodity_sales": -10.135789,
+    "other operational": 1.5529923,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 22.154609299999997,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 219692.0,
+    "volaghy:heat": 388501.0,
+    "haapaniemi:elec": 80397.9,
+    "haapaniemi:heat": 404659.6
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -219692.0,
+    "volaghy:vh_source": -388501.0,
+    "haapaniemi:wood": -538952.8
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 0.0,
+    "yht": 800.0
+   },
+   "sha256_annualized_costs": "5b61be99479148057fb186d874b1bcf41757ed64d5abbffdaa0235c253c9c710"
+  },
+  "vh25_invest_uusi": {
+   "kustannukset_meur_v": {
+    "investment": 0.23041105,
+    "commodity_cost": 30.734066,
+    "commodity_sales": -10.608896,
+    "other operational": 1.5570207,
+    "upward slack penalty": 0.0,
+    "downward slack penalty": 0.0
+   },
+   "kayttokulu_meur_v": 21.682190699999996,
+   "lampo_mwh": {
+    "lampokeskukset:heat": 0.0,
+    "sahkokattila:heat": 221028.5,
+    "volaghy:heat": 383375.5,
+    "haapaniemi:elec": 81158.4,
+    "haapaniemi:heat": 408487.4
+   },
+   "otto_mwh": {
+    "lampokeskukset:oil": 0.0,
+    "sahkokattila:elec": -221028.5,
+    "volaghy:vh_source": -383375.5,
+    "haapaniemi:wood": -544050.9
+   },
+   "varasto_mwh": {
+    "olemassa": 800.0,
+    "investoitu": 1246.6442,
+    "yht": 2046.6442
+   },
+   "sha256_annualized_costs": "7a779d43f14c4f810087bfe89a0a3605602b13c252aa9806d2ce28e6e704d3f0"
+  }
+ }
+}
