@@ -1,0 +1,58 @@
+name: tn025-flextool
+# FlexTool-vertailuajo (tn-025-scenario-lab/vertailu/flextool). FlexTool ja sen riippuvuudet asennetaan vain tähän
+# ajoon; repon malli pysyy vakiokirjastossa. Tulos haaraan flextool-vertailu ja ajon lokiin.
+on:
+  workflow_dispatch:
+    inputs:
+      skenaariot:
+        description: "välilyönnillä erotetut skenaariot"
+        default: "koko_0.8 koko_2.5 koko_6 koko_12.5 koko_30 invest_uusi invest_vanha"
+permissions:
+  contents: write
+concurrency: tn025-flextool
+jobs:
+  aja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Asenna FlexTool (kiinnitetty)
+        run: |
+          python -m venv /tmp/ft && /tmp/ft/bin/pip install -q flextool==4.8.0
+          /tmp/ft/bin/pip freeze | grep -iE "^(flextool|highspy|spinedb.api|polars|pandas)==" | tee /tmp/versiot.txt
+      - name: Rakenna ja aja
+        env:
+          SKENAARIOT: ${{ github.event.inputs.skenaariot }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ajo && cd /tmp/ajo
+          /tmp/ft/bin/python -m flextool.cli.cmd_extensions new tyhja.sqlite
+          /tmp/ft/bin/python "$GITHUB_WORKSPACE/tn-025-scenario-lab/vertailu/flextool/build_kuopio.py" tyhja.sqlite kuopio_2024.sqlite
+          for s in $SKENAARIOT; do
+            /tmp/ft/bin/python -m flextool.cli.cmd_execute_flextool_workflow kuopio_2024.sqlite out.sqlite "$s" --write-methods csv > "log_$s.txt" 2>&1 || { tail -40 "log_$s.txt"; exit 1; }
+            grep -h "W-0" "log_$s.txt" || true
+          done
+          python3 "$GITHUB_WORKSPACE/tn-025-scenario-lab/vertailu/flextool/kokoa.py" output_csv /tmp/tulos.json $SKENAARIOT
+          python3 - <<'PY'
+          import json, os
+          t = json.load(open("/tmp/tulos.json"))
+          t = {"ajo": {"run_id": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                       "commit": os.environ["GITHUB_SHA"], "versiot": open("/tmp/versiot.txt").read().split()},
+               "skenaariot": t}
+          json.dump(t, open("/tmp/tulos.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps(t, ensure_ascii=False, indent=1))
+          PY
+      - name: Kirjaa haaraan flextool-vertailu
+        run: |
+          set -euo pipefail
+          git config user.name "tn025-flextool"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin flextool-vertailu || true
+          if git rev-parse --verify origin/flextool-vertailu >/dev/null 2>&1; then git checkout -B flextool-vertailu origin/flextool-vertailu; else git checkout -B flextool-vertailu; fi
+          d=tn-025-scenario-lab/vertailu/flextool/tulokset; mkdir -p $d
+          cp /tmp/tulos.json $d/ajo-${GITHUB_RUN_ID}.json
+          git add $d
+          git diff --cached --quiet || git commit -m "tn025-flextool: ajo ${GITHUB_RUN_ID} [skip ci]"
+          git push origin flextool-vertailu

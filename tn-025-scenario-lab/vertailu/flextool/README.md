@@ -4,14 +4,15 @@ IRENA FlexTool 4.8.0 (avoin, HiGHS-ratkaisija) ajettuna samoilla Kuopio 2024 -sy
 Tarkoitus: ristiintarkistus, ei toinen malli. FlexTool optimoi koko vuoden täydellisellä ennakkotiedolla, joten se
 antaa ajon ja varaston arvolle ylärajan; oma sääntöpohjainen malli antaa alarajan.
 
-`build_kuopio.py` ei ole vakiokirjaston piirissä (spinedb_api) eikä osa mallia. Ajo:
+`build_kuopio.py` ei ole vakiokirjaston piirissä (spinedb_api) eikä osa mallia. Ajo Actionsissa: workflow `tn025-flextool` (käsin, skenaariot syötteenä). Se asentaa FlexToolin 4.8.0 vain ajon
+ympäristöön, rakentaa tietokannan, ajaa skenaariot ja kokoaa tuloksen (`kokoa.py`, vakiokirjasto) haaraan
+`flextool-vertailu` tiedostoon `tulokset/ajo-<run_id>.json` sekä ajon lokiin. Paikallisesti samat vaiheet:
 
     pip install flextool==4.8.0
     python -m flextool.cli.cmd_extensions new tyhja.sqlite
     python build_kuopio.py tyhja.sqlite kuopio_2024.sqlite
-    python execute_flextool_workflow.py kuopio_2024.sqlite out.sqlite koko_0.8 --write-methods csv
-
-(`execute_flextool_workflow.py` on FlexTool-repon juuressa, commit c94e10f.)
+    python -m flextool.cli.cmd_execute_flextool_workflow kuopio_2024.sqlite out.sqlite koko_0.8 --write-methods csv
+    python3 kokoa.py output_csv tulos.json koko_0.8
 
 Rakenne: lämpösolmu (kysyntä = oman mallin 2024-kysyntä), Haapaniemi vastapaine-CHP (300 MW lämpöä, sähkö = 0,199 × lämpö,
 hyötysuhde 0,9, hake 36,2 €/MWh), lämpökeskukset 362,1 MW (öljy 127,34 €/MWh polttoainetta EUA:n kanssa, hyötysuhde 0,9),
