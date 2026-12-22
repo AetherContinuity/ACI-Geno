@@ -22,6 +22,27 @@ def annuiteetti(r, n):
     return r / (1 - (1 + r) ** -n)
 
 
+R = 0.05
+# FlexTool 4.8.0 laskee investoinnin annuiteetin vuoden alun maksuina: r/(1-(1+r)^-n)·(1+r)^(off-1),
+# discount_offset_investment off = 0 (oletus). Rajat lasketaan samalla tekijällä kuin ajon kokonaiskulu.
+FLEX_OFF = 0.0
+
+
+def flex_annuiteetti(r, n):
+    return annuiteetti(r, n) * (1 + r) ** (FLEX_OFF - 1)
+
+
+_REK = None
+
+
+def rek(pid, variant="value"):
+    global _REK
+    if _REK is None:
+        _REK = {q["id"]: q for q in json.loads((HERE.parent / "parametrit" / "rekisteri-v0.1.json")
+                                               .read_text(encoding="utf-8"))["parameters"]}
+    return _REK[pid][variant]
+
+
 def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;")
 
@@ -131,10 +152,11 @@ def k2_ohjaus():
 def k3_hukka():
     vh = lue("S1-flextool-volaghy-2024-result.json")["skenaariot"]
     smr = lue("S1-flextool-smr-ptx-2024-result.json")["skenaariot"]
+    sw = lue("S1-buffer-sweep-2024-result.json")["report"]["B"]["cases"]
     H = 8784
     sarjat = [
-        ("SMR 95 MW, oma malli", 171.6, VARIT[0]),
-        ("SMR 95 MW + 90 GWh, oma malli", 142.6, VARIT[0]),
+        ("SMR 95 MW, oma malli", sw["0.8"]["smr_rejected_mwhth"] / 1e3, VARIT[0]),
+        ("SMR 95 MW + 90 GWh, oma malli", sw["90"]["smr_rejected_mwhth"] / 1e3, VARIT[0]),
         ("SMR 95 MW, optimi", 95 * H / 1e3 - smr["v0.8_s95_p0"]["lampo_mwh"]["smr:heat"] / 1e3, VARIT[2]),
         ("VolagHy, optimi", 640 - vh["vh15_v0.8_s0"]["lampo_mwh"]["volaghy:heat"] / 1e3, VARIT[3]),
         ("SMR 95 + VolagHy, optimi", 95 * H / 1e3 - vh["vh15_v0.8_s95"]["lampo_mwh"]["smr:heat"] / 1e3
@@ -162,24 +184,55 @@ def k4_ptx():
     k = Kuva("Kuva 4. PtX (20 MWe): käyttökate e-metaanin arvon mukaan", "e-metaanin arvo, €/MWh", "M€ vuodessa",
              50, 270, 0, 16, [(70.5, "70 oma"), (100, "100"), (140, "140"), (200, "200"), (255, "255")],
              [0, 4, 8, 12, 16])
-    k.kaista(3.4, 4.9, VARIT[5], "annuiteetti ilman talteenottoa")
-    k.kaista(4.8, 8.4, VARIT[3], "annuiteetti talteenoton kanssa")
+    el_mw = 20.0
+    ch4_mw = el_mw * rek("ptx_chain_eff_ch4_per_el")
+    af = annuiteetti(R, rek("asset_lifetime_y"))
+    inv = [el_mw * 1e3 * rek("electrolysis_capex_eur_per_kw", v) + ch4_mw * 1e3 * rek("methanation_capex_eur_per_kw_ch4", v)
+           for v in ("low", "high")]
+    ilman = [x * af / 1e6 for x in inv]
+    kanssa = [(x + rek("co2_capture_capex_eur", v)) * af / 1e6 for x, v in zip(inv, ("low", "high"))]
+    k.kaista(*ilman, VARIT[5], "annuiteetti ilman talteenottoa")
+    k.kaista(*kanssa, VARIT[3], "annuiteetti talteenoton kanssa")
     k.viiva(ii, VARIT[0], "veroluokka II")
     k.viiva(i1, VARIT[1], "veroluokka I", katko=True)
     k.tallenna("kuva4-ptx.svg")
 
 
+def smr_rajat():
+    """Yhden LDR-50:n kannattavuusraja M€/reaktori (alin, ylin) käyttökululla 25 ja 19 €/MWh FlexTool-ajoista."""
+    b = lue("S1-flextool-smr-suotuisa-2024-result.json")["skenaariot"]
+    b.update(lue("S1-flextool-smr-hp2-2024-result.json")["skenaariot"])
+    per_eur = flex_annuiteetti(R, rek("smr_lifetime_y")) / 1e6       # M€/v per investoitu €
+    om_lisa = rek("smr_om_eur_mwh", "value") - rek("smr_om_eur_mwh", "low")
+    out = {}
+    for nimi, smr, ilman in (("nollaluok", "smr50_nollaluok", "ilman_smr_nollaluok"),
+                             ("puu_ets", "smr50_suotuisa", "ilman_smr_puu_ets"),
+                             ("hp2_nollaluok", "smr50_hp2_nollaluok", "ilman_smr_hp2_nollaluok"),
+                             ("hp2_puu_ets", "smr50_hp2_puu_ets", "ilman_smr_hp2_puu_ets")):
+        saasto = b[ilman]["kokonaiskulu_meur_v"] - b[smr]["kokonaiskulu_meur_v"]
+        lampo = b[smr]["lampo_mwh"]["smr:heat"]
+        raja = [(rek("smr_series_capex_eur", "low") + (saasto - d * lampo / 1e6) / per_eur) / 1e6 for d in (om_lisa, 0)]
+        out[nimi] = (round(raja[0]), round(raja[1]))
+    return out
+
+
 def k5_smr():
-    k = Kuva("Kuva 5. Yhden LDR-50:n kannattavuusraja (HP2 suljettu, ei VolagHyta)", "", "M€ / reaktori",
-             0, 5, 0, 380, [(1, "raja A"), (2, "raja B"), (3.4, "sarja"), (4.4, "FOAK")], [0, 100, 200, 300])
-    for x, lo, hi, c in ((1, 100, 130, VARIT[0]), (2, 210, 250, VARIT[1]), (3.4, 75, 150, VARIT[5]), (4.4, 200, 360, VARIT[3])):
+    rj = smr_rajat()
+    k = Kuva("Kuva 5. Yhden LDR-50:n kannattavuusraja (ei VolagHyta)", "", "M€ / reaktori",
+             0, 7, 0, 380, [(1, "A"), (2, "B"), (3, "C"), (4, "D"), (5.4, "sarja"), (6.4, "FOAK")], [0, 100, 200, 300])
+    sarja = (round(rek("smr_series_capex_eur", "low") / 1e6), round(rek("smr_series_capex_eur", "high") / 1e6))
+    foak = (round(rek("smr_foak_capex_eur", "low") / 1e6), round(rek("smr_foak_capex_eur", "high") / 1e6))
+    pylvaat = ((1, rj["hp2_nollaluok"], VARIT[4], "A: HP2 jatkaa, puu nollaluokiteltu"),
+               (2, rj["nollaluok"], VARIT[0], "B: HP2 suljettu, puu nollaluokiteltu"),
+               (3, rj["hp2_puu_ets"], VARIT[2], "C: HP2 jatkaa, puu päästökaupassa"),
+               (4, rj["puu_ets"], VARIT[1], "D: HP2 suljettu, puu päästökaupassa"),
+               (5.4, sarja, VARIT[5], "rekisteri: sarjayksikkö"),
+               (6.4, foak, VARIT[3], "rekisteri: ensimmäinen laitos"))
+    for x, (lo, hi), c, nimi in pylvaat:
         y0, y1 = k.Y(lo), k.Y(hi)
-        k.o.append(f'<rect x="{k.X(x) - 30:.1f}" y="{y1:.1f}" width="60" height="{y0 - y1:.1f}" fill="{c}" opacity="0.85"/>')
+        k.o.append(f'<rect x="{k.X(x) - 22:.1f}" y="{y1:.1f}" width="44" height="{y0 - y1:.1f}" fill="{c}" opacity="0.85"/>')
         k.o.append(f'<text x="{k.X(x):.1f}" y="{y1 - 5:.1f}" text-anchor="middle">{lo}–{hi}</text>')
-    k.legenda(VARIT[0], "A: raja, puu nollaluokiteltu", viiva=False)
-    k.legenda(VARIT[1], "B: raja, puu päästökaupassa", viiva=False)
-    k.legenda(VARIT[5], "rekisteri: sarjayksikkö", viiva=False)
-    k.legenda(VARIT[3], "rekisteri: ensimmäinen laitos", viiva=False)
+        k.legenda(c, nimi, viiva=False)
     k.tallenna("kuva5-smr.svg")
 
 

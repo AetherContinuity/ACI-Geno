@@ -10,7 +10,8 @@ Actions-ajot 51079639081 ja 51081615625 (`tn025-flextool`), tulokset `S1-flextoo
   seuraamusmaksu 0,055 €/MJ = 198 €/MWh (laki 446/2007, 11 § 1 mom 3 k, muutos 841/2024, sovelletaan 2028 alkaen).
   Arvo = korvattava maakaasu 57,44 + 198. Tämä on katto, ei toteutunut kauppahinta.
 - **Liikenne 450 €/MWh [H]:** jos jakelu-, lisä- ja vähimmäisosuusvelvoitteen maksut (0,04 + 0,03 + 0,055 €/MJ)
-  kertyvät samasta vajeesta. Lain tekstistä tämä ei selvinnyt.
+  kertyvät samasta vajeesta. Lain tekstistä tämä ei selvinnyt. Katselmointi 22.12.2026 (Gemini, B2): luvusta puuttuu
+  korvattavan maakaasun hinta, johdonmukainen arvo olisi noin 507 €/MWh. Raportti ei käytä 450:tä; ajoa ei toisteta.
 - **Markkinahavainnot (ei mallissa):** Saksassa liikenteeseen myytävän biometaanin hinta kaasuun yhdistettynä ylitti
   200 €/MWh lokakuussa 2026 (Quantum). Ren-Gasin (osapuoli) arvio Saksan RFNBO-arvosta on yli 600 €/MWh vuoteen 2030.
   P2X Solutionsin Harjavallan 20 MW:n e-metaani myydään 10 vuoden sopimuksella Saksan raskaaseen liikenteeseen; hinta

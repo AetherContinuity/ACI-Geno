@@ -23,7 +23,10 @@ Optimi rakentaa SMR:n aina, kun se on vaihtoehtona, ja ajaa sitä 6 100–6 600 
 ## Kannattavuusraja (johdettu ajoista)
 
 SMR:n säästö verrattuna biokattilaratkaisuun 1 500 €/kW:lla: 3,3 M€/v (puu nollaluokiteltu) ja 10,0 M€/v (puu
-päästökaupassa). 1 000 €/kW lisää annuiteettia 2,9 M€/v (50 MW, 40 v, 5 %). Ajo ei muutu investointikustannuksen
+päästökaupassa). 1 000 €/kW lisää annuiteettia 2,9 M€/v (50 MW, 40 v, 5 %) vuoden lopun annuiteettina; FlexTool laskee
+vuoden alun annuiteetin (`discount_offset_investment` 0, tekijä 1/1,05), jolloin lisäys on 2,8 M€/v ja rajat nousevat
+noin 5 %: nollaluokiteltuna noin 100–135 M€, päästökaupassa noin 220–255 M€ (katselmointi 22.12.2026, A7; raportti
+käyttää näitä). Ajo ei muutu investointikustannuksen
 mukana, joten raja on lineaarinen arvio:
 
 | Puu | Käyttökulu 19 €/MWh | Käyttökulu 25 €/MWh |
