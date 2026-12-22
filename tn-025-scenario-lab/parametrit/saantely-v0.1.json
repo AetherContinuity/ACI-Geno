@@ -296,7 +296,7 @@
       ],
       "mallivaikutus": {
         "parametri": "PtX CH4 -hinta (liikenne)",
-        "kaava": "RFNBO-metaanin myyntihinta jakelijalle; markkinahinta avoin [?], herkkyys 100–200 €/MWh"
+        "kaava": "RFNBO-metaanin arvo jakelijalle; yläraja seuraamusmaksusta (jakeluvelvoite_seuraamusmaksu)"
       },
       "lahde": [
         "https://finlex.fi/api/media/statute/1080/mainPdf/main.pdf",
@@ -322,12 +322,36 @@
         "https://stat.fi/en/luokitukset/toimiala/toimiala_1_20080101/code/3521/"
       ],
       "tarkistettu": "2026-12-22"
+    },
+    {
+      "id": "jakeluvelvoite_seuraamusmaksu",
+      "taso": "FI",
+      "saados": "Laki uusiutuvien polttoaineiden käytön edistämisestä liikenteessä 446/2007, 11 § 1 mom (muutettu lailla 841/2024)",
+      "tunniste": "finlex:2007/446",
+      "sisalto": "Seuraamusmaksut vajeesta: jakeluvelvoite 0,04 €/MJ, lisävelvoite 0,03 €/MJ, RFNBO-vähimmäisosuusvelvoite 0,055 €/MJ (= 198 €/MWh). 11 e § porrastaa jakelu- ja lisävelvoitteen maksut vuosiksi 2024–2027, ei vähimmäisosuusvelvoitteen. Kertyvätkö maksut samasta vajeesta, ei selvinnyt [H].",
+      "tila": "voimassa",
+      "arvot": [
+        {
+          "alku": "2028-01-01",
+          "loppu": null,
+          "arvo": 0.055,
+          "yksikko": "EUR/MJ"
+        }
+      ],
+      "mallivaikutus": {
+        "parametri": "PtX CH4 -hinta (liikenne)",
+        "kaava": "maakaasu + 0,055 €/MJ × 3 600 MJ/MWh = 57,44 + 198 = 255 €/MWh (katto, jos maksut eivät kerry); 450 €/MWh, jos kertyvät [H]"
+      },
+      "lahde": [
+        "https://finlex.fi/api/media/statute/1080/mainPdf/main.pdf"
+      ],
+      "tarkistettu": "2026-12-22"
     }
   ],
   "avoimet": [
     "Tehoreservilaki (117/2011): ei tarkistettu tähän versioon.",
     "Lämmityspolttoaineiden verot ovat rekisteri-v0.1:ssä (gas_heat_tax_eur_mwh, gas_chp_tax_eur_mwh, lfo_heat_tax_eur_mwh); ei kopioida.",
     "Jakeluverkon (Savon Voima) talviarkipäivän aikaraja on oletettu samaksi kuin Fingridin [H].",
-    "RFNBO-metaanin markkinahinta liikenteessä [?]."
+    "RFNBO-metaanin toteutunut kauppahinta Suomessa [?]; arvo nyt seuraamusmaksun kattona."
   ]
 }
