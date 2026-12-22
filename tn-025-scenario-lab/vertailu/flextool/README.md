@@ -2,7 +2,7 @@
 
 IRENA FlexTool 4.8.0 (avoin, HiGHS-ratkaisija) ajettuna samoilla Kuopio 2024 -syötteillä kuin `malli/s1_annual_buffer.py`.
 Tarkoitus: ristiintarkistus, ei toinen malli. FlexTool optimoi koko vuoden täydellisellä ennakkotiedolla, joten se
-antaa ajon ja varaston arvolle ylärajan; oma sääntöpohjainen malli antaa alarajan.
+antaa ajon ja varaston arvolle ylärajan; oma sääntöpohjainen malli kuvaa yksinkertaista ohjausta ilman ennakkotietoa (ei tiukka alaraja).
 
 `build_kuopio.py` ei ole vakiokirjaston piirissä (spinedb_api) eikä osa mallia. Ajo Actionsissa: workflow `tn025-flextool` (käsin, skenaariot syötteenä). Se asentaa FlexToolin 4.8.0 vain ajon
 ympäristöön, rakentaa tietokannan, ajaa skenaariot ja kokoaa tuloksen (`kokoa.py`, vakiokirjasto) haaraan
