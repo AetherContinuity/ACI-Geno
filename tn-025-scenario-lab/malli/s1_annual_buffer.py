@@ -97,6 +97,7 @@ class AnnualBufferSummary:
     soc_on_target_date_mwhth: float = 0.0
     # Säädöstermit (22.12.2026, parametrit/saantely.py): vero + verkkomaksu sähkökattilan sähkölle.
     electric_boiler_adder_cost_eur: float = 0.0
+    electric_boiler_cheap_hours: int = 0
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -159,6 +160,7 @@ def run_annual_s1_buffer(
     spring_drain_month: int | None = None,
     electric_boiler_adder_eur_mwh: float | Sequence[float] | None = None,
     haapaniemi_offer_series_mwth: Sequence[float] | None = None,
+    electric_boiler_rule: str = "percentile",
 ) -> AnnualBufferSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -215,6 +217,11 @@ def run_annual_s1_buffer(
     - haapaniemi_offer_series_mwth: per-interval ceiling on the Haapaniemi
       offer (e.g. a unit outage for an N-1 test). The interval offer is the
       minimum of this value and the ordinary offer.
+    - electric_boiler_rule: "percentile" (default, previous behaviour: the
+      boiler runs in low-price intervals of the rolling window) or "cost": the
+      boiler runs first in dispatch order whenever spot + adder is below the
+      marginal cost of CHP heat, fuel*(1+r)/eta - r*spot. Causal, no
+      foresight. Requires chp_fuel_eur_mwh. Store control is unchanged.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
@@ -289,6 +296,10 @@ def run_annual_s1_buffer(
         haap_series = [float(x) for x in haapaniemi_offer_series_mwth]
         if len(haap_series) != len(demand_points) or not all(math.isfinite(x) and x >= 0 for x in haap_series):
             raise ValueError("haapaniemi_offer_series_mwth must be finite, non-negative and match demand_points")
+    if electric_boiler_rule not in ("percentile", "cost"):
+        raise ValueError("electric_boiler_rule must be 'percentile' or 'cost'")
+    if electric_boiler_rule == "cost" and (chp_fuel_eur_mwh is None or electric_boiler_mwth <= 0):
+        raise ValueError("electric_boiler_rule 'cost' requires chp_fuel_eur_mwh and electric_boiler_mwth > 0")
     if not isinstance(seasonal_target, bool):
         raise ValueError("seasonal_target must be a boolean")
     if seasonal_target:
@@ -378,6 +389,13 @@ def run_annual_s1_buffer(
             uncertainty="Scenario value; commissioning and hourly availability not verified."))
             if o.source == ELECTRIC_BOILER_SOURCE else o for o in offers)
     boiler_on_offers = _boiler_offers(electric_boiler_mwth) if electric_boiler_mwth > 0 else offers
+    eb_first_priority = tuple(x for x in priority if x != HAAPANIEMI_SOURCE and x != ELECTRIC_BOILER_SOURCE)
+    eb_first_priority = (
+        ((SMR_SOURCE,) if SMR_SOURCE in eb_first_priority else ())
+        + (ELECTRIC_BOILER_SOURCE, HAAPANIEMI_SOURCE)
+        + tuple(x for x in eb_first_priority if x != SMR_SOURCE)
+    )
+    eb_cheap_hours = 0
     charge_priority = (
         ((SMR_SOURCE,) if smr_offer_mwth > 0 and charge_from_smr else ())
         + ((HAAPANIEMI_SOURCE,) if charge_surplus_from_haapaniemi else ())
@@ -444,6 +462,7 @@ def run_annual_s1_buffer(
         duration = point.step.duration_h
         interval_storage = storage
         interval_charge_priority = charge_priority
+        interval_priority = priority
         interval_offers = offers
         price = prices[index] if prices is not None else None
         is_high = is_low = False
@@ -489,9 +508,18 @@ def run_annual_s1_buffer(
                     interval_charge_priority = tuple(interval_charge_priority) + (HAAPANIEMI_SOURCE,)
             elif is_low:
                 low_hours += 1
-                if electric_boiler_mwth > 0:
+                if electric_boiler_mwth > 0 and electric_boiler_rule == "percentile":
                     interval_offers = boiler_on_offers
                     interval_charge_priority = tuple(interval_charge_priority) + (ELECTRIC_BOILER_SOURCE,)
+            if electric_boiler_rule == "cost":
+                r = chp_power_to_heat
+                eb_cost = price + (adders[index] if adders is not None else 0.0)
+                if eb_cost < chp_fuel_eur_mwh * (1 + r) / chp_total_efficiency - r * price:
+                    eb_cheap_hours += 1
+                    interval_offers = boiler_on_offers
+                    interval_priority = eb_first_priority
+                    if ELECTRIC_BOILER_SOURCE not in interval_charge_priority:
+                        interval_charge_priority = tuple(interval_charge_priority) + (ELECTRIC_BOILER_SOURCE,)
             if below_target and not is_low and HAAPANIEMI_SOURCE not in interval_charge_priority:
                 interval_charge_priority = tuple(interval_charge_priority) + (HAAPANIEMI_SOURCE,)
                 target_flag = True
@@ -547,7 +575,7 @@ def run_annual_s1_buffer(
             return balance_s1_hour(
                 point,
                 offers=interval_offers,
-                priority=priority,
+                priority=interval_priority,
                 opening_storage_mwhth=opening_soc,
                 storage=interval_storage,
                 storage_charge_priority=interval_charge_priority,
@@ -710,4 +738,5 @@ def run_annual_s1_buffer(
         target_charge_mwhth=target_charge,
         soc_on_target_date_mwhth=soc_on_target if soc_on_target is not None else 0.0,
         electric_boiler_adder_cost_eur=extra["eb_adder"],
+        electric_boiler_cheap_hours=eb_cheap_hours,
     )

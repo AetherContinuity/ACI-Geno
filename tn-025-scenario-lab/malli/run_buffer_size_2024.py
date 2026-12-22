@@ -35,7 +35,8 @@ def annuity(rate: float, years: float) -> float:
     return rate / (1 - (1 + rate) ** -years)
 
 
-def steady_run(year, prices, cap, smr, loss, adder, chp_fuel, charge_mw, discharge_mw, boiler_mw, reserve):
+def steady_run(year, prices, cap, smr, loss, adder, chp_fuel, charge_mw, discharge_mw, boiler_mw, reserve,
+               eb_rule="percentile"):
     opening = cap / 2
     for rounds in range(1, 9):
         s = run_annual_s1_buffer(
@@ -45,7 +46,7 @@ def steady_run(year, prices, cap, smr, loss, adder, chp_fuel, charge_mw, dischar
             smr_offer_mwth=smr, displace_heat_centres_from_storage=True,
             electricity_price_eur_mwh=prices, electric_boiler_mwth=boiler_mw, seasonal_target=True,
             chp_fuel_eur_mwh=chp_fuel, spring_drain_month=5 if smr > 0 else None,
-            electric_boiler_adder_eur_mwh=adder)
+            electric_boiler_adder_eur_mwh=adder, electric_boiler_rule=eb_rule)
         if abs(s.storage_final_soc_mwhth - opening) <= 0.005 * cap:
             return s, rounds, True
         opening = s.storage_final_soc_mwhth
@@ -63,6 +64,8 @@ def main() -> None:
     a.add_argument("--discharge-mw", type=float, default=200.0)
     a.add_argument("--boiler-mw", type=float, default=60.0)
     a.add_argument("--reserve-fraction", type=float, default=0.25)
+    a.add_argument("--eb-rule", choices=("percentile", "cost"), default="percentile",
+                   help="sähkökattilan ohjaus (cost = spot + vero/verkko vs CHP-lämmön rajakustannus)")
     args = a.parse_args()
 
     reg, sa = Registry(), Saantely()
@@ -89,12 +92,14 @@ def main() -> None:
             rows = []
             for gwh in sorted(set(args.sizes) | {BASE_GWH}):
                 s, rounds, ok = steady_run(year, prices, gwh * 1000, smr, loss, adder, chp_fuel,
-                                           args.charge_mw, args.discharge_mw, args.boiler_mw, args.reserve_fraction)
+                                           args.charge_mw, args.discharge_mw, args.boiler_mw, args.reserve_fraction,
+                                           args.eb_rule)
                 rows.append(dict(gwh=gwh, opex_eur=opex(s), rounds=rounds, converged=ok,
                                  unmet_mwhth=s.unmet_heat_mwhth, heat_centres_mwhth=s.heat_centres_heat_mwhth,
                                  storage_loss_mwhth=s.storage_loss_mwhth, smr_rejected_mwhth=s.smr_rejected_mwhth,
                                  chp_fuel_cost_eur=s.chp_fuel_cost_eur, chp_electricity_value_eur=s.chp_electricity_value_eur,
-                                 electric_boiler_cost_eur=s.electric_boiler_cost_eur + s.electric_boiler_adder_cost_eur))
+                                 electric_boiler_cost_eur=s.electric_boiler_cost_eur + s.electric_boiler_adder_cost_eur,
+                                 electric_boiler_heat_mwhth=s.electric_boiler_heat_mwhth))
             base = next(r for r in rows if r["gwh"] == BASE_GWH)["opex_eur"]
             for r in rows:
                 r["saving_eur"] = base - r["opex_eur"]

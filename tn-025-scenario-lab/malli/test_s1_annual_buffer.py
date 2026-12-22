@@ -203,6 +203,21 @@ class PriceControl(unittest.TestCase):
         self.assertAlmostEqual(s.unmet_heat_mwhth, 0.0, places=6)
         self.assertLess(s.annual_balance_residual_mwhth, 1e-6)
 
+    def test_cost_rule_runs_boiler_when_cheaper_than_chp_heat(self):
+        # CHP heat cost at fuel 36,2: 36,2*(1+r)/0,9 - r*p. At p=10 the boiler (10 + 5) is cheaper; at p=60 it is not.
+        kw = dict(electricity_price_eur_mwh=[10.0, 60.0], price_high_eur_mwh=150.0, price_low_eur_mwh=1.0,
+                  electric_boiler_mwth=20.0, chp_fuel_eur_mwh=36.2, electric_boiler_adder_eur_mwh=5.0, **self.base)
+        pct = run_annual_s1_buffer(points([50.0] * 2), **kw)
+        self.assertAlmostEqual(pct.electric_boiler_heat_mwhth, 0.0, places=6)  # 10 is not a low-price hour here
+        cost = run_annual_s1_buffer(points([50.0] * 2), electric_boiler_rule="cost", **kw)
+        self.assertEqual(cost.electric_boiler_cheap_hours, 1)
+        self.assertGreaterEqual(cost.electric_boiler_heat_mwhth, 20.0 - 1e-6)
+        self.assertAlmostEqual(cost.unmet_heat_mwhth, 0.0, places=6)
+        self.assertLess(cost.annual_balance_residual_mwhth, 1e-6)
+        with self.assertRaises(ValueError):
+            run_annual_s1_buffer(points([50.0] * 2), electric_boiler_rule="cost",
+                                 **{k: v for k, v in kw.items() if k != "chp_fuel_eur_mwh"})
+
     def test_price_series_length_checked(self):
         with self.assertRaises(ValueError):
             run_annual_s1_buffer(points([50.0] * 3), electricity_price_eur_mwh=[1.0, 2.0])

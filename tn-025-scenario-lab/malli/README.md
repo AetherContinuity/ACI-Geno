@@ -159,3 +159,7 @@ ei ole varaston hyöty.
 `run_annual_s1_buffer(..., electric_boiler_adder_eur_mwh=...)` lisää sähkökattilan sähköön veron ja verkon energiamaksun (luku tai sarja). Termi on vain kustannuslaskentaa: ajojärjestys seuraa edelleen spot-hinnan persentiilejä. Tulos on kentässä `electric_boiler_adder_cost_eur`; `electric_boiler_cost_eur` pysyy pelkkänä spot-kustannuksena.
 
 `run_buffer_2024.py --saantely` laskee termin `parametrit/saantely.py`:llä (vero päivän mukaan, jakeluverkon maksu Savon Voiman 110 kV -hinnastosta) ja kirjaa säädöstilan tulokseen. `--luokka-i` ja `--nollaluokitus-pois` ovat herkkyyskytkimiä. Ilman `--saantely`-valintaa ajo on sama kuin kokosarjassa 51022859045; tulokseen tulee vain uusi nollakenttä `electric_boiler_adder_cost_eur`, joten tiedoston SHA256 toistuu vain commitista af74b47.
+
+### Sähkökattilan ohjaus (22.12.2026)
+
+`electric_boiler_rule="cost"` ajaa sähkökattilan ensimmäisenä aina, kun spot + `electric_boiler_adder_eur_mwh` on pienempi kuin CHP-lämmön rajakustannus `chp_fuel_eur_mwh × (1 + r) / η − r × spot`. Vaatii polttoaineen hinnan. Oletus `"percentile"` säilyttää aiemman toiminnan (kattila 168 h:n liukuvan 30 %:n persentiilin halvoilla tunneilla). FlexTool-vertailussa kustannussääntö kuroi noin puolet optimin erosta (`experiments/S1-buffer-size-cost-rule-2024.md`). `run_buffer_size_2024.py --eb-rule cost`.
