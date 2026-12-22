@@ -18,3 +18,6 @@ Rakenne: lämpösolmu (kysyntä = oman mallin 2024-kysyntä), Haapaniemi vastapa
 hyötysuhde 0,9, hake 36,2 €/MWh), lämpökeskukset 362,1 MW (öljy 127,34 €/MWh polttoainetta EUA:n kanssa, hyötysuhde 0,9),
 sähkökattila 60 MW (spot + vero + verkkomaksu tunneittain), sähkö spot-hinnalla (osto ja myynti), sisäänrakennettu
 varasto purku 200 MW / lataus enintään 120 MW, häviö 1e-5/h, alku = loppu. Kaikki luvut rekistereistä.
+
+Lisäskenaariot (22.12.2026): `v{0.8|6}_s{0|95}_p{0|60|100|140|200}` = varasto GWh × SMR MW × CH4-hinta €/MWh (0 = ei PtX).
+SMR tasainen 95 MW ilman muuttuvaa kustannusta; PtX 20 MWe, CH4 0,505 ja reaktiolämpö 0,083 per sähkö-MWh.

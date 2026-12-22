@@ -6,14 +6,14 @@ on:
     inputs:
       skenaariot:
         description: "välilyönnillä erotetut skenaariot"
-        default: "koko_0.8 koko_2.5 koko_6 koko_12.5 koko_30 invest_uusi invest_vanha"
+        default: "koko_0.8 koko_2.5 koko_6 koko_12.5 koko_30 invest_uusi invest_vanha v0.8_s0_p60 v0.8_s0_p100 v0.8_s0_p140 v0.8_s0_p200 v0.8_s95_p0 v0.8_s95_p60 v0.8_s95_p100 v0.8_s95_p140 v0.8_s95_p200 v6_s0_p60 v6_s0_p100 v6_s0_p140 v6_s0_p200 v6_s95_p0 v6_s95_p60 v6_s95_p100 v6_s95_p140 v6_s95_p200"
 permissions:
   contents: write
 concurrency: tn025-flextool
 jobs:
   aja:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

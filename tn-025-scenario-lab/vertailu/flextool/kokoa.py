@@ -23,11 +23,14 @@ def kokoa(juuri: Path, skenaario: str) -> dict:
     c = {k: float(x) for k, x in zip(h, v) if k in KUSTANNUKSET}
     r = lue(d / "unit__outputNode__d.csv")
     lampo = {f"{a}:{b}": round(float(x), 1) for a, b, x in zip(r[0][2:], r[1][2:], r[2][2:])}
+    r = lue(d / "unit__inputNode__d.csv")
+    otto = {f"{a}:{b}": round(float(x), 1) for a, b, x in zip(r[0][2:], r[1][2:], r[2][2:])}
     st = dict(zip(*lue(d / "storage_capacity__d.csv")[:2]))
     return {
         "kustannukset_meur_v": c,
         "kayttokulu_meur_v": c["commodity_cost"] + c["commodity_sales"] + c["other operational"],
         "lampo_mwh": lampo,
+        "otto_mwh": otto,
         "varasto_mwh": {"olemassa": float(st["existing"] or 0), "investoitu": float(st["invested"] or 0),
                         "yht": float(st["total"] or 0)},
         "sha256_annualized_costs": hashlib.sha256((d / "annualized_costs__d.csv").read_bytes()).hexdigest(),
