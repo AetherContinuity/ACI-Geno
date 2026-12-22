@@ -135,7 +135,12 @@ varastoon (enemmän CHP-sähköä), halvoilla tunneilla CHP:tä vähennetään r
 (`electric_boiler_mwth`) lataa. Kynnykset annetaan tai lasketaan edellisten 168 tunnin hinnoista (70./30. persentiili,
 ei ennakointia). `haapaniemi_displaced_mwhth` on halpojen tuntien CHP-vähennys; korvaajana on varasto tai, jos
 sähkökattila on päällä, kattila suoraan. Raportissa myös CHP:n keskiteho kalleimman hintadesiilin tunneilla.
-Kokosarjan ajo: `run_buffer_2024.py` (alkutila puolet kapasiteetista).
+Kausitavoite (`seasonal_target`, 22.12.2026): kalenteriin sidottu täyttötavoite, ei ennuste. Tavoite nousee
+lineaarisesti 1.9. nollasta täyteen 1.12. ja pysyy täytenä vuodenvaihteeseen, koska pakkasjaksot alkavat yleensä
+silloin. Tavoitteen alla CHP lataa kaikilla paitsi halvoilla tunneilla, eikä varastoa käytetä kustannusperusteiseen
+syrjäytykseen tavoitteen alle; todellinen vaje saa aina käyttää varaston.
+Kokosarjan ajo: `run_buffer_2024.py`; alkutila on tasapainotila (vuosi alkaa siitä, mihin se päättyy), ja
+vuodenvaihteen täyttöaste raportoidaan.
 
 Rajoitukset, jotka pysyvät: ohjaus on kausaalinen sääntö eikä optimointi, ja CHP-sähkö on vakiosuhde ilman
 osakuormaa tai menoveden lämpötilaa. Kausivarastolle raportoidaan aina alku- ja lopputila; loppuun jäävä energia

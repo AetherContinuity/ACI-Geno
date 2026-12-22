@@ -83,6 +83,9 @@ class AnnualBufferSummary:
     chp_mean_mw_top_decile: float = 0.0
     chp_mean_mw_all: float = 0.0
     storage_discharge_top_decile_mwhth: float = 0.0
+    seasonal_target: bool = False
+    target_charge_mwhth: float = 0.0
+    soc_on_target_date_mwhth: float = 0.0
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -137,6 +140,9 @@ def run_annual_s1_buffer(
     price_low_eur_mwh: float | None = None,
     price_window_h: int = 168,
     electric_boiler_mwth: float = 0.0,
+    seasonal_target: bool = False,
+    target_ramp_start_month: int = 9,
+    target_full_month: int = 12,
 ) -> AnnualBufferSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -164,6 +170,13 @@ def run_annual_s1_buffer(
       given; otherwise the 70th / 30th percentiles of the previous
       price_window_h prices (no look-ahead; no action before 24 h of history).
       Heat-centre displacement, when enabled, is served before Haapaniemi.
+    - seasonal_target: calendar fill target (known in advance, not a forecast).
+      From the 1st of target_ramp_start_month the target rises linearly to a
+      full store on the 1st of target_full_month (local time). Below target,
+      Haapaniemi CHP charges in all but low-price intervals, and the target
+      acts as the reserve for cost displacement. The target stays at a full
+      store until 31 December; from 1 January to the ramp start there is no
+      target. A true heat deficit may always use the store. Requires prices.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
@@ -214,6 +227,14 @@ def run_annual_s1_buffer(
             raise ValueError("price_window_h must be an integer >= 24")
     elif electric_boiler_mwth > 0:
         raise ValueError("electric_boiler_mwth requires electricity_price_eur_mwh")
+    if not isinstance(seasonal_target, bool):
+        raise ValueError("seasonal_target must be a boolean")
+    if seasonal_target:
+        if prices is None:
+            raise ValueError("seasonal_target requires electricity_price_eur_mwh")
+        if not (isinstance(target_ramp_start_month, int) and isinstance(target_full_month, int)
+                and 1 <= target_ramp_start_month < target_full_month <= 12):
+            raise ValueError("target months must satisfy 1 <= ramp start < full <= 12")
 
     storage = kuopio_storage_config()
     if storage_energy_capacity_mwhth is not None:
@@ -306,6 +327,20 @@ def run_annual_s1_buffer(
                                "rejected", "loss", "displacement", "haap_displaced", "eb_heat",
                                "eb_el", "chp_value", "eb_cost", "eb_direct")}
     hourly = []  # (price, chp_mw, discharge_mw, duration) for ex-post price-decile reporting
+    target_charge = 0.0
+    soc_on_target = None
+
+    def _target_mwh(start_utc):
+        if not seasonal_target:
+            return 0.0
+        local = start_utc.astimezone(KUOPIO_TIMEZONE)
+        ramp0 = local.replace(month=target_ramp_start_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+        ramp1 = local.replace(month=target_full_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+        if local < ramp0:
+            return 0.0
+        if local >= ramp1:  # held full until the year turns: cold spells usually start around New Year
+            return storage.energy_capacity.value
+        return storage.energy_capacity.value * (local - ramp0) / (ramp1 - ramp0)
     high_hours = low_hours = 0
     totals = {
         "demand": 0.0,
@@ -333,6 +368,13 @@ def run_annual_s1_buffer(
         interval_offers = offers
         price = prices[index] if prices is not None else None
         is_high = is_low = False
+        target = _target_mwh(point.step.start_utc)
+        below_target = opening_soc < target - 1e-9
+        reserve_eff = max(storage_reserve_mwhth, target)
+        if seasonal_target and soc_on_target is None:
+            local = point.step.start_utc.astimezone(KUOPIO_TIMEZONE)
+            if local.month == target_full_month:
+                soc_on_target = opening_soc
         if price is not None:
             if price_high_eur_mwh is not None:
                 hi, lo = price_high_eur_mwh, price_low_eur_mwh
@@ -354,6 +396,13 @@ def run_annual_s1_buffer(
                 if electric_boiler_mwth > 0:
                     interval_offers = boiler_on_offers
                     interval_charge_priority = tuple(interval_charge_priority) + (ELECTRIC_BOILER_SOURCE,)
+            if below_target and not is_low and HAAPANIEMI_SOURCE not in interval_charge_priority:
+                interval_charge_priority = tuple(interval_charge_priority) + (HAAPANIEMI_SOURCE,)
+                target_flag = True
+            else:
+                target_flag = False
+        else:
+            target_flag = False
         if allowed_charge_hours is not None:
             local_hour = point.step.start_utc.astimezone(
                 KUOPIO_TIMEZONE
@@ -411,7 +460,7 @@ def run_annual_s1_buffer(
             after_loss = opening_soc * (1.0 - loss_rate * duration)
             room = min(
                 interval_storage.max_discharge_power.value,
-                max(0.0, after_loss - storage_reserve_mwhth) / duration,
+                max(0.0, after_loss - reserve_eff) / duration,
             )
             centres_first = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
             haap_first = result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE]
@@ -424,6 +473,8 @@ def run_annual_s1_buffer(
                               haap_first - haap_displaced if haap_displaced > 1e-9 else interval_haapaniemi_offer)
         extra["displacement"] += displaced * duration
         extra["haap_displaced"] += haap_displaced * duration
+        if target_flag:
+            target_charge += result.charge_by_source_mwth.get(HAAPANIEMI_SOURCE, 0.0) * duration
         totals["demand"] += point.heat_demand_mwth * duration
         totals["haapaniemi"] += (
             result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE] * duration
@@ -538,4 +589,7 @@ def run_annual_s1_buffer(
         chp_mean_mw_top_decile=chp_top,
         chp_mean_mw_all=chp_all,
         storage_discharge_top_decile_mwhth=discharge_top,
+        seasonal_target=seasonal_target,
+        target_charge_mwhth=target_charge,
+        soc_on_target_date_mwhth=soc_on_target if soc_on_target is not None else 0.0,
     )

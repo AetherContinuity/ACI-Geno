@@ -167,5 +167,35 @@ class PriceControl(unittest.TestCase):
             run_annual_s1_buffer(points([50.0] * 3), electricity_price_eur_mwh=[1.0, 2.0])
 
 
+class SeasonalTarget(unittest.TestCase):
+    """Calendar fill target: below target CHP charges at mid prices and the target blocks displacement."""
+
+    def test_ramp_charges_at_mid_price_and_blocks_displacement(self):
+        start = datetime(2024, 10, 15, tzinfo=timezone.utc)  # mid-ramp: target ~ 1/2 of capacity
+        pts = [DemandPoint(step=TimeStep(start_utc=start + timedelta(hours=i), duration_h=1.0),
+                           heat_demand_mwth=50.0, electricity_demand_mw=0.0) for i in range(4)]
+        common = dict(haapaniemi_offer_mwth=100.0, heat_centres_offer_mwth=0.0,
+                      storage_energy_capacity_mwhth=1000.0, storage_charge_power_mwth=30.0,
+                      storage_discharge_power_mwth=200.0, storage_standing_loss_per_h=0.0,
+                      price_high_eur_mwh=150.0, price_low_eur_mwh=10.0, opening_storage_mwhth=100.0)
+        mid = run_annual_s1_buffer(pts, electricity_price_eur_mwh=[50.0] * 4, seasonal_target=True, **common)
+        self.assertAlmostEqual(mid.target_charge_mwhth, 120.0, places=6)
+        off = run_annual_s1_buffer(pts, electricity_price_eur_mwh=[50.0] * 4, **common)
+        self.assertAlmostEqual(off.haapaniemi_charge_mwhth, 0.0, places=6)
+        low = run_annual_s1_buffer(pts, electricity_price_eur_mwh=[5.0] * 4, seasonal_target=True, **common)
+        self.assertAlmostEqual(low.haapaniemi_displaced_mwhth, 0.0, places=6)  # 100 MWh < target, no draw-down
+        self.assertLess(low.annual_balance_residual_mwhth, 1e-6)
+
+    def test_no_target_outside_ramp(self):
+        pts = points([50.0] * 4)  # January
+        s = run_annual_s1_buffer(pts, electricity_price_eur_mwh=[50.0] * 4, seasonal_target=True,
+                                 haapaniemi_offer_mwth=100.0, price_high_eur_mwh=150.0, price_low_eur_mwh=10.0)
+        self.assertAlmostEqual(s.target_charge_mwhth, 0.0, places=6)
+
+    def test_target_requires_prices(self):
+        with self.assertRaises(ValueError):
+            run_annual_s1_buffer(points([50.0]), seasonal_target=True)
+
+
 if __name__ == "__main__":
     unittest.main()

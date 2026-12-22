@@ -38,6 +38,7 @@ def main() -> None:
     a.add_argument("--boiler-mw", type=float, default=60.0)
     a.add_argument("--loss-per-h", type=float, default=0.0)
     a.add_argument("--reserve-fraction", type=float, default=0.25)
+    a.add_argument("--no-seasonal-target", action="store_true")
     args = a.parse_args()
     inputs = read_fmi_inputs(FMI)
     year = calculate_demand(inputs, calibrate_demand(inputs))
@@ -52,7 +53,8 @@ def main() -> None:
                 storage_charge_power_mwth=args.charge_mw, storage_discharge_power_mwth=args.discharge_mw,
                 storage_standing_loss_per_h=args.loss_per_h, storage_reserve_mwhth=cap * args.reserve_fraction,
                 smr_offer_mwth=args.smr, displace_heat_centres_from_storage=True,
-                electricity_price_eur_mwh=prices, electric_boiler_mwth=args.boiler_mw)
+                electricity_price_eur_mwh=prices, electric_boiler_mwth=args.boiler_mw,
+                seasonal_target=not args.no_seasonal_target)
             rounds.append((opening, s.storage_final_soc_mwhth))
             if abs(s.storage_final_soc_mwhth - opening) <= 0.005 * cap:
                 break
