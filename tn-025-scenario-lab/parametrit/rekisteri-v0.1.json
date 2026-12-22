@@ -1417,6 +1417,28 @@
    "source": "arvaus (poikkeama 5): lämpeneminen vähentää vuosienergiaa mutta ei kylmimmän jakson huippua (pakkasjakso 19.1.–15.2.2026, Fingrid: Sähköjärjestelmän toiminta talvella 2025–2026)",
    "price_year": null,
    "note": "muunnos h' = h − k·(H − h), H = huippu; k valitaan niin, että vuosienergia laskee osuuden verran; huippu säilyy"
+  },
+  {
+   "id": "cavern_tes_capex_eur_per_gwh",
+   "unit": "EUR/GWh",
+   "class": "A",
+   "value": null,
+   "low": 1290000.0,
+   "high": 3330000.0,
+   "source": "low: Helen 22.3.2018, Mustikkamaa 15 M€ / 11,6 GWh, vanhat öljyluolat (https://www.helen.fi/en/news/2018/gigantic-cavern-heat-storage-facility-to-be-implemented-in-mustikkamaa); high: Vantaan Energia, Varanto arvio 300 M€ / 90 GWh, uusi louhinta (https://www.vantaanenergia.fi/tietoa-meista/hankkeet/varanto/)",
+   "price_year": null,
+   "note": "low toteutunut 2018 hinnoin, high hanketoimijan arvio; lineaarinen skaalaus GWh:n mukaan on yksinkertaistus (pieni luola kalliimpi per GWh); Kuopiossa ei tunnettua valmista luolaa (22.12.2026)"
+  },
+  {
+   "id": "cavern_tes_lifetime_y",
+   "unit": "vuotta",
+   "class": "H",
+   "value": 40,
+   "low": null,
+   "high": null,
+   "source": "hypoteesi; kallioluolan käyttöikä pitkä, laitteet (lämmönsiirtimet, pumput) uusitaan välillä; ei varmennettu",
+   "price_year": null,
+   "note": "annuiteetti varaston kokoiterointiin"
   }
  ]
 }

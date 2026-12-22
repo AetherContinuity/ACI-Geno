@@ -1,0 +1,1294 @@
+{
+ "inputs": {
+  "fmi": "kuopio-savilahti-fmi-2024.csv",
+  "spot": "spot-fi-2024.csv"
+ },
+ "parameters": {
+  "output": "/tmp/koko.json",
+  "sizes": [
+   0.8,
+   1.5,
+   2.5,
+   4,
+   6,
+   8,
+   10,
+   12.5,
+   15,
+   20,
+   25,
+   30
+  ],
+  "smr": [
+   0.0,
+   95.0
+  ],
+  "loss_per_h": [
+   1e-05,
+   5e-05
+  ],
+  "charge_mw": 120.0,
+  "discharge_mw": 200.0,
+  "boiler_mw": 60.0,
+  "reserve_fraction": 0.25
+ },
+ "oil_eur_per_mwh_heat": 141.48737777777777,
+ "chp_fuel_eur_mwh": 36.2,
+ "annuity": {
+  "life_y": 40,
+  "rates": {
+   "low": 0.03,
+   "base": 0.05,
+   "high": 0.08
+  },
+  "capex_eur_per_gwh": {
+   "low": 1290000.0,
+   "high": 3330000.0
+  }
+ },
+ "rekisteri": {
+  "schema": "aci/tn025-param/v0.1",
+  "parameters": [
+   {
+    "id": "cavern_tes_capex_eur_per_gwh",
+    "variant": "high",
+    "value": 3330000.0,
+    "unit": "EUR/GWh",
+    "class": "A",
+    "source": "low: Helen 22.3.2018, Mustikkamaa 15 M€ / 11,6 GWh, vanhat öljyluolat (https://www.helen.fi/en/news/2018/gigantic-cavern-heat-storage-facility-to-be-implemented-in-mustikkamaa); high: Vantaan Energia, Varanto arvio 300 M€ / 90 GWh, uusi louhinta (https://www.vantaanenergia.fi/tietoa-meista/hankkeet/varanto/)"
+   },
+   {
+    "id": "cavern_tes_capex_eur_per_gwh",
+    "variant": "low",
+    "value": 1290000.0,
+    "unit": "EUR/GWh",
+    "class": "A",
+    "source": "low: Helen 22.3.2018, Mustikkamaa 15 M€ / 11,6 GWh, vanhat öljyluolat (https://www.helen.fi/en/news/2018/gigantic-cavern-heat-storage-facility-to-be-implemented-in-mustikkamaa); high: Vantaan Energia, Varanto arvio 300 M€ / 90 GWh, uusi louhinta (https://www.vantaanenergia.fi/tietoa-meista/hankkeet/varanto/)"
+   },
+   {
+    "id": "cavern_tes_lifetime_y",
+    "variant": "base",
+    "value": 40,
+    "unit": "vuotta",
+    "class": "H",
+    "source": "hypoteesi; kallioluolan käyttöikä pitkä, laitteet (lämmönsiirtimet, pumput) uusitaan välillä; ei varmennettu"
+   },
+   {
+    "id": "discount_rate",
+    "variant": "base",
+    "value": 0.05,
+    "unit": "1/v",
+    "class": "H",
+    "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5"
+   },
+   {
+    "id": "discount_rate",
+    "variant": "high",
+    "value": 0.08,
+    "unit": "1/v",
+    "class": "H",
+    "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5"
+   },
+   {
+    "id": "discount_rate",
+    "variant": "low",
+    "value": 0.03,
+    "unit": "1/v",
+    "class": "H",
+    "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5"
+   },
+   {
+    "id": "eua_eur_t_2024",
+    "variant": "base",
+    "value": 64.8,
+    "unit": "EUR/t CO2",
+    "class": "O",
+    "source": "EEA/ETC-CM ETS Report 2025 (vuosikeskiarvo 64,8)"
+   },
+   {
+    "id": "grid_energy_fee_eur_mwh",
+    "variant": "high",
+    "value": 11.98,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"
+   },
+   {
+    "id": "grid_energy_fee_eur_mwh",
+    "variant": "low",
+    "value": 6.0,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"
+   },
+   {
+    "id": "lfo_co2_t_per_mwh",
+    "variant": "base",
+    "value": 0.2668,
+    "unit": "t CO2/MWh polttoainetta",
+    "class": "A",
+    "source": "IPCC 2006 oletuskerroin 74,1 t/TJ (gas/diesel oil)"
+   },
+   {
+    "id": "lfo_eur_mwh_2024",
+    "variant": "base",
+    "value": 110.05,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12ge, kevyt polttoöljy eur/MWh kuluttajahinta, 2024 kuukausien keskiarvo ilman alv:tä (24 % 1–8/2024, 25,5 % 9/2024–)"
+   },
+   {
+    "id": "reserve_boiler_eff",
+    "variant": "base",
+    "value": 0.9,
+    "unit": "osuus",
+    "class": "H",
+    "source": "K-PAATOS-poikkeama-2.md"
+   },
+   {
+    "id": "woodchip_eur_mwh_2024",
+    "variant": "base",
+    "value": 36.2,
+    "unit": "EUR/MWh polttoainetta",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2024Q1–Q4 keskiarvo (aci-pxweb-proxy)"
+   }
+  ],
+  "sha256": "43f031b91f9def6ee399053209672a750fa4e89694104dfccea3d95d9bfe6d6e"
+ },
+ "saantely": {
+  "rekisteri": "saantely-v0.1.json",
+  "sha256": "1c348545b1b45bb49bf7902c5fed5167d18e42194faac3d7ec7872307325bf8d",
+  "pvm": "2024-12-31",
+  "kytkimet": {
+   "sahkokattila_luokka_i": false,
+   "nollaluokitus_pois": false
+  },
+  "saadokset": {
+   "ets2_kaynnistys": "päätetty",
+   "ets_95_prosentin_saanto": "voimassa",
+   "ets_biomassa_nollaluokitus": "voimassa",
+   "ets_uudistus_com_2026_616": "neuvottelussa",
+   "fingrid_kulutusmaksu": "voimassa",
+   "fingrid_maksurakenneuudistus": "ehdotus",
+   "mari_viite": "päätetty",
+   "rfnbo_hiilidioksidin_alkupera": "voimassa",
+   "sahkovero_luokka_i": "voimassa",
+   "sahkovero_luokka_ii": "voimassa"
+  }
+ },
+ "series": {
+  "smr0_loss1e-05": {
+   "smr_mw": 0.0,
+   "loss_per_h": 1e-05,
+   "rows": [
+    {
+     "gwh": 0.8,
+     "opex_eur": 33181759.902065985,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 5568.236856777836,
+     "storage_loss_mwhth": 47.98445715744894,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41237198.96741051,
+     "chp_electricity_value_eur": 12245484.927830162,
+     "electric_boiler_cost_eur": 3402210.6307745557,
+     "saving_eur": 0.0,
+     "net_eur": {
+      "low_low": 0.0,
+      "low_base": 0.0,
+      "low_high": 0.0,
+      "high_low": 0.0,
+      "high_base": 0.0,
+      "high_high": 0.0
+     }
+    },
+    {
+     "gwh": 1.5,
+     "opex_eur": 32919109.953084424,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 5105.131552436231,
+     "storage_loss_mwhth": 90.86826421697305,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41202215.37958459,
+     "chp_electricity_value_eur": 12416298.132124318,
+     "electric_boiler_cost_eur": 3410881.0290593533,
+     "saving_eur": 262649.94898156077,
+     "net_eur": {
+      "low_low": 223584.0217464728,
+      "low_base": 210024.76944863118,
+      "low_high": 186924.2231465322,
+      "high_low": 161805.34611889184,
+      "high_base": 126803.55530353324,
+      "high_high": 67171.91252369634
+     }
+    },
+    {
+     "gwh": 2.5,
+     "opex_eur": 32736685.533157162,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4864.1630159096085,
+     "storage_loss_mwhth": 154.56492191070836,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41210394.94481705,
+     "chp_electricity_value_eur": 12573889.951995589,
+     "electric_boiler_cost_eur": 3411962.870131006,
+     "saving_eur": 445074.36890882254,
+     "net_eur": {
+      "low_low": 350199.9741950375,
+      "low_base": 317270.3614717078,
+      "low_high": 261169.0347380389,
+      "high_low": 200166.0476709123,
+      "high_base": 115161.6985478985,
+      "high_high": -29658.005345991056
+     }
+    },
+    {
+     "gwh": 4,
+     "opex_eur": 32556882.675361488,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4849.988545672267,
+     "storage_loss_mwhth": 250.1275287251611,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41202501.1453881,
+     "chp_electricity_value_eur": 12745507.097312387,
+     "electric_boiler_cost_eur": 3413676.4657063484,
+     "saving_eur": 624877.2267044969,
+     "net_eur": {
+      "low_low": 446290.1307726662,
+      "low_base": 384304.9774111045,
+      "low_high": 278702.4800300806,
+      "high_low": 163873.32790372462,
+      "high_base": 3865.1413192281034,
+      "high_high": -268736.6542457405
+     }
+    },
+    {
+     "gwh": 6,
+     "opex_eur": 32319772.664573036,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4654.5213213656,
+     "storage_loss_mwhth": 374.4137645030501,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41206811.584214814,
+     "chp_electricity_value_eur": 12959679.915346242,
+     "electric_boiler_cost_eur": 3414084.9791336893,
+     "saving_eur": 861987.2374929488,
+     "net_eur": {
+      "low_low": 571783.2066037239,
+      "low_base": 471057.33239118615,
+      "low_high": 299453.2741470223,
+      "high_low": 112855.90194169385,
+      "high_base": -147157.40125811298,
+      "high_high": -590135.319051187
+     }
+    },
+    {
+     "gwh": 8,
+     "opex_eur": 32184599.472531766,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4258.752892771402,
+     "storage_loss_mwhth": 496.61622676185436,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41230862.094358295,
+     "chp_electricity_value_eur": 13063098.925292626,
+     "electric_boiler_cost_eur": 3414276.5240643476,
+     "saving_eur": 997160.4295342192,
+     "net_eur": {
+      "low_low": 595339.4636876001,
+      "low_base": 455872.86862408626,
+      "low_high": 218267.24951678258,
+      "high_low": -40098.34276751836,
+      "high_base": -400116.7625826355,
+      "high_high": -1013470.802603815
+     }
+    },
+    {
+     "gwh": 10,
+     "opex_eur": 32006220.76163277,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 3048.917932229033,
+     "storage_loss_mwhth": 617.2802894889899,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41294087.495835476,
+     "chp_electricity_value_eur": 13133718.20648841,
+     "electric_boiler_cost_eur": 3414468.0689949663,
+     "saving_eur": 1175539.1404332146,
+     "net_eur": {
+      "low_low": 662101.2396292014,
+      "low_base": 483893.92371471145,
+      "low_high": 180286.74374426785,
+      "high_low": -149847.06861900538,
+      "high_base": -609870.6050494327,
+      "high_high": -1393600.7672987175
+     }
+    },
+    {
+     "gwh": 12.5,
+     "opex_eur": 31769186.24868534,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 1563.4464695572644,
+     "storage_loss_mwhth": 767.6878471503918,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41371805.680284895,
+     "chp_electricity_value_eur": 13238534.873031426,
+     "electric_boiler_cost_eur": 3414707.5001582904,
+     "saving_eur": 1412573.6533806436,
+     "net_eur": {
+      "low_low": 759614.5838798876,
+      "low_base": 532981.3669016777,
+      "low_high": 146872.23585230904,
+      "high_low": -272971.85160967987,
+      "high_base": -858001.7838092451,
+      "high_high": -1854702.098843662
+     }
+    },
+    {
+     "gwh": 15,
+     "opex_eur": 31701418.256857473,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 1119.0250433256217,
+     "storage_loss_mwhth": 914.9832983632965,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41399181.06815912,
+     "chp_electricity_value_eur": 13271037.661670994,
+     "electric_boiler_cost_eur": 3414946.931321553,
+     "saving_eur": 1480341.6452085115,
+     "net_eur": {
+      "low_low": 687861.4070110128,
+      "low_base": 412802.28896908276,
+      "low_high": -55808.79315921082,
+      "high_low": -565363.1557199154,
+      "high_base": -1275399.4836886185,
+      "high_high": -2485069.9515081667
+     }
+    },
+    {
+     "gwh": 20,
+     "opex_eur": 31641021.20665577,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 485.85334741570927,
+     "storage_loss_mwhth": 1204.9084405605033,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41438419.38296151,
+     "chp_electricity_value_eur": 13282123.304802632,
+     "electric_boiler_cost_eur": 3415983.0123864817,
+     "saving_eur": 1540738.6954102144,
+     "net_eur": {
+      "low_low": 469216.11981923017,
+      "low_base": 97305.19964985992,
+      "low_high": -536309.7846362833,
+      "high_low": -1225284.697394419,
+      "high_base": -2185333.816901398,
+      "high_high": -3820944.5902912095
+     }
+    },
+    {
+     "gwh": 25,
+     "opex_eur": 31593520.37430878,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 485.85334741570927,
+     "storage_loss_mwhth": 1490.9984442058771,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41441210.169594035,
+     "chp_electricity_value_eur": 13335224.480758324,
+     "electric_boiler_cost_eur": 3418792.5693626655,
+     "saving_eur": 1588239.527757205,
+     "net_eur": {
+      "low_low": 237674.6147727354,
+      "low_base": -231088.10752407485,
+      "low_high": -1029706.9939680682,
+      "high_low": -1898102.4569236352,
+      "high_base": -3108164.36796889,
+      "high_high": -5169715.446928965
+     }
+    },
+    {
+     "gwh": 30,
+     "opex_eur": 31559957.040753603,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 485.85334741570927,
+     "storage_loss_mwhth": 1775.6634715737173,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41439680.78077402,
+     "chp_electricity_value_eur": 13370221.876391226,
+     "electric_boiler_cost_eur": 3421756.020260398,
+     "saving_eur": 1621802.861312382,
+     "net_eur": {
+      "low_low": -7804.389065573225,
+      "low_base": -573418.9134898237,
+      "low_high": -1537041.7020916669,
+      "high_low": -2584857.715244665,
+      "high_base": -4044932.4178281957,
+      "high_high": -6532423.802358534
+     }
+    }
+   ],
+   "best_gwh": {
+    "low_low": 12.5,
+    "low_base": 12.5,
+    "low_high": 6,
+    "high_low": 2.5,
+    "high_base": 1.5,
+    "high_high": 1.5
+   }
+  },
+  "smr0_loss5e-05": {
+   "smr_mw": 0.0,
+   "loss_per_h": 5e-05,
+   "rows": [
+    {
+     "gwh": 0.8,
+     "opex_eur": 33188087.152017888,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 5568.691117379567,
+     "storage_loss_mwhth": 239.88523603587146,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41244939.16095817,
+     "chp_electricity_value_eur": 12247237.361221667,
+     "electric_boiler_cost_eur": 3402485.8484289413,
+     "saving_eur": 0.0,
+     "net_eur": {
+      "low_low": 0.0,
+      "low_base": 0.0,
+      "low_high": 0.0,
+      "high_low": 0.0,
+      "high_base": 0.0,
+      "high_high": 0.0
+     }
+    },
+    {
+     "gwh": 1.5,
+     "opex_eur": 32931072.481407795,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 5106.611569423774,
+     "storage_loss_mwhth": 454.217591834131,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41216777.41027554,
+     "chp_electricity_value_eur": 12419677.773841124,
+     "electric_boiler_cost_eur": 3411451.7646859433,
+     "saving_eur": 257014.67061009258,
+     "net_eur": {
+      "low_low": 217948.74337500462,
+      "low_base": 204389.491077163,
+      "low_high": 181288.944775064,
+      "high_low": 156170.06774742366,
+      "high_base": 121168.27693206506,
+      "high_high": 61536.63415222816
+     }
+    },
+    {
+     "gwh": 2.5,
+     "opex_eur": 32758126.294009812,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4864.1630159096085,
+     "storage_loss_mwhth": 772.5667459317734,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41235198.023866735,
+     "chp_electricity_value_eur": 12578233.936175972,
+     "electric_boiler_cost_eur": 3412944.536114349,
+     "saving_eur": 429960.8580080755,
+     "net_eur": {
+      "low_low": 335086.4632942905,
+      "low_base": 302156.8505709608,
+      "low_high": 246055.52383729187,
+      "high_low": 185052.53677016526,
+      "high_base": 100048.18764715147,
+      "high_high": -44771.51624673809
+     }
+    },
+    {
+     "gwh": 4,
+     "opex_eur": 32589195.64853762,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4854.932835987408,
+     "storage_loss_mwhth": 1249.9826136233717,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41242291.09620654,
+     "chp_electricity_value_eur": 12755220.086122723,
+     "electric_boiler_cost_eur": 3415212.922202712,
+     "saving_eur": 598891.5034802668,
+     "net_eur": {
+      "low_low": 420304.4075484361,
+      "low_base": 358319.2541868744,
+      "low_high": 252716.75680585048,
+      "high_low": 137887.6046794945,
+      "high_base": -22120.581905002007,
+      "high_high": -294722.3774699706
+     }
+    },
+    {
+     "gwh": 6,
+     "opex_eur": 32370901.1440204,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4666.438630655996,
+     "storage_loss_mwhth": 1870.6135072759146,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41267457.85847578,
+     "chp_electricity_value_eur": 12973152.394961603,
+     "electric_boiler_cost_eur": 3416353.515093779,
+     "saving_eur": 817186.0079974867,
+     "net_eur": {
+      "low_low": 526981.9771082619,
+      "low_base": 426256.1028957241,
+      "low_high": 254652.04465156025,
+      "high_low": 68054.67244623182,
+      "high_base": -191958.630753575,
+      "high_high": -634936.548546649
+     }
+    },
+    {
+     "gwh": 8,
+     "opex_eur": 32253476.346219532,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 4276.902335960892,
+     "storage_loss_mwhth": 2480.6700217636658,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41311039.970446445,
+     "chp_electricity_value_eur": 13080004.823965259,
+     "electric_boiler_cost_eur": 3417313.503211592,
+     "saving_eur": 934610.8057983555,
+     "net_eur": {
+      "low_low": 532789.8399517364,
+      "low_base": 393323.24488822254,
+      "low_high": 155717.62578091887,
+      "high_low": -102647.96650338208,
+      "high_base": -462666.3863184992,
+      "high_high": -1076020.4263396787
+     }
+    },
+    {
+     "gwh": 10,
+     "opex_eur": 32088077.459510542,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 3075.454190810202,
+     "storage_loss_mwhth": 3082.469416346875,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41393369.18206419,
+     "chp_electricity_value_eur": 13158686.684870427,
+     "electric_boiler_cost_eur": 3418257.0133833694,
+     "saving_eur": 1100009.6925073452,
+     "net_eur": {
+      "low_low": 586571.791703332,
+      "low_base": 408364.4757888421,
+      "low_high": 104757.29581839847,
+      "high_low": -225376.51654487476,
+      "high_base": -685400.0529753021,
+      "high_high": -1469130.215224587
+     }
+    },
+    {
+     "gwh": 12.5,
+     "opex_eur": 31866614.4387399,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 1602.5584102749315,
+     "storage_loss_mwhth": 3832.7813364108324,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41494793.24269118,
+     "chp_electricity_value_eur": 13274356.949479122,
+     "electric_boiler_cost_eur": 3419436.358322319,
+     "saving_eur": 1321472.7132779881,
+     "net_eur": {
+      "low_low": 668513.6437772322,
+      "low_base": 441880.42679902224,
+      "low_high": 55771.2957496536,
+      "high_low": -364072.7917123353,
+      "high_base": -949102.7239119005,
+      "high_high": -1945803.0389463175
+     }
+    },
+    {
+     "gwh": 15,
+     "opex_eur": 31818635.588807993,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 1119.0250433256217,
+     "storage_loss_mwhth": 4567.793264498722,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41547778.948965184,
+     "chp_electricity_value_eur": 13308080.108154431,
+     "electric_boiler_cost_eur": 3420608.8289494338,
+     "saving_eur": 1369451.563209895,
+     "net_eur": {
+      "low_low": 576971.3250123963,
+      "low_base": 301912.2069704663,
+      "low_high": -166698.87515782728,
+      "high_low": -676253.2377185319,
+      "high_base": -1386289.565687235,
+      "high_high": -2595960.033506783
+     }
+    },
+    {
+     "gwh": 20,
+     "opex_eur": 31791722.79920067,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 485.85334741570927,
+     "storage_loss_mwhth": 6011.958823856025,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41634185.669648394,
+     "chp_electricity_value_eur": 13334511.069405131,
+     "electric_boiler_cost_eur": 3423306.082846999,
+     "saving_eur": 1396364.3528172188,
+     "net_eur": {
+      "low_low": 324841.77722623455,
+      "low_base": -47069.142943135696,
+      "low_high": -680684.1272292789,
+      "high_low": -1369659.0399874146,
+      "high_base": -2329708.1594943935,
+      "high_high": -3965318.932884205
+     }
+    },
+    {
+     "gwh": 25,
+     "opex_eur": 31779899.874434277,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 485.85334741570927,
+     "storage_loss_mwhth": 7436.456435092629,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41684282.83846069,
+     "chp_electricity_value_eur": 13400539.511197211,
+     "electric_boiler_cost_eur": 3427414.431060386,
+     "saving_eur": 1408187.2775836103,
+     "net_eur": {
+      "low_low": 57622.364599140594,
+      "low_base": -411140.35769766965,
+      "low_high": -1209759.244141663,
+      "high_low": -2078154.70709723,
+      "high_base": -3288216.6181424847,
+      "high_high": -5349767.69710256
+     }
+    },
+    {
+     "gwh": 30,
+     "opex_eur": 31790603.286701992,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 485.85334741570927,
+     "storage_loss_mwhth": 8848.944621871136,
+     "smr_rejected_mwhth": 0.0,
+     "chp_fuel_cost_eur": 41730175.65231003,
+     "chp_electricity_value_eur": 13439496.039813308,
+     "electric_boiler_cost_eur": 3431181.5580948666,
+     "saving_eur": 1397483.8653158955,
+     "net_eur": {
+      "low_low": -232123.38506205962,
+      "low_base": -797737.9094863101,
+      "low_high": -1761360.6980881533,
+      "high_low": -2809176.711241151,
+      "high_base": -4269251.413824682,
+      "high_high": -6756742.798355021
+     }
+    }
+   ],
+   "best_gwh": {
+    "low_low": 12.5,
+    "low_base": 12.5,
+    "low_high": 6,
+    "high_low": 2.5,
+    "high_base": 1.5,
+    "high_high": 1.5
+   }
+  },
+  "smr95_loss1e-05": {
+   "smr_mw": 95.0,
+   "loss_per_h": 1e-05,
+   "rows": [
+    {
+     "gwh": 0.8,
+     "opex_eur": 10086889.169223107,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 58.96689707078746,
+     "smr_rejected_mwhth": 171612.14280555054,
+     "chp_fuel_cost_eur": 13533302.973915199,
+     "chp_electricity_value_eur": 5836748.351604795,
+     "electric_boiler_cost_eur": 2390334.546912704,
+     "saving_eur": 0.0,
+     "net_eur": {
+      "low_low": 0.0,
+      "low_base": 0.0,
+      "low_high": 0.0,
+      "high_low": 0.0,
+      "high_base": 0.0,
+      "high_high": 0.0
+     }
+    },
+    {
+     "gwh": 1.5,
+     "opex_eur": 9958555.625297818,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 110.3279622919805,
+     "smr_rejected_mwhth": 171465.4486238209,
+     "chp_fuel_cost_eur": 13381748.720665792,
+     "chp_electricity_value_eur": 5870914.083193175,
+     "electric_boiler_cost_eur": 2447720.987825202,
+     "saving_eur": 128333.54392528906,
+     "net_eur": {
+      "low_low": 89267.6166902011,
+      "low_base": 75708.36439235948,
+      "low_high": 52607.81809026051,
+      "high_low": 27488.941062620142,
+      "high_base": -7512.849752738461,
+      "high_high": -67144.49253257536
+     }
+    },
+    {
+     "gwh": 2.5,
+     "opex_eur": 9884716.31215572,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 183.58956088245318,
+     "smr_rejected_mwhth": 171132.04032752692,
+     "chp_fuel_cost_eur": 13266869.626184247,
+     "chp_electricity_value_eur": 5877666.960559373,
+     "electric_boiler_cost_eur": 2495513.646530844,
+     "saving_eur": 202172.85706738755,
+     "net_eur": {
+      "low_low": 107298.4623536025,
+      "low_base": 74368.84963027285,
+      "low_high": 18267.522896603914,
+      "high_low": -42735.4641705227,
+      "high_base": -127739.81329353648,
+      "high_high": -272559.51718742604
+     }
+    },
+    {
+     "gwh": 4,
+     "opex_eur": 9840326.104585558,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 293.5901498750288,
+     "smr_rejected_mwhth": 170884.386505851,
+     "chp_fuel_cost_eur": 13133867.234709127,
+     "chp_electricity_value_eur": 5864996.056073279,
+     "electric_boiler_cost_eur": 2571454.9259497104,
+     "saving_eur": 246563.06463754922,
+     "net_eur": {
+      "low_low": 67975.96870571852,
+      "low_base": 5990.815344156814,
+      "low_high": -99611.68203686707,
+      "high_low": -214440.83416322304,
+      "high_base": -374449.02074771957,
+      "high_high": -647050.8163126882
+     }
+    },
+    {
+     "gwh": 6,
+     "opex_eur": 9783029.073957514,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 437.76542089930973,
+     "smr_rejected_mwhth": 170440.78209155792,
+     "chp_fuel_cost_eur": 13050844.255819082,
+     "chp_electricity_value_eur": 5883947.528579114,
+     "electric_boiler_cost_eur": 2616132.346717545,
+     "saving_eur": 303860.0952655934,
+     "net_eur": {
+      "low_low": 13656.064376368537,
+      "low_base": -87069.80983616924,
+      "low_high": -258673.8680803331,
+      "high_low": -445271.24028566154,
+      "high_base": -705284.5434854684,
+      "high_high": -1148262.4612785424
+     }
+    },
+    {
+     "gwh": 8,
+     "opex_eur": 9754279.942663897,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 580.7747379075776,
+     "smr_rejected_mwhth": 170025.95735537782,
+     "chp_fuel_cost_eur": 12974582.91709075,
+     "chp_electricity_value_eur": 5873084.554171419,
+     "electric_boiler_cost_eur": 2652781.579744566,
+     "saving_eur": 332609.22655921057,
+     "net_eur": {
+      "low_low": -69211.73928740848,
+      "low_base": -208678.33435092238,
+      "low_high": -446283.95345822605,
+      "high_low": -704649.545742527,
+      "high_base": -1064667.9655576441,
+      "high_high": -1678022.0055788236
+     }
+    },
+    {
+     "gwh": 10,
+     "opex_eur": 9717793.013814023,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 721.559779172821,
+     "smr_rejected_mwhth": 169779.687090419,
+     "chp_fuel_cost_eur": 12898326.258021642,
+     "chp_electricity_value_eur": 5845359.6609035265,
+     "electric_boiler_cost_eur": 2664826.416695908,
+     "saving_eur": 369096.15540908463,
+     "net_eur": {
+      "low_low": -144341.7453949286,
+      "low_base": -322549.0613094185,
+      "low_high": -626156.2412798621,
+      "high_low": -956290.0536431354,
+      "high_base": -1416313.5900735627,
+      "high_high": -2200043.7523228475
+     }
+    },
+    {
+     "gwh": 12.5,
+     "opex_eur": 9646059.355079887,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 896.4165455905364,
+     "smr_rejected_mwhth": 168360.18586488103,
+     "chp_fuel_cost_eur": 12807625.39308255,
+     "chp_electricity_value_eur": 5830025.447776787,
+     "electric_boiler_cost_eur": 2668459.4097741237,
+     "saving_eur": 440829.81414321996,
+     "net_eur": {
+      "low_low": -212129.25535753602,
+      "low_base": -438762.47233574593,
+      "low_high": -824871.6033851146,
+      "high_low": -1244715.6908471035,
+      "high_base": -1829745.6230466687,
+      "high_high": -2826445.9380810857
+     }
+    },
+    {
+     "gwh": 15,
+     "opex_eur": 9569115.320579242,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 1070.8231792418921,
+     "smr_rejected_mwhth": 167255.69594048292,
+     "chp_fuel_cost_eur": 12717057.474653471,
+     "chp_electricity_value_eur": 5822957.9411802655,
+     "electric_boiler_cost_eur": 2675015.7871060367,
+     "saving_eur": 517773.84864386544,
+     "net_eur": {
+      "low_low": -274706.3895536333,
+      "low_base": -549765.5075955633,
+      "low_high": -1018376.5897238569,
+      "high_low": -1527930.9522845615,
+      "high_base": -2237967.2802532646,
+      "high_high": -3447637.748072813
+     }
+    },
+    {
+     "gwh": 20,
+     "opex_eur": 9453839.384328153,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 1417.1761622474742,
+     "smr_rejected_mwhth": 164177.6440001536,
+     "chp_fuel_cost_eur": 12547862.190369641,
+     "chp_electricity_value_eur": 5774918.568830711,
+     "electric_boiler_cost_eur": 2680895.7627892224,
+     "saving_eur": 633049.7848949544,
+     "net_eur": {
+      "low_low": -438472.7906960298,
+      "low_base": -810383.7108654,
+      "low_high": -1443998.6951515432,
+      "high_low": -2132973.607909679,
+      "high_base": -3093022.727416658,
+      "high_high": -4728633.5008064695
+     }
+    },
+    {
+     "gwh": 25,
+     "opex_eur": 9332947.072103105,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 1764.1347591255255,
+     "smr_rejected_mwhth": 162191.51651399597,
+     "chp_fuel_cost_eur": 12377057.38380595,
+     "chp_electricity_value_eur": 5733702.534841574,
+     "electric_boiler_cost_eur": 2689592.2231387296,
+     "saving_eur": 753942.0971200019,
+     "net_eur": {
+      "low_low": -596622.8158644678,
+      "low_base": -1065385.538161278,
+      "low_high": -1864004.4246052713,
+      "high_low": -2732399.8875608384,
+      "high_base": -3942461.798606093,
+      "high_high": -6004012.877566168
+     }
+    },
+    {
+     "gwh": 30,
+     "opex_eur": 9231370.08688344,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 2115.929358568564,
+     "smr_rejected_mwhth": 159842.030843698,
+     "chp_fuel_cost_eur": 12246868.025683606,
+     "chp_electricity_value_eur": 5707636.649490819,
+     "electric_boiler_cost_eur": 2692138.7106906516,
+     "saving_eur": 855519.0823396668,
+     "net_eur": {
+      "low_low": -774088.1680382884,
+      "low_base": -1339702.6924625388,
+      "low_high": -2303325.481064382,
+      "high_low": -3351141.49421738,
+      "high_base": -4811216.196800911,
+      "high_high": -7298707.581331249
+     }
+    }
+   ],
+   "best_gwh": {
+    "low_low": 2.5,
+    "low_base": 1.5,
+    "low_high": 1.5,
+    "high_low": 1.5,
+    "high_base": 0.8,
+    "high_high": 0.8
+   }
+  },
+  "smr95_loss5e-05": {
+   "smr_mw": 95.0,
+   "loss_per_h": 5e-05,
+   "rows": [
+    {
+     "gwh": 0.8,
+     "opex_eur": 10089757.362203788,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 294.76224355988376,
+     "smr_rejected_mwhth": 171496.07719505875,
+     "chp_fuel_cost_eur": 13536608.34355321,
+     "chp_electricity_value_eur": 5838160.572145137,
+     "electric_boiler_cost_eur": 2391309.590795714,
+     "saving_eur": 0.0,
+     "net_eur": {
+      "low_low": 0.0,
+      "low_base": 0.0,
+      "low_high": 0.0,
+      "high_low": 0.0,
+      "high_base": 0.0,
+      "high_high": 0.0
+     }
+    },
+    {
+     "gwh": 1.5,
+     "opex_eur": 9964624.539400436,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 551.436429966889,
+     "smr_rejected_mwhth": 171248.31995054003,
+     "chp_fuel_cost_eur": 13388472.110154415,
+     "chp_electricity_value_eur": 5872847.084021063,
+     "electric_boiler_cost_eur": 2448999.513267084,
+     "saving_eur": 125132.82280335203,
+     "net_eur": {
+      "low_low": 86066.89556826407,
+      "low_base": 72507.64327042244,
+      "low_high": 49407.09696832347,
+      "high_low": 24288.219940683106,
+      "high_base": -10713.570874675497,
+      "high_high": -70345.2136545124
+     }
+    },
+    {
+     "gwh": 2.5,
+     "opex_eur": 9895622.425094336,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 918.0299449667269,
+     "smr_rejected_mwhth": 170771.80928163804,
+     "chp_fuel_cost_eur": 13278347.694368798,
+     "chp_electricity_value_eur": 5880221.763750774,
+     "electric_boiler_cost_eur": 2497496.4944763132,
+     "saving_eur": 194134.93710945174,
+     "net_eur": {
+      "low_low": 99260.5423956667,
+      "low_base": 66330.92967233704,
+      "low_high": 10229.602938668104,
+      "high_low": -50773.38412845851,
+      "high_base": -135777.7332514723,
+      "high_high": -280597.43714536185
+     }
+    },
+    {
+     "gwh": 4,
+     "opex_eur": 9858830.507017495,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 1467.888432590022,
+     "smr_rejected_mwhth": 170310.5025394979,
+     "chp_fuel_cost_eur": 13152789.884286948,
+     "chp_electricity_value_eur": 5868367.010760227,
+     "electric_boiler_cost_eur": 2574407.633490774,
+     "saving_eur": 230926.8551862929,
+     "net_eur": {
+      "low_low": 52339.7592544622,
+      "low_base": -9645.394107099506,
+      "low_high": -115247.8914881234,
+      "high_low": -230077.04361447936,
+      "high_base": -390085.2301989759,
+      "high_high": -662687.0257639445
+     }
+    },
+    {
+     "gwh": 6,
+     "opex_eur": 9809927.636944886,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 2185.1125478853933,
+     "smr_rejected_mwhth": 169589.77726889678,
+     "chp_fuel_cost_eur": 13080587.15861703,
+     "chp_electricity_value_eur": 5890845.772459659,
+     "electric_boiler_cost_eur": 2620186.2507875133,
+     "saving_eur": 279829.7252589017,
+     "net_eur": {
+      "low_low": -10374.305630323128,
+      "low_base": -111100.1798428609,
+      "low_high": -282704.2380870248,
+      "high_low": -469301.6102923532,
+      "high_base": -729314.91349216,
+      "high_high": -1172292.831285234
+     }
+    },
+    {
+     "gwh": 8,
+     "opex_eur": 9785168.70236013,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 2902.3027842179913,
+     "smr_rejected_mwhth": 168897.55015344295,
+     "chp_fuel_cost_eur": 13014084.832806824,
+     "chp_electricity_value_eur": 5886048.706030444,
+     "electric_boiler_cost_eur": 2657132.575583753,
+     "saving_eur": 304588.65984365717,
+     "net_eur": {
+      "low_low": -97232.30600296188,
+      "low_base": -236698.90106647578,
+      "low_high": -474304.52017377946,
+      "high_low": -732670.1124580804,
+      "high_base": -1092688.5322731975,
+      "high_high": -1706042.572294377
+     }
+    },
+    {
+     "gwh": 10,
+     "opex_eur": 9757088.84868833,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 3605.7588878358047,
+     "smr_rejected_mwhth": 168363.90719658477,
+     "chp_fuel_cost_eur": 12949001.418098146,
+     "chp_electricity_value_eur": 5861300.710330738,
+     "electric_boiler_cost_eur": 2669388.1409209217,
+     "saving_eur": 332668.5135154575,
+     "net_eur": {
+      "low_low": -180769.38728855574,
+      "low_base": -358976.70320304565,
+      "low_high": -662583.8831734892,
+      "high_low": -992717.6955367625,
+      "high_base": -1452741.2319671898,
+      "high_high": -2236471.3942164746
+     }
+    },
+    {
+     "gwh": 12.5,
+     "opex_eur": 9693361.576635454,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 4475.563359433515,
+     "smr_rejected_mwhth": 166522.35525048675,
+     "chp_fuel_cost_eur": 12865349.061210886,
+     "chp_electricity_value_eur": 5846651.085129271,
+     "electric_boiler_cost_eur": 2674663.6005538385,
+     "saving_eur": 396395.78556833416,
+     "net_eur": {
+      "low_low": -256563.28393242182,
+      "low_base": -483196.50091063173,
+      "low_high": -869305.6319600004,
+      "high_low": -1289149.7194219893,
+      "high_base": -1874179.6516215545,
+      "high_high": -2870879.9666559715
+     }
+    },
+    {
+     "gwh": 15,
+     "opex_eur": 9625008.07432436,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 5345.722097166355,
+     "smr_rejected_mwhth": 165094.8619227967,
+     "chp_fuel_cost_eur": 12787430.43580075,
+     "chp_electricity_value_eur": 5844912.34806383,
+     "electric_boiler_cost_eur": 2682489.9865874406,
+     "saving_eur": 464749.2878794279,
+     "net_eur": {
+      "low_low": -327730.9503180708,
+      "low_base": -602790.0683600008,
+      "low_high": -1071401.1504882944,
+      "high_low": -1580955.513048999,
+      "high_base": -2290991.841017702,
+      "high_high": -3500662.3088372503
+     }
+    },
+    {
+     "gwh": 20,
+     "opex_eur": 9525937.221718868,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 7072.887735208286,
+     "smr_rejected_mwhth": 161366.64497092745,
+     "chp_fuel_cost_eur": 12641279.652554583,
+     "chp_electricity_value_eur": 5806091.422869721,
+     "electric_boiler_cost_eur": 2690748.9920340064,
+     "saving_eur": 563820.1404849198,
+     "net_eur": {
+      "low_low": -507702.4351060644,
+      "low_base": -879613.3552754347,
+      "low_high": -1513228.339561578,
+      "high_low": -2202203.2523197136,
+      "high_base": -3162252.3718266925,
+      "high_high": -4797863.145216504
+     }
+    },
+    {
+     "gwh": 25,
+     "opex_eur": 9425935.789397202,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 8805.289522888259,
+     "smr_rejected_mwhth": 158722.25072263385,
+     "chp_fuel_cost_eur": 12498874.255489042,
+     "chp_electricity_value_eur": 5774611.634086939,
+     "electric_boiler_cost_eur": 2701673.167995098,
+     "saving_eur": 663821.5728065856,
+     "net_eur": {
+      "low_low": -686743.3401778841,
+      "low_base": -1155506.0624746943,
+      "low_high": -1954124.9489186876,
+      "high_low": -2822520.4118742547,
+      "high_base": -4032582.3229195094,
+      "high_high": -6094133.401879584
+     }
+    },
+    {
+     "gwh": 30,
+     "opex_eur": 9334393.476240272,
+     "rounds": 2,
+     "converged": true,
+     "unmet_mwhth": 0.0,
+     "heat_centres_mwhth": 0.0,
+     "storage_loss_mwhth": 10550.00062789121,
+     "smr_rejected_mwhth": 155295.13197315892,
+     "chp_fuel_cost_eur": 12380147.822677312,
+     "chp_electricity_value_eur": 5751653.405813539,
+     "electric_boiler_cost_eur": 2705899.0593764987,
+     "saving_eur": 755363.8859635163,
+     "net_eur": {
+      "low_low": -874243.3644144388,
+      "low_base": -1439857.8888386893,
+      "low_high": -2403480.6774405325,
+      "high_low": -3451296.6905935304,
+      "high_base": -4911371.393177061,
+      "high_high": -7398862.7777074
+     }
+    }
+   ],
+   "best_gwh": {
+    "low_low": 2.5,
+    "low_base": 1.5,
+    "low_high": 1.5,
+    "high_low": 1.5,
+    "high_base": 0.8,
+    "high_high": 0.8
+   }
+  }
+ }
+}
