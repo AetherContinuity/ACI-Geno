@@ -223,5 +223,14 @@ for name, extra in (("smr50_suotuisa", ["smr", "smr_inv", "puu_ets"]),
     db.add_scenario(name=name)
     for rr, a in enumerate(base_chain + extra, 1):
         db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=rr)
+# Sama yksi LDR-50, mutta HP2 jatkaa (Gemini-katselmointi A4, 22.12.2026): ei ilman_hp2-vaihtoehtoa
+hp2_chain = [A, "invest_uusi", "hob_inv"]
+for name, extra in (("smr50_hp2_puu_ets", ["smr", "smr_inv", "puu_ets"]),
+                    ("smr50_hp2_nollaluok", ["smr", "smr_inv"]),
+                    ("ilman_smr_hp2_puu_ets", ["puu_ets"]),
+                    ("ilman_smr_hp2_nollaluok", [])):
+    db.add_scenario(name=name)
+    for rr, a in enumerate(hp2_chain + extra, 1):
+        db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=rr)
 db.commit_session("Kuopio 2024 TN-025 vertailu"); db.close()
 print("ok", N, "tuntia; öljy", round(oil_fuel_price, 2), "€/MWh polttoainetta; r", R, "; CH4 oma käyttö", round(CH4_OWN_USE, 2))

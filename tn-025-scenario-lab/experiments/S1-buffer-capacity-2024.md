@@ -26,6 +26,9 @@ arvo on vain kiinteä kulu.
 | 12,5 | 0 | 187 | 175 | 74 | 0,46 / 0,14 |
 | 30 | 0 | 75 | 287 | 187 | 1,16 / 0,36 |
 
+Sarake "Lisä nykyiseen" on laskettu pyöristämättömistä megawateista, joten se voi poiketa 1 MW näkyvien lukujen
+erotuksesta (katselmointi 22.12.2026, C3).
+
 N1 ratkaisee mitoituksen kaikilla koilla; talven 2025–2026 pakkasjakso ei ollut 2024:ää vaativampi (normaalikäytössä
 talvi ei tarvitse lämpökeskuksia lainkaan).
 
