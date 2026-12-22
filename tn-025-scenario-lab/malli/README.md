@@ -112,3 +112,25 @@ Haapaniemi 3:n polttoaineteho on 159 MW Kuopion Energian tietokortissa ja AVI:n 
 Koodin `fuel_input_mw` ei oleta lähteissä yksilöimätöntä LHV-perustetta. Operaattorin ilmoittama Haapaniemen 300 MWth laitoshuippu pidetään erillään yksikkökohtaisten komponenttien summasta. Katso raportin luku 13.
 
 AVI:n vuoden 2019 päätöksen käyttöaika-arviot: HP2 7 500 h/a, HP3 2 500–3 000 h/a. Nämä eivät ole vuoden 2024 tuntikohtaisia toteumia eivätkä osoita yksiköiden samanaikaista käytettävyyttä.
+
+## Suuren lämpövaraston vuosiajo `s1_annual_buffer.py` (22.12.2026)
+
+Laajennettu kopio `s1_annual.run_annual_s1`:stä. Alkuperäistä ei muuteta, koska koemanifestit lukitsevat sen
+(git blob). Oletusparametreilla tulokset ovat samat (testi `test_s1_annual_buffer.Equivalence`, vuosi 2024).
+Taustalla OGAS3 `katselmoinnit/tn025-malli-kasittely-2026-12-22.md`.
+
+Lisäykset:
+
+- `opening_storage_mwhth`: alkutila skenaarioparametrina (oletus 0).
+- `smr_offer_mwth`: tasaisesti ajava lämpö-SMR ensimmäisenä tuotantojärjestyksessä; ylijäämä lataa varastoa
+  (`charge_from_smr`), loput raportoidaan hylättynä SMR-lämpönä.
+- `displace_heat_centres_from_storage` ja `storage_reserve_mwhth`: varasto purkaa myös korvatakseen
+  lämpökeskusten tuotannon, mutta vain reserviin asti. Todellinen vaje saa käyttää koko varaston.
+- Vuositase: Haapaniemen lataus ja kokonaislämpö (suora + lataus), hylky, varaston häviö, alku- ja minimitila,
+  syrjäytetty lämpö ja taseen jäännös (`annual_balance_residual_mwhth`).
+- CHP-sähkö: Haapaniemen kokonaislämpö × `chp_power_to_heat` (oletus 2024: 195,7 GWh / 985 GWh ≈ 0,199).
+
+Rajoitukset, jotka pysyvät: CHP:n sähkön ajoitusta sähkön hinnan mukaan ei ole (vuosipolulla ei ole hintasarjaa),
+sähkökattila on pois päältä, ohjaus on kausaalinen sääntö eikä optimointi, ja CHP-sähkö on vakiosuhde ilman
+osakuormaa tai menoveden lämpötilaa. Kausivarastolle raportoidaan aina alku- ja lopputila; loppuun jäävä energia
+ei ole varaston hyöty.

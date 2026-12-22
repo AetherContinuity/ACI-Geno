@@ -21,6 +21,9 @@ def control_hour(point, offers, costs, *, storage, opening_mwh,
     h=point.step.duration_h
     opening=finite("opening",opening_mwh,True)
     reserve=finite("reserve",reserve_mwh,True)
+    # reserve_mwh rajaa vain aktiivista kustannusperusteista purkua (tila C). Todellinen lämpövaje
+    # saa purkaa varastoa myös reservin alle: reservi pidätetään syrjäytykseltä, ei toimitusvarmuudelta.
+    # Tarkoituksellinen; testi test_s1_annual_buffer.ControlReserveSemantics (katselmointi 22.12.2026, löydös 3).
     spread=finite("spread",spread,True)
     if opening>storage.energy_capacity.value or reserve>storage.energy_capacity.value:
         raise ValueError("storage bounds")
