@@ -198,5 +198,46 @@ class SeasonalTarget(unittest.TestCase):
             run_annual_s1_buffer(points([50.0]), seasonal_target=True)
 
 
+class ChpFuelRule(unittest.TestCase):
+    """High-price CHP charging must cover fuel; stored heat is worthless if SMR heat is being rejected."""
+
+    def test_smr_rejection_raises_breakeven(self):
+        common = dict(haapaniemi_offer_mwth=100.0, heat_centres_offer_mwth=0.0, smr_offer_mwth=100.0,
+                      storage_energy_capacity_mwhth=1000.0, storage_charge_power_mwth=10.0,
+                      storage_standing_loss_per_h=0.0, price_high_eur_mwh=150.0, price_low_eur_mwh=10.0,
+                      chp_fuel_eur_mwh=36.2, chp_total_efficiency=0.9)
+        # Hours 0-1: SMR surplus 80 MW, only 10 MW chargeable -> rejected. Breakeven with zero heat value ~ 242.7.
+        s = run_annual_s1_buffer(points([20.0] * 4), electricity_price_eur_mwh=[50.0, 50.0, 200.0, 300.0], **common)
+        self.assertEqual((s.chp_charge_blocked_hours, s.chp_breakeven_charge_hours), (1, 1))
+
+    def test_without_smr_high_price_above_window_median_charges(self):
+        s = run_annual_s1_buffer(points([50.0] * 3), electricity_price_eur_mwh=[50.0, 50.0, 200.0],
+                                 haapaniemi_offer_mwth=100.0, heat_centres_offer_mwth=0.0,
+                                 storage_energy_capacity_mwhth=1000.0, storage_charge_power_mwth=30.0,
+                                 storage_standing_loss_per_h=0.0, price_high_eur_mwh=150.0,
+                                 price_low_eur_mwh=10.0, chp_fuel_eur_mwh=36.2)
+        self.assertEqual((s.chp_charge_blocked_hours, s.chp_breakeven_charge_hours), (0, 1))
+        self.assertAlmostEqual(s.haapaniemi_charge_mwhth, 30.0, places=6)
+        r = HAAPANIEMI_POWER_TO_HEAT_2024
+        self.assertAlmostEqual(s.chp_fuel_cost_eur, (50 + 50 + 80) * (1 + r) / 0.9 * 36.2, places=4)
+
+
+class SpringDrain(unittest.TestCase):
+    def test_ceiling_blocks_chp_charging_in_summer_but_not_smr(self):
+        start = datetime(2024, 6, 1, tzinfo=timezone.utc)
+        pts = [DemandPoint(step=TimeStep(start_utc=start + timedelta(hours=i), duration_h=1.0),
+                           heat_demand_mwth=50.0, electricity_demand_mw=0.0) for i in range(4)]
+        common = dict(haapaniemi_offer_mwth=100.0, heat_centres_offer_mwth=0.0,
+                      storage_energy_capacity_mwhth=1000.0, storage_charge_power_mwth=30.0,
+                      storage_standing_loss_per_h=0.0, storage_reserve_mwhth=100.0, opening_storage_mwhth=200.0,
+                      electricity_price_eur_mwh=[300.0] * 4, price_high_eur_mwh=150.0, price_low_eur_mwh=10.0)
+        free = run_annual_s1_buffer(pts, **common)
+        self.assertAlmostEqual(free.haapaniemi_charge_mwhth, 120.0, places=6)
+        capped = run_annual_s1_buffer(pts, spring_drain_month=5, **common)
+        self.assertAlmostEqual(capped.haapaniemi_charge_mwhth, 0.0, places=6)
+        smr = run_annual_s1_buffer(pts, spring_drain_month=5, smr_offer_mwth=70.0, **common)
+        self.assertAlmostEqual(smr.smr_charge_mwhth, 80.0, places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

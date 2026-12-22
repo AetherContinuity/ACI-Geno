@@ -10,7 +10,7 @@ import argparse, csv, json
 from datetime import datetime
 from pathlib import Path
 from demand.temperature_demand import calibrate_demand, calculate_demand
-from s1_annual_buffer import run_annual_s1_buffer
+from s1_annual_buffer import WOODCHIP_EUR_MWH_2024, run_annual_s1_buffer
 from test_s1_annual_integration import read_fmi_inputs
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +39,9 @@ def main() -> None:
     a.add_argument("--loss-per-h", type=float, default=0.0)
     a.add_argument("--reserve-fraction", type=float, default=0.25)
     a.add_argument("--no-seasonal-target", action="store_true")
+    a.add_argument("--chp-fuel", type=float, default=WOODCHIP_EUR_MWH_2024)
+    a.add_argument("--spring-drain-month", type=int, default=None,
+                   help="oletus: 5 (toukokuu), kun --smr > 0; muuten ei kattoa")
     args = a.parse_args()
     inputs = read_fmi_inputs(FMI)
     year = calculate_demand(inputs, calibrate_demand(inputs))
@@ -54,7 +57,9 @@ def main() -> None:
                 storage_standing_loss_per_h=args.loss_per_h, storage_reserve_mwhth=cap * args.reserve_fraction,
                 smr_offer_mwth=args.smr, displace_heat_centres_from_storage=True,
                 electricity_price_eur_mwh=prices, electric_boiler_mwth=args.boiler_mw,
-                seasonal_target=not args.no_seasonal_target)
+                seasonal_target=not args.no_seasonal_target, chp_fuel_eur_mwh=args.chp_fuel,
+                spring_drain_month=args.spring_drain_month if args.spring_drain_month is not None
+                else (5 if args.smr > 0 else None))
             rounds.append((opening, s.storage_final_soc_mwhth))
             if abs(s.storage_final_soc_mwhth - opening) <= 0.005 * cap:
                 break

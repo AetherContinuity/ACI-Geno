@@ -29,6 +29,10 @@ SMR_SOURCE = "smr_lampo"
 # kaukolämpö 985 GWh (vuosikertomus 2024, TN-025 rekisteri L22). Vakio suhde on yksinkertaistus:
 # yksiköiden välinen jako, osakuorma ja menoveden lämpötila eivät ole mukana (katselmointi 22.12.2026, löydös 14).
 HAAPANIEMI_POWER_TO_HEAT_2024 = 195.7 / 985.0
+# Metsähake käyttöpaikalla 2024, Tilastokeskus 12gb (parametrit/rekisteri-v0.1.json woodchip_eur_mwh_2024, O).
+WOODCHIP_EUR_MWH_2024 = 36.2
+# CHP:n kokonaishyötysuhde (lämpö + sähkö) / polttoaine; oletus [H], ei Haapaniemen mitattu arvo.
+CHP_TOTAL_EFFICIENCY_ASSUMED = 0.9
 
 
 KUOPIO_TIMEZONE = ZoneInfo("Europe/Helsinki")
@@ -85,6 +89,10 @@ class AnnualBufferSummary:
     chp_mean_mw_all: float = 0.0
     storage_discharge_top_decile_mwhth: float = 0.0
     seasonal_target: bool = False
+    chp_fuel_eur_mwh: float = 0.0
+    chp_breakeven_charge_hours: int = 0
+    chp_charge_blocked_hours: int = 0
+    chp_fuel_cost_eur: float = 0.0
     target_charge_mwhth: float = 0.0
     soc_on_target_date_mwhth: float = 0.0
 
@@ -144,6 +152,9 @@ def run_annual_s1_buffer(
     seasonal_target: bool = False,
     target_ramp_start_month: int = 9,
     target_full_month: int = 12,
+    chp_fuel_eur_mwh: float | None = None,
+    chp_total_efficiency: float = CHP_TOTAL_EFFICIENCY_ASSUMED,
+    spring_drain_month: int | None = None,
 ) -> AnnualBufferSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -179,6 +190,19 @@ def run_annual_s1_buffer(
       acts as the reserve for cost displacement. The target stays at a full
       store until 31 December; from 1 January to the ramp start there is no
       target. A true heat deficit may always use the store. Requires prices.
+    - chp_fuel_eur_mwh: CHP fuel price. When given, high-price CHP charging
+      (not seasonal-target charging) is allowed only if
+      r*price + V >= fuel*(1+r)/eta, where r = chp_power_to_heat, eta =
+      chp_total_efficiency and V is the value of the stored heat: 0 if SMR heat
+      was rejected during the previous price_window_h intervals (the store would
+      then crowd out free SMR heat), otherwise the net cost of CHP heat at the
+      median price of the same window (the store displaces later CHP heat).
+    - spring_drain_month: calendar ceiling on high-price CHP charging, for
+      scenarios where summer heat (e.g. a flat SMR) should fill the store.
+      From 1 February the ceiling falls linearly from a full store to the
+      reserve on the 1st of spring_drain_month and stays at the reserve until
+      the seasonal target ramp starts. Above the ceiling CHP does not charge
+      at high prices; SMR and target charging are not affected.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
@@ -216,6 +240,15 @@ def run_annual_s1_buffer(
     if not isinstance(charge_from_smr, bool) or not isinstance(displace_heat_centres_from_storage, bool):
         raise ValueError("charge_from_smr and displace_heat_centres_from_storage must be booleans")
     electric_boiler_mwth = _nonnegative_finite("electric_boiler_mwth", electric_boiler_mwth)
+    chp_fuel_eur_mwh = _nonnegative_finite("chp_fuel_eur_mwh", chp_fuel_eur_mwh)
+    chp_total_efficiency = _nonnegative_finite("chp_total_efficiency", chp_total_efficiency)
+    if chp_total_efficiency <= 0 or chp_total_efficiency > 1:
+        raise ValueError("chp_total_efficiency must be in (0, 1]")
+    if spring_drain_month is not None and not (
+            isinstance(spring_drain_month, int) and 3 <= spring_drain_month < target_ramp_start_month):
+        raise ValueError("spring_drain_month must be an integer in 3 .. target_ramp_start_month-1")
+    if chp_fuel_eur_mwh is not None and electricity_price_eur_mwh is None:
+        raise ValueError("chp_fuel_eur_mwh requires electricity_price_eur_mwh")
     prices = None
     if electricity_price_eur_mwh is not None:
         prices = [float(x) for x in electricity_price_eur_mwh]
@@ -331,6 +364,23 @@ def run_annual_s1_buffer(
     hourly = []  # (price, chp_mw, discharge_mw, duration) for ex-post price-decile reporting
     target_charge = 0.0
     soc_on_target = None
+    smr_rejected_flags = []  # per interval: SMR heat rejected (causal window for heat value)
+    breakeven_hours = blocked_hours = 0
+    fuel_cost = 0.0
+
+    def _ceiling_mwh(start_utc):
+        cap = storage.energy_capacity.value
+        if spring_drain_month is None:
+            return cap
+        local = start_utc.astimezone(KUOPIO_TIMEZONE)
+        feb = local.replace(month=2, day=1, hour=0, minute=0, second=0, microsecond=0)
+        drain = local.replace(month=spring_drain_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+        ramp = local.replace(month=target_ramp_start_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+        if local < feb or local >= ramp:
+            return cap
+        if local >= drain:
+            return storage_reserve_mwhth
+        return cap - (cap - storage_reserve_mwhth) * (local - feb) / (drain - feb)
 
     def _target_mwh(start_utc):
         if not seasonal_target:
@@ -391,9 +441,24 @@ def run_annual_s1_buffer(
                 hi_known = True
                 is_high = price >= hi and price > lo
                 is_low = price <= lo and not is_high
+            chp_ok = opening_soc < _ceiling_mwh(point.step.start_utc) - 1e-9
+            if is_high and chp_ok and chp_fuel_eur_mwh is not None:
+                r = chp_power_to_heat
+                window = slice(max(0, index - price_window_h), index)
+                if any(smr_rejected_flags[window]):
+                    heat_value = 0.0
+                else:
+                    past = sorted(prices[window]) or [price]
+                    median = past[len(past) // 2]
+                    heat_value = max(0.0, chp_fuel_eur_mwh * (1 + r) / chp_total_efficiency - r * median)
+                chp_ok = r * price + heat_value >= chp_fuel_eur_mwh * (1 + r) / chp_total_efficiency
+                if chp_ok:
+                    breakeven_hours += 1
+                else:
+                    blocked_hours += 1
             if is_high:
                 high_hours += 1
-                if HAAPANIEMI_SOURCE not in interval_charge_priority:
+                if chp_ok and HAAPANIEMI_SOURCE not in interval_charge_priority:
                     interval_charge_priority = tuple(interval_charge_priority) + (HAAPANIEMI_SOURCE,)
             elif is_low:
                 low_hours += 1
@@ -530,6 +595,9 @@ def run_annual_s1_buffer(
             extra["chp_value"] += haap_mw * chp_power_to_heat * duration * price
             extra["eb_cost"] += eb_mw * duration * price
             hourly.append((price, haap_mw * chp_power_to_heat, result.storage_discharge_mwth, duration))
+            if chp_fuel_eur_mwh is not None:
+                fuel_cost += haap_mw * (1 + chp_power_to_heat) / chp_total_efficiency * duration * chp_fuel_eur_mwh
+        smr_rejected_flags.append(result.rejected_by_source_mwth.get(SMR_SOURCE, 0.0) > 1e-9)
         opening_soc = result.storage.closing_mwhth
         max_soc = max(max_soc, opening_soc)
         min_soc = min(min_soc, opening_soc)
@@ -597,6 +665,10 @@ def run_annual_s1_buffer(
         chp_mean_mw_all=chp_all,
         storage_discharge_top_decile_mwhth=discharge_top,
         seasonal_target=seasonal_target,
+        chp_fuel_eur_mwh=chp_fuel_eur_mwh or 0.0,
+        chp_breakeven_charge_hours=breakeven_hours,
+        chp_charge_blocked_hours=blocked_hours,
+        chp_fuel_cost_eur=fuel_cost,
         target_charge_mwhth=target_charge,
         soc_on_target_date_mwhth=soc_on_target if soc_on_target is not None else 0.0,
     )

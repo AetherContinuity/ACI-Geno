@@ -139,6 +139,11 @@ Kausitavoite (`seasonal_target`, 22.12.2026): kalenteriin sidottu täyttötavoit
 lineaarisesti 1.9. nollasta täyteen 1.12. ja pysyy täytenä vuodenvaihteeseen, koska pakkasjaksot alkavat yleensä
 silloin. Tavoitteen alla CHP lataa kaikilla paitsi halvoilla tunneilla, eikä varastoa käytetä kustannusperusteiseen
 syrjäytykseen tavoitteen alle; todellinen vaje saa aina käyttää varaston.
+Polttoaine (`chp_fuel_eur_mwh`, oletus ajoskriptissä metsähake 2024 36,2 €/MWh; kokonaishyötysuhde 0,9 [H]): kalliin
+tunnin CHP-lataus sallitaan vain, jos r·hinta + V ≥ polttoaine·(1+r)/η. V on varastoidun lämmön arvo: 0, jos SMR-lämpöä
+on hukattu edellisen viikon aikana, muuten CHP-lämmön nettokustannus viikon mediaanihinnalla.
+Kevättyhjennys (`spring_drain_month`, ajoskriptissä toukokuu SMR-tapauksissa): kalliin tunnin CHP-latauksen katto laskee
+1.2. alkaen reserviin ja pysyy siinä syksyn täyttöön asti, jotta kesän SMR-lämmölle jää tilaa.
 Kokosarjan ajo: `run_buffer_2024.py`; alkutila on tasapainotila (vuosi alkaa siitä, mihin se päättyy), ja
 vuodenvaihteen täyttöaste raportoidaan.
 
