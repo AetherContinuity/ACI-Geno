@@ -2,7 +2,8 @@
 
 Käyttö: python3 run_buffer_2024.py <tulos.json> [--smr MW] [--sizes GWh ...]
 Syötteet repossa: tieto/syotteet/kuopio-savilahti-fmi-2024.csv ja tn-025-scenario-lab/tieto/syotteet/spot-fi-2024.csv.
-Alkutila = puolet kapasiteetista; raportoidaan alku- ja lopputila, koska loppuun jäävä energia ei ole hyöty.
+Alkutila = tasapainotila: vuosi ajetaan uudelleen edellisen ajon lopputilasta, kunnes alku- ja lopputila
+eroavat alle 0,5 % kapasiteetista (enintään 8 kierrosta). Vuodenvaihteen täyttöaste raportoidaan erikseen.
 """
 from __future__ import annotations
 import argparse, csv, json
@@ -44,13 +45,23 @@ def main() -> None:
     cases = {}
     for gwh in args.sizes:
         cap = gwh * 1000.0
-        s = run_annual_s1_buffer(
-            year, storage_energy_capacity_mwhth=cap, opening_storage_mwhth=cap / 2,
-            storage_charge_power_mwth=args.charge_mw, storage_discharge_power_mwth=args.discharge_mw,
-            storage_standing_loss_per_h=args.loss_per_h, storage_reserve_mwhth=cap * args.reserve_fraction,
-            smr_offer_mwth=args.smr, displace_heat_centres_from_storage=True,
-            electricity_price_eur_mwh=prices, electric_boiler_mwth=args.boiler_mw)
-        cases[f"{gwh:g}"] = s.to_dict()
+        opening, rounds = cap / 2, []
+        for _ in range(8):
+            s = run_annual_s1_buffer(
+                year, storage_energy_capacity_mwhth=cap, opening_storage_mwhth=opening,
+                storage_charge_power_mwth=args.charge_mw, storage_discharge_power_mwth=args.discharge_mw,
+                storage_standing_loss_per_h=args.loss_per_h, storage_reserve_mwhth=cap * args.reserve_fraction,
+                smr_offer_mwth=args.smr, displace_heat_centres_from_storage=True,
+                electricity_price_eur_mwh=prices, electric_boiler_mwth=args.boiler_mw)
+            rounds.append((opening, s.storage_final_soc_mwhth))
+            if abs(s.storage_final_soc_mwhth - opening) <= 0.005 * cap:
+                break
+            opening = s.storage_final_soc_mwhth
+        case = s.to_dict()
+        case["steady_state"] = dict(converged=abs(s.storage_final_soc_mwhth - opening) <= 0.005 * cap,
+                                    rounds=[dict(opening_mwhth=o, closing_mwhth=c) for o, c in rounds],
+                                    new_year_fill_fraction=opening / cap if cap else 0.0)
+        cases[f"{gwh:g}"] = case
     report = dict(inputs=dict(fmi=str(FMI.name), spot=str(SPOT.name)), parameters=vars(args), cases=cases)
     Path(args.output).write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(json.dumps(report, indent=2, ensure_ascii=False))
