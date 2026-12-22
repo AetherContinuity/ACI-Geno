@@ -130,7 +130,13 @@ Lisäykset:
   syrjäytetty lämpö ja taseen jäännös (`annual_balance_residual_mwhth`).
 - CHP-sähkö: Haapaniemen kokonaislämpö × `chp_power_to_heat` (oletus 2024: 195,7 GWh / 985 GWh ≈ 0,199).
 
-Rajoitukset, jotka pysyvät: CHP:n sähkön ajoitusta sähkön hinnan mukaan ei ole (vuosipolulla ei ole hintasarjaa),
-sähkökattila on pois päältä, ohjaus on kausaalinen sääntö eikä optimointi, ja CHP-sähkö on vakiosuhde ilman
+Hintaohjaus (lisätty 22.12.2026, `electricity_price_eur_mwh`): kalliilla tunneilla Haapaniemen CHP lataa ylijäämänsä
+varastoon (enemmän CHP-sähköä), halvoilla tunneilla CHP:tä vähennetään reserviin asti ja sähkökattila
+(`electric_boiler_mwth`) lataa. Kynnykset annetaan tai lasketaan edellisten 168 tunnin hinnoista (70./30. persentiili,
+ei ennakointia). `haapaniemi_displaced_mwhth` on halpojen tuntien CHP-vähennys; korvaajana on varasto tai, jos
+sähkökattila on päällä, kattila suoraan. Raportissa myös CHP:n keskiteho kalleimman hintadesiilin tunneilla.
+Kokosarjan ajo: `run_buffer_2024.py` (alkutila puolet kapasiteetista).
+
+Rajoitukset, jotka pysyvät: ohjaus on kausaalinen sääntö eikä optimointi, ja CHP-sähkö on vakiosuhde ilman
 osakuormaa tai menoveden lämpötilaa. Kausivarastolle raportoidaan aina alku- ja lopputila; loppuun jäävä energia
 ei ole varaston hyöty.

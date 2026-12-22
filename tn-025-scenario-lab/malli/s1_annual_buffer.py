@@ -16,6 +16,7 @@ from core.types import HeatOffer, ParameterValue, Provenance
 from demand.temperature_demand import DemandPoint
 from s1_hourly import (
     HAAPANIEMI_SOURCE,
+    ELECTRIC_BOILER_SOURCE,
     HEAT_CENTRES_SOURCE,
     KUOPIO_PRIORITY,
     balance_s1_hour,
@@ -68,6 +69,20 @@ class AnnualBufferSummary:
     storage_displacement_mwhth: float = 0.0
     storage_min_soc_mwhth: float = 0.0
     annual_balance_residual_mwhth: float = 0.0
+    # Hintaohjaus (22.12.2026): kenttiä käytetään vain, kun hintasarja annetaan.
+    price_controlled: bool = False
+    # Halpojen tuntien CHP-vähennys; korvaajana varasto tai, jos sähkökattila on päällä, kattila.
+    haapaniemi_displaced_mwhth: float = 0.0
+    electric_boiler_heat_mwhth: float = 0.0
+    electric_boiler_electricity_mwhe: float = 0.0
+    chp_electricity_value_eur: float = 0.0
+    electric_boiler_cost_eur: float = 0.0
+    high_price_hours: int = 0
+    low_price_hours: int = 0
+    top_decile_price_eur_mwh: float = 0.0
+    chp_mean_mw_top_decile: float = 0.0
+    chp_mean_mw_all: float = 0.0
+    storage_discharge_top_decile_mwhth: float = 0.0
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -117,6 +132,11 @@ def run_annual_s1_buffer(
     displace_heat_centres_from_storage: bool = False,
     storage_reserve_mwhth: float = 0.0,
     chp_power_to_heat: float = HAAPANIEMI_POWER_TO_HEAT_2024,
+    electricity_price_eur_mwh: Sequence[float] | None = None,
+    price_high_eur_mwh: float | None = None,
+    price_low_eur_mwh: float | None = None,
+    price_window_h: int = 168,
+    electric_boiler_mwth: float = 0.0,
 ) -> AnnualBufferSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -136,6 +156,14 @@ def run_annual_s1_buffer(
       cost displacement, not from supply security.
     - chp_power_to_heat: CHP electricity = (direct + charged Haapaniemi heat)
       x ratio. Default is the 2024 operator ratio; a constant-ratio simplification.
+    - electricity_price_eur_mwh (one value per interval) switches on a causal
+      price rule. High price: Haapaniemi CHP charges its surplus into the store
+      (more CHP electricity). Low price: the store displaces Haapaniemi direct
+      heat down to the reserve (less CHP electricity), and an electric boiler
+      of electric_boiler_mwth charges the store. Thresholds are fixed when
+      given; otherwise the 70th / 30th percentiles of the previous
+      price_window_h prices (no look-ahead; no action before 24 h of history).
+      Heat-centre displacement, when enabled, is served before Haapaniemi.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
@@ -172,6 +200,20 @@ def run_annual_s1_buffer(
     chp_power_to_heat = _nonnegative_finite("chp_power_to_heat", chp_power_to_heat)
     if not isinstance(charge_from_smr, bool) or not isinstance(displace_heat_centres_from_storage, bool):
         raise ValueError("charge_from_smr and displace_heat_centres_from_storage must be booleans")
+    electric_boiler_mwth = _nonnegative_finite("electric_boiler_mwth", electric_boiler_mwth)
+    prices = None
+    if electricity_price_eur_mwh is not None:
+        prices = [float(x) for x in electricity_price_eur_mwh]
+        if len(prices) != len(demand_points) or not all(math.isfinite(x) for x in prices):
+            raise ValueError("electricity_price_eur_mwh must be finite and match demand_points")
+        if (price_high_eur_mwh is None) != (price_low_eur_mwh is None):
+            raise ValueError("give both price thresholds or neither")
+        if price_high_eur_mwh is not None and price_low_eur_mwh > price_high_eur_mwh:
+            raise ValueError("price_low_eur_mwh must not exceed price_high_eur_mwh")
+        if isinstance(price_window_h, bool) or not isinstance(price_window_h, int) or price_window_h < 24:
+            raise ValueError("price_window_h must be an integer >= 24")
+    elif electric_boiler_mwth > 0:
+        raise ValueError("electric_boiler_mwth requires electricity_price_eur_mwh")
 
     storage = kuopio_storage_config()
     if storage_energy_capacity_mwhth is not None:
@@ -232,6 +274,8 @@ def run_annual_s1_buffer(
         raise ValueError("storage_reserve_mwhth exceeds storage energy capacity")
     offers = None
     priority = KUOPIO_PRIORITY
+    if smr_offer_mwth > 0 or electric_boiler_mwth > 0:
+        offers = kuopio_upper_bound_offers()
     if smr_offer_mwth > 0:
         offers = (
             HeatOffer(
@@ -243,8 +287,14 @@ def run_annual_s1_buffer(
                     uncertainty="Scenario value; availability, outages and ramping not modelled.",
                 ),
             ),
-        ) + kuopio_upper_bound_offers()
+        ) + offers
         priority = (SMR_SOURCE,) + tuple(KUOPIO_PRIORITY)
+    def _boiler_offers(mwth):
+        return tuple(replace(o, available_mwth=mwth, provenance=Provenance(
+            "A", f"Hypothetical electric boiler {mwth:g} MWth in low-price intervals only.",
+            uncertainty="Scenario value; commissioning and hourly availability not verified."))
+            if o.source == ELECTRIC_BOILER_SOURCE else o for o in offers)
+    boiler_on_offers = _boiler_offers(electric_boiler_mwth) if electric_boiler_mwth > 0 else offers
     charge_priority = (
         ((SMR_SOURCE,) if smr_offer_mwth > 0 and charge_from_smr else ())
         + ((HAAPANIEMI_SOURCE,) if charge_surplus_from_haapaniemi else ())
@@ -253,7 +303,10 @@ def run_annual_s1_buffer(
     opening_soc = opening_storage_mwhth
     min_soc = opening_soc
     extra = {k: 0.0 for k in ("haapaniemi_charge", "smr_delivered", "smr_charge", "smr_rejected",
-                               "rejected", "loss", "displacement")}
+                               "rejected", "loss", "displacement", "haap_displaced", "eb_heat",
+                               "eb_el", "chp_value", "eb_cost", "eb_direct")}
+    hourly = []  # (price, chp_mw, discharge_mw, duration) for ex-post price-decile reporting
+    high_hours = low_hours = 0
     totals = {
         "demand": 0.0,
         "haapaniemi": 0.0,
@@ -273,10 +326,34 @@ def run_annual_s1_buffer(
     peak_heat_centres = 0.0
     max_soc = opening_soc
 
-    for point in demand_points:
+    for index, point in enumerate(demand_points):
         duration = point.step.duration_h
         interval_storage = storage
         interval_charge_priority = charge_priority
+        interval_offers = offers
+        price = prices[index] if prices is not None else None
+        is_high = is_low = False
+        if price is not None:
+            if price_high_eur_mwh is not None:
+                hi, lo = price_high_eur_mwh, price_low_eur_mwh
+            else:
+                history = sorted(prices[max(0, index - price_window_h):index])
+                hi = lo = None
+                if len(history) >= 24:
+                    hi = history[int(0.7 * (len(history) - 1))]
+                    lo = history[int(0.3 * (len(history) - 1))]
+            if hi is not None:
+                is_high = price >= hi and price > lo
+                is_low = price <= lo and not is_high
+            if is_high:
+                high_hours += 1
+                if HAAPANIEMI_SOURCE not in interval_charge_priority:
+                    interval_charge_priority = tuple(interval_charge_priority) + (HAAPANIEMI_SOURCE,)
+            elif is_low:
+                low_hours += 1
+                if electric_boiler_mwth > 0:
+                    interval_offers = boiler_on_offers
+                    interval_charge_priority = tuple(interval_charge_priority) + (ELECTRIC_BOILER_SOURCE,)
         if allowed_charge_hours is not None:
             local_hour = point.step.start_utc.astimezone(
                 KUOPIO_TIMEZONE
@@ -316,31 +393,37 @@ def run_annual_s1_buffer(
                 base_haapaniemi_offer,
                 point.heat_demand_mwth + haapaniemi_surplus_available_mwth,
             )
-        def _run(centres_cap):
+        def _run(centres_cap, haap_cap=interval_haapaniemi_offer):
             return balance_s1_hour(
                 point,
-                offers=offers,
+                offers=interval_offers,
                 priority=priority,
                 opening_storage_mwhth=opening_soc,
                 storage=interval_storage,
                 storage_charge_priority=interval_charge_priority,
-                haapaniemi_offer_mwth=interval_haapaniemi_offer,
+                haapaniemi_offer_mwth=haap_cap,
                 heat_centres_offer_mwth=centres_cap,
             )
         result = _run(heat_centres_offer_mwth)
-        displaced = 0.0
-        if displace_heat_centres_from_storage:
-            centres_first = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
+        displaced = haap_displaced = 0.0
+        if displace_heat_centres_from_storage or is_low:
             loss_rate = interval_storage.standing_loss_rate.value
             after_loss = opening_soc * (1.0 - loss_rate * duration)
             room = min(
                 interval_storage.max_discharge_power.value,
                 max(0.0, after_loss - storage_reserve_mwhth) / duration,
             )
-            displaced = min(centres_first, room)
-            if displaced > 1e-9:
-                result = _run(centres_first - displaced)
+            centres_first = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
+            haap_first = result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE]
+            if displace_heat_centres_from_storage:
+                displaced = min(centres_first, room)
+            if is_low:
+                haap_displaced = min(haap_first, room - displaced)
+            if displaced + haap_displaced > 1e-9:
+                result = _run(centres_first - displaced,
+                              haap_first - haap_displaced if haap_displaced > 1e-9 else interval_haapaniemi_offer)
         extra["displacement"] += displaced * duration
+        extra["haap_displaced"] += haap_displaced * duration
         totals["demand"] += point.heat_demand_mwth * duration
         totals["haapaniemi"] += (
             result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE] * duration
@@ -378,6 +461,17 @@ def run_annual_s1_buffer(
         extra["smr_rejected"] += result.rejected_by_source_mwth.get(SMR_SOURCE, 0.0) * duration
         extra["rejected"] += sum(result.rejected_by_source_mwth.values()) * duration
         extra["loss"] += result.storage.standing_loss_mwhth
+        haap_mw = (result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE]
+                   + result.charge_by_source_mwth.get(HAAPANIEMI_SOURCE, 0.0))
+        eb_mw = (result.base.delivered_by_source_mwth.get(ELECTRIC_BOILER_SOURCE, 0.0)
+                 + result.charge_by_source_mwth.get(ELECTRIC_BOILER_SOURCE, 0.0))
+        extra["eb_heat"] += eb_mw * duration
+        extra["eb_direct"] += result.base.delivered_by_source_mwth.get(ELECTRIC_BOILER_SOURCE, 0.0) * duration
+        extra["eb_el"] += eb_mw * duration  # 1 MWe per MWth (s1_hourly register)
+        if price is not None:
+            extra["chp_value"] += haap_mw * chp_power_to_heat * duration * price
+            extra["eb_cost"] += eb_mw * duration * price
+            hourly.append((price, haap_mw * chp_power_to_heat, result.storage_discharge_mwth, duration))
         opening_soc = result.storage.closing_mwhth
         max_soc = max(max_soc, opening_soc)
         min_soc = min(min_soc, opening_soc)
@@ -387,8 +481,16 @@ def run_annual_s1_buffer(
             peak_timestamp = point.step.start_utc.isoformat()
 
     haapaniemi_total = totals["haapaniemi"] + extra["haapaniemi_charge"]
+    top_price = chp_top = chp_all = discharge_top = 0.0
+    if hourly:
+        ranked = sorted(hourly, key=lambda r: r[0], reverse=True)
+        top = ranked[:max(1, len(ranked) // 10)]
+        top_price = top[-1][0]
+        chp_top = sum(r[1] * r[3] for r in top) / sum(r[3] for r in top)
+        chp_all = sum(r[1] * r[3] for r in hourly) / sum(r[3] for r in hourly)
+        discharge_top = sum(r[2] * r[3] for r in top)
     # Annual closure: demand = direct deliveries + discharge + unmet; store: opening + charge - loss - discharge = closing.
-    direct = totals["haapaniemi"] + totals["heat_centres"] + extra["smr_delivered"]
+    direct = totals["haapaniemi"] + totals["heat_centres"] + extra["smr_delivered"] + extra["eb_direct"]
     residual_demand = totals["demand"] - (direct + totals["discharge"] + totals["unmet"])
     residual_store = opening_storage_mwhth + totals["charge"] - extra["loss"] - totals["discharge"] - opening_soc
     residual = max(abs(residual_demand), abs(residual_store))
@@ -424,4 +526,16 @@ def run_annual_s1_buffer(
         storage_displacement_mwhth=extra["displacement"],
         storage_min_soc_mwhth=min_soc,
         annual_balance_residual_mwhth=residual,
+        price_controlled=prices is not None,
+        haapaniemi_displaced_mwhth=extra["haap_displaced"],
+        electric_boiler_heat_mwhth=extra["eb_heat"],
+        electric_boiler_electricity_mwhe=extra["eb_el"],
+        chp_electricity_value_eur=extra["chp_value"],
+        electric_boiler_cost_eur=extra["eb_cost"],
+        high_price_hours=high_hours,
+        low_price_hours=low_hours,
+        top_decile_price_eur_mwh=top_price,
+        chp_mean_mw_top_decile=chp_top,
+        chp_mean_mw_all=chp_all,
+        storage_discharge_top_decile_mwhth=discharge_top,
     )

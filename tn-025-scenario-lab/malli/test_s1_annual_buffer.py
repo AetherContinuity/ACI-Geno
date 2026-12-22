@@ -117,5 +117,55 @@ class ControlReserveSemantics(unittest.TestCase):
         self.assertAlmostEqual(r["unmet_heat_mw"], 0.0, places=6)
 
 
+class PriceControl(unittest.TestCase):
+    """Causal price rule: CHP charges in high-price hours, store displaces CHP in low-price hours."""
+
+    base = dict(haapaniemi_offer_mwth=100.0, heat_centres_offer_mwth=0.0,
+                storage_energy_capacity_mwhth=10000.0, storage_charge_power_mwth=30.0,
+                storage_discharge_power_mwth=200.0, storage_standing_loss_per_h=0.0)
+
+    def test_fixed_thresholds_shift_chp_electricity_to_high_prices(self):
+        demand = [50.0] * 6
+        prices = [200.0, 200.0, 50.0, 50.0, 5.0, 5.0]
+        s = run_annual_s1_buffer(points(demand), electricity_price_eur_mwh=prices,
+                                 price_high_eur_mwh=150.0, price_low_eur_mwh=10.0, **self.base)
+        r = HAAPANIEMI_POWER_TO_HEAT_2024
+        # High: CHP 50 direct + 30 charge (2 h) -> 60 MWh stored. Mid: CHP 50. Low: store gives 50+10 then CHP 40.
+        self.assertEqual((s.high_price_hours, s.low_price_hours), (2, 2))
+        self.assertAlmostEqual(s.haapaniemi_charge_mwhth, 60.0, places=6)
+        self.assertAlmostEqual(s.haapaniemi_displaced_mwhth, 60.0, places=6)
+        self.assertAlmostEqual(s.storage_final_soc_mwhth, 0.0, places=6)
+        self.assertAlmostEqual(s.haapaniemi_total_heat_mwhth, 300.0, places=6)
+        self.assertAlmostEqual(s.chp_electricity_value_eur, r * (80 * 200 * 2 + 50 * 50 * 2 + 40 * 5), places=4)
+        self.assertLess(s.annual_balance_residual_mwhth, 1e-6)
+
+    def test_reserve_limits_low_price_displacement(self):
+        s = run_annual_s1_buffer(points([50.0] * 2), electricity_price_eur_mwh=[5.0, 5.0],
+                                 price_high_eur_mwh=150.0, price_low_eur_mwh=10.0,
+                                 opening_storage_mwhth=100.0, storage_reserve_mwhth=70.0, **self.base)
+        self.assertAlmostEqual(s.haapaniemi_displaced_mwhth, 30.0, places=6)
+        self.assertAlmostEqual(s.storage_final_soc_mwhth, 70.0, places=6)
+
+    def test_electric_boiler_charges_in_low_price_hours(self):
+        s = run_annual_s1_buffer(points([50.0] * 2), electricity_price_eur_mwh=[5.0, 300.0],
+                                 price_high_eur_mwh=150.0, price_low_eur_mwh=10.0,
+                                 electric_boiler_mwth=20.0, **self.base)
+        self.assertAlmostEqual(s.electric_boiler_electricity_mwhe, 20.0, places=6)
+        self.assertAlmostEqual(s.electric_boiler_cost_eur, 100.0, places=6)
+        self.assertLess(s.annual_balance_residual_mwhth, 1e-6)
+
+    def test_rolling_thresholds_need_24h_history(self):
+        prices = [5.0] * 23 + [500.0]
+        s = run_annual_s1_buffer(points([50.0] * 24), electricity_price_eur_mwh=prices, **self.base)
+        self.assertEqual(s.high_price_hours + s.low_price_hours, 0)
+        s2 = run_annual_s1_buffer(points([50.0] * 26), electricity_price_eur_mwh=[5.0] * 24 + [500.0, 1.0],
+                                  **self.base)
+        self.assertEqual(s2.high_price_hours, 1)
+
+    def test_price_series_length_checked(self):
+        with self.assertRaises(ValueError):
+            run_annual_s1_buffer(points([50.0] * 3), electricity_price_eur_mwh=[1.0, 2.0])
+
+
 if __name__ == "__main__":
     unittest.main()
