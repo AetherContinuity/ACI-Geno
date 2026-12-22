@@ -26,8 +26,23 @@ Actions-ajot 51079639081 ja 51081615625 (`tn025-flextool`), tulokset `S1-flextoo
 | 255 (Suomen seuraamusmaksu) | 14,89 | 11,40 | 8 110 / 7 810 |
 | 450 [H] | 31,55 | 27,78 | 8 620 / 8 570 |
 
-Investoinnin annuiteetti 3,4–4,9 M€/v. Kannattavuusraja ennen O&M:ää: noin 96–121 €/MWh (luokka II),
-noin 140–164 €/MWh (luokka I).
+Investoinnin annuiteetti 3,4–4,9 M€/v (elektrolyysi ja metanointi). Kannattavuusraja ennen O&M:ää ja ilman
+talteenottoa: noin 96–121 €/MWh (luokka II), noin 140–164 €/MWh (luokka I).
+
+**Talteenotto (lisätty 22.12.2026).** PtX tarvitsee 13–16 kt CO2/v (CH4 68–82 GWh ≈ 4 900–5 900 t × 44/16).
+Rekisterin `co2_capture_capex_eur` 18–43 M€ koskee 10 kt/v laitosta [H], joten se on alaraja. Annuiteetti 1,4–3,5 M€/v
+(20 v, 5 %), yhteensä 4,8–8,4 M€/v. Kannattavuusraja talteenoton kanssa: noin 120–171 €/MWh (luokka II) ja noin
+162–215 €/MWh (luokka I). Suomen seuraamusmaksuun perustuva katto 255 €/MWh ylittää molemmat; Saksan
+biometaanin noin 200 €/MWh riittää luokassa II, luokassa I vain rajan alapäässä.
+
+## Suhde alkuperäiseen käyttötapaukseen
+
+E-metaani oli alun perin tarkoitettu omaan käyttöön moottorivoimalassa varmuuden vuoksi (K-PÄÄTÖS P7, Light 1). Se on
+analysoitu `K-PAATOS-tulokset-p8.md`:ssä: rajoite on metaanin määrä, ei hinta, ja varmuuden hinta ostokaasuun nähden
+on noin 0–2 M€/v 60 %:n avustuksella ja 1,5–4,7 M€/v ilman. Tämä koe ei muuta sitä. Liikennemyynti on rinnalla
+tarkasteltu vaihtoehto: sama laitos voisi myydä RFNBO-metaania normaalioloissa ja rahoittaa sillä varmuuden, mutta
+myynti ja moottorien varmuusvarasto kilpailevat samasta metaanista, ja myynti vaatii nesteytyksen (Kuopio ei ole
+kaasun siirtoverkossa, K-PAATOS-poikkeama-10).
 
 ## Havainnot
 
@@ -44,4 +59,4 @@ noin 140–164 €/MWh (luokka I).
 ## Rajat
 
 Yksi vuosi (2024 hinnat; velvoite alkaa 2028), täydellinen ennakkotieto, PtX-koko kiinteä, ei O&M:ää, pinon vaihtoa,
-CO2:n hintaa, sertifiointikuluja eikä nesteytystä/kuljetusta liikenteeseen.
+sertifiointikuluja eikä nesteytystä/kuljetusta liikenteeseen; talteenoton kustannus vain annuiteettina rajoissa, ei ajossa.
