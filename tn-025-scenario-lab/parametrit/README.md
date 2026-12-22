@@ -11,3 +11,15 @@
 Vanhoja S1/S2-moduuleja ei ole vielä siirretty rekisteriin; niiden kovakoodatut luvut on lueteltu [S2:n parametrikatselmuksessa](../s2/PARAMETER-INTEGRATION-AUDIT-2026-12-07.md). Uudet K-PÄÄTÖS-ajot käyttävät vain rekisteriä.
 
 Avoimet (`?`): HP2:n modernisoinnin CAPEX ja läpimenoaika, SMR:n rakentamislupavuosi, HaaS-lämmön hinta. Ne on täytettävä tai kirjattava vaihteluväleinä ennen K-PÄÄTÖKSEN ajoa.
+
+## Säädösrekisteri (22.12.2026)
+
+`saantely-v0.1.json` kirjaa mallin kustannuksiin vaikuttavat säädökset, joita WEM-seuranta ei kata: sähkövero (luokat I ja II), Fingridin kulutusmaksu ja sen rakenneuudistus, biomassan nollaluokitus ja 95 %:n sääntö päästökaupassa, COM(2026) 616, ETS2 ja RFNBO-säännön CO2-määräajat. Sähkömarkkinan säännöistä (MARI) rekisterissä on vain viite WEM-seurannan README:hen.
+
+- Jokaisella säädöksellä on tila (voimassa / päätetty / ehdotus / neuvottelussa), lähde ja tarkistuspäivä. Arvot ovat päivättyjä jaksoja; päivä, jolle jaksoa ei ole, on virhe eikä nolla.
+- Säädös ilman mallivaikutusta vaatii perusteen (`mallivaikutus_peruste`).
+- `saantely.py`: `sahkokattila_lisa()` antaa sähkökattilan sähkölle veron ja jakeluverkon energiamaksun tunneittain, `chp_polttoaine()` CHP:n polttoaineen nollaluokituksen kanssa tai ilman, `tila()` ajon säädöstilan ja rekisterin SHA256:n tuloksiin.
+- Herkkyyskytkimet: `sahkokattila_luokka_i`, `nollaluokitus_pois`.
+- Havainto: `rekisteri-v0.1.json` `electricity_tax_class2_eur_mwh` = 0,63 pätee vain 31.3.2026 asti (1.4.2026 alkaen 1,35, huoltovarmuusmaksu nousi). K-PÄÄTÖKSEN rekisteriä ei muutettu; korjaus poikkeamana, jos K-PÄÄTÖS ajetaan myöhemmälle jaksolle.
+- Avoimet: tehoreservilaki; jakeluverkon talviarkipäivän aikaraja on oletettu Fingridin mukaiseksi [H].
+- Päivitys: säädöksen muutos kirjataan uutena arvojaksona tai tilamuutoksena, ei vanhaa korvaten.
