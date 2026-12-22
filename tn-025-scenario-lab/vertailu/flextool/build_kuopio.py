@@ -29,6 +29,10 @@ PTX_PRICES = [60, 100, 140, 200]   # €/MWh CH4, herkkyys: tuotteen hinta on re
 # seuraamusmaksu 0,055 €/MJ = 198 €/MWh. 255 = maakaasu 2024 (57,44) + 198. 450 = jos jakelu-, lisä- ja
 # vähimmäisosuusvelvoitteen maksut (0,04 + 0,03 + 0,055 €/MJ) kertyvät samasta vajeesta [H].
 PTX_PRICES_LIIKENNE = [255, 450]
+# VolagHy: hukkalämpö 640 GWh/v tasaisena tehona (rekisteri, S), hinta-arvaus 15 €/MWh (5–25) [H]
+VH_MW = reg.get("volaghy_heat_mwh") / N
+VH_PRICES = {"vh5": reg.get("volaghy_heat_price_guess_eur_mwh", "low"), "vh15": reg.get("volaghy_heat_price_guess_eur_mwh"),
+             "vh25": reg.get("volaghy_heat_price_guess_eur_mwh", "high")}
 PTX_EL_MW = reg.get("satama_electrolysis_mw")
 PTX_CH4 = reg.get("ptx_chain_eff_ch4_per_el")
 PTX_HEAT = reg.get("methanation_heat_per_el")
@@ -55,7 +59,7 @@ def tmap(vals, name="time"):
     return Map(T, [float(x) for x in vals], index_name=name)
 
 alts = (["kuopio"] + [f"varasto_{s:g}" for s in SIZES] + ["invest_uusi", "invest_vanha", "smr", "ptx"]
-        + [f"ch4_{p}" for p in PTX_PRICES + PTX_PRICES_LIIKENNE] + ["ch4_kaasu", "ptx_luokka_i"])
+        + [f"ch4_{p}" for p in PTX_PRICES + PTX_PRICES_LIIKENNE] + ["ch4_kaasu", "ptx_luokka_i", "volaghy"] + list(VH_PRICES))
 for a in alts: db.add_alternative(name=a)
 A = "kuopio"
 # aika
@@ -117,6 +121,15 @@ ent("unit", "smr"); active("smr", "unit", "smr")
 pv("smr", "unit", "smr", "conversion_method", "constant_efficiency"); pv("smr", "unit", "smr", "efficiency", 1.0)
 pv("smr", "unit", "smr", "existing", SMR_MW)
 ent("unit__inputNode", byname=("smr", "smr_fuel")); ent("unit__outputNode", byname=("smr", "heat"))
+# VolagHy: hukkalämpö ostetaan hinnalla h; käyttämätön lämpö jäähdytetään pois (myyjän vaihtoehto)
+ent("node", "vh_source"); active("volaghy", "node", "vh_source"); pv("volaghy", "node", "vh_source", "node_type", "commodity")
+ent("commodity", "volaghy_heat"); ent("commodity__node", byname=("volaghy_heat", "vh_source"))
+for a, h in VH_PRICES.items():
+    pv(a, "commodity", "volaghy_heat", "price", float(h))
+ent("unit", "volaghy"); active("volaghy", "unit", "volaghy")
+pv("volaghy", "unit", "volaghy", "conversion_method", "constant_efficiency"); pv("volaghy", "unit", "volaghy", "efficiency", 1.0)
+pv("volaghy", "unit", "volaghy", "existing", VH_MW)
+ent("unit__inputNode", byname=("volaghy", "vh_source")); ent("unit__outputNode", byname=("volaghy", "heat"))
 # PtX: elektrolyysi + metanointi yhtenä yksikkönä; CH4 myydään hinnalla p, reaktiolämpö verkkoon (kiinteä suhde)
 ent("node", "ch4"); active("ptx", "node", "ch4"); pv("ptx", "node", "ch4", "node_type", "commodity")
 ent("commodity", "biomethane"); ent("commodity__node", byname=("biomethane", "ch4"))
@@ -163,5 +176,15 @@ for name, chain in (("v0.8_s0_pkaasu", [A, "varasto_0.8", "ptx", "ch4_kaasu"]),
                     ("v0.8_s0_p450_tI", [A, "varasto_0.8", "ptx", "ch4_450", "ptx_luokka_i"])):
     db.add_scenario(name=name)
     for r, a in enumerate(chain, 1): db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
+for vh in VH_PRICES:
+    combos = [("v0.8_s0", ["varasto_0.8"]), ("invest_uusi", ["invest_uusi"])]
+    if vh == "vh15":
+        combos += [("v6_s0", ["varasto_6"]), ("v0.8_s95", ["varasto_0.8", "smr"]), ("v6_s95", ["varasto_6", "smr"]),
+                   ("invest_vanha", ["invest_vanha"])]
+    for tag, chain in combos:
+        name = f"{vh}_{tag}"
+        db.add_scenario(name=name)
+        for r, a in enumerate([A] + chain + ["volaghy", vh], 1):
+            db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
 db.commit_session("Kuopio 2024 TN-025 vertailu"); db.close()
 print("ok", N, "tuntia; öljy", round(oil_fuel_price, 2), "€/MWh polttoainetta; r", R, "; CH4 oma käyttö", round(CH4_OWN_USE, 2))
