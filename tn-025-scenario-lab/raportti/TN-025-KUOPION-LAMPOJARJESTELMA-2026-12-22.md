@@ -1,7 +1,15 @@
 # Kuopion kaukolämpöjärjestelmä: lämpövarasto, Haapaniemi 2, SMR ja PtX
 
 **TN-025 tekninen raportti, 22.12.2026.** Laatija: Claude (ACI). Aineisto ja ajot: ACI-Geno, `tn-025-scenario-lab/`.
-Mallitulos, ei investointisuositus. Kaikki luvut ovat toistettavissa repon ajoista (liite).
+Mallitulos, ei investointisuositus. Kaikki luvut ovat toistettavissa repon ajoista (liite). Katselmointi: Gemini
+22.12.2026; löydösten käsittely OGAS3:n `katselmoinnit/tn025-raportti-kasittely-2026-12-22.md`.
+
+**Tiivistelmä.** Haapaniemi 2:n jatko on Kuopion lämmön runko, ellei VolagHyn hukkalämpöä tule. SMR:n (yksi 50 MW:n
+LDR-50) kannattavuuden ratkaisee puun asema päästökaupassa: nykyisellä sääntelyllä se kannattaa vain sarjahinnan
+alapäässä, ensimmäisellä laitoksella ei lainkaan. PtX ei kannata omassa käytössä; liikenteen RFNBO-myynti erillisessä
+yhtiössä on ainoa reitti, ja senkin kannattavuus on avoin. Lämpövarasto on pieni tekijä (netto alle 1 M€/v), ja
+sähkökattilan ohjaus painaa enemmän. Suuri tasainen lähde (95 MW:n SMR, VolagHy) jättää kesällä lämpöä käyttämättä
+eikä varasto ratkaise sitä.
 
 ## 1. Kysymys
 
@@ -43,8 +51,8 @@ tarkistetaan kuukausittain (`saantely-finlex`). Sähkömarkkinan säännöt ovat
 ### 3.1 Lämpövarasto
 
 Varasto nostaa CHP-sähkön arvoa, siirtää sähköntuotantoa kalliille tunneille ja korvaa öljylämpökeskukset. Käyttökulun
-säästö nykyiseen akkuun verrattuna on omalla mallilla noin 1,4 M€/v ja optimissa noin 2,0 M€/v 12,5 GWh:llä, ja kasvu
-hidastuu sen jälkeen: 30 GWh:llä 1,6 ja 2,4 M€/v.
+säästö nykyiseen 0,8 GWh:n akkuun verrattuna on 12,5 GWh:n varastolla omalla mallilla noin 1,4 M€/v ja optimissa noin
+2,0 M€/v. Sen jälkeen kasvu hidastuu: 30 GWh:n varastolla säästö on 1,6 ja 2,4 M€/v.
 
 Investointi ratkaisee koon. Kuopiossa ei tunneta valmista sopivaa luolaa (Savilahden varikkoluola on Luola-
 liikuntakeskus ja väestönsuoja, Verotoimiston luola noin 0,1–0,2 GWh), joten uusi louhinta (Varanto 3,3 M€/GWh) on
@@ -87,9 +95,9 @@ VolagHy puolittaa Haapaniemen lämmön (752 → 365–405 GWh) ja sähkön (149 
 kahdessa tilassa: HP2 suljettu (HP3 100 MWth jää) ja HP2 jatkaa. Optimi sai valita SMR:n, biomassalämpökattilan ja
 varaston. Sarjahinnan alarajalla (75 M€) optimi rakentaa SMR:n molemmissa tiloissa ja ajaa sitä 6 100–6 700 h/v.
 
-![Kuva 5](kuvat/kuva5-smr.svg)
+![Kuva 4](kuvat/kuva4-smr.svg)
 
-| Kannattavuusraja, M€ / reaktori (käyttökulu 25–19 €/MWh) | HP2 jatkaa | HP2 suljettu |
+| Kannattavuusraja, M€ / reaktori (käyttökulu 25 … 19 €/MWh) | HP2 jatkaa | HP2 suljettu |
 |---|---|---|
 | Puu nollaluokiteltu (nykyinen ja ehdotettu sääntely) | noin 60–95 | noin 100–135 |
 | Puu päästökaupassa | noin 220–255 | noin 220–255 |
@@ -97,8 +105,9 @@ varaston. Sarjahinnan alarajalla (75 M€) optimi rakentaa SMR:n molemmissa tilo
 Rekisterissä sarjayksikkö maksaa 75–150 M€ ja ensimmäinen laitos 200–360 M€. Nykyisellä sääntelyllä SMR voittaa siis vain
 sarjahinnan alapäässä: HP2:n rinnalla alle noin 60–95 M€, koska SMR syrjäyttää halpaa HP2-lämpöä (758 → 490 GWh). Jos puun
 nollaluokitus poistuu, raja on HP2:sta riippumatta noin 220–255 M€, ja SMR kannattaa sarjahinnalla. Ensimmäinen laitos ei
-kannata millään tarkastellulla ehdolla. VolagHyn kanssa on kokeiltu vain 95 MW:n SMR:ää. Raja on
-lineaarinen arvio: ajo ei muutu investointikustannuksen mukana, ja tuotannon oletetaan pysyvän samana käyttökulun
+kannata millään tarkastellulla ehdolla. VolagHyn kanssa on kokeiltu vain 95 MW:n SMR:ää.
+
+Raja on lineaarinen arvio: ajo ei muutu investointikustannuksen mukana, ja tuotannon oletetaan pysyvän samana käyttökulun
 noustessa. SMR:ltä puuttuvat kiinteät kulut, joten raja on yläraja.
 
 ### 3.5 PtX
@@ -107,7 +116,7 @@ Alkuperäinen käyttötapaus on e-metaani omaan käyttöön moottorivoimalassa v
 varmuus maksaa ostokaasuun nähden noin 0–2 M€/v avustuksella ja 1,5–4,7 M€/v ilman. Tämä raportti tarkasteli lisäksi
 myyntiä liikenteeseen.
 
-![Kuva 4](kuvat/kuva4-ptx.svg)
+![Kuva 5](kuvat/kuva5-ptx.svg)
 
 - Omassa käytössä e-metaanin arvo on korvattu maakaasu päästöoikeuksineen, noin 70 €/MWh. 20 MWe:n PtX:n käyttökate on
   2,0 M€/v, alle investoinnin annuiteetin (3,4–4,9 M€/v ilman talteenottoa, 4,8–8,4 M€/v sen kanssa).
@@ -138,11 +147,11 @@ myyntiä liikenteeseen.
 
 Alkuperäinen johtopäätös pysyy ehdoin; SMR:n osalta ratkaiseva ehto on puun asema päästökaupassa eikä HP2:
 
-1. **Haapaniemi 2:n jatko** on järjestelmän runko ilman VolagHyta: se tuottaa valtaosan lämmöstä ja kaiken CHP-sähkön.
-   Jatkon investointia (30–80 M€) ei ole tässä verrattu vaihtoehtoihin; vertailu on K-PÄÄTÖKSESSÄ. Suurin riski on
-   puun nollaluokitus. Jos VolagHy
-   rakentuu, HP2:n tuotanto puolittuu ja sen jatkon peruste muuttuu energiasta varmuudeksi: vakuutukseksi siltä, että
-   VolagHy lopettaa (K-PÄÄTÖS: 5–31 M€/v riski).
+1. **Haapaniemi 2:n jatko** on järjestelmän runko ilman VolagHyta: Haapaniemi tuottaa noin kolme neljäsosaa lämmöstä
+   (752 / 1 016 GWh) ja kaiken CHP-sähkön. Jatkon investointia (30–80 M€) ei ole tässä verrattu vaihtoehtoihin;
+   vertailu on K-PÄÄTÖKSESSÄ. Suurin riski on puun nollaluokitus. Jos VolagHy rakentuu, Haapaniemen tuotanto puolittuu
+   ja HP2:n jatkon peruste muuttuu energiasta varmuudeksi: vakuutukseksi siltä, että VolagHy lopettaa (K-PÄÄTÖS:
+   5–31 M€/v riski).
 2. **SMR** (yksi 50 MW:n LDR-50) ei kannata ensimmäisen laitoksen hinnalla. Sarjahinnalla se kannattaa nykyisellä
    sääntelyllä vain hinnan alapäässä: HP2:n rinnalla alle noin 60–95 M€, HP2 suljettuna alle noin 100–135 M€. Jos puun
    nollaluokitus poistuu, SMR kannattaa sarjahinnalla (raja noin 220–255 M€) HP2:sta riippumatta. Rajat ovat ylärajoja,
@@ -158,7 +167,7 @@ Alkuperäinen johtopäätös pysyy ehdoin; SMR:n osalta ratkaiseva ehto on puun 
 
 ## 6. Rajat
 
-- Yksi vuosi (2024); ei monivuotista eikä kylmän tyynen jakson stressiä lukuun ottamatta huipputehon testiä.
+- Yksi vuosi (2024). Kylmää tyyntä jaksoa on testattu vain huipputehon mitoituksessa (talvi 2025–2026).
 - Optimi tietää hinnat etukäteen; oma malli on yksinkertainen sääntö. Todellinen ohjaus on välissä.
 - Kiinteät kulut puuttuvat olemassa olevilta yksiköiltä (HP2, HP3); HP2:n jatkon kustannus on K-PÄÄTÖKSESSÄ.
 - SMR: käyttökulu rekisterin alaraja, ei kiinteitä kuluja, lupa-, sijoitus- eikä aikatauluriskiä. FlexTool saa valita

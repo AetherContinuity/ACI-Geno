@@ -181,7 +181,7 @@ def k4_ptx():
     ii = [(70.5, kate(a, "v0.8_s0_pkaasu")), (100, kate(c, "v0.8_s0_p100")), (140, kate(a, "v0.8_s0_p140")),
           (200, kate(a, "v0.8_s0_p200")), (255, kate(b, "v0.8_s0_p255"))]
     i1 = [(140, kate(a, "v0.8_s0_p140_tI")), (200, kate(a, "v0.8_s0_p200_tI")), (255, kate(b, "v0.8_s0_p255_tI"))]
-    k = Kuva("Kuva 4. PtX (20 MWe): käyttökate e-metaanin arvon mukaan", "e-metaanin arvo, €/MWh", "M€ vuodessa",
+    k = Kuva("Kuva 5. PtX (20 MWe): käyttökate e-metaanin arvon mukaan", "e-metaanin arvo, €/MWh", "M€ vuodessa",
              50, 270, 0, 16, [(70.5, "70 oma"), (100, "100"), (140, "140"), (200, "200"), (255, "255")],
              [0, 4, 8, 12, 16])
     el_mw = 20.0
@@ -195,7 +195,7 @@ def k4_ptx():
     k.kaista(*kanssa, VARIT[3], "annuiteetti talteenoton kanssa")
     k.viiva(ii, VARIT[0], "veroluokka II")
     k.viiva(i1, VARIT[1], "veroluokka I", katko=True)
-    k.tallenna("kuva4-ptx.svg")
+    k.tallenna("kuva5-ptx.svg")
 
 
 def smr_rajat():
@@ -218,7 +218,7 @@ def smr_rajat():
 
 def k5_smr():
     rj = smr_rajat()
-    k = Kuva("Kuva 5. Yhden LDR-50:n kannattavuusraja (ei VolagHyta)", "", "M€ / reaktori",
+    k = Kuva("Kuva 4. Yhden LDR-50:n kannattavuusraja (ei VolagHyta)", "", "M€ / reaktori",
              0, 7, 0, 380, [(1, "A"), (2, "B"), (3, "C"), (4, "D"), (5.4, "sarja"), (6.4, "FOAK")], [0, 100, 200, 300])
     sarja = (round(rek("smr_series_capex_eur", "low") / 1e6), round(rek("smr_series_capex_eur", "high") / 1e6))
     foak = (round(rek("smr_foak_capex_eur", "low") / 1e6), round(rek("smr_foak_capex_eur", "high") / 1e6))
@@ -233,7 +233,7 @@ def k5_smr():
         k.o.append(f'<rect x="{k.X(x) - 22:.1f}" y="{y1:.1f}" width="44" height="{y0 - y1:.1f}" fill="{c}" opacity="0.85"/>')
         k.o.append(f'<text x="{k.X(x):.1f}" y="{y1 - 5:.1f}" text-anchor="middle">{lo}–{hi}</text>')
         k.legenda(c, nimi, viiva=False)
-    k.tallenna("kuva5-smr.svg")
+    k.tallenna("kuva4-smr.svg")
 
 
 if __name__ == "__main__":
