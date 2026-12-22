@@ -23,3 +23,11 @@ Avoimet (`?`): HP2:n modernisoinnin CAPEX ja läpimenoaika, SMR:n rakentamislupa
 - Havainto: `rekisteri-v0.1.json` `electricity_tax_class2_eur_mwh` = 0,63 pätee vain 31.3.2026 asti (1.4.2026 alkaen 1,35, huoltovarmuusmaksu nousi). K-PÄÄTÖKSEN rekisteriä ei muutettu; korjaus poikkeamana, jos K-PÄÄTÖS ajetaan myöhemmälle jaksolle.
 - Avoimet: tehoreservilaki; jakeluverkon talviarkipäivän aikaraja on oletettu Fingridin mukaiseksi [H].
 - Päivitys: säädöksen muutos kirjataan uutena arvojaksona tai tilamuutoksena, ei vanhaa korvaten.
+
+### Finlex-tarkistus (22.12.2026)
+
+`finlex_tarkistus.py` hakee rekisterin Finlex-säädökset (tunniste `finlex:VVVV/N`; nyt vain sähköverolaki 1260/1996) ajantasaistettuina aci-policy-proxyn kautta ja vertaa muutossäädösten luetteloa (`finlex:amendedBy`) tiedostoon `finlex-tila.json`. Lähtötila 22.12.2026: 35 muutossäädöstä, viimeisin 186/2026, ajantasaistettu 20.3.2026.
+
+- Workflow `saantely-finlex` ajaa tarkistuksen kuun 12. päivä. Muutos kirjataan haaraan `saantely-finlex` ja siitä avataan issue; rekisterin arvot päivitetään käsin PR:nä.
+- Finlex-ansa: `statute-consolidated/VVVV/N/fin@` palauttaa 404; ilman `/fin@` tulee versioluettelo, jonka jokaisessa versiossa on sama `amendedBy`.
+- EU-säädökset ja Fingridin hinnasto eivät ole tarkistuksessa. Ne tarkistetaan käsin.
