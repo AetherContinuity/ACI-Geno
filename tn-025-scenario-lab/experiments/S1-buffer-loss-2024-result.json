@@ -1,0 +1,410 @@
+{
+ "ajo": "työtila",
+ "code_commit": "4466343",
+ "komento": "python3 run_buffer_2024.py <tulos> --smr {0,95} --loss-per-h {0,1e-5,5e-5}",
+ "huom": "Paikallinen deterministinen ajo; ilman häviötä tulokset toistavat kokosarjan 51022859045 luvut.",
+ "tapaukset": {
+  "smr0_l0.00001": {
+   "sha256": "cf105e5ff8d10d315503f3d7f7dd355669cc56b85c9f3f8cadc71b49f5eabe14",
+   "parametrit": {
+    "smr": 0.0,
+    "loss_per_h": 1e-05,
+    "spring_drain_month": null,
+    "chp_fuel": 36.2
+   },
+   "koot": {
+    "0.8": {
+     "heat_centres_heat_mwhth": 5568.237,
+     "storage_loss_mwhth": 47.984,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 855302.545,
+     "chp_electricity_value_eur": 12245484.928,
+     "chp_fuel_cost_eur": 41237198.967,
+     "electric_boiler_electricity_mwhe": 154777.202,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "15": {
+     "heat_centres_heat_mwhth": 1119.025,
+     "storage_loss_mwhth": 914.983,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 858662.223,
+     "chp_electricity_value_eur": 13271037.662,
+     "chp_fuel_cost_eur": 41399181.068,
+     "electric_boiler_electricity_mwhe": 156733.735,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "30": {
+     "heat_centres_heat_mwhth": 485.853,
+     "storage_loss_mwhth": 1775.663,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 859502.229,
+     "chp_electricity_value_eur": 13370221.876,
+     "chp_fuel_cost_eur": 41439680.781,
+     "electric_boiler_electricity_mwhe": 157387.581,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "90": {
+     "heat_centres_heat_mwhth": 117.283,
+     "storage_loss_mwhth": 4842.142,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 858840.268,
+     "chp_electricity_value_eur": 13173913.421,
+     "chp_fuel_cost_eur": 41407765.266,
+     "electric_boiler_electricity_mwhe": 161484.59,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    }
+   }
+  },
+  "smr0_l0.00005": {
+   "sha256": "7b79ccce446bda86030e02f99b65e1a4e945fccf9b2c55352d43a6b5be9be071",
+   "parametrit": {
+    "smr": 0.0,
+    "loss_per_h": 5e-05,
+    "spring_drain_month": null,
+    "chp_fuel": 36.2
+   },
+   "koot": {
+    "0.8": {
+     "heat_centres_heat_mwhth": 5568.691,
+     "storage_loss_mwhth": 239.885,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 855463.085,
+     "chp_electricity_value_eur": 12247237.361,
+     "chp_fuel_cost_eur": 41244939.161,
+     "electric_boiler_electricity_mwhe": 154808.109,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "15": {
+     "heat_centres_heat_mwhth": 1119.025,
+     "storage_loss_mwhth": 4567.793,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 861744.298,
+     "chp_electricity_value_eur": 13308080.108,
+     "chp_fuel_cost_eur": 41547778.949,
+     "electric_boiler_electricity_mwhe": 157304.47,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "30": {
+     "heat_centres_heat_mwhth": 485.853,
+     "storage_loss_mwhth": 8848.945,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 865527.396,
+     "chp_electricity_value_eur": 13439496.04,
+     "chp_fuel_cost_eur": 41730175.652,
+     "electric_boiler_electricity_mwhe": 158435.695,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "90": {
+     "heat_centres_heat_mwhth": 117.283,
+     "storage_loss_mwhth": 23803.598,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 876361.73,
+     "chp_electricity_value_eur": 13435900.295,
+     "chp_fuel_cost_eur": 42252537.689,
+     "electric_boiler_electricity_mwhe": 162924.584,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    }
+   }
+  },
+  "smr0_l0": {
+   "sha256": "9e0a9a6b5805dc7268bbcf4da01a49e2d0c03505e5d446a11ade52bbce58e880",
+   "parametrit": {
+    "smr": 0.0,
+    "loss_per_h": 0.0,
+    "spring_drain_month": null,
+    "chp_fuel": 36.2
+   },
+   "koot": {
+    "0.8": {
+     "heat_centres_heat_mwhth": 5568.123,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 855262.403,
+     "chp_electricity_value_eur": 12245046.743,
+     "chp_fuel_cost_eur": 41235263.567,
+     "electric_boiler_electricity_mwhe": 154769.474,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "15": {
+     "heat_centres_heat_mwhth": 1119.025,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 857889.991,
+     "chp_electricity_value_eur": 13261645.332,
+     "chp_fuel_cost_eur": 41361949.008,
+     "electric_boiler_electricity_mwhe": 156590.984,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "30": {
+     "heat_centres_heat_mwhth": 485.853,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 858151.683,
+     "chp_electricity_value_eur": 13354785.888,
+     "chp_fuel_cost_eur": 41374566.092,
+     "electric_boiler_electricity_mwhe": 156962.464,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "90": {
+     "heat_centres_heat_mwhth": 117.283,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 0.0,
+     "smr_rejected_mwhth": 0.0,
+     "haapaniemi_total_heat_mwhth": 854350.787,
+     "chp_electricity_value_eur": 13121708.126,
+     "chp_fuel_cost_eur": 41191311.279,
+     "electric_boiler_electricity_mwhe": 161131.93,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    }
+   }
+  },
+  "smr95_l0.00001": {
+   "sha256": "ce402387fd309e37860484cac5ce18d7919f72e2c1803cedfed4af00c0b753a8",
+   "parametrit": {
+    "smr": 95.0,
+    "loss_per_h": 1e-05,
+    "spring_drain_month": null,
+    "chp_fuel": 36.2
+   },
+   "koot": {
+    "0.8": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 58.967,
+     "smr_charge_mwhth": 1084.332,
+     "smr_rejected_mwhth": 171612.143,
+     "haapaniemi_total_heat_mwhth": 280694.828,
+     "chp_electricity_value_eur": 5836748.352,
+     "chp_fuel_cost_eur": 13533302.974,
+     "electric_boiler_electricity_mwhe": 72096.282,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "15": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 1070.823,
+     "smr_charge_mwhth": 5440.779,
+     "smr_rejected_mwhth": 167255.696,
+     "haapaniemi_total_heat_mwhth": 263765.045,
+     "chp_electricity_value_eur": 5822957.941,
+     "chp_fuel_cost_eur": 12717057.475,
+     "electric_boiler_electricity_mwhe": 85681.475,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "30": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 2115.929,
+     "smr_charge_mwhth": 12854.444,
+     "smr_rejected_mwhth": 159842.031,
+     "haapaniemi_total_heat_mwhth": 254012.825,
+     "chp_electricity_value_eur": 5707636.649,
+     "chp_fuel_cost_eur": 12246868.026,
+     "electric_boiler_electricity_mwhe": 89065.136,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "90": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 6811.756,
+     "smr_charge_mwhth": 33621.947,
+     "smr_rejected_mwhth": 139074.527,
+     "haapaniemi_total_heat_mwhth": 233447.678,
+     "chp_electricity_value_eur": 5433767.711,
+     "chp_fuel_cost_eur": 11255348.635,
+     "electric_boiler_electricity_mwhe": 93558.606,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    }
+   }
+  },
+  "smr95_l0.00005": {
+   "sha256": "f6884495182dc1104d1ec42e6c9aa805e1b7d3ed57034830b38a95237febabb9",
+   "parametrit": {
+    "smr": 95.0,
+    "loss_per_h": 5e-05,
+    "spring_drain_month": null,
+    "chp_fuel": 36.2
+   },
+   "koot": {
+    "0.8": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 294.762,
+     "smr_charge_mwhth": 1200.397,
+     "smr_rejected_mwhth": 171496.077,
+     "haapaniemi_total_heat_mwhth": 280763.385,
+     "chp_electricity_value_eur": 5838160.572,
+     "chp_fuel_cost_eur": 13536608.344,
+     "electric_boiler_electricity_mwhe": 72147.454,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "15": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 5345.722,
+     "smr_charge_mwhth": 7601.613,
+     "smr_rejected_mwhth": 165094.862,
+     "haapaniemi_total_heat_mwhth": 265224.653,
+     "chp_electricity_value_eur": 5844912.348,
+     "chp_fuel_cost_eur": 12787430.436,
+     "electric_boiler_electricity_mwhe": 86335.931,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "30": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 10550.001,
+     "smr_charge_mwhth": 17401.342,
+     "smr_rejected_mwhth": 155295.132,
+     "haapaniemi_total_heat_mwhth": 256777.187,
+     "chp_electricity_value_eur": 5751653.406,
+     "chp_fuel_cost_eur": 12380147.823,
+     "electric_boiler_electricity_mwhe": 90187.946,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "90": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 33639.989,
+     "smr_charge_mwhth": 47715.022,
+     "smr_rejected_mwhth": 124981.452,
+     "haapaniemi_total_heat_mwhth": 241883.536,
+     "chp_electricity_value_eur": 5596203.915,
+     "chp_fuel_cost_eur": 11662071.573,
+     "electric_boiler_electricity_mwhe": 97857.905,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    }
+   }
+  },
+  "smr95_l0": {
+   "sha256": "1e9dcf460d17d6eb63c89b4499afbb57d92374c852786129fcb56250614ecc6e",
+   "parametrit": {
+    "smr": 95.0,
+    "loss_per_h": 0.0,
+    "spring_drain_month": null,
+    "chp_fuel": 36.2
+   },
+   "koot": {
+    "0.8": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 1055.315,
+     "smr_rejected_mwhth": 171641.159,
+     "haapaniemi_total_heat_mwhth": 280674.804,
+     "chp_electricity_value_eur": 5830375.344,
+     "chp_fuel_cost_eur": 13532337.54,
+     "electric_boiler_electricity_mwhe": 72086.355,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "15": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 4879.727,
+     "smr_rejected_mwhth": 167816.747,
+     "haapaniemi_total_heat_mwhth": 263399.659,
+     "chp_electricity_value_eur": 5816381.479,
+     "chp_fuel_cost_eur": 12699440.903,
+     "electric_boiler_electricity_mwhe": 85537.089,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "30": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 11629.727,
+     "smr_rejected_mwhth": 161066.747,
+     "haapaniemi_total_heat_mwhth": 253380.746,
+     "chp_electricity_value_eur": 5696840.573,
+     "chp_fuel_cost_eur": 12216393.249,
+     "electric_boiler_electricity_mwhe": 88806.001,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    },
+    "90": {
+     "heat_centres_heat_mwhth": 0.0,
+     "storage_loss_mwhth": 0.0,
+     "smr_charge_mwhth": 30115.679,
+     "smr_rejected_mwhth": 142580.795,
+     "haapaniemi_total_heat_mwhth": 231474.794,
+     "chp_electricity_value_eur": 5394767.787,
+     "chp_fuel_cost_eur": 11160228.857,
+     "electric_boiler_electricity_mwhe": 92226.001,
+     "unmet_heat_mwhth": 0.0,
+     "annual_balance_residual_mwhth": 0.0,
+     "uusivuosi_taytto": 1.0,
+     "konvergoi": true
+    }
+   }
+  }
+ }
+}
