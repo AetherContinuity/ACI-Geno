@@ -1,0 +1,121 @@
+"""Tests for s1_annual_buffer (22.12.2026): equivalence, closure, large store, SMR, displacement."""
+from __future__ import annotations
+
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from core.types import TimeStep
+from demand.temperature_demand import DemandPoint, calibrate_demand, calculate_demand
+from s1_annual import run_annual_s1
+from s1_annual_buffer import HAAPANIEMI_POWER_TO_HEAT_2024, run_annual_s1_buffer
+from s1_control import control_hour
+from s1_hourly import kuopio_storage_config, kuopio_upper_bound_offers
+from test_s1_annual_integration import DATA, read_fmi_inputs
+
+
+T0 = datetime(2024, 1, 1, tzinfo=timezone.utc)
+
+
+def points(demands, duration=1.0):
+    return [DemandPoint(step=TimeStep(start_utc=T0 + timedelta(hours=i * duration), duration_h=duration),
+                        heat_demand_mwth=float(q), electricity_demand_mw=0.0)
+            for i, q in enumerate(demands)]
+
+
+class Equivalence(unittest.TestCase):
+    """Default parameters reproduce the locked run_annual_s1 on the 2024 year."""
+
+    @classmethod
+    def setUpClass(cls):
+        inputs = read_fmi_inputs(DATA)
+        cls.year = calculate_demand(inputs, calibrate_demand(inputs))
+
+    def test_defaults_match_locked_function(self):
+        for kwargs in ({}, {"charge_surplus_from_haapaniemi": True},
+                       {"charge_surplus_from_haapaniemi": True, "heat_centres_offer_mwth": 50.0,
+                        "storage_charge_power_mwth": 40.0}):
+            old = run_annual_s1(self.year, **kwargs).to_dict()
+            new = run_annual_s1_buffer(self.year, **kwargs).to_dict()
+            for key, value in old.items():
+                self.assertEqual(new[key], value, (kwargs, key))
+            self.assertLess(new["annual_balance_residual_mwhth"], 1e-6)
+
+    def test_haapaniemi_total_includes_charge(self):
+        s = run_annual_s1_buffer(self.year, charge_surplus_from_haapaniemi=True)
+        self.assertGreater(s.haapaniemi_charge_mwhth, 0.0)
+        self.assertAlmostEqual(s.haapaniemi_total_heat_mwhth,
+                               s.haapaniemi_heat_mwhth + s.haapaniemi_charge_mwhth, places=6)
+        self.assertAlmostEqual(s.chp_electricity_mwhe,
+                               s.haapaniemi_total_heat_mwhth * HAAPANIEMI_POWER_TO_HEAT_2024, places=6)
+
+
+class AnalyticLargeStore(unittest.TestCase):
+    """Hand-calculable multi-interval cases with a 90 GWh store."""
+
+    def test_smr_charges_flat_and_store_closes(self):
+        # 50 MW SMR, Haapaniemi off, heat centres off: SMR covers demand, surplus charges.
+        demand = [20.0] * 10 + [120.0] * 5
+        s = run_annual_s1_buffer(points(demand), smr_offer_mwth=50.0, haapaniemi_offer_mwth=0.0,
+                                 heat_centres_offer_mwth=0.0, storage_energy_capacity_mwhth=90000.0,
+                                 storage_charge_power_mwth=85.0, storage_discharge_power_mwth=200.0,
+                                 storage_standing_loss_per_h=0.0, opening_storage_mwhth=100.0)
+        # Hours 1-10: SMR 20 direct + 30 charge. Hours 11-15: SMR 50 direct, 70 from store.
+        self.assertAlmostEqual(s.smr_charge_mwhth, 300.0, places=6)
+        self.assertAlmostEqual(s.smr_delivered_mwhth, 10 * 20 + 5 * 50, places=6)
+        self.assertAlmostEqual(s.storage_discharge_mwhth, 350.0, places=6)
+        self.assertAlmostEqual(s.storage_final_soc_mwhth, 100.0 + 300.0 - 350.0, places=6)
+        self.assertAlmostEqual(s.unmet_heat_mwhth, 0.0, places=6)
+        self.assertLess(s.annual_balance_residual_mwhth, 1e-6)
+
+    def test_loss_and_half_hour_steps_close(self):
+        demand = [10.0] * 8 + [300.0] * 8
+        s = run_annual_s1_buffer(points(demand, duration=0.5), smr_offer_mwth=150.0,
+                                 haapaniemi_offer_mwth=0.0, heat_centres_offer_mwth=0.0,
+                                 storage_energy_capacity_mwhth=90000.0, storage_charge_power_mwth=85.0,
+                                 storage_discharge_power_mwth=200.0, storage_standing_loss_per_h=0.001,
+                                 opening_storage_mwhth=5000.0)
+        self.assertGreater(s.storage_loss_mwhth, 0.0)
+        self.assertGreater(s.smr_rejected_mwhth, 0.0)  # 150-10-85 = 55 MW rejected in low hours
+        self.assertLess(s.annual_balance_residual_mwhth, 1e-6)
+        self.assertLessEqual(s.storage_max_soc_mwhth, 90000.0 + 1e-9)
+        self.assertGreaterEqual(s.storage_min_soc_mwhth, -1e-9)
+
+    def test_displacement_respects_reserve_but_deficit_may_use_it(self):
+        base = dict(haapaniemi_offer_mwth=100.0, storage_energy_capacity_mwhth=1000.0,
+                    storage_discharge_power_mwth=200.0, storage_standing_loss_per_h=0.0,
+                    opening_storage_mwhth=500.0)
+        # 150 MW demand: heat centres would run 50 MW; store displaces down to the 400 MWh reserve.
+        s = run_annual_s1_buffer(points([150.0] * 4), displace_heat_centres_from_storage=True,
+                                 storage_reserve_mwhth=400.0, **base)
+        self.assertAlmostEqual(s.storage_displacement_mwhth, 100.0, places=6)
+        self.assertAlmostEqual(s.storage_final_soc_mwhth, 400.0, places=6)
+        self.assertAlmostEqual(s.heat_centres_heat_mwhth, 4 * 50.0 - 100.0, places=6)
+        # Heat centres capped at 0: true deficit may draw below the reserve.
+        d = run_annual_s1_buffer(points([150.0] * 4), displace_heat_centres_from_storage=True,
+                                 storage_reserve_mwhth=400.0, heat_centres_offer_mwth=0.0, **base)
+        self.assertAlmostEqual(d.storage_final_soc_mwhth, 500.0 - 200.0, places=6)
+        self.assertAlmostEqual(d.unmet_heat_mwhth, 0.0, places=6)
+
+    def test_rejects_opening_above_capacity(self):
+        with self.assertRaises(ValueError):
+            run_annual_s1_buffer(points([10.0]), opening_storage_mwhth=900.0)
+
+
+class ControlReserveSemantics(unittest.TestCase):
+    """s1_control: reserve limits active cost displacement only; deficit discharge may use it (katselmointi löydös 3)."""
+
+    def test_passive_deficit_may_go_below_reserve(self):
+        storage = kuopio_storage_config()
+        offers = tuple(o for o in kuopio_upper_bound_offers())
+        zero = tuple(o.__class__(source=o.source, available_mwth=0.0, provenance=o.provenance,
+                                 electricity_mw_per_mwth=o.electricity_mw_per_mwth) for o in offers)
+        costs = {o.source: 50.0 for o in offers}
+        p = points([60.0])[0]
+        r = control_hour(p, zero, costs, storage=storage, opening_mwh=100.0, future_cost=10.0,
+                         spread=0.0, reserve_mwh=80.0, mode="C")
+        self.assertAlmostEqual(r["closing_mwh"], 40.0, places=6)
+        self.assertAlmostEqual(r["unmet_heat_mw"], 0.0, places=6)
+
+
+if __name__ == "__main__":
+    unittest.main()
