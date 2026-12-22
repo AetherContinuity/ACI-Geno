@@ -23,6 +23,11 @@ N = len(year); T = [f"t{i+1:04d}" for i in range(N)]
 from s1_annual_buffer import HAAPANIEMI_POWER_TO_HEAT_2024 as R
 oil_fuel_price = reg.get("lfo_eur_mwh_2024") + reg.get("eua_eur_t_2024") * reg.get("lfo_co2_t_per_mwh")
 SIZES = [0.8, 2.5, 6, 12.5, 30]
+SMR_MW = 95.0                      # 2 × LDR-50, verkko-osuus 0,95 (kuten run_buffer_2024 --smr 95)
+PTX_PRICES = [60, 100, 140, 200]   # €/MWh CH4, herkkyys: tuotteen hinta on rekisterissä avoin [?]
+PTX_EL_MW = reg.get("satama_electrolysis_mw")
+PTX_CH4 = reg.get("ptx_chain_eff_ch4_per_el")
+PTX_HEAT = reg.get("methanation_heat_per_el")
 
 out = Path(sys.argv[2]); shutil.copy(sys.argv[1], out)
 db = DatabaseMapping(f"sqlite:///{out}")
@@ -43,7 +48,8 @@ def active(alt, cls, byname):
 def tmap(vals, name="time"):
     return Map(T, [float(x) for x in vals], index_name=name)
 
-alts = ["kuopio"] + [f"varasto_{s:g}" for s in SIZES] + ["invest_uusi", "invest_vanha"]
+alts = (["kuopio"] + [f"varasto_{s:g}" for s in SIZES] + ["invest_uusi", "invest_vanha", "smr", "ptx"]
+        + [f"ch4_{p}" for p in PTX_PRICES])
 for a in alts: db.add_alternative(name=a)
 A = "kuopio"
 # aika
@@ -98,6 +104,26 @@ for a, capex in (("invest_uusi", reg.get("cavern_tes_capex_eur_per_gwh", "high")
 ent("constraint", "purku_max")
 for a in ("invest_uusi", "invest_vanha"):
     pv(a, "constraint", "purku_max", "sense", "less_than"); pv(a, "constraint", "purku_max", "constant", 200.0)
+# SMR: tasainen 95 MW lämpöä ilman muuttuvaa kustannusta; käyttämätön teho = oman mallin "hylätty" lämpö
+ent("node", "smr_fuel"); active("smr", "node", "smr_fuel"); pv("smr", "node", "smr_fuel", "node_type", "commodity")
+ent("commodity", "smr_heat"); pv("smr", "commodity", "smr_heat", "price", 0.0); ent("commodity__node", byname=("smr_heat", "smr_fuel"))
+ent("unit", "smr"); active("smr", "unit", "smr")
+pv("smr", "unit", "smr", "conversion_method", "constant_efficiency"); pv("smr", "unit", "smr", "efficiency", 1.0)
+pv("smr", "unit", "smr", "existing", SMR_MW)
+ent("unit__inputNode", byname=("smr", "smr_fuel")); ent("unit__outputNode", byname=("smr", "heat"))
+# PtX: elektrolyysi + metanointi yhtenä yksikkönä; CH4 myydään hinnalla p, reaktiolämpö verkkoon (kiinteä suhde)
+ent("node", "ch4"); active("ptx", "node", "ch4"); pv("ptx", "node", "ch4", "node_type", "commodity")
+ent("commodity", "biomethane"); ent("commodity__node", byname=("biomethane", "ch4"))
+for p in PTX_PRICES:
+    pv(f"ch4_{p}", "commodity", "biomethane", "price", float(p))
+ent("unit", "ptx"); active("ptx", "unit", "ptx")
+pv("ptx", "unit", "ptx", "conversion_method", "constant_efficiency"); pv("ptx", "unit", "ptx", "efficiency", PTX_CH4 + PTX_HEAT)
+pv("ptx", "unit", "ptx", "existing", PTX_EL_MW * (PTX_CH4 + PTX_HEAT))  # kapasiteetti = lähtöjen summa
+ent("unit__inputNode", byname=("ptx", "elec")); ent("unit__outputNode", byname=("ptx", "ch4")); ent("unit__outputNode", byname=("ptx", "heat"))
+pv("ptx", "unit__inputNode", ("ptx", "elec"), "other_operational_cost", tmap(adder))  # elektrolyysin veroluokka varmentamatta [H]
+ent("constraint", "ptx_lampo"); pv("ptx", "constraint", "ptx_lampo", "sense", "equal"); pv("ptx", "constraint", "ptx_lampo", "constant", 0.0)
+pv("ptx", "unit__outputNode", ("ptx", "heat"), "constraint_flow_coeff", Map(["ptx_lampo"], [1.0], index_name="constraint"))
+pv("ptx", "unit__outputNode", ("ptx", "ch4"), "constraint_flow_coeff", Map(["ptx_lampo"], [-PTX_HEAT / PTX_CH4], index_name="constraint"))
 # skenaariot
 for s in SIZES:
     db.add_scenario(name=f"koko_{s:g}")
@@ -105,5 +131,15 @@ for s in SIZES:
 for a in ("invest_uusi", "invest_vanha"):
     db.add_scenario(name=a)
     for r, x in enumerate((A, a), 1): db.add_scenario_alternative(scenario_name=a, alternative_name=x, rank=r)
+# yhdistelmät: varasto 0,8 / 6 GWh × SMR 0 / 95 × PtX ei / hinnat
+for v in (0.8, 6):
+    for smr in (False, True):
+        for p in [None] + PTX_PRICES:
+            name = f"v{v:g}_s{95 if smr else 0}_p{p or 0}"
+            chain = [A, f"varasto_{v:g}"] + (["smr"] if smr else []) + (["ptx", f"ch4_{p}"] if p else [])
+            if name in ("v0.8_s0_p0", "v6_s0_p0"):
+                continue  # = koko_0.8 / koko_6
+            db.add_scenario(name=name)
+            for r, a in enumerate(chain, 1): db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
 db.commit_session("Kuopio 2024 TN-025 vertailu"); db.close()
 print("ok", N, "tuntia; öljy", round(oil_fuel_price, 2), "€/MWh polttoainetta; r", R)
