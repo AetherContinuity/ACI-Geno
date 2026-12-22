@@ -130,13 +130,14 @@ class PriceControl(unittest.TestCase):
         s = run_annual_s1_buffer(points(demand), electricity_price_eur_mwh=prices,
                                  price_high_eur_mwh=150.0, price_low_eur_mwh=10.0, **self.base)
         r = HAAPANIEMI_POWER_TO_HEAT_2024
-        # High: CHP 50 direct + 30 charge (2 h) -> 60 MWh stored. Mid: CHP 50. Low: store gives 50+10 then CHP 40.
+        # High: CHP 50 direct + 30 charge (2 h) -> 60 MWh stored. Mid: store gives 50, then 10 (CHP 0, 40).
+        # Low: store empty, CHP 50 + 50.
         self.assertEqual((s.high_price_hours, s.low_price_hours), (2, 2))
         self.assertAlmostEqual(s.haapaniemi_charge_mwhth, 60.0, places=6)
         self.assertAlmostEqual(s.haapaniemi_displaced_mwhth, 60.0, places=6)
         self.assertAlmostEqual(s.storage_final_soc_mwhth, 0.0, places=6)
         self.assertAlmostEqual(s.haapaniemi_total_heat_mwhth, 300.0, places=6)
-        self.assertAlmostEqual(s.chp_electricity_value_eur, r * (80 * 200 * 2 + 50 * 50 * 2 + 40 * 5), places=4)
+        self.assertAlmostEqual(s.chp_electricity_value_eur, r * (80 * 200 * 2 + 40 * 50 + 50 * 5 * 2), places=4)
         self.assertLess(s.annual_balance_residual_mwhth, 1e-6)
 
     def test_reserve_limits_low_price_displacement(self):

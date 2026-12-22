@@ -63,6 +63,7 @@ class AnnualBufferSummary:
     smr_delivered_mwhth: float = 0.0
     smr_charge_mwhth: float = 0.0
     smr_rejected_mwhth: float = 0.0
+    # Käyttämätön tarjottu kapasiteetti kaikista lähteistä; fyysistä hukkaa on vain smr_rejected_mwhth.
     rejected_heat_mwhth: float = 0.0
     storage_loss_mwhth: float = 0.0
     storage_opening_soc_mwhth: float = 0.0
@@ -164,9 +165,10 @@ def run_annual_s1_buffer(
       x ratio. Default is the 2024 operator ratio; a constant-ratio simplification.
     - electricity_price_eur_mwh (one value per interval) switches on a causal
       price rule. High price: Haapaniemi CHP charges its surplus into the store
-      (more CHP electricity). Low price: the store displaces Haapaniemi direct
-      heat down to the reserve (less CHP electricity), and an electric boiler
-      of electric_boiler_mwth charges the store. Thresholds are fixed when
+      (more CHP electricity). Other prices: the store displaces Haapaniemi direct
+      heat down to the reserve (less CHP electricity). Low price: an electric
+      boiler of electric_boiler_mwth also runs; as the last dispatch source it
+      covers displaced heat before the store does, and charges the store. Thresholds are fixed when
       given; otherwise the 70th / 30th percentiles of the previous
       price_window_h prices (no look-ahead; no action before 24 h of history).
       Heat-centre displacement, when enabled, is served before Haapaniemi.
@@ -368,6 +370,7 @@ def run_annual_s1_buffer(
         interval_offers = offers
         price = prices[index] if prices is not None else None
         is_high = is_low = False
+        hi_known = False
         target = _target_mwh(point.step.start_utc)
         below_target = opening_soc < target - 1e-9
         reserve_eff = max(storage_reserve_mwhth, target)
@@ -385,6 +388,7 @@ def run_annual_s1_buffer(
                     hi = history[int(0.7 * (len(history) - 1))]
                     lo = history[int(0.3 * (len(history) - 1))]
             if hi is not None:
+                hi_known = True
                 is_high = price >= hi and price > lo
                 is_low = price <= lo and not is_high
             if is_high:
@@ -455,7 +459,10 @@ def run_annual_s1_buffer(
             )
         result = _run(heat_centres_offer_mwth)
         displaced = haap_displaced = 0.0
-        if displace_heat_centres_from_storage or is_low:
+        # 22.12.2026 korjaus: varasto syrjäyttää CHP:tä kaikilla muilla kuin kalliilla tunneilla
+        # (aiemmin vain halvoilla, jolloin sähkökattila hoiti syrjäytyksen ja varasto jäi täyteen).
+        displace_haap = prices is not None and hi_known and not is_high
+        if displace_heat_centres_from_storage or displace_haap:
             loss_rate = interval_storage.standing_loss_rate.value
             after_loss = opening_soc * (1.0 - loss_rate * duration)
             room = min(
@@ -466,7 +473,7 @@ def run_annual_s1_buffer(
             haap_first = result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE]
             if displace_heat_centres_from_storage:
                 displaced = min(centres_first, room)
-            if is_low:
+            if displace_haap:
                 haap_displaced = min(haap_first, room - displaced)
             if displaced + haap_displaced > 1e-9:
                 result = _run(centres_first - displaced,
