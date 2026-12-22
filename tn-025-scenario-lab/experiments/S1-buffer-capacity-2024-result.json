@@ -1,0 +1,219 @@
+{
+ "inputs": {
+  "fmi_2024": "kuopio-savilahti-fmi-2024.csv",
+  "spot_2024": "spot-fi-2024.csv",
+  "fmi_talvi": "kuopio-savilahti-fmi-talvi-2025-26.csv",
+  "spot_talvi": "spot-fi-talvi-2025-26.csv",
+  "talvi_taydennetyt_tunnit": [
+   "2025-10-09T05:00:00+00:00",
+   "2025-10-10T05:00:00+00:00",
+   "2025-10-14T12:00:00+00:00",
+   "2025-10-22T08:00:00+00:00",
+   "2025-11-05T10:00:00+00:00",
+   "2025-11-07T07:00:00+00:00",
+   "2025-11-10T06:00:00+00:00",
+   "2025-11-10T09:00:00+00:00",
+   "2025-11-10T12:00:00+00:00",
+   "2025-11-14T10:00:00+00:00",
+   "2025-11-20T13:00:00+00:00",
+   "2025-12-01T09:00:00+00:00",
+   "2025-12-01T12:00:00+00:00",
+   "2026-01-07T07:00:00+00:00",
+   "2026-01-30T11:00:00+00:00",
+   "2026-03-19T08:00:00+00:00",
+   "2026-03-20T23:00:00+00:00",
+   "2026-03-23T10:00:00+00:00",
+   "2026-04-01T11:00:00+00:00",
+   "2026-04-02T01:00:00+00:00",
+   "2026-04-02T14:00:00+00:00",
+   "2026-04-03T22:00:00+00:00",
+   "2026-04-13T05:00:00+00:00",
+   "2026-04-13T13:00:00+00:00",
+   "2026-04-13T14:00:00+00:00",
+   "2026-04-13T17:00:00+00:00",
+   "2026-04-15T13:00:00+00:00",
+   "2026-04-17T13:00:00+00:00",
+   "2026-04-26T11:00:00+00:00"
+  ]
+ },
+ "n1": {
+  "haapaniemi_mw": 100.0,
+  "hours": 72,
+  "start": {
+   "2024": "2024-01-03T18:00:00+00:00",
+   "talvi": "2026-01-31T06:00:00+00:00"
+  }
+ },
+ "peak_demand_mwth": {
+  "2024": 374.7347653722284,
+  "talvi": 330.6219179304856
+ },
+ "heat_centres_max_mwth": 362.1,
+ "value_eur_per_mw_y": 6207.147437953776,
+ "rows": [
+  {
+   "gwh": 0.8,
+   "N0-2024": 62.235937500000006,
+   "N1-2024": 261.673828125,
+   "N0-talvi": 0.0,
+   "N1-talvi": 190.95117187500003,
+   "tarve_N0_mw": 62.235937500000006,
+   "korvattava_N0_mw": 299.86406250000005,
+   "arvo_N0_eur_v": 1861300.4472812861,
+   "tarve_N1_mw": 261.673828125,
+   "korvattava_N1_mw": 100.42617187500002,
+   "arvo_N1_eur_v": 623360.0554574119
+  },
+  {
+   "gwh": 2.5,
+   "N0-2024": 50.21308593750001,
+   "N1-2024": 250.35820312500002,
+   "N0-talvi": 0.0,
+   "N1-talvi": 173.977734375,
+   "tarve_N0_mw": 50.21308593750001,
+   "korvattava_N0_mw": 311.8869140625,
+   "arvo_N0_eur_v": 1935928.0595543564,
+   "tarve_N1_mw": 250.35820312500002,
+   "korvattava_N1_mw": 111.741796875,
+   "arvo_N1_eur_v": 693597.8081850075
+  },
+  {
+   "gwh": 6,
+   "N0-2024": 33.946875000000006,
+   "N1-2024": 233.38476562500003,
+   "N0-talvi": 0.0,
+   "N1-talvi": 151.34648437500002,
+   "tarve_N0_mw": 33.946875000000006,
+   "korvattava_N0_mw": 328.15312500000005,
+   "arvo_N0_eur_v": 2036894.8291002754,
+   "tarve_N1_mw": 233.38476562500003,
+   "korvattava_N1_mw": 128.715234375,
+   "arvo_N1_eur_v": 798954.437276401
+  },
+  {
+   "gwh": 12.5,
+   "N0-2024": 0.0,
+   "N1-2024": 187.4150390625,
+   "N0-talvi": 0.0,
+   "N1-talvi": 128.71523437500002,
+   "tarve_N0_mw": 0.0,
+   "korvattava_N0_mw": 362.1,
+   "arvo_N0_eur_v": 2247608.0872830623,
+   "tarve_N1_mw": 187.4150390625,
+   "korvattava_N1_mw": 174.68496093750002,
+   "arvo_N1_eur_v": 1084295.3077322587
+  },
+  {
+   "gwh": 30,
+   "N0-2024": 0.0,
+   "N1-2024": 74.96601562500001,
+   "N0-talvi": 0.0,
+   "N1-talvi": 68.60097656250001,
+   "tarve_N0_mw": 0.0,
+   "korvattava_N0_mw": 362.1,
+   "arvo_N0_eur_v": 2247608.0872830623,
+   "tarve_N1_mw": 74.96601562500001,
+   "korvattava_N1_mw": 287.133984375,
+   "arvo_N1_eur_v": 1782282.9754627408
+  }
+ ],
+ "rekisteri": {
+  "schema": "aci/tn025-param/v0.1",
+  "parameters": [
+   {
+    "id": "dh_boiler_capex_eur_per_mwth",
+    "variant": "base",
+    "value": 60000.0,
+    "unit": "EUR/MWth",
+    "class": "A",
+    "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), 44 District Heating Boiler, Gas Fired, s. 301, 2020"
+   },
+   {
+    "id": "dh_boiler_fom_eur_per_mwth_y",
+    "variant": "base",
+    "value": 1950.0,
+    "unit": "EUR/MWth/v",
+    "class": "A",
+    "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), 44 District Heating Boiler, Gas Fired, s. 301, 2020"
+   },
+   {
+    "id": "dh_boiler_lifetime_y",
+    "variant": "base",
+    "value": 25,
+    "unit": "vuotta",
+    "class": "A",
+    "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), 44 District Heating Boiler, Gas Fired, s. 301, 2020"
+   },
+   {
+    "id": "discount_rate",
+    "variant": "base",
+    "value": 0.05,
+    "unit": "1/v",
+    "class": "H",
+    "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5"
+   },
+   {
+    "id": "electric_boiler_mw",
+    "variant": "base",
+    "value": 60,
+    "unit": "MW",
+    "class": "O",
+    "source": "TN-025 v0.3.3 [L38][L39]; tn-025-scenario-lab/S1-syotteet.md"
+   },
+   {
+    "id": "grid_energy_fee_eur_mwh",
+    "variant": "high",
+    "value": 11.98,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"
+   },
+   {
+    "id": "grid_energy_fee_eur_mwh",
+    "variant": "low",
+    "value": 6.0,
+    "unit": "EUR/MWh",
+    "class": "O",
+    "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"
+   },
+   {
+    "id": "reserve_boilers_mwth",
+    "variant": "base",
+    "value": 362.1,
+    "unit": "MWth",
+    "class": "O",
+    "source": "S0-balances.md: Kuopion Energian kattilaluettelon nimellistehojen summa"
+   },
+   {
+    "id": "woodchip_eur_mwh_2024",
+    "variant": "base",
+    "value": 36.2,
+    "unit": "EUR/MWh polttoainetta",
+    "class": "O",
+    "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2024Q1–Q4 keskiarvo (aci-pxweb-proxy)"
+   }
+  ],
+  "sha256": "a73d10c6082e7a826728e23f2bfe340c5a26b6f5043e935e02d31da41578a622"
+ },
+ "saantely": {
+  "rekisteri": "saantely-v0.1.json",
+  "sha256": "1c348545b1b45bb49bf7902c5fed5167d18e42194faac3d7ec7872307325bf8d",
+  "pvm": "2026-04-30",
+  "kytkimet": {
+   "sahkokattila_luokka_i": false,
+   "nollaluokitus_pois": false
+  },
+  "saadokset": {
+   "ets2_kaynnistys": "päätetty",
+   "ets_95_prosentin_saanto": "voimassa",
+   "ets_biomassa_nollaluokitus": "voimassa",
+   "ets_uudistus_com_2026_616": "neuvottelussa",
+   "fingrid_kulutusmaksu": "voimassa",
+   "fingrid_maksurakenneuudistus": "ehdotus",
+   "mari_viite": "päätetty",
+   "rfnbo_hiilidioksidin_alkupera": "voimassa",
+   "sahkovero_luokka_i": "voimassa",
+   "sahkovero_luokka_ii": "voimassa"
+  }
+ }
+}

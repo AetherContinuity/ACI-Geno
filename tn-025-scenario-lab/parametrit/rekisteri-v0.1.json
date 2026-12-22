@@ -1439,6 +1439,39 @@
    "source": "hypoteesi; kallioluolan käyttöikä pitkä, laitteet (lämmönsiirtimet, pumput) uusitaan välillä; ei varmennettu",
    "price_year": null,
    "note": "annuiteetti varaston kokoiterointiin"
+  },
+  {
+   "id": "dh_boiler_capex_eur_per_mwth",
+   "unit": "EUR/MWth",
+   "class": "A",
+   "value": 60000.0,
+   "low": null,
+   "high": null,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), 44 District Heating Boiler, Gas Fired, s. 301, 2020",
+   "price_year": 2020,
+   "note": "kaasukattila 0,5–10 MW; voi käyttää myös dieseliä; Kuopion öljykattiloiden uusimisen vertailuarvo, ei Kuopion hinta"
+  },
+  {
+   "id": "dh_boiler_fom_eur_per_mwth_y",
+   "unit": "EUR/MWth/v",
+   "class": "A",
+   "value": 1950.0,
+   "low": null,
+   "high": null,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), 44 District Heating Boiler, Gas Fired, s. 301, 2020",
+   "price_year": 2020,
+   "note": "kiinteä käyttö- ja kunnossapitokulu"
+  },
+  {
+   "id": "dh_boiler_lifetime_y",
+   "unit": "vuotta",
+   "class": "A",
+   "value": 25,
+   "low": null,
+   "high": null,
+   "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), 44 District Heating Boiler, Gas Fired, s. 301, 2020",
+   "price_year": null,
+   "note": "tekninen käyttöikä"
   }
  ]
 }

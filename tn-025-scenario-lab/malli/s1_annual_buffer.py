@@ -158,6 +158,7 @@ def run_annual_s1_buffer(
     chp_total_efficiency: float = CHP_TOTAL_EFFICIENCY_ASSUMED,
     spring_drain_month: int | None = None,
     electric_boiler_adder_eur_mwh: float | Sequence[float] | None = None,
+    haapaniemi_offer_series_mwth: Sequence[float] | None = None,
 ) -> AnnualBufferSummary:
     """Run sequential intervals; carry each closing store state into the next.
 
@@ -211,6 +212,9 @@ def run_annual_s1_buffer(
       sahkokattila_lisa). Cost accounting only: it does not change dispatch,
       which follows spot price percentiles. Reported separately in
       electric_boiler_adder_cost_eur; electric_boiler_cost_eur stays spot only.
+    - haapaniemi_offer_series_mwth: per-interval ceiling on the Haapaniemi
+      offer (e.g. a unit outage for an N-1 test). The interval offer is the
+      minimum of this value and the ordinary offer.
     """
     if not demand_points:
         raise ValueError("demand_points must not be empty")
@@ -280,6 +284,11 @@ def run_annual_s1_buffer(
             adders = [float(x) for x in electric_boiler_adder_eur_mwh]
         if len(adders) != len(demand_points) or not all(math.isfinite(x) and x >= 0 for x in adders):
             raise ValueError("electric_boiler_adder_eur_mwh must be finite, non-negative and match demand_points")
+    haap_series = None
+    if haapaniemi_offer_series_mwth is not None:
+        haap_series = [float(x) for x in haapaniemi_offer_series_mwth]
+        if len(haap_series) != len(demand_points) or not all(math.isfinite(x) and x >= 0 for x in haap_series):
+            raise ValueError("haapaniemi_offer_series_mwth must be finite, non-negative and match demand_points")
     if not isinstance(seasonal_target, bool):
         raise ValueError("seasonal_target must be a boolean")
     if seasonal_target:
@@ -529,6 +538,11 @@ def run_annual_s1_buffer(
                 base_haapaniemi_offer,
                 point.heat_demand_mwth + haapaniemi_surplus_available_mwth,
             )
+        if haap_series is not None:
+            interval_haapaniemi_offer = min(
+                300.0 if interval_haapaniemi_offer is None else interval_haapaniemi_offer,
+                haap_series[index],
+            )
         def _run(centres_cap, haap_cap=interval_haapaniemi_offer):
             return balance_s1_hour(
                 point,
@@ -548,10 +562,14 @@ def run_annual_s1_buffer(
         if displace_heat_centres_from_storage or displace_haap:
             loss_rate = interval_storage.standing_loss_rate.value
             after_loss = opening_soc * (1.0 - loss_rate * duration)
+            # 22.12.2026 korjaus: vähennä purku, jonka varasto jo antaa vajeeseen ensimmäisessä ajossa.
+            # Ilman tätä syrjäytys saattoi ylittää purkutehon ja jättää lämpövajetta (havaittu N0-2024, 12,5 GWh).
+            already = result.storage_discharge_mwth
             room = min(
-                interval_storage.max_discharge_power.value,
-                max(0.0, after_loss - reserve_eff) / duration,
+                interval_storage.max_discharge_power.value - already,
+                max(0.0, after_loss - already * duration - reserve_eff) / duration,
             )
+            room = max(0.0, room)
             centres_first = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
             haap_first = result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE]
             if displace_heat_centres_from_storage:

@@ -178,6 +178,31 @@ class PriceControl(unittest.TestCase):
         with self.assertRaises(ValueError):
             run_annual_s1_buffer(points([50.0] * 2), electric_boiler_adder_eur_mwh=1.0)
 
+    def test_haapaniemi_outage_series_uses_store_then_heat_centres(self):
+        kw = dict(haapaniemi_offer_mwth=100.0, heat_centres_offer_mwth=0.0,
+                  storage_energy_capacity_mwhth=60.0, storage_charge_power_mwth=30.0,
+                  storage_discharge_power_mwth=200.0, storage_standing_loss_per_h=0.0, opening_storage_mwhth=60.0)
+        s = run_annual_s1_buffer(points([50.0] * 3), haapaniemi_offer_series_mwth=[100.0, 0.0, 0.0], **kw)
+        # Hour 2: store gives 50 (SOC 60 -> 10); hour 3: store gives 10, 40 unmet.
+        self.assertAlmostEqual(s.unmet_heat_mwhth, 40.0, places=6)
+        s2 = run_annual_s1_buffer(points([50.0] * 3), haapaniemi_offer_series_mwth=[100.0, 0.0, 0.0],
+                                  **{**kw, "heat_centres_offer_mwth": 40.0})
+        self.assertAlmostEqual(s2.unmet_heat_mwhth, 0.0, places=6)
+        with self.assertRaises(ValueError):
+            run_annual_s1_buffer(points([50.0] * 3), haapaniemi_offer_series_mwth=[1.0], **kw)
+
+    def test_displacement_leaves_room_for_deficit_discharge(self):
+        # Demand 354 > CHP 300 + heat centres 50: the store already covers 4 MW of deficit.
+        # Displacement must not push total discharge past the 200 MW limit.
+        s = run_annual_s1_buffer(points([354.0]), haapaniemi_offer_mwth=300.0, heat_centres_offer_mwth=50.0,
+                                 storage_energy_capacity_mwhth=12500.0, opening_storage_mwhth=7000.0,
+                                 storage_charge_power_mwth=120.0, storage_discharge_power_mwth=200.0,
+                                 storage_standing_loss_per_h=0.0, storage_reserve_mwhth=3125.0,
+                                 displace_heat_centres_from_storage=True,
+                                 electricity_price_eur_mwh=[50.0], price_high_eur_mwh=150.0, price_low_eur_mwh=10.0)
+        self.assertAlmostEqual(s.unmet_heat_mwhth, 0.0, places=6)
+        self.assertLess(s.annual_balance_residual_mwhth, 1e-6)
+
     def test_price_series_length_checked(self):
         with self.assertRaises(ValueError):
             run_annual_s1_buffer(points([50.0] * 3), electricity_price_eur_mwh=[1.0, 2.0])
