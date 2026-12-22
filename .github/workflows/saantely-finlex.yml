@@ -1,0 +1,46 @@
+name: saantely-finlex
+# Säädösrekisterin (tn-025-scenario-lab/parametrit/saantely-v0.1.json) Finlex-tarkistus kuukausittain.
+# Muutos: tila ja raportti haaraan saantely-finlex ja issue. Rekisterin arvot päivitetään käsin PR:nä.
+on:
+  schedule:
+    - cron: "41 6 12 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: saantely-finlex
+jobs:
+  tarkista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tarkista
+        run: |
+          set -euo pipefail
+          cd tn-025-scenario-lab/parametrit
+          python3 -I finlex_tarkistus.py --paivita | tee /tmp/raportti.json
+      - name: Kirjaa muutos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$(python3 -I -c 'import json;print(json.load(open("/tmp/raportti.json"))["muutos"])')" != "True" ]; then
+            echo "Ei muutoksia."; exit 0
+          fi
+          git config user.name "saantely-finlex"; git config user.email "actions@users.noreply.github.com"
+          f=tn-025-scenario-lab/parametrit/finlex-tila.json
+          cp "$f" /tmp/tila.json
+          git fetch origin saantely-finlex || true
+          if git rev-parse --verify origin/saantely-finlex >/dev/null 2>&1; then git checkout -B saantely-finlex origin/saantely-finlex; else git checkout -B saantely-finlex; fi
+          cp /tmp/tila.json "$f"
+          d=tn-025-scenario-lab/parametrit/finlex-raportit; mkdir -p $d
+          cp /tmp/raportti.json $d/$(date -u +%F).json
+          git add "$f" $d
+          git diff --cached --quiet || git commit -m "saantely-finlex: muutos $(date -u +%F) [skip ci]"
+          git push origin saantely-finlex
+          gh issue create --title "Säädösrekisteri: Finlex-muutos $(date -u +%F)" \
+            --body "Ajo ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Raportti haarassa saantely-finlex. Tarkista säädös ja kirjaa uusi arvojakso saantely-v0.1.json:iin PR:nä.
+
+          \`\`\`json
+          $(cat /tmp/raportti.json)
+          \`\`\`"
