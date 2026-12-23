@@ -1,0 +1,28 @@
+tarkistus koko maa: {'B': (1161262, 1161262), 'E': (493673, 493673), 'H': (1052519, 1052519), 'vaki': (5652881, 5652881)}
+SSS med 38233 15.2
+koko maa: kuntia 308, väkeä 5,652,881, pientaloasuntoja 1,162,924, asuttuja 1,052,519 (91%), sähkölämm. rakennuksia 493,673 (43%), puu 21%, ARVIO asuttuja sähkölämm. 450,762, vanhin 60+ 50%, yksin 60+ 16%, mediaanitulo (kuntien, painotettu) 39,725, pienitul. 14.3 %
+väki muuttunut <= 0% 2015-2025: kuntia 242, väkeä 1,957,534, pientaloasuntoja 645,066, asuttuja 570,358 (88%), sähkölämm. rakennuksia 279,937 (41%), puu 28%, ARVIO asuttuja sähkölämm. 237,629, vanhin 60+ 55%, yksin 60+ 20%, mediaanitulo (kuntien, painotettu) 38,064, pienitul. 14.7 %
+väki muuttunut <= -5% 2015-2025: kuntia 201, väkeä 1,389,682, pientaloasuntoja 483,473, asuttuja 422,380 (87%), sähkölämm. rakennuksia 204,229 (40%), puu 31%, ARVIO asuttuja sähkölämm. 168,942, vanhin 60+ 57%, yksin 60+ 21%, mediaanitulo (kuntien, painotettu) 36,692, pienitul. 15.6 %
+väki muuttunut <= -10% 2015-2025: kuntia 140, väkeä 678,077, pientaloasuntoja 260,918, asuttuja 222,998 (85%), sähkölämm. rakennuksia 107,503 (38%), puu 36%, ARVIO asuttuja sähkölämm. 85,408, vanhin 60+ 60%, yksin 60+ 23%, mediaanitulo (kuntien, painotettu) 35,333, pienitul. 16.9 %
+väki muuttunut <= -15% 2015-2025: kuntia 58, väkeä 171,747, pientaloasuntoja 75,909, asuttuja 62,965 (83%), sähkölämm. rakennuksia 30,744 (36%), puu 43%, ARVIO asuttuja sähkölämm. 22,645, vanhin 60+ 65%, yksin 60+ 26%, mediaanitulo (kuntien, painotettu) 33,932, pienitul. 18.0 %
+Pohjois-Savo: kuntia 19, väkeä 248,512, pientaloasuntoja 58,676, asuttuja 52,319 (89%), sähkölämm. rakennuksia 25,562 (42%), puu 30%, ARVIO asuttuja sähkölämm. 21,955, vanhin 60+ 53%, yksin 60+ 18%, mediaanitulo (kuntien, painotettu) 36,288, pienitul. 15.8 %
+Pohjois-Savo, <= -10 %: kuntia 16, väkeä 80,387, pientaloasuntoja 29,085, asuttuja 25,139 (86%), sähkölämm. rakennuksia 12,470 (39%), puu 38%, ARVIO asuttuja sähkölämm. 9,886, vanhin 60+ 60%, yksin 60+ 22%, mediaanitulo (kuntien, painotettu) 34,888, pienitul. 16.9 %
+  Kaavi          -20.3% asuttu    933 sähkö-osuus 38% arvio    350 med 32734 pt 18.7
+  Rautavaara     -19.5% asuttu    531 sähkö-osuus 31% arvio    167 med 30954 pt 21.7
+  Keitele        -19.2% asuttu    720 sähkö-osuus 41% arvio    298 med 35069 pt 15.6
+  Vesanto        -18.4% asuttu    723 sähkö-osuus 36% arvio    259 med 31899 pt 19.2
+  Pielavesi      -18.3% asuttu   1409 sähkö-osuus 27% arvio    386 med 32760 pt 19
+  Sonkajärvi     -17.7% asuttu   1262 sähkö-osuus 29% arvio    362 med 34331 pt 18.1
+  Tuusniemi      -16.5% asuttu    860 sähkö-osuus 39% arvio    333 med 32723 pt 19.8
+  Kiuruvesi      -15.6% asuttu   2381 sähkö-osuus 34% arvio    815 med 33786 pt 17.7
+  Tervo          -13.7% asuttu    532 sähkö-osuus 36% arvio    190 med 35532 pt 16.2
+  Vieremä        -12.3% asuttu   1188 sähkö-osuus 39% arvio    467 med 37997 pt 13.5
+  Joroinen       -12.1% asuttu   1537 sähkö-osuus 40% arvio    619 med 38496 pt 16
+  Lapinlahti     -11.8% asuttu   2958 sähkö-osuus 40% arvio   1194 med 36600 pt 15.7
+  Suonenjoki     -11.4% asuttu   1909 sähkö-osuus 46% arvio    885 med 33755 pt 16.2
+  Rautalampi     -11.4% asuttu   1082 sähkö-osuus 50% arvio    544 med 32757 pt 18.6
+  Leppävirta     -10.3% asuttu   2834 sähkö-osuus 46% arvio   1315 med 38891 pt 13.3
+  Varkaus        -10.2% asuttu   4280 sähkö-osuus 40% arvio   1702 med 32432 pt 19.1
+  Iisalmi         -7.9% asuttu   4605 sähkö-osuus 50% arvio   2282 med 35076 pt 16.8
+  Siilinjärvi     -2.0% asuttu   5227 sähkö-osuus 60% arvio   3113 med 44247 pt 9.3
+  Kuopio           8.3% asuttu  17348 sähkö-osuus 38% arvio   6674 med 35063 pt 17
