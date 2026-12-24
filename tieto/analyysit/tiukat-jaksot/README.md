@@ -76,6 +76,7 @@ Teho-ajurit tekevät tapahtumista tiheämpiä ja syvempiä. Pituutta tapahtumat 
 | 2026 | Liittymissopimukset yli 5 GW (nimellis, sis. jakeluverkko); **verkkoon tuloa ei tiedetä vuosittain** | `INVESTOINNIT.md` § 4 |
 | 2026→2027 | Meri-Pori HVK:n kriisireservissä 2026 loppuun, paluu markkinoille alkuvuonna 2027 ilman päättymispäivää | `INVESTOINNIT.md` § 3 |
 | 2027 | Talvienergiatuen asetus (TEM072:00/2026); investointituki 8 M€, mahdollisesti 8 + 8 M€ 2027–2028 | `INVESTOINNIT.md` § 5 |
+| 2027 | Asetusluonnos 22.12.2026: 16 M€ 2027–2028, ≥ 5 MW, 10 v markkinoilla, ei aktivointiehtoa; TEM:n arvio 30–160 MW; voimaan 8.3.2027 | `INVESTOINNIT.md` § 5.5 |
 | 2028 | Fingridin ERAA-kommentin mukaan CHP-poistumat voivat nostaa riskin yli standardin (2,1 h/a) jo 2028 | ERAA 2025 Annex Ig, s. 11 |
 | 2028–2030 | ERAA 2025:n perustulos: FI LOLE 2–3 h/a, standardin riskivälin sisällä | ERAA 2025 Executive, kuvat 3 ja 7 |
 | 2030 | Uutta säävarmaa kapasiteettia tarvitaan noin 1 000 MW; toteutuvaksi ennustetaan muutamia satoja MW; FID tai käytössä 83–88 MW | `INVESTOINNIT.md` § 2, § 4 |
