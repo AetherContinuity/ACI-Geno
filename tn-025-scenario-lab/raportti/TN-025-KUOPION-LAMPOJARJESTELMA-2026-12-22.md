@@ -149,8 +149,8 @@ myyntiä liikenteeseen.
 kerrostalo maksoi 1.1.2023 Kuopiossa 82,4 €/MWh ja maassa keskimäärin 97,6 €/MWh (verollinen, energia + teho;
 Energiateollisuus). 1.1.2026 ero on poissa (103,2 ja 103,0 €/MWh). Jos nollaluokitus poistuu, +26–34 M€/v on verkkoon
 syötettyä lämpöä (1 016 GWh) kohden 26–33 €/MWh, arvonlisäveroineen 32–42 €/MWh. Kerrostalon hinta nousisi noin
-31–41 %, todellisuudessa enemmän, koska myyty lämpö on syötettyä pienempi. Riski on kaukolämpöyhtiön, mutta se
-siirtyy kokonaan asiakkaalle, jolla ei ole verkossa vaihtoehtoista toimittajaa. Aineisto:
+31–41 %, todellisuudessa enemmän, koska myyty lämpö on syötettyä pienempi. Riski on kaukolämpöyhtiön, mutta yhtiö voi
+siirtää sen hintaan: kaukolämmön hintaa ei säännellä, eikä asiakkaalla ole verkossa vaihtoehtoista toimittajaa. Aineisto:
 `evidence/derived/kaukolampohinta-kuopio-2010-2026.csv`.
 
 ## 5. Johtopäätös
