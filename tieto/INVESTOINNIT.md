@@ -124,6 +124,33 @@ Tarve (800 → 1 000 MW), ennuste (muutamia satoja MW) ja toteuma (noin 85 MW) o
 
 Investointisumma ei kerro sähkötehoa eikä verkkoon tuloa. Rivi ei korvaa § 5.1:n liittymissopimuksia.
 
+### 5.5 Talvienergiatuki (TEM072:00/2026)
+
+| Ajankohta | Luku | Määritelmä | Lähde | Tila |
+|---|---|---|---|---|
+| 10/2026 | 8 M€ | investointituki, talousarvio 2027 | Energiateollisuus, lausunto TA 2027 | ensisijainen (§ 4) |
+| 7.11.2026 | 8 + 8 M€ | arvio asetuksen rajauksesta 2027–2028 | bioenergia.fi | järjestön arvio (§ 4) |
+| 22.12.2026 | 16 M€ | myönnettävissä yhteensä 2027–2028, tarjouskilpailuina | TEM, muistio VN/33611/2026 (luonnos), Hankeikkuna | tarkistettu 24.12.2026 |
+| 22.12.2026 | 30–160 MW | ministeriön arvio tuettavasta sähkötehosta, jos tuki on 0,1–0,5 M€/MW | sama muistio | ministeriön arvio |
+
+Asetusluonnos (lausunnolla 23.12.2026–3.2.2027; ruotsinkielinen 9.2.2027; voimaan 8.3.2027–31.12.2028). Seurantatilan neljä
+ehtoa (`tn-025-scenario-lab/TUTKIMUSLINJAUS-2026-12-15.md`):
+
+- **MW:** vähintään 5 MW tuettavaa nettosähkötehoa (6 §); tuki enintään 45 % hyväksyttävistä kustannuksista (15 §).
+- **Kesto:** kapasiteetin on oltava sähkömarkkinoilla vähintään 10 vuotta käyttöönotosta, vähintään 90 % tehokokeen tehosta;
+  ei tehoreserviin (21 §). Tehokoe 72 h talvikaudella, pienin 15 min keskiarvo (18 §).
+- **Ympärivuotisuus:** ei vaadita. Talvikausi 1.11.–31.3. (2 §); suunnitellut huoltoseisokit sen ulkopuolelle (21 §); talvikauden
+  käyttö raportoidaan vuosittain (22 §).
+- **Aktivointi:** ei ajovelvoitetta eikä aktivointiehtoa; riittää, että kapasiteetti on markkinoilla. Lisäksi saarekekyky ja
+  käytönpalautuksen vaatimukset (6 §).
+
+Muut: kohteet uusi uusiutuva säätökykyinen tuotanto, uusi tehokas CHP, lämpölaitoksen muutos CHP:ksi ja näiden uudistaminen;
+ei varastoja, jätteenpolttoa, pelkkää sähköä tuottavaa metsäbiomassalaitosta, fossiilista eikä vesivoimaa (5 §). Ei
+teollisuuslaatuista raakapuuta, kantoja eikä juuria (7 §). Uudistaminen kelpaa vain, jos sähköteho kasvaa tai tuotanto
+päättyisi ilman sitä viiden vuoden kuluessa tarjousajan päättymisestä (5 §). Pisteet: hinta €/MW 80, eteläisin alue 10,
+pimeäkäynnistys 10 (13 §). Ensimmäinen tarjouskilpailu 2027. Pysyvän tuen rahoitus valmistellaan 2027 (TEM039:00/2026).
+Asiakirjojen tiivisteet `tieto/loki/haut.jsonl` (haut 2026-12-24T22:40–22:42Z); kopioita ei tallennettu.
+
 ## 6. Avoimet
 
 - Pohjoismaiden ja Baltian uusi säävarma kapasiteetti (esim. Elering 1 200 MW black start -tarjouskilpailu, Fingrid Current

@@ -182,6 +182,9 @@ Alkuperäinen johtopäätös pysyy ehdoin; SMR:n osalta ratkaiseva ehto on puun 
 - Optimi tietää hinnat etukäteen; oma malli on yksinkertainen sääntö. Todellinen ohjaus on todennäköisesti optimin alla,
   mutta voi olla oman mallin säännön ylä- tai alapuolella.
 - Kiinteät kulut puuttuvat olemassa olevilta yksiköiltä (HP2, HP3); HP2:n jatkon kustannus on K-PÄÄTÖKSESSÄ.
+- Talvienergiatuki (asetusluonnos 22.12.2026) voi kattaa enintään 45 % CHP:n uudistamisesta, mutta vain jos sähköteho kasvaa
+  tai tuotanto päättyisi ilman uudistamista viiden vuoden kuluessa tarjouskilpailusta. Tukea on 16 M€ koko maalle 2027–2028,
+  alle HP2:n jatkon arvioidun hinnan (30–80 M€). Tukea ei ole mallissa (`tieto/INVESTOINNIT.md` § 5.5).
 - SMR: käyttökulu rekisterin alaraja, ei kiinteitä kuluja, lupa-, sijoitus- eikä aikatauluriskiä. FlexTool saa valita
   osatehoisen reaktorin (jatkuva muuttuja); ajetuissa tapauksissa se valitsi aina täyden 50 MW.
 - PtX: koko kiinteä 20 MWe, ei O&M:ää, pinon vaihtoa, sertifiointia, nesteytyksen pääomaa eikä ostosopimusrajoitetta.
