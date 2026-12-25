@@ -1,0 +1,49 @@
+name: sotkanet-kunta
+# THL Sotkanet (REST 1.1, CC BY 4.0): yhden kunnan indikaattorit avainsanoilla. Tulos haaraan sotkanet.
+on:
+  workflow_dispatch:
+    inputs:
+      kunta:
+        default: "Kuopio"
+      vuodet:
+        default: "2015-2025"
+      avainsanat:
+        description: "välilyönnillä erotetut, pienillä kirjaimilla"
+        default: "asumistu toimeentulotu"
+permissions:
+  contents: write
+concurrency: sotkanet-kunta
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hae
+        env:
+          KUNTA: ${{ github.event.inputs.kunta }}
+          VUODET: ${{ github.event.inputs.vuodet }}
+          AVAINSANAT: ${{ github.event.inputs.avainsanat }}
+        run: |
+          set -euo pipefail
+          python3 tieto/tools/sotkanet_kunta.py --kunta "$KUNTA" --vuodet "$VUODET" --avainsanat $AVAINSANAT --ulos /tmp/tulos.json
+          python3 - <<'PY'
+          import json, os
+          t = json.load(open("/tmp/tulos.json"))
+          t["ajo"] = {"run_id": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "commit": os.environ["GITHUB_SHA"]}
+          json.dump(t, open("/tmp/tulos.json", "w"), ensure_ascii=False, indent=1)
+          PY
+      - name: Kirjaa haaraan sotkanet
+        run: |
+          set -euo pipefail
+          git config user.name "sotkanet-kunta"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin sotkanet || true
+          if git rev-parse --verify origin/sotkanet >/dev/null 2>&1; then git checkout -B sotkanet origin/sotkanet; else git checkout -B sotkanet; fi
+          d=tieto/analyysit/sotkanet; mkdir -p $d
+          cp /tmp/tulos.json $d/ajo-${GITHUB_RUN_ID}.json
+          git add $d
+          git diff --cached --quiet || git commit -m "sotkanet-kunta: ajo ${GITHUB_RUN_ID} [skip ci]"
+          git push origin sotkanet
