@@ -1,0 +1,4773 @@
+{
+ "lahde": "THL Sotkanet REST 1.1 (CC BY 4.0)",
+ "kunta": {
+  "nimi": "Kuopio",
+  "id": 161,
+  "koodi": "297"
+ },
+ "vuodet": [
+  2015,
+  2025
+ ],
+ "avainsanat": [
+  "asumistu",
+  "toimeentulotu"
+ ],
+ "indikaattorit": [
+  {
+   "id": 5,
+   "nimi": "Toimeentulotukea saaneet 25 - 64-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saavissa kotitalouksissa asuvien 25 - 64-vuotiaiden (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana. Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 8.6,
+     "absarvo": 5186
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 8.9,
+     "absarvo": 5368
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 10.7,
+     "absarvo": 6492
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 11.0,
+     "absarvo": 6688
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 10.6,
+     "absarvo": 6421
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 10.7,
+     "absarvo": 6524
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 10.0,
+     "absarvo": 6166
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 9.5,
+     "absarvo": 5883
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 9.0,
+     "absarvo": 5648
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 9.1,
+     "absarvo": 5783
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 9.4,
+     "absarvo": 5981
+    }
+   ]
+  },
+  {
+   "id": 234,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet 25 - 64-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saaneissa kotitalouksissa asuvien 25 - 64-vuotiaiden (viitehenkilö ja puoliso) pitkäaikaisasiakkaiden osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana. Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p>Toimeentulotukea pitkäaikaisesti saaneet: vuoden aikana vähintään 10 kuukautena toimeentulotukea saaneet.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3.1,
+     "absarvo": 1852
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3.2,
+     "absarvo": 1918
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.4,
+     "absarvo": 2081
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3.6,
+     "absarvo": 2164
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.3,
+     "absarvo": 2029
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3.4,
+     "absarvo": 2084
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3.3,
+     "absarvo": 2047
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3.1,
+     "absarvo": 1907
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2.8,
+     "absarvo": 1779
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2.8,
+     "absarvo": 1759
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.6,
+     "absarvo": 2319
+    }
+   ]
+  },
+  {
+   "id": 294,
+   "nimi": "Perustoimeentulotukea vuoden aikana saaneet 18 - 24-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotuen kotitalouksissa asuvien perustoimeentulotukea saaneiden 18 - 24-vuotiaiden toimeentulotuen saajien (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana.<br /> <p>Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 17.5,
+     "absarvo": 2232
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 17.3,
+     "absarvo": 2191
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 22.1,
+     "absarvo": 2723
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 21.7,
+     "absarvo": 2634
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 19.8,
+     "absarvo": 2389
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 21.5,
+     "absarvo": 2571
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 19.2,
+     "absarvo": 2342
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 16.7,
+     "absarvo": 2062
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 16.6,
+     "absarvo": 2058
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 15.3,
+     "absarvo": 1935
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 15.7,
+     "absarvo": 1987
+    }
+   ]
+  },
+  {
+   "id": 295,
+   "nimi": "Perustoimeentulotukea vuoden aikana saaneet 25 - 64-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotuen kotitalouksissa asuvien perustoimeentulotukea saaneiden 25 - 64-vuotiaiden toimeentulotuen saajien (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana. <br /><p>Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 7.9,
+     "absarvo": 4775
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 8.2,
+     "absarvo": 4951
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 10.0,
+     "absarvo": 6038
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 10.2,
+     "absarvo": 6185
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 9.8,
+     "absarvo": 5923
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 9.9,
+     "absarvo": 6011
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 9.1,
+     "absarvo": 5596
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 8.7,
+     "absarvo": 5365
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 8.2,
+     "absarvo": 5166
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 8.2,
+     "absarvo": 5192
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 8.8,
+     "absarvo": 5572
+    }
+   ]
+  },
+  {
+   "id": 296,
+   "nimi": "Täydentävää toimeentulotukea vuoden aikana saaneet 25 - 64-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotuen kotitalouksissa asuvien täydentävää toimeentulotukea saaneiden 25 - 64-vuotiaiden toimeentulotuen saajien (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana. <br /><p>Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 4.0,
+     "absarvo": 2408
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 4.2,
+     "absarvo": 2517
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.4,
+     "absarvo": 2047
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3.6,
+     "absarvo": 2186
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.4,
+     "absarvo": 2066
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3.3,
+     "absarvo": 2036
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3.3,
+     "absarvo": 2055
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3.0,
+     "absarvo": 1848
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2.9,
+     "absarvo": 1827
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2.9,
+     "absarvo": 1858
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.0,
+     "absarvo": 1884
+    }
+   ]
+  },
+  {
+   "id": 297,
+   "nimi": "Täydentävää toimeentulotukea vuoden aikana saaneet 18 - 24-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotuen kotitalouksissa asuvien täydentävää toimeentulotukea saaneiden 18 - 24-vuotiaiden toimeentulotuen saajien (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana.<br /><br /><p>Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 5.5,
+     "absarvo": 702
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 5.7,
+     "absarvo": 726
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.5,
+     "absarvo": 434
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3.2,
+     "absarvo": 388
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.2,
+     "absarvo": 383
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 2.9,
+     "absarvo": 352
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3.5,
+     "absarvo": 422
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3.2,
+     "absarvo": 393
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2.9,
+     "absarvo": 358
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 3.2,
+     "absarvo": 410
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.1,
+     "absarvo": 392
+    }
+   ]
+  },
+  {
+   "id": 298,
+   "nimi": "Ehkäisevää toimeentulotukea vuoden aikana saaneet 25 - 64-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saavissa kotitalouksissa asuvien ehkäisevää toimeentulotukea saaneiden 25 - 64-vuotiaiden toimeentulotuen saajien (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana.</p><br /><br /><p>Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p> Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 1.3,
+     "absarvo": 768
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 1.5,
+     "absarvo": 896
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 1.9,
+     "absarvo": 1132
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 2.0,
+     "absarvo": 1208
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 1.8,
+     "absarvo": 1115
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 1.6,
+     "absarvo": 982
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 1.6,
+     "absarvo": 972
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 1.5,
+     "absarvo": 940
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 1.5,
+     "absarvo": 933
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 1.4,
+     "absarvo": 875
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 1.4,
+     "absarvo": 914
+    }
+   ]
+  },
+  {
+   "id": 299,
+   "nimi": "Ehkäisevää toimeentulotukea vuoden aikana saaneet 18 - 24-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saavissa kotitalouksissa asuvien ehkäisevää toimeentulotukea saaneiden 18 - 24-vuotiaiden toimeentulotuen saajien (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana.</p><br /><br /><p>Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 2.3,
+     "absarvo": 295
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 2.1,
+     "absarvo": 267
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 1.7,
+     "absarvo": 212
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 1.7,
+     "absarvo": 212
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 1.7,
+     "absarvo": 204
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 1.4,
+     "absarvo": 173
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 1.6,
+     "absarvo": 190
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 1.4,
+     "absarvo": 177
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 1.5,
+     "absarvo": 184
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 1.5,
+     "absarvo": 184
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 1.3,
+     "absarvo": 165
+    }
+   ]
+  },
+  {
+   "id": 405,
+   "nimi": "Toimeentulotukea saaneet 18 - 24-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saavissa kotitalouksissa asuvien 18 - 24-vuotiaiden (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana. Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.</p><br /><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 18.1,
+     "absarvo": 2313
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 17.9,
+     "absarvo": 2270
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 22.6,
+     "absarvo": 2775
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 22.3,
+     "absarvo": 2709
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 20.4,
+     "absarvo": 2466
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 21.9,
+     "absarvo": 2625
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 19.7,
+     "absarvo": 2406
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 17.3,
+     "absarvo": 2134
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 17.1,
+     "absarvo": 2117
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 16.2,
+     "absarvo": 2042
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 16.3,
+     "absarvo": 2064
+    }
+   ]
+  },
+  {
+   "id": 423,
+   "nimi": "Toimeentulotukea saaneet lapsiperheet, % lapsiperheistä",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea saaneiden lapsiperheiden osuuden koko väestön lapsiperheistä. Lapsiperhe on perhe, jossa huoltajia on joko yksi tai kaksi ja ainakin yksi lapsista on alaikäinen (alle 18-vuotias).<p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-06-04",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 10.8,
+     "absarvo": 1247
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 10.9,
+     "absarvo": 1261
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 12.8,
+     "absarvo": 1479
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 13.1,
+     "absarvo": 1513
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 12.4,
+     "absarvo": 1424
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 11.7,
+     "absarvo": 1346
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 10.7,
+     "absarvo": 1238
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 9.9,
+     "absarvo": 1151
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 9.4,
+     "absarvo": 1096
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 9.6,
+     "absarvo": 1117
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 9.9,
+     "absarvo": 1156
+    }
+   ]
+  },
+  {
+   "id": 452,
+   "nimi": "Toimeentulotuki, 1 000 euroa (käyvin hinnoin)",
+   "kuvaus": " <p>Indikaattori kuvaa toimeentulotuen menojen määrää kalenterivuoden aikana käyvin hinnoin.</p><br /><br /><p>Käypä hinta tarkoittaa nimellishintaa, jossa ei ole huomioitu rahan arvon tai ostovoiman muutoksia.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 20378,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 21417,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 23464,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 23739,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 22889,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 23227,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 22434,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 21881,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 22093,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 22314,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 28843,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 453,
+   "nimi": "Toimeentulotuki, euroa / asukas",
+   "kuvaus": "<p>Indikaattori kuvaa toimeentulotuen menojen määrää euroina yhtä asukasta kohden kalenterivuoden aikana.</p><br /><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen väestötilaston tietoja.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 174.3,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 181.9,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 198.5,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 200.1,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 191.9,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 193.2,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 184.6,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 178.5,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 178.1,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 177.6,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 227.9,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 454,
+   "nimi": "Toimeentulotuki, 1 000 euroa (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa toimeentulotuen menojen määrää kalenterivuoden aikana reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p><br />``",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 25008,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 26186,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 28481,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 28504,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 27204,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 27521,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 26015,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 23683,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 22507,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 22381,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 28843,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 493,
+   "nimi": "Toimeentulotukea saaneissa kotitalouksissa asuvat henkilöt, % asukkaista",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea saaneiden henkilöiden osuuden prosentteina väestöstä. Väestötietona käytetään vuoden viimeisen päivän tietoa.<p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 8.8,
+     "absarvo": 10337
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 9.0,
+     "absarvo": 10603
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 10.6,
+     "absarvo": 12529
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 10.7,
+     "absarvo": 12725
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 10.1,
+     "absarvo": 12086
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 10.1,
+     "absarvo": 12140
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 9.4,
+     "absarvo": 11447
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 8.8,
+     "absarvo": 10758
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 8.3,
+     "absarvo": 10310
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 8.2,
+     "absarvo": 10314
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 8.4,
+     "absarvo": 10668
+    }
+   ]
+  },
+  {
+   "id": 1248,
+   "nimi": "Toimeentulotukea saaneet kotitaloudet vuoden aikana yhteensä",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea saaneiden kotitalouksien lukumäärän. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 7019,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 7229,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 8635,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 8775,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 8375,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 8611,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 8196,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 7700,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 7494,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 7422,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 7686,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 1275,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet 18 - 24-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saavissa kotitalouksissa asuvien pitkäaikaisesti toimeentulotukea saavien 18 - 24-vuotiaiden (viitehenkilö ja puoliso) osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana. Väestötietona käytetään vuoden viimeisen päivän tietoa.</p><br /><p>Toimeentulotukea pitkäaikaisesti saaneet: vuoden aikana vähintään 10 kuukautena toimeentulotukea saaneet.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3.8,
+     "absarvo": 482
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3.9,
+     "absarvo": 500
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.6,
+     "absarvo": 439
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3.4,
+     "absarvo": 410
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.3,
+     "absarvo": 404
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3.4,
+     "absarvo": 402
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3.3,
+     "absarvo": 404
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3.2,
+     "absarvo": 393
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 3.1,
+     "absarvo": 384
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 3.1,
+     "absarvo": 386
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.8,
+     "absarvo": 483
+    }
+   ]
+  },
+  {
+   "id": 2316,
+   "nimi": "Eläkkeensaajien asumistukea saaneet, % asuntokunnista",
+   "kuvaus": "Indikaattori ilmaisee eläkkeensaajien asumistukea saaneiden osuuden prosentteina asuntokunnista. Eläkkeensaajien asumistuki myönnetään eläkkeensaajalle. Tästä syystä eläkkeensaajien asumistukea saanut pariskunta on laskettu yhdeksi saajaksi, niin että tieto vastaa yleistä asumistukea saaneiden asuntokuntien määrää. <p id=suhteutus> </p>",
+   "tuottaja": {
+    "id": 5,
+    "title": {
+     "fi": "Kansaneläkelaitos (Kela)",
+     "en": "Social Insurance Institution of Finland (Kela)",
+     "sv": "Folkpensionsanstalten (FPA)"
+    }
+   },
+   "paivitetty": "2026-05-26",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 8.7,
+     "absarvo": 5131
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 8.9,
+     "absarvo": 5293
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 9.1,
+     "absarvo": 5467
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 9.1,
+     "absarvo": 5587
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 9.2,
+     "absarvo": 5698
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 9.1,
+     "absarvo": 5769
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 8.9,
+     "absarvo": 5751
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 8.7,
+     "absarvo": 5687
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 8.7,
+     "absarvo": 5775
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 8.5,
+     "absarvo": 5663
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 8.1,
+     "absarvo": 5464
+    }
+   ]
+  },
+  {
+   "id": 2320,
+   "nimi": "Yleistä asumistukea saaneet yhteensä, % asuntokunnista",
+   "kuvaus": "Indikaattori ilmaisee kaikkien yleistä asumistukea saaneiden osuuden prosentteina asuntokunnista. Yleinen asumistuki myönnetään asuntokohtaisena. ",
+   "tuottaja": {
+    "id": 5,
+    "title": {
+     "fi": "Kansaneläkelaitos (Kela)",
+     "en": "Social Insurance Institution of Finland (Kela)",
+     "sv": "Folkpensionsanstalten (FPA)"
+    }
+   },
+   "paivitetty": "2026-05-26",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 11.3,
+     "absarvo": 6622
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 12.2,
+     "absarvo": 7263
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 20.2,
+     "absarvo": 12098
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 19.5,
+     "absarvo": 11937
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 19.3,
+     "absarvo": 12003
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 19.5,
+     "absarvo": 12357
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 18.8,
+     "absarvo": 12113
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 18.5,
+     "absarvo": 12053
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 19.1,
+     "absarvo": 12646
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 17.9,
+     "absarvo": 11915
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 9.4,
+     "absarvo": 6333
+    }
+   ]
+  },
+  {
+   "id": 2876,
+   "nimi": "Toimeentulotukea saaneet yksin asuvat miehet vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee toimeentulotukea saaneiden yksin asuvien miesten, joilla ei ole lapsia huollettavana tai joiden luona lapset eivät pääsääntöisesti asu, lukumäärän kalenterivuoden aikana. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3226,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3277,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3862,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3923,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3834,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3977,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3832,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3626,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 3623,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 3594,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3650,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 2877,
+   "nimi": "Toimeentulotukea saaneet yksin asuvat naiset vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee toimeentulotukea saaneiden yksin asuvien naisten, joilla ei ole lapsia huollettavana tai joiden luona lapset eivät pääsääntöisesti asu, lukumäärän kalenterivuoden aikana. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 1984,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 2117,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 2654,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 2700,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 2571,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 2705,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 2603,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2437,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2389,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2309,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 2468,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 2878,
+   "nimi": "Toimeentulotukea saaneet yksinhuoltajamiehet vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee toimeentulotukea saaneiden yksinhuoltajamiesten, joilla on lapsia huollettavana, lukumäärän kalenterivuoden aikana.",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 62,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 65,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 97,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 89,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 81,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 83,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 74,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 73,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 47,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 51,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 68,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 2879,
+   "nimi": "Toimeentulotukea saaneet yksinhuoltajanaiset vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee toimeentulotukea saaneiden yksinhuoltajanaisten, joilla on lapsia huollettavana, lukumäärän kalenterivuoden aikana. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 645,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 667,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 790,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 848,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 777,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 730,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 679,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 627,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 598,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 610,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 616,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 2880,
+   "nimi": "Toimeentulotukea saaneet avio-/avoparit (ilman lapsia) vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee toimeentulotukea saaneiden lapsettomien pariskuntien lukumäärän kalenterivuoden aikana.",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 562,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 574,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 640,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 639,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 546,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 583,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 523,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 486,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 386,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 402,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 412,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 2881,
+   "nimi": "Toimeentulotukea saaneet avio-/avoparit (joilla lapsia) vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee toimeentulotukea saaneiden kahden huoltajan lapsiperheiden lukumäärän kalenterivuoden aikana.",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 540,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 529,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 592,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 576,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 566,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 533,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 485,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 451,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 451,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 456,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 472,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 2882,
+   "nimi": "Toimeentulotukea saaneet 18 vuotta täyttäneet vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee aikuisten toimeentulotuen saajien lukumäärän kalenterivuoden aikana. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 7836,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 8068,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 9803,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 9940,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 9441,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 9683,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 9146,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 8591,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 8289,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 8237,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 8520,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 3038,
+   "nimi": "Toimeentulotukea lyhytaikaisesti saaneet yksinhuoltajakotitaloudet, % toimeentulotukea saaneista kotitalouksista",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea lyhytaikaisesti saaneiden yksinhuoltajakotitalouksien osuuden prosentteina toimeentulotukea saaneista kotitalouksista. Väestötietona käytetään vuoden viimeisen päivän tietoa. Toimeentulotukea lyhytaikaisesti saaneet: vuoden aikana 1-3 kuukautena toimeentulotukea saaneet. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3.4,
+     "absarvo": 242
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3.3,
+     "absarvo": 242
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.2,
+     "absarvo": 277
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3.7,
+     "absarvo": 328
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.6,
+     "absarvo": 305
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3.4,
+     "absarvo": 296
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3.3,
+     "absarvo": 272
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3.5,
+     "absarvo": 270
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 3.4,
+     "absarvo": 256
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 4.1,
+     "absarvo": 302
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 2.9,
+     "absarvo": 224
+    }
+   ]
+  },
+  {
+   "id": 3039,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet yksinhuoltajakotitaloudet, % toimeentulotukea saaneista kotitalouksista",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea pitkäaikaisesti saaneiden yksinhuoltajakotitalouksien osuuden prosentteina toimeentulotukea saaneista kotitalouksista. Väestötietona käytetään vuoden viimeisen päivän tietoa. Toimeentulotukea pitkäaikaisesti saaneet: vuoden aikana vähintään 10 kuukautena toimeentulotukea saaneet. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3.1,
+     "absarvo": 219
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3.3,
+     "absarvo": 236
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.0,
+     "absarvo": 260
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3.3,
+     "absarvo": 287
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.0,
+     "absarvo": 249
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 2.8,
+     "absarvo": 241
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 2.6,
+     "absarvo": 215
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2.6,
+     "absarvo": 202
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2.5,
+     "absarvo": 184
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2.4,
+     "absarvo": 176
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.3,
+     "absarvo": 254
+    }
+   ]
+  },
+  {
+   "id": 3040,
+   "nimi": "Toimeentulotukea lyhytaikaisesti saaneet yksinasuvat miehet, % toimeentulotukea saaneista kotitalouksista",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea lyhytaikaisesti saaneiden yksinasuvien miesten osuuden prosentteina toimeentulotukea saaneista kotitalouksista. Väestötietona käytetään vuoden viimeisen päivän tietoa. Toimeentulotukea lyhytaikaisesti saaneet: vuoden aikana 1-3 kuukautena toimeentulotukea saaneet.",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 17.5,
+     "absarvo": 1230
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 16.7,
+     "absarvo": 1207
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 16.4,
+     "absarvo": 1420
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 17.7,
+     "absarvo": 1551
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 17.4,
+     "absarvo": 1455
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 17.8,
+     "absarvo": 1535
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 16.4,
+     "absarvo": 1346
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 17.2,
+     "absarvo": 1325
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 18.3,
+     "absarvo": 1368
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 18.6,
+     "absarvo": 1380
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 15.9,
+     "absarvo": 1225
+    }
+   ]
+  },
+  {
+   "id": 3041,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet yksinasuvat miehet, % toimeentulotukea saaneista kotitalouksista",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea pitkäaikaisesti saaneiden yksinasuvien miesten osuuden prosentteina toimeentulotukea saaneista kotitalouksista. Väestötietona käytetään vuoden viimeisen päivän tietoa. Toimeentulotukea pitkäaikaisesti saaneet: vuoden aikana vähintään 10 kuukautena toimeentulotukea saaneet. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 13.7,
+     "absarvo": 961
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 14.0,
+     "absarvo": 1014
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 13.3,
+     "absarvo": 1149
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 13.5,
+     "absarvo": 1187
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 13.6,
+     "absarvo": 1143
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 14.4,
+     "absarvo": 1240
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 15.2,
+     "absarvo": 1242
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 15.2,
+     "absarvo": 1170
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 14.9,
+     "absarvo": 1119
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 15.1,
+     "absarvo": 1119
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 17.4,
+     "absarvo": 1340
+    }
+   ]
+  },
+  {
+   "id": 3042,
+   "nimi": "Toimeentulotukea lyhytaikaisesti saaneet yksinasuvat naiset, % toimeentulotukea saaneista kotitalouksista",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea lyhytaikaisesti saaneiden yksinasuvien naisten osuuden prosentteina toimeentulotukea saaneista kotitalouksista. Väestötietona käytetään vuoden viimeisen päivän tietoa. Toimeentulotukea lyhytaikaisesti saaneet: vuoden aikana 1-3 kuukautena toimeentulotukea saaneet.",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 12.1,
+     "absarvo": 851
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 12.4,
+     "absarvo": 893
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 12.9,
+     "absarvo": 1115
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 14.1,
+     "absarvo": 1239
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 13.8,
+     "absarvo": 1157
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 14.3,
+     "absarvo": 1228
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 13.7,
+     "absarvo": 1120
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 13.7,
+     "absarvo": 1055
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 14.8,
+     "absarvo": 1108
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 14.1,
+     "absarvo": 1050
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 12.3,
+     "absarvo": 942
+    }
+   ]
+  },
+  {
+   "id": 3043,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet yksinasuvat naiset, % toimeentulotukea saaneista kotitalouksista",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea pitkäaikaisesti saaneiden yksinasuvien naisten osuuden prosentteina toimeentulotukea saaneista kotitalouksista. Väestötietona käytetään vuoden viimeisen päivän tietoa. Toimeentulotukea pitkäaikaisesti saaneet: vuoden aikana vähintään 10 kuukautena toimeentulotukea saaneet.",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 7.3,
+     "absarvo": 512
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 7.8,
+     "absarvo": 566
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 7.3,
+     "absarvo": 628
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 7.1,
+     "absarvo": 625
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 7.2,
+     "absarvo": 607
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 7.4,
+     "absarvo": 641
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 7.7,
+     "absarvo": 632
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 7.9,
+     "absarvo": 605
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 7.5,
+     "absarvo": 562
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 7.3,
+     "absarvo": 543
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 9.8,
+     "absarvo": 753
+    }
+   ]
+  },
+  {
+   "id": 3526,
+   "nimi": "Kuntiin osoitettujen toimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (huhtikuu) (-2022)",
+   "kuvaus": "<p>Indikaattori ilmaisee kuntiin osoitettujen 7 arkipäivän kuluessa käsiteltyjen toimeentulotukihakemusten osuuden (%) kaikista huhtikuuta koskevista toimeentulotukihakemuksista. </p><p><br />Indikaattorin tiedot sisältävät ennen vuotta 2017 perustoimeentulotuen, täydentävän toimeentulotuen ja ehkäisevän toimeentulotuen käsittelyaikatiedot. Vuoden 2017 perustoimeentulotuen Kela-siirron jälkeen kuntien toimeentulotukihakemusten lukumäärät sisältävät täydentävän ja ehkäisevän toimeentulotuen käsittelyaikatiedot.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2022-12-13",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 84.4,
+     "absarvo": 2001
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 98.0,
+     "absarvo": 2765
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 99.1,
+     "absarvo": 797
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 98.1,
+     "absarvo": 873
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 99.7,
+     "absarvo": 1038
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 99.8,
+     "absarvo": 985
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 99.8,
+     "absarvo": 1213
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 99.8,
+     "absarvo": 976
+    }
+   ]
+  },
+  {
+   "id": 3527,
+   "nimi": "Kuntiin osoitettujen toimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (lokakuu) (-2022)",
+   "kuvaus": "<p>Indikaattori ilmaisee 7 arkipäivän kuluessa käsiteltyjen toimeentulotukihakemusten osuuden (%) kaikista lokakuuta koskevista toimeentulotukihakemuksista. </p><p><br />Indikaattorin tiedot sisältävät ennen vuotta 2017 perustoimeentulotuen, täydentävän toimeentulotuen ja ehkäisevän toimeentulotuen käsittelyaikatiedot. Vuoden 2017 perustoimeentulotuen Kela-siirron jälkeen kuntien toimeentulotukihakemusten lukumäärät sisältävät täydentävän ja ehkäisevän toimeentulotuen käsittelyaikatiedot.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2022-12-19",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 98.6,
+     "absarvo": 2664
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 98.2,
+     "absarvo": 2748
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 98.6,
+     "absarvo": 869
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 99.9,
+     "absarvo": 1269
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 99.8,
+     "absarvo": 1126
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 99.7,
+     "absarvo": 1054
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 99.8,
+     "absarvo": 1057
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 99.8,
+     "absarvo": 939
+    }
+   ]
+  },
+  {
+   "id": 3558,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet 65 vuotta täyttäneet, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saavien ikääntyneiden pitkäaikaisasiakkaiden osuuden prosentteina vastaavanikäisestä väestöstä kalenterivuoden aikana. Väestötietona käytetään vuoden viimeisen päivän tietoa. </p><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta. </p><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 0.1,
+     "absarvo": 25
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 0.2,
+     "absarvo": 39
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 0.2,
+     "absarvo": 47
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 0.2,
+     "absarvo": 45
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 0.2,
+     "absarvo": 46
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 0.2,
+     "absarvo": 45
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 0.2,
+     "absarvo": 54
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 0.2,
+     "absarvo": 51
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 0.1,
+     "absarvo": 30
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 0.1,
+     "absarvo": 25
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 0.3,
+     "absarvo": 77
+    }
+   ]
+  },
+  {
+   "id": 3559,
+   "nimi": "Toimeentulotukea saaneet 65 vuotta täyttäneet, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p>Indikaattori ilmaisee toimeentulotukea saavien vanhusten osuuden prosentteina vastaavanikäisestä väestöstä. Väestötietona käytetään vuoden viimeisen päivän tietoa. </p><p>Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta.</p> <p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 1.5,
+     "absarvo": 337
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 1.8,
+     "absarvo": 430
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 2.2,
+     "absarvo": 536
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 2.2,
+     "absarvo": 543
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 2.2,
+     "absarvo": 554
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 2.0,
+     "absarvo": 534
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 2.1,
+     "absarvo": 574
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2.1,
+     "absarvo": 574
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 1.9,
+     "absarvo": 524
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 1.5,
+     "absarvo": 412
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 1.6,
+     "absarvo": 475
+    }
+   ]
+  },
+  {
+   "id": 3569,
+   "nimi": "Kelaan osoitettujen perustoimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (huhtikuu) (-2022)",
+   "kuvaus": "Indikaattori ilmaisee Kelaan osoitettujen 7 arkipäivän kuluessa käsiteltyjen perustoimeentulotukihakemusten osuuden (%) kaikista Kelaan osoitetuista huhtikuuta koskevista toimeentulotukihakemuksista. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2022-09-04",
+   "arvot": [
+    {
+     "vuosi": 2017,
+     "arvo": 64.9,
+     "absarvo": 3827
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 98.4,
+     "absarvo": 5935
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 96.4,
+     "absarvo": 6165
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 96.6,
+     "absarvo": 6434
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 98.8,
+     "absarvo": 6193
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 97.9,
+     "absarvo": 6052
+    }
+   ]
+  },
+  {
+   "id": 3570,
+   "nimi": "Kelaan osoitettujen perustoimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (lokakuu) (-2022)",
+   "kuvaus": "Indikaattori ilmaisee Kelaan osoitettujen 7 arkipäivän kuluessa käsiteltyjen perustoimeentulotukihakemusten osuuden (%) kaikista Kelaan osoitetuista lokakuuta koskevista toimeentulotukihakemuksista. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2022-12-19",
+   "arvot": [
+    {
+     "vuosi": 2017,
+     "arvo": 99.0,
+     "absarvo": 6164
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 99.2,
+     "absarvo": 6172
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 99.5,
+     "absarvo": 6022
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 99.9,
+     "absarvo": 6201
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 99.8,
+     "absarvo": 5837
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 99.8,
+     "absarvo": 5758
+    }
+   ]
+  },
+  {
+   "id": 3811,
+   "nimi": "Perustoimeentulotukea pitkäaikaisesti saaneet 25 - 64-vuotiaat, skaalattu HYTE-kerroinindikaattori",
+   "kuvaus": "<p>Indikaattori ilmaisee kahden viimeisimmän mittauksen välillä tapahtuneen muutoksen toimeentulotukea saaneissa kotitalouksissa asuvien 25 - 64-vuotiaiden (viitehenkilö ja puoliso) pitkäaikaisasiakkaiden prosenttiosuudessa vastaavan ikäisestä väestöstä kalenterivuoden aikana. </p><p>Jokaisen tulosindikaattorin kohdalla kaikkien hyvinvointialueiden suurimmasta erotuksesta tulee arvo, jolla tulosindikaattorista saa sata pistettä ja kaikkien hyvinvointialueiden pienimmästä erotuksesta arvo, jolla tulosindikaattorista saa nolla pistettä. Loput pistemäärät nollan ja sadan pisteen välillä määräytyvät sen mukaan, mihin kohtaan erotusten vaihteluväliä hyvinvointialueen erotus osuu. Jos osuus on 5 prosenttia tai alle, muutosta ei enää edellytetä, vaan hyvinvointialue saa tästä indikaattorista 100 pistettä. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-12-04",
+   "arvot": []
+  },
+  {
+   "id": 3948,
+   "nimi": "Hyvinvointialueille osoitettujen toimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (huhtikuu)",
+   "kuvaus": "Indikaattori ilmaisee hyvinvointialueille osoitettujen 7 arkipäivän kuluessa käsiteltyjen toimeentulotukihakemusten osuuden (%) kaikista huhtikuuta koskevista toimeentulotukihakemuksista hyvinvointialueittain.<br /></p><p><br />Indikaattori sisältää vuosilta 2014 - 2022 tiedot kuntiin osoitettujen 7 arkipäivän kuluessa käsiteltyjen toimeentulotukihakemusten osuuden (%) kaikista huhtikuuta koskevista toimeentulotukihakemuksista hyvinvointialuetasolle muutettuna. Indikaattorin tiedot sisältävät ennen vuotta 2017 perustoimeentulotuen, täydentävän toimeentulotuen ja ehkäisevän toimeentulotuen käsittelyaikatiedot. Vuoden 2017 perustoimeentulotuen Kela-siirron jälkeen kuntien toimeentulotukihakemusten lukumäärät sisältävät täydentävän ja ehkäisevän toimeentulotuen käsittelyaikatiedot. </p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-12-21",
+   "arvot": []
+  },
+  {
+   "id": 3949,
+   "nimi": "Hyvinvointialueille osoitettujen toimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (lokakuu)",
+   "kuvaus": "<p>Indikaattori ilmaisee hyvinvointialueille osoitettujen 7 arkipäivän kuluessa käsiteltyjen toimeentulotukihakemusten osuuden (%) kaikista lokakuuta koskevista toimeentulotukihakemuksista hyvinvointialueittain.<br /></p><p><br />Indikaattori sisältää vuosilta 2014 - 2022 tiedot kuntiin osoitettujen 7 arkipäivän kuluessa käsiteltyjen toimeentulotukihakemusten osuuden (%) kaikista lokakuuta koskevista toimeentulotukihakemuksista hyvinvointialuetasolle muutettuna. Indikaattorin tiedot sisältävät ennen vuotta 2017 perustoimeentulotuen, täydentävän toimeentulotuen ja ehkäisevän toimeentulotuen käsittelyaikatiedot. Vuoden 2017 perustoimeentulotuen Kela-siirron jälkeen kuntien toimeentulotukihakemusten lukumäärät sisältävät täydentävän ja ehkäisevän toimeentulotuen käsittelyaikatiedot. <br /></p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-12-21",
+   "arvot": []
+  },
+  {
+   "id": 3950,
+   "nimi": "Kelaan osoitettujen perustoimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (huhtikuu, hyvinvointialueittain)",
+   "kuvaus": "Indikaattori ilmaisee Kelaan osoitettujen 7 arkipäivän kuluessa käsiteltyjen perustoimeentulotukihakemusten osuuden (%) kaikista Kelaan osoitetuista huhtikuuta koskevista toimeentulotukihakemuksista hyvinvointialueittain. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-06-18",
+   "arvot": []
+  },
+  {
+   "id": 3951,
+   "nimi": "Kelaan osoitettujen perustoimeentulotukihakemusten käsittely 7 arkipäivän kuluessa, % hakemuksista (lokakuu, hyvinvointialueittain)",
+   "kuvaus": "Indikaattori ilmaisee Kelaan osoitettujen 7 arkipäivän kuluessa käsiteltyjen perustoimeentulotukihakemusten osuuden (%) kaikista Kelaan osoitetuista lokakuuta koskevista toimeentulotukihakemuksista hyvinvointialueittain. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-12-21",
+   "arvot": []
+  },
+  {
+   "id": 4013,
+   "nimi": "Ehkäisevä toimeentulotuki kotitaloutta kohden, eur / v (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa ehkäisevää toimeentulotukea saaneiden kotitalouksien keskimääräistä vuotuista ehkäisevän toimeentulotuen euromäärää reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Ehkäisevä toimeentulotuki määritellään seuraavasti:<br><br />Toimeentulotukilain 13 §:n mukaan hyvinvointialue voi päättämiensä perusteiden mukaan myöntää ehkäisevää toimeentulotukea. Ehkäisevää toimeentulotukea voidaan myöntää muun muassa tuen saajan asumisen turvaamiseksi, taloudellisen tilanteen äkillisen heikentymisen lieventämiseksi sekä aktivoitumisen tai omatoimisen suoriutumisen edistämiseksi. Ehkäisevä toimeentulotuki on yleensä lyhytaikaista.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 568,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 633,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 633,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 631,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 610,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 540,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 608,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 536,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 503,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 497,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 485,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4014,
+   "nimi": "Ehkäisevää toimeentulotukea vuoden aikana saaneet kotitaloudet",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana ehkäisevää toimeentulotukea saaneiden kotitalouksien lukumäärän. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 925,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 1028,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 1234,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 1331,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 1204,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 1029,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 1073,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 1024,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 1021,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 955,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 1022,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4015,
+   "nimi": "Henkilöitä keskimäärin toimeentulotukea saaneissa kotitalouksissa",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea saavien kotitalouksien keskimääräisen henkilömäärän. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 1.5,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 1.5,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 1.5,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 1.5,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 1.4,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 1.4,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 1.4,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 1.4,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 1.4,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 1.4,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 1.4,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4016,
+   "nimi": "Kuntouttavaan työtoimintaan liittyvä toimeentulotuki kotitaloutta kohden, eur / v (reaalihinnoin) (-2022)",
+   "kuvaus": "<p>Indikaattori ilmaisee kuntouttavaan työtoimintaan toimeentulotukea saaneiden kotitalouksien kuntouttavaan työtoimintaan toimeentulotukea saaneiden toimeentulotuen keskimääräisen vuotuisen euromäärän reaaliarvoisena, so. suhteutettuna viimeiseksi saatavissa olevan tilastovuoden hintoihin.</p><p><br />Kuntouttava toimeentulotuki määritellään seuraavasti:<br><br />Kuntouttavaan työtoimintaan osallistuvalle maksettu tuki. Toimeentulotukilain 10 a §:n mukaan kuntouttavaan työtoimintaan osallistuvalle toimeentulotuen saajalle maksetaan toimintarahaa toimintaan osallistumisen päiviltä. Lisäksi työtoimintaan osallistumisesta aiheutuviin matkakuluihin maksetaan matkakorvausta toimeentulotukena.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2023-05-26",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 356,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 374,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 273,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 226,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 254,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 263,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 359,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 285,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4017,
+   "nimi": "Kuntouttavaan työtoimintaan liittyvää toimeentulotukea vuoden aikana saaneet kotitaloudet (-2022)",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana kuntouttavaan työtoimintaan liittyvää toimeentulotukea saaneiden kotitalouksien lukumäärän. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2023-05-26",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 340,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 313,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 264,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 234,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 141,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 204,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 233,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 205,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4018,
+   "nimi": "Toimeentulotukea lyhytaikaisesti saaneet kotitaloudet vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea lyhytaikaisesti (1–3 kuukautena) saaneiden kotitalouksien määrän.",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 2751,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 2757,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3379,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3687,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3432,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3577,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3195,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3085,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 3155,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 3177,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 2736,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4019,
+   "nimi": "Perustoimeentulotukea vuoden aikana saaneet kotitaloudet",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana perustoimeentulotukea saaneiden kotitalouksien lukumäärän. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 6517,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 6737,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 8115,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 8184,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 7810,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 8043,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 7580,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 7112,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 6942,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 6765,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 7177,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4020,
+   "nimi": "Perustoimeentulotuki kotitaloutta kohden, eur / v (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa perustoimeentulotukea saaneiden kotitalouksien keskimääräistä vuotuista perustoimeentulotuen euromäärää reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Perustoimeentulotuki määritellään seuraavasti:<br><br />Perustoimeentulotuki koostuu toimeentulotuen perusosasta sekä muista perusmenoista. Perusosa on toimeentulotukilain 7 a §:ssä määritelty laskelmallinen olettama eri henkilöryhmien vähimmäiskulutustasoa vastaavien, jokapäiväiseen toimeentuloon kuuluvien menojen suuruudesta. Tuen saajalta ei vaadita erillistä selvitystä perusosan käytöstä. Harkinnan mukaan muina perusmenoina voidaan lisäksi hyväksyä tarpeellisen suuruisina muun muassa asumistukilain (408/1975) 6 §:ssä tarkoitettuja asumismenoja sekä vähäistä suurempia terveydenhuoltomenoja.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3430,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3459,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3250,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3211,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3218,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3185,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3146,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3070,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 3013,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 3077,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3805,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4021,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet henkilöt vuoden aikana, % asukkaista",
+   "kuvaus": "<p>Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea pitkäaikaisesti saaneiden henkilöiden osuuden prosentteina väestöstä. Väestötietona käytetään vuoden viimeisen päivän tietoa. </p><p>Toimeentulotukea pitkäaikaisesti saaneet: vuoden aikana vähintään 10 kuukautena toimeentulotukea saaneet.</p><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.</p> <br /> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 2.6,
+     "absarvo": 3065
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 2.7,
+     "absarvo": 3153
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 2.8,
+     "absarvo": 3345
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 2.9,
+     "absarvo": 3443
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 2.7,
+     "absarvo": 3272
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 2.7,
+     "absarvo": 3249
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 2.7,
+     "absarvo": 3231
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2.4,
+     "absarvo": 2955
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2.2,
+     "absarvo": 2752
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2.1,
+     "absarvo": 2699
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 2.9,
+     "absarvo": 3700
+    }
+   ]
+  },
+  {
+   "id": 4022,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet kotitaloudet vuoden aikana",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea pitkäaikaisesti saaneiden kotitalouksien määrän. Toimeentulotukea pitkäaikaisesti saaneet ovat saaneet vuoden aikana vähintään 10 kuukautena toimeentulotukea. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 2027,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 2139,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 2303,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 2360,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 2241,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 2328,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 2317,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2167,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2030,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2007,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 2618,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4025,
+   "nimi": "Täydentävä toimeentulotuki kotitaloutta kohden, eur / v (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa täydentävää toimeentulotukea saaneiden kotitalouksien keskimääräistä vuotuista täydentävän toimeentulotuen euromäärää reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Täydentävä toimeentulotuki määritellään seuraavasti:<br><br />Toimeentulotukilain 7 c §:n mukaan täydentävänä osana voidaan myöntää hakijan tarpeista johtuvia erityismenoja, kun perustoimeentulotuki ei riitä turvaamaan asiakkaan välttämätöntä toimeentuloa. Näitä ovat muun muassa päivähoitomenot, perustoimeentulotuen ulkopuoliset asumismenot sekä itsenäisen suoriutumisen edistämiseen liittyvät menot. Täydentävän toimeentulotuen tarve arvioidaan asiakaskohtaisesti.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 702,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 718,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 540,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 548,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 555,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 572,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 593,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 569,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 506,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 515,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 485,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4026,
+   "nimi": "Täydentävää toimeentulotukea vuoden aikana saaneet kotitaloudet",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana täydentävää toimeentulotukea saaneiden kotitalouksien lukumäärän. ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 2852,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 2936,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 2310,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 2418,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 2342,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 2257,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 2407,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2174,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2124,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2118,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 2134,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4027,
+   "nimi": "Varsinainen toimeentulotuki kotitaloutta kohden, eur / kk (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa varsinaista toimeentulotukea saaneiden kotitalouksien keskimääräistä varsinaisen toimeentulotuen euromäärää kuukaudessa reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Varsinainen toimeentulotuki määritellään seuraavasti:<br><br /><b>Varsinainen toimeentulotuki.</b><br><br />Toimeentulotuen rakennetta muutettiin lakimuutoksella (1218/2005) jakamalla toimeentulotuki perustoimeentulotukeen, täydentävään toimeentulotukeen ja ehkäisevään toimeentulotukeen. Tässä indikaattorissa termillä varsinainen toimeentulotuki tarkoitetaan perustoimeentulotuen ja täydentävän toimeentulotuen kokonaisuutta ajallisten vertailujen mahdollistamiseksi.</p><br /><br /><p><b>Perustoimeentulotuki.</b> Perustoimeentulotuki koostuu toimeentulotuen perusosasta sekä muista perusmenoista. Perusosa on toimeentulotukilain 7 a §:ssä määritelty laskennallinen olettama eri henkilöryhmien vähimmäiskulutustasoa vastaavista jokapäiväiseen toimeentuloon kuuluvista menoista. Tuen saajalta ei vaadita erillistä selvitystä perusosan käytöstä. Harkinnan mukaan muina perusmenoina voidaan lisäksi hyväksyä tarpeellisen suuruisina muun muassa asumismenoja sekä vähäistä suurempia terveydenhuoltomenoja.</p><br /><br /><p><b>Täydentävä toimeentulotuki.</b> Toimeentulotukilain 7 c §:n mukaan täydentävänä osana voidaan myöntää hakijan tarpeista johtuvia erityismenoja, kun perustoimeentulotuki ei riitä turvaamaan asiakkaan välttämätöntä toimeentuloa. Näitä ovat muun muassa päivähoitomenot, perustoimeentulotuen ulkopuoliset asumismenot sekä itsenäisen suoriutumisen edistämiseen liittyvät menot. Täydentävän toimeentulotuen tarve arvioidaan asiakaskohtaisesti.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 596,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 596,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 559,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 559,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 560,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 565,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 537,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 521,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 520,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 530,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 582,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4028,
+   "nimi": "Varsinainen toimeentulotuki kotitaloutta kohden, eur / v (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa varsinaista toimeentulotukea saaneiden kotitalouksien keskimääräistä vuotuista varsinaisen toimeentulotuen euromäärää reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Varsinainen toimeentulotuki määritellään seuraavasti:<br><br /><b>Varsinainen toimeentulotuki.</b><br><br />Toimeentulotuen rakennetta muutettiin lakimuutoksella (1218/2005) jakamalla toimeentulotuki perustoimeentulotukeen, täydentävään toimeentulotukeen ja ehkäisevään toimeentulotukeen. Tässä indikaattorissa termillä varsinainen toimeentulotuki tarkoitetaan perustoimeentulotuen ja täydentävän toimeentulotuen kokonaisuutta ajallisten vertailujen mahdollistamiseksi.</p><br /><br /><p><b>Perustoimeentulotuki.</b> Perustoimeentulotuki koostuu toimeentulotuen perusosasta sekä muista perusmenoista. Perusosa on toimeentulotukilain 7 a §:ssä määritelty laskennallinen olettama eri henkilöryhmien vähimmäiskulutustasoa vastaavista jokapäiväiseen toimeentuloon kuuluvista menoista. Tuen saajalta ei vaadita erillistä selvitystä perusosan käytöstä. Harkinnan mukaan muina perusmenoina voidaan lisäksi hyväksyä tarpeellisen suuruisina muun muassa asumismenoja sekä vähäistä suurempia terveydenhuoltomenoja.</p><br /><br /><p><b>Täydentävä toimeentulotuki.</b> Toimeentulotukilain 7 c §:n mukaan täydentävänä osana voidaan myöntää hakijan tarpeista johtuvia erityismenoja, kun perustoimeentulotuki ei riitä turvaamaan asiakkaan välttämätöntä toimeentuloa. Näitä ovat muun muassa päivähoitomenot, perustoimeentulotuen ulkopuoliset asumismenot sekä itsenäisen suoriutumisen edistämiseen liittyvät menot. Täydentävän toimeentulotuen tarve arvioidaan asiakaskohtaisesti.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p><br />``",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3589,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3649,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3309,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3253,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3247,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3320,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3154,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 3077,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 3000,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 3008,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3767,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4029,
+   "nimi": "Varsinainen toimeentulotuki toimeentulotukea saavaa henkilöä kohden, eur / kk (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa varsinaista toimeentulotukea saaneissa kotitalouksissa asuvia henkilöitä kohden laskettua keskimääräistä varsinaisen toimeentulotuen euromäärää kuukaudessa reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Varsinainen toimeentulotuki määritellään seuraavasti:<br><br /><b>Varsinainen toimeentulotuki.</b><br><br />Toimeentulotuen rakennetta muutettiin lakimuutoksella (1218/2005) jakamalla toimeentulotuki perustoimeentulotukeen, täydentävään toimeentulotukeen ja ehkäisevään toimeentulotukeen. Tässä indikaattorissa termillä varsinainen toimeentulotuki tarkoitetaan perustoimeentulotuen ja täydentävän toimeentulotuen kokonaisuutta ajallisten vertailujen mahdollistamiseksi.</p><br /><br /><p><b>Perustoimeentulotuki.</b> Perustoimeentulotuki koostuu toimeentulotuen perusosasta sekä muista perusmenoista. Perusosa on toimeentulotukilain 7 a §:ssä määritelty laskennallinen olettama eri henkilöryhmien vähimmäiskulutustasoa vastaavista jokapäiväiseen toimeentuloon kuuluvista menoista. Tuen saajalta ei vaadita erillistä selvitystä perusosan käytöstä. Harkinnan mukaan muina perusmenoina voidaan lisäksi hyväksyä tarpeellisen suuruisina muun muassa asumismenoja sekä vähäistä suurempia terveydenhuoltomenoja.</p><br /><br /><p><b>Täydentävä toimeentulotuki.</b> Toimeentulotukilain 7 c §:n mukaan täydentävänä osana voidaan myöntää hakijan tarpeista johtuvia erityismenoja, kun perustoimeentulotuki ei riitä turvaamaan asiakkaan välttämätöntä toimeentuloa. Näitä ovat muun muassa päivähoitomenot, perustoimeentulotuen ulkopuoliset asumismenot sekä itsenäisen suoriutumisen edistämiseen liittyvät menot. Täydentävän toimeentulotuen tarve arvioidaan asiakaskohtaisesti.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 517,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 519,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 491,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 493,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 497,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 504,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 480,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 466,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 469,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 475,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 523,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4031,
+   "nimi": "Perustoimeentulotuki vuoden aikana, 1000 euroa (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa perustoimeentulotuen menojen määrää tuhansina euroina kalenterivuoden aikana reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 22350,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 23300,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 26374,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 26282,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 25132,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 25616,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 23845,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 21834,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 20919,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 20815,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 27312,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4032,
+   "nimi": "Täydentävä toimeentulotuki vuoden aikana, 1000 euroa (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa täydentävän toimeentulotuen menojen määrää kalenterivuoden aikana reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Täydentävä toimeentulotuki määritellään seuraavasti:<br><br />Toimeentulotukilain 7 c §:n mukaan täydentävänä osana voidaan myöntää hakijan tarpeista johtuvia erityismenoja, kun perustoimeentulotuki ei riitä turvaamaan asiakkaan välttämätöntä toimeentuloa. Täydentävään toimeentulotukeen sisältyvät erityismenot, joita ovat muun muassa ylimääräiset asumismenot sekä erityisistä tarpeista tai olosuhteista aiheutuvat menot (esimerkiksi pitkäaikaisesta toimeentulotuen saamisesta ja pitkäaikaisesta tai vaikeasta sairaudesta aiheutuvat menot sekä lasten harrastusmenot). Täydentävän toimeentulotuen tarve arvioidaan asiakaskohtaisesti.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 2001,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 2109,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 1247,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 1325,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 1299,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 1292,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 1427,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 1236,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 1074,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 1091,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 1035,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4033,
+   "nimi": "Ehkäisevä toimeentulotuki vuoden aikana, 1000 euroa (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa ehkäisevän toimeentulotuen menojen määrää kalenterivuoden aikana reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 525,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 651,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 781,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 840,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 734,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 556,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 652,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 549,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 513,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 475,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 496,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4034,
+   "nimi": "Kuntouttavaan työtoimintaan liittyvä toimeentulotuki vuoden aikana, 1000 euroa (reaalihinnoin) (-2022)",
+   "kuvaus": "<p>Indikaattori ilmaisee kuntouttavan työtoiminnan bruttomenojen määrän tuhansina euroina kalenterivuoden aikana reaaliarvoisena, so. suhteutettuna viimeiseksi saatavissa olevan tilastovuoden hintoihin.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2023-05-26",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 121,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 117,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 72,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 53,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 36,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 54,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 84,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 58,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4769,
+   "nimi": "Perustoimeentulotukea pitkäaikaisesti saaneet 25-64-vuotiaat, % vastaavan ikäisestä väestöstä",
+   "kuvaus": "<p> Indikaattori ilmaisee perustoimeentulotukea saaneissa kotitalouksissa asuvien 25–64-vuotiaiden (viitehenkilö ja puoliso) pitkäaikaisasiakkaiden määrän.<br /></p><p><br />Perustoimeentulotukea pitkäaikaisesti saaneet: tilastovuoden aikana vähintään 10 kuukautena perustoimeentulotukea saaneet<br /></p><p><br />Vuodesta 1991 lähtien tiedonkeruussa on kysytty viitehenkilön lisäksi myös puolison henkilötunnusta eli sukupuolittaiset tiedot saadaan vuodesta 1991 alkaen. Viitehenkilöllä tarkoitetaan henkilöä, joka pääasiallisesti vastaa kotitalouden toimeentulosta ja/tai on henkilö, jonka nimiin toimeentulotuen maksu kirjataan. Puoliso on viitehenkilön kanssa avioliitossa, avoliitossa tai rekisteröidyssä parisuhteessa samassa kotitaloudessa asuva henkilö.<br /></p><br />",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 2.9,
+     "absarvo": 1748
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3.0,
+     "absarvo": 1788
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.3,
+     "absarvo": 2008
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 3.4,
+     "absarvo": 2068
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.2,
+     "absarvo": 1920
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3.3,
+     "absarvo": 2004
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3.1,
+     "absarvo": 1921
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2.9,
+     "absarvo": 1822
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2.7,
+     "absarvo": 1690
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2.6,
+     "absarvo": 1651
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.5,
+     "absarvo": 2219
+    }
+   ]
+  },
+  {
+   "id": 4904,
+   "nimi": "Kelasta toimeentulotukea riittämättömästi saaneiden osuus, (%) tarvinneista (2018-)",
+   "kuvaus": "Indikaattori ilmaisee prosenttiosuuden 20 vuotta täyttäneistä, jotka olisivat tarvinneet Kelan toimeentulotukea, mutta etuutta ei saatu tai se ei ollut riittävää.<br /><br />Perustuu kysymykseen: \"Oletteko mielestänne saanut riittävästi seuraavia sosiaalipalveluja tai etuuksia 12 viime kuukauden aikana? Merkitkää myös viimeiseen sarakkeeseen mitä palvelua käytitte viimeksi. Huomioikaa sekä kunnan että yksityisen palveluntarjoajan tuottamat palvelut\". Kysymyspatterin alakysymyksenä esitettiin mm. \"Kelasta haettava perustoimeentulotuki\". Vastausvaihtoehtoina esitettiin 1) en ole tarvinnut, 2) olisin tarvinnut, mutta palvelua tai etuutta ei saatu, 3) olen käyttänyt, palvelu tai etuus ei ollut riittävää, 4) olen käyttänyt, palvelu tai etuus oli riittävää, 5) tämä oli viimeisin käyttämäni palvelu. Tarkastelusta poistettiin vastausvaihtoehdon 1) en ole tarvinnut vastanneet ja tämän jälkeen tarkastelussa ovat vastausvaihtoehdon 2) olisin tarvinnut, mutta palvelua tai etuutta ei saatu, 3) olen käyttänyt, palvelu tai etuus ei ollut riittävää vastanneiden osuus.<br /> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2025-05-14",
+   "arvot": [
+    {
+     "vuosi": 2020,
+     "arvo": 58.1,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 78.6,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 4905,
+   "nimi": "Kunnan toimeentulotukea riittämättömästi saaneiden osuus, (%) tarvinneista (2018-)",
+   "kuvaus": "Indikaattori ilmaisee prosenttiosuuden 20 vuotta täyttäneistä, jotka olisivat tarvinneet kunnan toimeentulotukea, mutta etuutta ei saatu tai se ei ollut riittävää.<br /><br />Perustuu kysymykseen: \"Oletteko mielestänne saanut riittävästi seuraavia sosiaalipalveluja tai etuuksia 12 viime kuukauden aikana? Merkitkää myös viimeiseen sarakkeeseen mitä palvelua käytitte viimeksi. Huomioikaa sekä kunnan että yksityisen palveluntarjoajan tuottamat palvelut\". Kysymyspatterin alakysymyksenä esitettiin mm. \"kunnalta haettava täydentävä ja ehkäisevä toimeentulotuki\". Vastausvaihtoehtoina esitettiin 1) en ole tarvinnut, 2) olisin tarvinnut, mutta palvelua tai etuutta ei saatu, 3) olen käyttänyt, palvelu tai etuus ei ollut riittävää, 4) olen käyttänyt, palvelu tai etuus oli riittävää, 5) tämä oli viimeisin käyttämäni palvelu. Tarkastelusta poistettiin vastausvaihtoehdon 1) en ole tarvinnut vastanneet ja tämän jälkeen tarkastelussa ovat vastausvaihtoehdon 2) olisin tarvinnut, mutta palvelua tai etuutta ei saatu, 3) olen käyttänyt, palvelu tai etuus ei ollut riittävää vastanneiden osuus.<br /> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2025-05-14",
+   "arvot": []
+  },
+  {
+   "id": 5097,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet lapsiperheet, % lapsiperheistä",
+   "kuvaus": "Indikaattori ilmaisee kalenterivuoden aikana toimeentulotukea pitkäaikaisesti saaneiden lapsiperheiden osuuden koko väestön lapsiperheistä. Lapsiperhe on perhe, jossa huoltajia on joko yksi tai kaksi ja ainakin yksi lapsista on alaikäinen (alle 18-vuotias).<br />Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen Väestötilaston tietoja.<br /> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-06-04",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 3.5,
+     "absarvo": 407
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 3.5,
+     "absarvo": 401
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 3.7,
+     "absarvo": 432
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 4.0,
+     "absarvo": 459
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 3.6,
+     "absarvo": 412
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 3.3,
+     "absarvo": 380
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 3.1,
+     "absarvo": 363
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 2.8,
+     "absarvo": 319
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 2.6,
+     "absarvo": 299
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 2.5,
+     "absarvo": 286
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.7,
+     "absarvo": 431
+    }
+   ]
+  },
+  {
+   "id": 5237,
+   "nimi": "Perustoimeentulotuki, euroa / asukas (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa perustoimeentulotuen keskimääräistä euromäärää yhtä asukasta kohden kalenterivuoden aikana reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Perustoimeentulotuki koostuu toimeentulotuen perusosasta sekä muista perusmenoista. Perusosa on toimeentulotukilain 7 a §:ssä määritelty laskelmallinen olettama eri henkilöryhmien vähimmäiskulutustasoa vastaavien, jokapäiväiseen toimeentuloon kuuluvien menojen suuruudesta. Tuen saajalta ei vaadita erillistä selvitystä perusosan käytöstä. Harkinnan mukaan muina perusmenoina voidaan lisäksi hyväksyä tarpeellisen suuruisina muun muassa asumistukilain (408/1975) 6 §:ssä tarkoitettuja asumismenoja sekä vähäistä suurempia terveydenhuoltomenoja.</p><br /><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen väestötilaston tietoja.</p> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 191.8,
+     "absarvo": 22350252
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 198.6,
+     "absarvo": 23300274
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 223.6,
+     "absarvo": 26374478
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 221.9,
+     "absarvo": 26282237
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 211.2,
+     "absarvo": 25131848
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 213.9,
+     "absarvo": 25615708
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 197.3,
+     "absarvo": 23845065
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 178.9,
+     "absarvo": 21833955
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 169.6,
+     "absarvo": 20919105
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 166.7,
+     "absarvo": 20814876
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 216.6,
+     "absarvo": 27311909
+    }
+   ]
+  },
+  {
+   "id": 5238,
+   "nimi": "Täydentävä toimeentulotuki, euroa/asukas (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa täydentävän toimeentulotuen keskimääräistä euromäärää yhtä asukasta kohden kalenterivuoden aikana reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Täydentävä toimeentulotuki määritellään seuraavasti:<br><br />Toimeentulotukilain 7 c §:n mukaan täydentävänä osana voidaan myöntää hakijan tarpeista johtuvia erityismenoja, kun perustoimeentulotuki ei riitä turvaamaan asiakkaan välttämätöntä toimeentuloa. Täydentävään toimeentulotukeen sisältyvät erityismenot, joita ovat muun muassa ylimääräiset asumismenot sekä erityisistä tarpeista tai olosuhteista aiheutuvat menot (esimerkiksi pitkäaikaisesta toimeentulotuen saamisesta ja pitkäaikaisesta tai vaikeasta sairaudesta aiheutuvat menot sekä lasten harrastusmenot). Täydentävän toimeentulotuen tarve arvioidaan asiakaskohtaisesti.</p><br /><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen väestötilaston tietoja.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p><br /><br />",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 17.2,
+     "absarvo": 2001375
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 18.0,
+     "absarvo": 2108603
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 10.6,
+     "absarvo": 1246676
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 11.2,
+     "absarvo": 1325178
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 10.9,
+     "absarvo": 1299261
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 10.8,
+     "absarvo": 1292089
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 11.8,
+     "absarvo": 1426942
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 10.1,
+     "absarvo": 1236437
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 8.7,
+     "absarvo": 1074298
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 8.7,
+     "absarvo": 1091209
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 8.2,
+     "absarvo": 1035151
+    }
+   ]
+  },
+  {
+   "id": 5239,
+   "nimi": "Ehkäisevä toimeentulotuki, euroa / asukas (reaalihinnoin)",
+   "kuvaus": "<p>Indikaattori kuvaa ehkäisevän toimeentulotuen keskimääräistä euromäärää yhtä asukasta kohden kalenterivuoden aikana reaaliarvoisena, eli suhteutettuna viimeisimmän saatavissa olevan tilastovuoden hintatasoon.</p><br /><br /><p>Toimeentulotukilain 13 §:n mukaan hyvinvointialue voi päättämiensä perusteiden mukaan myöntää ehkäisevää toimeentulotukea. Ehkäisevää toimeentulotukea voidaan myöntää muun muassa tuen saajan asumisen turvaamiseksi, taloudellisen tilanteen äkillisen heikentymisen lieventämiseksi sekä aktivoitumisen tai omatoimisen suoriutumisen edistämiseksi. Ehkäisevä toimeentulotuki on yleensä lyhytaikaista.</p><br /><br /><p id=suhteutus>Väestösuhteutus on tehty THL:ssä käyttäen Tilastokeskuksen väestötilaston tietoja.</p><br /><br /><p>Vuodesta 2025 alkaen menot esitetään nettomääräisinä aiempien vuosien bruttomäärien sijasta.</p>",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-05-29",
+   "arvot": [
+    {
+     "vuosi": 2015,
+     "arvo": 4.5,
+     "absarvo": 524979
+    },
+    {
+     "vuosi": 2016,
+     "arvo": 5.5,
+     "absarvo": 650984
+    },
+    {
+     "vuosi": 2017,
+     "arvo": 6.6,
+     "absarvo": 781312
+    },
+    {
+     "vuosi": 2018,
+     "arvo": 7.1,
+     "absarvo": 839766
+    },
+    {
+     "vuosi": 2019,
+     "arvo": 6.2,
+     "absarvo": 734166
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 4.6,
+     "absarvo": 555569
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 5.4,
+     "absarvo": 652387
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 4.5,
+     "absarvo": 549366
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 4.2,
+     "absarvo": 513164
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 3.8,
+     "absarvo": 474967
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 3.9,
+     "absarvo": 495779
+    }
+   ]
+  },
+  {
+   "id": 5306,
+   "nimi": "Toimeentulotukea pitkäaikaisesti saaneet 25 - 64-vuotiaat, skaalattu HYTE-kerroinindikaattori",
+   "kuvaus": "Indikaattori ilmaisee kahden viimeisimmän mittauksen välillä tapahtuneen muutoksen toimeentulotukea saaneissa kotitalouksissa asuvien 25 - 64-vuotiaiden (viitehenkilö ja puoliso) pitkäaikaisasiakkaiden prosenttiosuudessa vastaavanikäisestä väestöstä kalenterivuoden aikana. Jokaisen tulosindikaattorin kohdalla kaikkien kuntien suurimmasta erotuksesta tulee arvo, jolla tulosindikaattorista saa sata pistettä ja kaikkien kuntien pienimmästä erotuksesta arvo, jolla tulosindikaattorista saa nolla pistettä. Loput pistemäärät nollan ja sadan pisteen välillä määräytyvät sen mukaan, mihin kohtaan erotusten vaihteluväliä kunnan erotus osuu. Jos osuus on 0,5 prosenttia tai alle, muutosta ei enää edellytetä, vaan kunta saa tästä indikaattorista 100 pistettä.<br /> ",
+   "tuottaja": {
+    "id": 2,
+    "title": {
+     "fi": "Terveyden ja hyvinvoinnin laitos (THL)",
+     "en": "Finnish institute for Health and Welfare (THL)",
+     "sv": "Institutet för hälsa och välfärd (THL)"
+    }
+   },
+   "paivitetty": "2026-12-04",
+   "arvot": [
+    {
+     "vuosi": 2018,
+     "arvo": 31,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2020,
+     "arvo": 56,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2021,
+     "arvo": 33,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2022,
+     "arvo": 57,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2023,
+     "arvo": 61,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2024,
+     "arvo": 31,
+     "absarvo": null
+    },
+    {
+     "vuosi": 2025,
+     "arvo": 54,
+     "absarvo": null
+    }
+   ]
+  },
+  {
+   "id": 10057,
+   "nimi": "(Pohjoismaat) Toimeentulotukea saaneet lapsiperheet, % perheistä",
+   "kuvaus": "Indikaattori ilmaisee toimeentulotukea saaneiden lapsiperheiden osuuden prosentteina perheistä ko. maissa. Kaikissa Pohjoismaissa toimeentulotuki on sosiaalihuoltoon kuuluvaa viimesijaista taloudellista tukea. ",
+   "tuottaja": {
+    "id": 63,
+    "title": {
+     "fi": "Pohjoismainen sosiaalitilastokomitea (NOSOSKO)",
+     "en": "Nordic Committee on Social Security Statistics (NOSOSKO)",
+     "sv": "Nordiska socialstatistikkommittén (NOSOSKO)"
+    }
+   },
+   "paivitetty": "2025-12-03",
+   "arvot": []
+  }
+ ],
+ "haut": [
+  {
+   "url": "https://sotkanet.fi/rest/1.1/regions",
+   "http": 200,
+   "rivit": 540
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/indicators",
+   "http": 200,
+   "rivit": 3818
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=5&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4999
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=234&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4750
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=294&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4696
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=295&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4927
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=296&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4770
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=297&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3889
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=298&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4614
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=299&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3623
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=405&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4764
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=423&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4826
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=452&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5042
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=453&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5040
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=454&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5042
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=493&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5015
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=1248&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4995
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=1275&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3318
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2316&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5087
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2320&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5073
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2876&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4962
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2877&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4909
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2878&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2761
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2879&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4498
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2880&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4260
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2881&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4393
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=2882&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5034
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3038&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4085
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3039&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3183
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3040&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4910
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3041&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4465
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3042&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4779
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3043&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3835
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3526&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3441
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3527&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3423
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3558&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2137
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3559&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4687
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3569&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2616
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3570&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2616
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3811&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 88
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3948&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 253
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3949&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 253
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3950&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 207
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=3951&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 207
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4013&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4519
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4014&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4519
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4015&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4995
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4016&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2588
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4017&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2588
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4018&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4981
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4019&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4935
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4020&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4935
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4021&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4828
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4022&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4749
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4025&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4738
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4026&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4738
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4027&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4994
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4028&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4994
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4029&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5001
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4031&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4980
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4032&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4899
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4033&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4873
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4034&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2588
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4769&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 4661
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4904&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 32
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=4905&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 10
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=5097&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 3491
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=5237&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5137
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=5238&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5137
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=5239&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 5137
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=5306&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 2052
+  },
+  {
+   "url": "https://sotkanet.fi/rest/1.1/json?indicator=10057&years=2015&years=2016&years=2017&years=2018&years=2019&years=2020&years=2021&years=2022&years=2023&years=2024&years=2025&genders=total",
+   "http": 200,
+   "rivit": 64
+  }
+ ],
+ "ajo": {
+  "run_id": "51690406704",
+  "attempt": "1",
+  "commit": "34ae87842117c37ce387603db1bb210daa5ad6fa"
+ }
+}
