@@ -80,3 +80,29 @@ olla ennätyskorkeita.
 **Vaikutus WEM:iin:** ei mittarimuutosta. Jos jompikumpi toteutuu, se kirjataan rakennemuutokseksi kuten MARI, ja
 SE1-tuonnin ja mFRR-tuonnin sarjat (DS 60, DS 381) jaetaan ennen/jälkeen. Vesivoiman ympäristölupien uudelleenarviointi
 (kansallinen suunnitelma, enintään 1,5 TWh, säätökyky ei saa heikentyä) seurataan samalla periaatteella.
+
+## SE1:n oma kuukausitase (lisätty 31.12.2026)
+
+Pohjoisen uusi teollisuuskuorma näkyy SE1:n omassa kulutuksessa ennen kuin se pienentää tuontia Suomeen. `se1_tase.py`
+laskee kuukausittain kulutuksen (A65), tuotannon (A75), ylijäämän ja nettosiirron Suomeen (A11, fyysinen virta) ENTSO-E:stä.
+Kuukausiajo täydentää sarjan haaraan `wem-seuranta`; WEM § 18 lukee sen. Lähtötiedosto on `se1-tase.json` ja tuntisarja
+`se1-tunnit-2025-2026.csv.gz`. Ei osa lukittuja menetelmiä.
+
+| | 2025 | 2026 (kesken, 8 749 h) | KMA 2025, vuosi 2026 |
+|---|---|---|---|
+| Kulutus, TWh | 11,11 | 10,69 | – |
+| Tuotanto, TWh | 26,81 | 26,76 | – |
+| Ylijäämä, TWh | 15,70 | 16,07 | 14 |
+| Netto Suomeen, TWh | 5,91 | 8,01 | 10 |
+| Tuontitunnit Suomeen | 84,5 % | 81,2 % | 87 % |
+
+- KMA:n luvut ovat säävuosien keskiarvoja ja sen tuntiosuus kauppavirtaa. Yhden vuoden ero ei vahvista eikä kumoa skenaariota.
+- Kulutuksen kasvua ei näy vuosina 2025–2026.
+- Ristiintarkistus: A11 ja Fingridin DS 60 täsmäävät (401 tuntia joulukuussa 2026, keskiero 2 MW, suurin 29 MW).
+- Poikkeama: kulutussarjassa on 28.3.2026 noin 4 000–4 400 MW:n tunteja, kun talvihuiput ovat muuten alle 2 500 MW.
+  Epäillään lähdevirheeksi. Jätetty korjaamatta; vaikutus kuukausisummaan on pieni.
+
+**Kattavuus talvella** (`se1_kattavuus.py`; tammi-, helmi- ja joulukuu 2026, 1 548 tuntia, joina nettovirta Suomeen yli
+1 500 MW): SE1:n oma ylijäämä kattoi viennin 88 %:ssa tunneista. Tasainen lisäkulutus 5 TWh/v pudottaa osuuden 61 %:iin ja
+10 TWh/v 17 %:iin. Laskelma on staattinen: vesivoiman lisäajoa ja läpikulkua SE2:sta ei mallinneta, joten se ei ennusta
+tuonnin määrää.

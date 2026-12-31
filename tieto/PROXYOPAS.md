@@ -82,6 +82,8 @@ Repo `AetherContinuity/aci-entsoe-proxy`.
 ### 4. Reitit, parametrit ja metodit
 `/day-ahead-price?bzn=FI&periodStart=YYYY-MM-DDTHH:MMZ&periodEnd=…`. A80/A78-katkoreitit käytössä
 ogas3:ssa (`tools/itameri_katkot.py`); niiden parametreja ei dokumentoitu lähtöaineistossa.
+`/load`, `/generation-by-type` ja `/cross-border-flow`: aika muodossa `YYYY-MM-DDTHH:MM:SSZ`, enintään 15 vrk kerrallaan käytössä
+(`tieto/analyysit/wem-seuranta/se1_tase.py`, 31.12.2026).
 
 ### 5. Vastauksen tarkistus ja hiljaiset ansat
 FI day-ahead on 15 min MTU 1.10.2025 alkaen, aiemmin 60 min. Sarjan resoluutio tarkistetaan.

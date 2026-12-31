@@ -1,0 +1,292 @@
+{
+ "_schema": "aci/wem-se1-tase/v1",
+ "haettu_utc": "2026-12-31T16:23:30Z",
+ "lahde": "ENTSO-E Transparency Platform (A65, A75, A11) / aci-entsoe-proxy",
+ "huom": "Siirto on fyysinen virta; KMA 2025:n tuntiosuus on kauppavirta. Ylijäämä = tuotanto - kulutus.",
+ "vuodet": {
+  "2025": {
+   "n": 8760,
+   "kesken": false,
+   "kulutus_twh": 11.11,
+   "tuotanto_twh": 26.81,
+   "ylijaama_twh": 15.7,
+   "netto_fi_twh": 5.91,
+   "fi_tuontituntien_osuus": 0.8451
+  },
+  "2026": {
+   "n": 8749,
+   "kesken": true,
+   "kulutus_twh": 10.69,
+   "tuotanto_twh": 26.76,
+   "ylijaama_twh": 16.07,
+   "netto_fi_twh": 8.01,
+   "fi_tuontituntien_osuus": 0.8119
+  }
+ },
+ "kuukaudet": [
+  {
+   "kk": "2025-01",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1566.0,
+   "tuotanto_mw": 3619.7,
+   "ylijaama_mw": 2053.7,
+   "netto_fi_mw": 668.9,
+   "fi_tuontituntien_osuus": 0.8508
+  },
+  {
+   "kk": "2025-02",
+   "n": 672,
+   "tunteja_kuukaudessa": 672,
+   "kesken": false,
+   "kulutus_mw": 1531.6,
+   "tuotanto_mw": 3964.8,
+   "ylijaama_mw": 2433.2,
+   "netto_fi_mw": 627.2,
+   "fi_tuontituntien_osuus": 0.8393
+  },
+  {
+   "kk": "2025-03",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1422.1,
+   "tuotanto_mw": 3326.2,
+   "ylijaama_mw": 1904.1,
+   "netto_fi_mw": 923.2,
+   "fi_tuontituntien_osuus": 0.8898
+  },
+  {
+   "kk": "2025-04",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 1241.3,
+   "tuotanto_mw": 2965.4,
+   "ylijaama_mw": 1724.2,
+   "netto_fi_mw": 1032.2,
+   "fi_tuontituntien_osuus": 0.9611
+  },
+  {
+   "kk": "2025-05",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1060.3,
+   "tuotanto_mw": 2552.1,
+   "ylijaama_mw": 1491.8,
+   "netto_fi_mw": 400.1,
+   "fi_tuontituntien_osuus": 0.7177
+  },
+  {
+   "kk": "2025-06",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 1033.0,
+   "tuotanto_mw": 1735.9,
+   "ylijaama_mw": 703.0,
+   "netto_fi_mw": -3.2,
+   "fi_tuontituntien_osuus": 0.6125
+  },
+  {
+   "kk": "2025-07",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1006.7,
+   "tuotanto_mw": 2855.6,
+   "ylijaama_mw": 1848.9,
+   "netto_fi_mw": 485.1,
+   "fi_tuontituntien_osuus": 0.8495
+  },
+  {
+   "kk": "2025-08",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1107.5,
+   "tuotanto_mw": 2840.6,
+   "ylijaama_mw": 1733.1,
+   "netto_fi_mw": 858.2,
+   "fi_tuontituntien_osuus": 0.9597
+  },
+  {
+   "kk": "2025-09",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 1119.8,
+   "tuotanto_mw": 2745.7,
+   "ylijaama_mw": 1625.9,
+   "netto_fi_mw": 558.1,
+   "fi_tuontituntien_osuus": 0.8514
+  },
+  {
+   "kk": "2025-10",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1213.4,
+   "tuotanto_mw": 2985.8,
+   "ylijaama_mw": 1772.3,
+   "netto_fi_mw": 451.6,
+   "fi_tuontituntien_osuus": 0.828
+  },
+  {
+   "kk": "2025-11",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 1447.8,
+   "tuotanto_mw": 3554.4,
+   "ylijaama_mw": 2106.6,
+   "netto_fi_mw": 1123.3,
+   "fi_tuontituntien_osuus": 0.9333
+  },
+  {
+   "kk": "2025-12",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1482.9,
+   "tuotanto_mw": 3625.5,
+   "ylijaama_mw": 2142.5,
+   "netto_fi_mw": 967.9,
+   "fi_tuontituntien_osuus": 0.8468
+  },
+  {
+   "kk": "2026-01",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1651.6,
+   "tuotanto_mw": 4107.5,
+   "ylijaama_mw": 2455.9,
+   "netto_fi_mw": 1612.6,
+   "fi_tuontituntien_osuus": 0.9839
+  },
+  {
+   "kk": "2026-02",
+   "n": 672,
+   "tunteja_kuukaudessa": 672,
+   "kesken": false,
+   "kulutus_mw": 1542.2,
+   "tuotanto_mw": 3879.3,
+   "ylijaama_mw": 2337.1,
+   "netto_fi_mw": 1685.5,
+   "fi_tuontituntien_osuus": 1.0
+  },
+  {
+   "kk": "2026-03",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1329.5,
+   "tuotanto_mw": 3218.3,
+   "ylijaama_mw": 1888.8,
+   "netto_fi_mw": 607.5,
+   "fi_tuontituntien_osuus": 0.7083
+  },
+  {
+   "kk": "2026-04",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 1139.6,
+   "tuotanto_mw": 2637.8,
+   "ylijaama_mw": 1498.3,
+   "netto_fi_mw": 857.8,
+   "fi_tuontituntien_osuus": 0.9528
+  },
+  {
+   "kk": "2026-05",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 977.9,
+   "tuotanto_mw": 2972.1,
+   "ylijaama_mw": 1994.2,
+   "netto_fi_mw": 878.0,
+   "fi_tuontituntien_osuus": 0.8333
+  },
+  {
+   "kk": "2026-06",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 965.9,
+   "tuotanto_mw": 2517.2,
+   "ylijaama_mw": 1551.3,
+   "netto_fi_mw": 325.5,
+   "fi_tuontituntien_osuus": 0.6153
+  },
+  {
+   "kk": "2026-07",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1005.2,
+   "tuotanto_mw": 1882.4,
+   "ylijaama_mw": 877.2,
+   "netto_fi_mw": 299.2,
+   "fi_tuontituntien_osuus": 0.6465
+  },
+  {
+   "kk": "2026-08",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1045.3,
+   "tuotanto_mw": 2342.7,
+   "ylijaama_mw": 1297.4,
+   "netto_fi_mw": 1044.4,
+   "fi_tuontituntien_osuus": 0.828
+  },
+  {
+   "kk": "2026-09",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 1087.9,
+   "tuotanto_mw": 3160.9,
+   "ylijaama_mw": 2073.1,
+   "netto_fi_mw": 971.5,
+   "fi_tuontituntien_osuus": 0.7889
+  },
+  {
+   "kk": "2026-10",
+   "n": 744,
+   "tunteja_kuukaudessa": 744,
+   "kesken": false,
+   "kulutus_mw": 1191.1,
+   "tuotanto_mw": 2732.5,
+   "ylijaama_mw": 1541.4,
+   "netto_fi_mw": 573.3,
+   "fi_tuontituntien_osuus": 0.703
+  },
+  {
+   "kk": "2026-11",
+   "n": 720,
+   "tunteja_kuukaudessa": 720,
+   "kesken": false,
+   "kulutus_mw": 1330.4,
+   "tuotanto_mw": 3697.4,
+   "ylijaama_mw": 2367.1,
+   "netto_fi_mw": 1085.0,
+   "fi_tuontituntien_osuus": 0.8542
+  },
+  {
+   "kk": "2026-12",
+   "n": 733,
+   "tunteja_kuukaudessa": 744,
+   "kesken": true,
+   "kulutus_mw": 1418.4,
+   "tuotanto_mw": 3636.3,
+   "ylijaama_mw": 2218.0,
+   "netto_fi_mw": 1106.4,
+   "fi_tuontituntien_osuus": 0.8458
+  }
+ ]
+}

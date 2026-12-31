@@ -151,6 +151,17 @@ päättyisi ilman sitä viiden vuoden kuluessa tarjousajan päättymisestä (5 �
 pimeäkäynnistys 10 (13 §). Ensimmäinen tarjouskilpailu 2027. Pysyvän tuen rahoitus valmistellaan 2027 (TEM039:00/2026).
 Asiakirjojen tiivisteet `tieto/loki/haut.jsonl` (haut 2026-12-24T22:40–22:42Z); kopioita ei tallennettu.
 
+### 5.6 Pohjois-Ruotsin teollisuuskuormat (SE1)
+
+| Ajankohta | Luku | Määritelmä | Lähde | Tila |
+|---|---|---|---|---|
+| 10/2024 | 2040-luku | LKAB siirsi Kiirunan rautasienihankkeen; Malmbergetin Hybrit-suunnitelma ennallaan | Affärer i Norr 10/2024; NSD | lehtitieto |
+| 14.4.2026 | 1,4 mrd € | Stegran uusi rahoituskierros Bodenin tehtaan valmistumiseen | ESG Today 14.4.2026 | lehtitieto |
+| 22.12.2026 | 2028; vaje enintään noin 30 mrd SEK | Stegran tuotannon aloitus ja rahoitusvaje | Fokus 22.12.2026 (viittaa Dagens Industrin lähteisiin) | nimettömiä lähteitä; yhtiön vahvistusta ei löytynyt |
+| 31.12.2026 | noin 10 TWh/v | Stegran arvioitu kulutus, jos tehdas toteutuu suunnitellusti | Yle 31.12.2026 | lehtitieto |
+
+SE1:n toteutunut kulutus ja ylijäämä: `tieto/analyysit/wem-seuranta/se1-tase.json`.
+
 ## 6. Avoimet
 
 - Pohjoismaiden ja Baltian uusi säävarma kapasiteetti (esim. Elering 1 200 MW black start -tarjouskilpailu, Fingrid Current
