@@ -33,6 +33,16 @@ jobs:
           json.dump(t,open(f'/tmp/out/tulos-talvi-{sys.argv[1]}.json','w'),ensure_ascii=False,indent=1)
           PY
           (cd $d && python3 -I huipputunti.py "$TALVI" > /tmp/out/huipputunti-talvi-$TALVI.json)
+      # ENTSO-E-haku ei saa kaataa lukittuja mittauksia: virheessä edellinen tulos jää voimaan.
+      - name: SE1:n kuukausitase
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          d=tieto/analyysit/wem-seuranta
+          git fetch -q origin wem-seuranta || true
+          git show origin/wem-seuranta:$d/tulokset/se1-tase.json > /tmp/vanha.json 2>/dev/null || cp $d/se1-tase.json /tmp/vanha.json
+          timeout 1500 python3 -I $d/se1_tase.py /tmp/vanha.json > /tmp/se1-tase.json
+          mv /tmp/se1-tase.json /tmp/out/se1-tase.json
       - name: Kirjaa haaraan wem-seuranta
         env:
           TALVI: ${{ github.event.inputs.talvi || '2026-2027' }}
@@ -43,6 +53,7 @@ jobs:
           if git rev-parse --verify origin/wem-seuranta >/dev/null 2>&1; then git checkout -B wem-seuranta origin/wem-seuranta; else git checkout -B wem-seuranta; fi
           d=tieto/analyysit/wem-seuranta/tulokset; mkdir -p $d
           cp /tmp/out/tulos-talvi-$TALVI.json /tmp/out/huipputunti-talvi-$TALVI.json $d/
+          if [ -f /tmp/out/se1-tase.json ]; then cp /tmp/out/se1-tase.json $d/; fi
           git add $d
           git diff --cached --quiet || git commit -m "wem-seuranta: talvi $TALVI ($(date -u +%F)) [skip ci]"
           git push origin wem-seuranta
