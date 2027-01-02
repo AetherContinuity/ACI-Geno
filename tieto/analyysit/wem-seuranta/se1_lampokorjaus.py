@@ -3,7 +3,7 @@
 Malli, vuorokausikeskiarvot: kulutus = kuukausivakio + a*max(0, 12 - T) + b*viikonloppu + c*(vuosi 2026); tulos on c.
 T: SE1, SE2 = 0,7 Luulaja + 0,3 Kiiruna; SE3, SE4, FI = 0,4 Helsinki + 0,25 Tampere + 0,2 Kuopio + 0,15 Oulu.
 Painot ovat arvioita [A]; SE3:n ja SE4:n lämpötila on Suomesta, joten niiden korjaus on karkea.
-Keskivirhe: Newey–West, 14 vrk. 28.3. on jätetty pois (SE1:n kulutussarjan poikkeama), samoin 29.–31.12.
+Keskivirhe: Newey–West, 14 vrk. 28.3. on jätetty pois (SE1:n kulutussarjan poikkeama), samoin 31.12. (SE1:n sarja päättyy kesken päivän).
 Käyttö: python3 -I se1_lampokorjaus.py (kansiossa) > se1-lampokorjaus.json
 """
 import csv, datetime as dt, gzip, json, os, sys
@@ -42,7 +42,7 @@ def kaanna(M):
 def sovita(alue, tunnit=range(24), raja=12, kuukaudet=True):
     d = {}
     for t in A:
-        if t[5:10] == "03-28" or t[5:10] >= "12-29" or int(t[11:13]) not in tunnit:
+        if t[5:10] == "03-28" or t[5:10] >= "12-31" or int(t[11:13]) not in tunnit:
             continue
         v = ALUE[alue](t)
         if v and A[t]["t_lulea_c"] != "" and A[t]["t_helsinki_c"] != "":

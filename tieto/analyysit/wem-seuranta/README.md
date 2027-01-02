@@ -107,26 +107,29 @@ Kuukausiajo täydentää sarjan haaraan `wem-seuranta`; WEM § 18 lukee sen. Lä
 10 TWh/v 17 %:iin. Laskelma on staattinen: vesivoiman lisäajoa ja läpikulkua SE2:sta ei mallinneta, joten se ei ennusta
 tuonnin määrää.
 
-### Lämpötilakorjaus ja Aurora Line (lisätty 1.1.2027)
+### Lämpötilakorjaus ja Aurora Line (lisätty 2.1.2027)
 
 `se1_lampokorjaus.py`, tulos `se1-lampokorjaus.json`, aineisto `alueet-lampotila-tunnit-2025-2026.csv.gz` (ENTSO-E:n kulutus
-SE2–SE4 ja FI, Suomen tuulivoima, kuuden pisteen lämpötila Open-Meteosta). Kuvaileva kahden vuoden vertailu, ei trendi.
+SE2–SE4 ja FI, Suomen tuulivoima, kuuden pisteen lämpötila Open-Meteosta; haku `hae_alueet.py`). Kuvaileva kahden vuoden vertailu, ei trendi.
+
+**Haun poikkeama:** sarjat haettiin ensin 1.1.2027 kaappausikkunassa ja osin rinnakkain, vastoin sääntöä S-04 (Claude). Haku uusittiin
+2.1.2027 peräkkäin, ja tulos perustuu siihen. Yhteiset tunnit olivat kaikissa sarjoissa samat. OGAS3:n tammikuun kaappaus valmistui 1.1.
 
 | Alue | Raaka muutos | Lämpötilakorjattu | Keskivirhe |
 |---|---|---|---|
 | SE1 | −50 MW (−3,9 %) | −61 MW (−4,8 %) | 11 MW |
-| SE2 | −17 MW (−1,0 %) | −31 MW (−1,8 %) | 22 MW, ei erotu nollasta |
-| SE3 | +341 MW (+3,6 %) | +226 MW (+2,4 %) | 72 MW |
-| SE4 | +36 MW (+1,5 %) | +7 MW (+0,3 %) | 21 MW, ei erotu nollasta |
-| FI | +467 MW (+4,9 %) | +349 MW (+3,6 %) | 51 MW |
+| SE2 | −18 MW (−1,0 %) | −32 MW (−1,8 %) | 22 MW, ei erotu nollasta |
+| SE3 | +334 MW (+3,6 %) | +224 MW (+2,4 %) | 72 MW |
+| SE4 | +33 MW (+1,4 %) | +5 MW (+0,2 %) | 21 MW, ei erotu nollasta |
+| FI | +456 MW (+4,7 %) | +343 MW (+3,6 %) | 50 MW |
 
-- SE1:n lasku on yhtä suuri yöllä (−4,7 %) ja päivällä (−4,6 %), ja 2 %:n kvantiili putosi 801 → 718 MW. Se sopii jatkuvan
+- SE1:n lasku on yhtä suuri yöllä ja päivällä (kumpikin −4,6 %), ja 2 %:n kvantiili putosi 801 → 718 MW. Se sopii jatkuvan
   kuorman laskuun eikä pientuotantoon. Syytä ei ole todennettu. Tulos kestää lämpötilarajan ja kuukausivakioiden vaihdon (−61…−67 MW).
 - SE3:n ja SE4:n lämpötilana on käytetty Suomen pisteitä, joten niiden korjaus on karkea.
 - **SE1–FI-virran taso muuttui marraskuun 2025 puolivälissä:** huippu 1.–10.11. oli 1 292 MW ja 15.–30.11. 1 992 MW (Aurora Line).
   Vuosia 2025 ja 2026 ei siksi pidä lukea tuonnin trendinä. Jos vuoden 2026 virta leikataan 1 200 MW:iin, netto on 5,81 TWh
   (2025: 5,91; 2026 toteuma 8,01); 1 500 MW:n katolla 7,07 TWh. Kattoa vastaava raja vaihteli vuonna 2025, joten luvut ovat haarukka.
-- Tammi–helmikuu 2026 oli Suomessa noin 8 astetta edellisvuotta kylmempi, mikä kasvatti tuonnin tarvetta. Lämpötilan ja
+- Tammi–helmikuu 2026 oli Suomessa noin 7 astetta edellisvuotta kylmempi (−10,6 / −3,2 °C, painotettu), mikä kasvatti tuonnin tarvetta. Lämpötilan ja
   kapasiteetin osuuksia ei voi erottaa siististi, koska ne vaikuttavat yhdessä.
 - SKGS arvioi 6/2026 SE1:n teollisuuden käytöksi 9 TWh (2025) ja 11 TWh (2026). ENTSO-E:n koko kulutus oli 10,7 TWh. Luvut eivät
   ole suoraan vertailukelpoisia: SKGS:n rajausta tehtaiden oman tuotannon osalta ei ole varmistettu.

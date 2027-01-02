@@ -2,7 +2,7 @@
  "_schema": "aci/wem-se1-lampokorjaus/v1",
  "alueet": {
   "SE1": {
-   "keskiteho_2025_mw": 1265,
+   "keskiteho_2025_mw": 1267,
    "raaka_mw": -50,
    "korjattu_mw": -61,
    "keskivirhe_mw": 11,
@@ -10,49 +10,49 @@
    "korjattu_pros": -4.8
   },
   "SE2": {
-   "keskiteho_2025_mw": 1720,
-   "raaka_mw": -17,
-   "korjattu_mw": -31,
+   "keskiteho_2025_mw": 1723,
+   "raaka_mw": -18,
+   "korjattu_mw": -32,
    "keskivirhe_mw": 22,
    "raaka_pros": -1.0,
    "korjattu_pros": -1.8
   },
   "SE3": {
-   "keskiteho_2025_mw": 9359,
-   "raaka_mw": 341,
-   "korjattu_mw": 226,
+   "keskiteho_2025_mw": 9373,
+   "raaka_mw": 334,
+   "korjattu_mw": 224,
    "keskivirhe_mw": 72,
    "raaka_pros": 3.6,
    "korjattu_pros": 2.4
   },
   "SE4": {
-   "keskiteho_2025_mw": 2412,
-   "raaka_mw": 36,
-   "korjattu_mw": 7,
+   "keskiteho_2025_mw": 2415,
+   "raaka_mw": 33,
+   "korjattu_mw": 5,
    "keskivirhe_mw": 21,
-   "raaka_pros": 1.5,
-   "korjattu_pros": 0.3
+   "raaka_pros": 1.4,
+   "korjattu_pros": 0.2
   },
   "FI": {
-   "keskiteho_2025_mw": 9627,
-   "raaka_mw": 467,
-   "korjattu_mw": 349,
-   "keskivirhe_mw": 51,
-   "raaka_pros": 4.9,
+   "keskiteho_2025_mw": 9641,
+   "raaka_mw": 456,
+   "korjattu_mw": 343,
+   "keskivirhe_mw": 50,
+   "raaka_pros": 4.7,
    "korjattu_pros": 3.6
   }
  },
  "se1_yo_22_03_utc": {
-  "keskiteho_2025_mw": 1214,
+  "keskiteho_2025_mw": 1215,
   "raaka_mw": -44,
-  "korjattu_mw": -57,
+  "korjattu_mw": -56,
   "keskivirhe_mw": 13,
   "raaka_pros": -3.6,
-  "korjattu_pros": -4.7
+  "korjattu_pros": -4.6
  },
  "se1_paiva_09_14_utc": {
-  "keskiteho_2025_mw": 1271,
-  "raaka_mw": -48,
+  "keskiteho_2025_mw": 1273,
+  "raaka_mw": -49,
   "korjattu_mw": -59,
   "keskivirhe_mw": 12,
   "raaka_pros": -3.8,
@@ -60,7 +60,7 @@
  },
  "se1_herkkyys": {
   "raja_15": {
-   "keskiteho_2025_mw": 1265,
+   "keskiteho_2025_mw": 1267,
    "raaka_mw": -50,
    "korjattu_mw": -61,
    "keskivirhe_mw": 11,
@@ -68,15 +68,15 @@
    "korjattu_pros": -4.8
   },
   "raja_17": {
-   "keskiteho_2025_mw": 1265,
+   "keskiteho_2025_mw": 1267,
    "raaka_mw": -50,
-   "korjattu_mw": -62,
+   "korjattu_mw": -63,
    "keskivirhe_mw": 11,
    "raaka_pros": -3.9,
    "korjattu_pros": -4.9
   },
   "ilman_kuukausivakioita": {
-   "keskiteho_2025_mw": 1265,
+   "keskiteho_2025_mw": 1267,
    "raaka_mw": -50,
    "korjattu_mw": -67,
    "keskivirhe_mw": 19,
