@@ -159,8 +159,9 @@ Asiakirjojen tiivisteet `tieto/loki/haut.jsonl` (haut 2026-12-24T22:40–22:42Z)
 | 14.4.2026 | 1,4 mrd € | Stegran uusi rahoituskierros Bodenin tehtaan valmistumiseen | ESG Today 14.4.2026 | lehtitieto |
 | 22.12.2026 | 2028; vaje enintään noin 30 mrd SEK | Stegran tuotannon aloitus ja rahoitusvaje | Fokus 22.12.2026 (viittaa Dagens Industrin lähteisiin) | nimettömiä lähteitä; yhtiön vahvistusta ei löytynyt |
 | 31.12.2026 | noin 10 TWh/v | Stegran arvioitu kulutus, jos tehdas toteutuu suunnitellusti | Yle 31.12.2026 | lehtitieto |
+| 6/2026 | 9 → 11 → 30 → 37 TWh/v (2025, 2026, 2030, 2035) | SE1:n teollisuuden sähkönkäyttö; yritysten suunnitelmiin perustuva kysely, vuodet 2030–2035 osin interpoloitu | SKGS, Industrins elbehov till 2035, s. 21 | suunnitelma, ei toteuma |
 
-SE1:n toteutunut kulutus ja ylijäämä: `tieto/analyysit/wem-seuranta/se1-tase.json`.
+SE1:n toteutunut kulutus ja ylijäämä: `tieto/analyysit/wem-seuranta/se1-tase.json`. Lämpötilakorjattu muutos 2025 → 2026 on −61 MW (−4,8 %): `se1-lampokorjaus.json` samassa kansiossa.
 
 ## 6. Avoimet
 
